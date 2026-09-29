@@ -1,0 +1,19 @@
+prefix,status,vlan_group,vlan,description
+10.0.0.0/8,container,,,Corporate private IPv4 address space
+10.10.0.0/16,container,,,Management address space
+10.20.0.0/16,container,,,Compute address space
+10.30.0.0/16,container,,,Storage address space
+10.40.0.0/16,container,,,Backup address space
+10.50.0.0/16,container,,,DMZ address space
+10.100.0.0/16,reserved,,,Reserved for future hybrid-cloud integration
+10.110.0.0/16,reserved,,,Reserved for future remote-site integration
+10.10.10.0/24,active,DUB Private DC VLANs,110,Out-of-band management network
+10.10.20.0/24,active,DUB Private DC VLANs,120,Hypervisor management network
+10.10.30.0/24,active,DUB Private DC VLANs,130,Network infrastructure management network
+10.20.10.0/24,active,DUB Private DC VLANs,210,Production compute network
+10.20.20.0/24,active,DUB Private DC VLANs,220,Development compute network
+10.20.30.0/24,active,DUB Private DC VLANs,230,Testing compute network
+10.30.10.0/24,active,DUB Private DC VLANs,310,SAN network
+10.30.20.0/24,active,DUB Private DC VLANs,320,Storage replication network
+10.40.10.0/24,active,DUB Private DC VLANs,410,Backup services network
+10.50.10.0/24,active,DUB Private DC VLANs,510,Public-facing services network

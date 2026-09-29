@@ -1,0 +1,10 @@
+group,vid,name,status,description
+DUB Private DC VLANs,120,HYPERVISOR-MGMT,active,Hypervisor management network
+DUB Private DC VLANs,130,NETWORK-MGMT,active,Network infrastructure management
+DUB Private DC VLANs,210,PROD,active,Production compute network
+DUB Private DC VLANs,220,DEV,active,Development compute network
+DUB Private DC VLANs,230,TEST,active,Testing compute network
+DUB Private DC VLANs,310,SAN,active,Storage network
+DUB Private DC VLANs,320,STORAGE-REPLICATION,active,Storage replication network
+DUB Private DC VLANs,410,BACKUP,active,Backup services network
+DUB Private DC VLANs,510,DMZ,active,Public-facing services network
