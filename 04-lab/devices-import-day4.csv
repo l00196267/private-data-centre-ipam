@@ -1,0 +1,8 @@
+name,role,manufacturer,device_type,status,site,location,rack,position,face
+dc-core-01,Core Switch,Cisco,Nexus 93180YC-FX3,active,Dublin Private Data Centre,Data Hall A,DUB-A01,42,front
+dc-core-02,Core Switch,Cisco,Nexus 93180YC-FX3,active,Dublin Private Data Centre,Data Hall A,DUB-A01,41,front
+hypervisor-01,Hypervisor,Dell Technologies,PowerEdge R650,active,Dublin Private Data Centre,Data Hall A,DUB-A01,20,front
+hypervisor-02,Hypervisor,Dell Technologies,PowerEdge R650,active,Dublin Private Data Centre,Data Hall A,DUB-A01,18,front
+hypervisor-03,Hypervisor,Dell Technologies,PowerEdge R650,active,Dublin Private Data Centre,Data Hall A,DUB-A02,20,front
+storage-01,Storage,Dell Technologies,PowerVault ME5024,active,Dublin Private Data Centre,Data Hall A,DUB-A02,12,front
+storage-02,Storage,Dell Technologies,PowerVault ME5024,active,Dublin Private Data Centre,Data Hall A,DUB-A02,8,front
