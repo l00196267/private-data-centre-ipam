@@ -1,0 +1,8 @@
+address,status,device,interface,is_primary,is_oob,description
+10.10.30.10/24,active,dc-core-01,mgmt0,true,false,Core switch management IP
+10.10.30.11/24,active,dc-core-02,mgmt0,true,false,Core switch management IP
+10.10.20.10/24,active,hypervisor-01,mgmt0,true,false,Hypervisor management IP
+10.10.20.11/24,active,hypervisor-02,mgmt0,true,false,Hypervisor management IP
+10.10.20.12/24,active,hypervisor-03,mgmt0,true,false,Hypervisor management IP
+10.10.10.20/24,active,storage-01,mgmt0,true,true,Storage out-of-band management IP
+10.10.10.21/24,active,storage-02,mgmt0,true,true,Storage out-of-band management IP
