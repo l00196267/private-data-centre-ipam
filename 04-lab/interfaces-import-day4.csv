@@ -1,0 +1,8 @@
+device,name,type,enabled,description
+dc-core-01,mgmt0,1000base-t,true,Core switch management interface
+dc-core-02,mgmt0,1000base-t,true,Core switch management interface
+hypervisor-01,mgmt0,1000base-t,true,Hypervisor management interface
+hypervisor-02,mgmt0,1000base-t,true,Hypervisor management interface
+hypervisor-03,mgmt0,1000base-t,true,Hypervisor management interface
+storage-01,mgmt0,1000base-t,true,Storage management interface
+storage-02,mgmt0,1000base-t,true,Storage management interface
