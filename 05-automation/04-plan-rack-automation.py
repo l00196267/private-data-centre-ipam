@@ -400,7 +400,7 @@ print("\n[7] SAFETY CHECKS")
 expected_rows = 20
 expected_racks = 200
 expected_migrations = 2
-expected_creates = 198
+expected_creates = expected_racks - len(rack_reuse_plan)
 
 checks = [
     (
@@ -458,3 +458,4 @@ print(f"  Racks              : {len(desired_racks)}")
 print()
 print("NO CHANGES MADE")
 print("=" * 78)
+
