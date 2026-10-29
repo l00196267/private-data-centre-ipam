@@ -1,0 +1,57 @@
+project:
+  name: Private Data Centre IPAM
+  environment: simulated
+  design: AWS-inspired hyperscale private data centre
+  production_topology_claim: false
+
+site:
+  name: Dublin Private Data Centre
+  slug: dub-private-dc
+  region: Ireland
+  site_group: DUB-SOUTH
+
+data_halls:
+  - name: Data Hall A
+    code: A
+    rows: 10
+
+  - name: Data Hall B
+    code: B
+    rows: 10
+
+rack_design:
+  racks_per_row: 10
+  rack_type: Standard 42U 19-inch
+  airflow: front-to-rear
+
+  layout:
+    network: 2
+    compute: 5
+    storage: 2
+    reserved: 1
+
+device_density:
+  compute_devices_per_compute_rack: 20
+  storage_devices_per_storage_rack: 20
+  tor_switches_per_compute_rack: 2
+  tor_switches_per_storage_rack: 2
+
+naming:
+  row_format: "Row {hall}{row:02d}"
+  rack_format: "DUB-{hall}{row:02d}-R{rack:02d}"
+
+ipam:
+  corporate_supernet: 10.0.0.0/8
+
+  functional_blocks:
+    management: 10.10.0.0/16
+    compute: 10.20.0.0/16
+    storage: 10.30.0.0/16
+    backup: 10.40.0.0/16
+    dmz: 10.50.0.0/16
+    fabric_a: 10.60.0.0/16
+    fabric_b: 10.70.0.0/16
+
+  reserved_blocks:
+    hybrid_cloud: 10.100.0.0/16
+    remote_site: 10.110.0.0/16
