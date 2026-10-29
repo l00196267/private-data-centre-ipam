@@ -55,3 +55,19 @@ ipam:
   reserved_blocks:
     hybrid_cloud: 10.100.0.0/16
     remote_site: 10.110.0.0/16
+
+brownfield_migration:
+  preserve_existing_devices: true
+
+  racks:
+    - current_name: DUB-A01
+      target_name: DUB-A01-R01
+      target_role: Network
+      target_row: Row A01
+      note: Existing mixed rack retained as the seed network rack. Compute devices will be normalised in a later checkpoint.
+
+    - current_name: DUB-A02
+      target_name: DUB-A01-R08
+      target_role: Storage
+      target_row: Row A01
+      note: Existing mixed rack retained as the seed storage rack. Hypervisor placement will be normalised in a later checkpoint.
