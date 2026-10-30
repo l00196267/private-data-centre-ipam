@@ -1,0 +1,111 @@
+PRIVATE DATA CENTRE IPAM - REPOSITORY CURRENT STATE
+
+=== DATE ===
+2026-10-30 05:52:24 +00:00
+
+=== GIT STATUS ===
+On branch main
+Untracked files:
+  (use "git add <file>..." to include in what will be committed)
+	05-automation/06-apply-rack-automation.py
+	08-evidence/logs/rack-bulk-deployment-idempotency.txt
+	08-evidence/logs/repository-current-state-audit.txt
+	08-evidence/screenshots/IPAM (1)- Location.png
+	08-evidence/screenshots/IPAM (16).png
+	08-evidence/screenshots/IPAM (17).png
+	08-evidence/screenshots/IPAM (19)-Roles.png
+
+nothing added to commit but untracked files present (use "git add" to track)
+
+=== GIT LOG ===
+3712b5a IPAM checkpoint 11 - reconcile rack plan after canary deployment
+e0b7d63 IPAM checkpoint 11 - reconcile rack plan after canary deployment
+e20dcac IPAM checkpoint 10 - validate automated rack canary deployment
+5569248 IPAM checkpoint 9 - plan brownfield rack automation
+d004911 IPAM checkpoint 8 - validate brownfield NetBox baseline
+04185c2 IPAM checkpoint 7 - define scalable data centre topology model
+a7e6990 IPAM checkpoint 6 - establish NetBox REST API automation foundation
+a44c7f7 IPAM checkpoint 3 - allocate physical management IP addresses
+deff442 IPAM checkpoint 2 - add physical device management interfaces
+5b8f2f5 IPAM checkpoint 1 - model physical data centre devices and racks
+a8d767e Build private data centre VLAN and prefix hierarchy
+e9f337c Standardize NetBox dashboard evidence filename
+efc4852 Deploy and validate NetBox Docker IPAM lab
+021ed0e Initialize private data centre IPAM research project
+
+=== TRACKED FILES ===
+.gitignore
+01-planning/aim-objectives.md
+01-planning/research-question.md
+01-planning/scope.md
+02-literature-review/references/references.md
+03-architecture/addressing-plan.md
+04-lab/README.md
+04-lab/day03-ipam-model.md
+04-lab/devices-import-day4.csv
+04-lab/interfaces-import-day4.csv
+04-lab/physical-ip-addresses-import-day4.csv
+04-lab/prefixes-import-day3.csv
+04-lab/vlans-import-day3.csv
+05-automation/00-test-api.py
+05-automation/01-test-write-api.py
+05-automation/02-validate-topology.py
+05-automation/03-preflight-discovery.py
+05-automation/04-plan-rack-automation.py
+05-automation/05-canary-rack-write.py
+05-automation/config/topology.yaml
+05-automation/requirements.txt
+06-baseline/manual-ipam.csv
+07-testing/test-plan.md
+08-evidence/logs/brownfield-preflight-discovery.txt
+08-evidence/logs/docker-compose-version.txt
+08-evidence/logs/docker-version.txt
+08-evidence/logs/netbox-api-connectivity-test.txt
+08-evidence/logs/netbox-api-write-test.txt
+08-evidence/logs/netbox-containers-day2-fixed.txt
+08-evidence/logs/netbox-containers-day2.txt
+08-evidence/logs/netbox-docker-revision.txt
+08-evidence/logs/netbox-health-day2.json
+08-evidence/logs/netbox-migrations-day2.txt
+08-evidence/logs/netbox-restart-validation-2026-10-28.txt
+08-evidence/logs/netbox-startup-error-day2.txt
+08-evidence/logs/postgres-startup-day2.txt
+08-evidence/logs/pre-rack-automation-backup-sha256.txt
+08-evidence/logs/rack-automation-canary.txt
+08-evidence/logs/rack-automation-dry-run.txt
+08-evidence/logs/rack-automation-post-canary-dry-run.txt
+08-evidence/logs/topology-validation.txt
+08-evidence/screenshots/IPAM (1).png
+08-evidence/screenshots/IPAM (10).png
+08-evidence/screenshots/IPAM (11).png
+08-evidence/screenshots/IPAM (12).png
+08-evidence/screenshots/IPAM (13).png
+08-evidence/screenshots/IPAM (14).png
+08-evidence/screenshots/IPAM (15)..png
+08-evidence/screenshots/IPAM (2).png
+08-evidence/screenshots/IPAM (3).png
+08-evidence/screenshots/IPAM (4).png
+08-evidence/screenshots/IPAM (5).png
+08-evidence/screenshots/IPAM (6).png
+08-evidence/screenshots/IPAM (7).png
+08-evidence/screenshots/IPAM (8).png
+08-evidence/screenshots/IPAM (9).png
+README.md
+
+=== AUTOMATION DIRECTORY ===
+
+FullName                                                                                                                             Length LastWriteTime      
+--------                                                                                                                             ------ -------------      
+C:\Users\willy\OneDrive\햞ea de Trabalho\Private-Data-Centre-IPAM\05-automation\00-test-api.py                                         2535 29/10/2026 19:22:44
+C:\Users\willy\OneDrive\햞ea de Trabalho\Private-Data-Centre-IPAM\05-automation\01-test-write-api.py                                   5202 29/10/2026 19:39:50
+C:\Users\willy\OneDrive\햞ea de Trabalho\Private-Data-Centre-IPAM\05-automation\02-validate-topology.py                                4540 29/10/2026 19:53:03
+C:\Users\willy\OneDrive\햞ea de Trabalho\Private-Data-Centre-IPAM\05-automation\03-preflight-discovery.py                             10149 29/10/2026 20:05:40
+C:\Users\willy\OneDrive\햞ea de Trabalho\Private-Data-Centre-IPAM\05-automation\04-plan-rack-automation.py                            10524 30/10/2026 05:10:29
+C:\Users\willy\OneDrive\햞ea de Trabalho\Private-Data-Centre-IPAM\05-automation\05-canary-rack-write.py                                4585 29/10/2026 20:18:19
+C:\Users\willy\OneDrive\햞ea de Trabalho\Private-Data-Centre-IPAM\05-automation\06-apply-rack-automation.py                           16306 30/10/2026 05:15:03
+C:\Users\willy\OneDrive\햞ea de Trabalho\Private-Data-Centre-IPAM\05-automation\requirements.txt                                         31 29/10/2026 19:50:19
+C:\Users\willy\OneDrive\햞ea de Trabalho\Private-Data-Centre-IPAM\05-automation\config\topology.yaml                                   1671 29/10/2026 20:10:35
+C:\Users\willy\OneDrive\햞ea de Trabalho\Private-Data-Centre-IPAM\05-automation\__pycache__\06-apply-rack-automation.cpython-310.pyc  10965 30/10/2026 05:15:14
+
+
+
