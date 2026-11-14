@@ -1,0 +1,84 @@
+project:
+  name: Private Data Centre IPAM
+  environment: simulated
+  architecture: AWS-inspired hyperscale private data centre
+  production_topology_claim: false
+
+brick_architecture:
+  model: brick-inspired-row-fabric
+  deployment_unit: rack-group
+
+  halls:
+    - A
+    - B
+
+  rows_per_hall: 10
+  racks_per_brick: 10
+
+  canary_brick: BRK-B01
+
+  network_racks:
+    spine_a:
+      rack_number: 1
+      position: 41
+      face: front
+
+    spine_b:
+      rack_number: 2
+      position: 41
+      face: front
+
+  workload_racks:
+    compute:
+      - 3
+      - 4
+      - 5
+      - 6
+      - 7
+
+    storage:
+      - 8
+      - 9
+
+    reserved:
+      - 10
+
+  spine:
+    count_per_brick: 2
+    device_type: Nexus 9364C
+    device_role: Spine Switch
+
+  tor:
+    count_per_workload_rack: 2
+    device_type: Nexus 93180YC-FX3
+    device_role: ToR Switch
+
+    tor_a:
+      position: 42
+      face: front
+
+    tor_b:
+      position: 41
+      face: front
+
+  fabric:
+    fabric_a_supernet: 10.60.0.0/16
+    fabric_b_supernet: 10.70.0.0/16
+
+    per_brick_prefix_length: 27
+    point_to_point_prefix_length: 31
+
+    tor_links_per_fabric_per_brick: 14
+    spare_links_per_fabric_per_brick: 2
+
+  naming:
+    brick_prefix: BRK
+    device_prefix: dub
+
+  safety:
+    allow_post: false
+    allow_patch: false
+    allow_delete: false
+    preserve_existing_devices: true
+    preserve_existing_ips: true
+    preserve_existing_racks: true

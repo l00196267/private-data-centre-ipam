@@ -1,0 +1,6581 @@
+{
+  "mode": "DRY-RUN",
+  "writes_performed": false,
+  "architecture": "Brick-inspired row fabric",
+  "canary_brick": "BRK-B01",
+  "bricks": [
+    {
+      "name": "BRK-A01",
+      "hall": "A",
+      "row": 1,
+      "fabric_a_prefix": "10.60.0.0/27",
+      "fabric_b_prefix": "10.70.0.0/27",
+      "spines": [
+        {
+          "name": "dub-a01-spine-a",
+          "rack": "DUB-A01-R01",
+          "position": 41,
+          "role": "Spine Switch",
+          "device_type": "Nexus 9364C",
+          "status": "CONFLICT",
+          "conflicts": [
+            {
+              "device": "dc-core-01",
+              "units": [
+                42
+              ]
+            },
+            {
+              "device": "dc-core-02",
+              "units": [
+                41
+              ]
+            }
+          ]
+        },
+        {
+          "name": "dub-a01-spine-b",
+          "rack": "DUB-A01-R02",
+          "position": 41,
+          "role": "Spine Switch",
+          "device_type": "Nexus 9364C",
+          "status": "CREATE",
+          "conflicts": []
+        }
+      ],
+      "tors": [
+        {
+          "name": "dub-a01-r03-tor-a",
+          "rack": "DUB-A01-R03",
+          "position": 42,
+          "role": "ToR Switch",
+          "device_type": "Nexus 93180YC-FX3",
+          "status": "CREATE",
+          "conflicts": []
+        },
+        {
+          "name": "dub-a01-r03-tor-b",
+          "rack": "DUB-A01-R03",
+          "position": 41,
+          "role": "ToR Switch",
+          "device_type": "Nexus 93180YC-FX3",
+          "status": "CREATE",
+          "conflicts": []
+        },
+        {
+          "name": "dub-a01-r04-tor-a",
+          "rack": "DUB-A01-R04",
+          "position": 42,
+          "role": "ToR Switch",
+          "device_type": "Nexus 93180YC-FX3",
+          "status": "CREATE",
+          "conflicts": []
+        },
+        {
+          "name": "dub-a01-r04-tor-b",
+          "rack": "DUB-A01-R04",
+          "position": 41,
+          "role": "ToR Switch",
+          "device_type": "Nexus 93180YC-FX3",
+          "status": "CREATE",
+          "conflicts": []
+        },
+        {
+          "name": "dub-a01-r05-tor-a",
+          "rack": "DUB-A01-R05",
+          "position": 42,
+          "role": "ToR Switch",
+          "device_type": "Nexus 93180YC-FX3",
+          "status": "CREATE",
+          "conflicts": []
+        },
+        {
+          "name": "dub-a01-r05-tor-b",
+          "rack": "DUB-A01-R05",
+          "position": 41,
+          "role": "ToR Switch",
+          "device_type": "Nexus 93180YC-FX3",
+          "status": "CREATE",
+          "conflicts": []
+        },
+        {
+          "name": "dub-a01-r06-tor-a",
+          "rack": "DUB-A01-R06",
+          "position": 42,
+          "role": "ToR Switch",
+          "device_type": "Nexus 93180YC-FX3",
+          "status": "CREATE",
+          "conflicts": []
+        },
+        {
+          "name": "dub-a01-r06-tor-b",
+          "rack": "DUB-A01-R06",
+          "position": 41,
+          "role": "ToR Switch",
+          "device_type": "Nexus 93180YC-FX3",
+          "status": "CREATE",
+          "conflicts": []
+        },
+        {
+          "name": "dub-a01-r07-tor-a",
+          "rack": "DUB-A01-R07",
+          "position": 42,
+          "role": "ToR Switch",
+          "device_type": "Nexus 93180YC-FX3",
+          "status": "CREATE",
+          "conflicts": []
+        },
+        {
+          "name": "dub-a01-r07-tor-b",
+          "rack": "DUB-A01-R07",
+          "position": 41,
+          "role": "ToR Switch",
+          "device_type": "Nexus 93180YC-FX3",
+          "status": "CREATE",
+          "conflicts": []
+        },
+        {
+          "name": "dub-a01-r08-tor-a",
+          "rack": "DUB-A01-R08",
+          "position": 42,
+          "role": "ToR Switch",
+          "device_type": "Nexus 93180YC-FX3",
+          "status": "CREATE",
+          "conflicts": []
+        },
+        {
+          "name": "dub-a01-r08-tor-b",
+          "rack": "DUB-A01-R08",
+          "position": 41,
+          "role": "ToR Switch",
+          "device_type": "Nexus 93180YC-FX3",
+          "status": "CREATE",
+          "conflicts": []
+        },
+        {
+          "name": "dub-a01-r09-tor-a",
+          "rack": "DUB-A01-R09",
+          "position": 42,
+          "role": "ToR Switch",
+          "device_type": "Nexus 93180YC-FX3",
+          "status": "CREATE",
+          "conflicts": []
+        },
+        {
+          "name": "dub-a01-r09-tor-b",
+          "rack": "DUB-A01-R09",
+          "position": 41,
+          "role": "ToR Switch",
+          "device_type": "Nexus 93180YC-FX3",
+          "status": "CREATE",
+          "conflicts": []
+        }
+      ],
+      "links": [
+        {
+          "tor": "dub-a01-r03-tor-a",
+          "spine": "dub-a01-spine-a",
+          "fabric": "A",
+          "prefix": "10.60.0.0/31"
+        },
+        {
+          "tor": "dub-a01-r03-tor-a",
+          "spine": "dub-a01-spine-b",
+          "fabric": "B",
+          "prefix": "10.70.0.0/31"
+        },
+        {
+          "tor": "dub-a01-r03-tor-b",
+          "spine": "dub-a01-spine-a",
+          "fabric": "A",
+          "prefix": "10.60.0.2/31"
+        },
+        {
+          "tor": "dub-a01-r03-tor-b",
+          "spine": "dub-a01-spine-b",
+          "fabric": "B",
+          "prefix": "10.70.0.2/31"
+        },
+        {
+          "tor": "dub-a01-r04-tor-a",
+          "spine": "dub-a01-spine-a",
+          "fabric": "A",
+          "prefix": "10.60.0.4/31"
+        },
+        {
+          "tor": "dub-a01-r04-tor-a",
+          "spine": "dub-a01-spine-b",
+          "fabric": "B",
+          "prefix": "10.70.0.4/31"
+        },
+        {
+          "tor": "dub-a01-r04-tor-b",
+          "spine": "dub-a01-spine-a",
+          "fabric": "A",
+          "prefix": "10.60.0.6/31"
+        },
+        {
+          "tor": "dub-a01-r04-tor-b",
+          "spine": "dub-a01-spine-b",
+          "fabric": "B",
+          "prefix": "10.70.0.6/31"
+        },
+        {
+          "tor": "dub-a01-r05-tor-a",
+          "spine": "dub-a01-spine-a",
+          "fabric": "A",
+          "prefix": "10.60.0.8/31"
+        },
+        {
+          "tor": "dub-a01-r05-tor-a",
+          "spine": "dub-a01-spine-b",
+          "fabric": "B",
+          "prefix": "10.70.0.8/31"
+        },
+        {
+          "tor": "dub-a01-r05-tor-b",
+          "spine": "dub-a01-spine-a",
+          "fabric": "A",
+          "prefix": "10.60.0.10/31"
+        },
+        {
+          "tor": "dub-a01-r05-tor-b",
+          "spine": "dub-a01-spine-b",
+          "fabric": "B",
+          "prefix": "10.70.0.10/31"
+        },
+        {
+          "tor": "dub-a01-r06-tor-a",
+          "spine": "dub-a01-spine-a",
+          "fabric": "A",
+          "prefix": "10.60.0.12/31"
+        },
+        {
+          "tor": "dub-a01-r06-tor-a",
+          "spine": "dub-a01-spine-b",
+          "fabric": "B",
+          "prefix": "10.70.0.12/31"
+        },
+        {
+          "tor": "dub-a01-r06-tor-b",
+          "spine": "dub-a01-spine-a",
+          "fabric": "A",
+          "prefix": "10.60.0.14/31"
+        },
+        {
+          "tor": "dub-a01-r06-tor-b",
+          "spine": "dub-a01-spine-b",
+          "fabric": "B",
+          "prefix": "10.70.0.14/31"
+        },
+        {
+          "tor": "dub-a01-r07-tor-a",
+          "spine": "dub-a01-spine-a",
+          "fabric": "A",
+          "prefix": "10.60.0.16/31"
+        },
+        {
+          "tor": "dub-a01-r07-tor-a",
+          "spine": "dub-a01-spine-b",
+          "fabric": "B",
+          "prefix": "10.70.0.16/31"
+        },
+        {
+          "tor": "dub-a01-r07-tor-b",
+          "spine": "dub-a01-spine-a",
+          "fabric": "A",
+          "prefix": "10.60.0.18/31"
+        },
+        {
+          "tor": "dub-a01-r07-tor-b",
+          "spine": "dub-a01-spine-b",
+          "fabric": "B",
+          "prefix": "10.70.0.18/31"
+        },
+        {
+          "tor": "dub-a01-r08-tor-a",
+          "spine": "dub-a01-spine-a",
+          "fabric": "A",
+          "prefix": "10.60.0.20/31"
+        },
+        {
+          "tor": "dub-a01-r08-tor-a",
+          "spine": "dub-a01-spine-b",
+          "fabric": "B",
+          "prefix": "10.70.0.20/31"
+        },
+        {
+          "tor": "dub-a01-r08-tor-b",
+          "spine": "dub-a01-spine-a",
+          "fabric": "A",
+          "prefix": "10.60.0.22/31"
+        },
+        {
+          "tor": "dub-a01-r08-tor-b",
+          "spine": "dub-a01-spine-b",
+          "fabric": "B",
+          "prefix": "10.70.0.22/31"
+        },
+        {
+          "tor": "dub-a01-r09-tor-a",
+          "spine": "dub-a01-spine-a",
+          "fabric": "A",
+          "prefix": "10.60.0.24/31"
+        },
+        {
+          "tor": "dub-a01-r09-tor-a",
+          "spine": "dub-a01-spine-b",
+          "fabric": "B",
+          "prefix": "10.70.0.24/31"
+        },
+        {
+          "tor": "dub-a01-r09-tor-b",
+          "spine": "dub-a01-spine-a",
+          "fabric": "A",
+          "prefix": "10.60.0.26/31"
+        },
+        {
+          "tor": "dub-a01-r09-tor-b",
+          "spine": "dub-a01-spine-b",
+          "fabric": "B",
+          "prefix": "10.70.0.26/31"
+        }
+      ],
+      "conflicts": [
+        {
+          "brick": "BRK-A01",
+          "planned_device": "dub-a01-spine-a",
+          "rack": "DUB-A01-R01",
+          "conflicts": [
+            {
+              "device": "dc-core-01",
+              "units": [
+                42
+              ]
+            },
+            {
+              "device": "dc-core-02",
+              "units": [
+                41
+              ]
+            }
+          ]
+        }
+      ],
+      "status": "BROWNFIELD_REVIEW"
+    },
+    {
+      "name": "BRK-A02",
+      "hall": "A",
+      "row": 2,
+      "fabric_a_prefix": "10.60.0.32/27",
+      "fabric_b_prefix": "10.70.0.32/27",
+      "spines": [
+        {
+          "name": "dub-a02-spine-a",
+          "rack": "DUB-A02-R01",
+          "position": 41,
+          "role": "Spine Switch",
+          "device_type": "Nexus 9364C",
+          "status": "CREATE",
+          "conflicts": []
+        },
+        {
+          "name": "dub-a02-spine-b",
+          "rack": "DUB-A02-R02",
+          "position": 41,
+          "role": "Spine Switch",
+          "device_type": "Nexus 9364C",
+          "status": "CREATE",
+          "conflicts": []
+        }
+      ],
+      "tors": [
+        {
+          "name": "dub-a02-r03-tor-a",
+          "rack": "DUB-A02-R03",
+          "position": 42,
+          "role": "ToR Switch",
+          "device_type": "Nexus 93180YC-FX3",
+          "status": "CREATE",
+          "conflicts": []
+        },
+        {
+          "name": "dub-a02-r03-tor-b",
+          "rack": "DUB-A02-R03",
+          "position": 41,
+          "role": "ToR Switch",
+          "device_type": "Nexus 93180YC-FX3",
+          "status": "CREATE",
+          "conflicts": []
+        },
+        {
+          "name": "dub-a02-r04-tor-a",
+          "rack": "DUB-A02-R04",
+          "position": 42,
+          "role": "ToR Switch",
+          "device_type": "Nexus 93180YC-FX3",
+          "status": "CREATE",
+          "conflicts": []
+        },
+        {
+          "name": "dub-a02-r04-tor-b",
+          "rack": "DUB-A02-R04",
+          "position": 41,
+          "role": "ToR Switch",
+          "device_type": "Nexus 93180YC-FX3",
+          "status": "CREATE",
+          "conflicts": []
+        },
+        {
+          "name": "dub-a02-r05-tor-a",
+          "rack": "DUB-A02-R05",
+          "position": 42,
+          "role": "ToR Switch",
+          "device_type": "Nexus 93180YC-FX3",
+          "status": "CREATE",
+          "conflicts": []
+        },
+        {
+          "name": "dub-a02-r05-tor-b",
+          "rack": "DUB-A02-R05",
+          "position": 41,
+          "role": "ToR Switch",
+          "device_type": "Nexus 93180YC-FX3",
+          "status": "CREATE",
+          "conflicts": []
+        },
+        {
+          "name": "dub-a02-r06-tor-a",
+          "rack": "DUB-A02-R06",
+          "position": 42,
+          "role": "ToR Switch",
+          "device_type": "Nexus 93180YC-FX3",
+          "status": "CREATE",
+          "conflicts": []
+        },
+        {
+          "name": "dub-a02-r06-tor-b",
+          "rack": "DUB-A02-R06",
+          "position": 41,
+          "role": "ToR Switch",
+          "device_type": "Nexus 93180YC-FX3",
+          "status": "CREATE",
+          "conflicts": []
+        },
+        {
+          "name": "dub-a02-r07-tor-a",
+          "rack": "DUB-A02-R07",
+          "position": 42,
+          "role": "ToR Switch",
+          "device_type": "Nexus 93180YC-FX3",
+          "status": "CREATE",
+          "conflicts": []
+        },
+        {
+          "name": "dub-a02-r07-tor-b",
+          "rack": "DUB-A02-R07",
+          "position": 41,
+          "role": "ToR Switch",
+          "device_type": "Nexus 93180YC-FX3",
+          "status": "CREATE",
+          "conflicts": []
+        },
+        {
+          "name": "dub-a02-r08-tor-a",
+          "rack": "DUB-A02-R08",
+          "position": 42,
+          "role": "ToR Switch",
+          "device_type": "Nexus 93180YC-FX3",
+          "status": "CREATE",
+          "conflicts": []
+        },
+        {
+          "name": "dub-a02-r08-tor-b",
+          "rack": "DUB-A02-R08",
+          "position": 41,
+          "role": "ToR Switch",
+          "device_type": "Nexus 93180YC-FX3",
+          "status": "CREATE",
+          "conflicts": []
+        },
+        {
+          "name": "dub-a02-r09-tor-a",
+          "rack": "DUB-A02-R09",
+          "position": 42,
+          "role": "ToR Switch",
+          "device_type": "Nexus 93180YC-FX3",
+          "status": "CREATE",
+          "conflicts": []
+        },
+        {
+          "name": "dub-a02-r09-tor-b",
+          "rack": "DUB-A02-R09",
+          "position": 41,
+          "role": "ToR Switch",
+          "device_type": "Nexus 93180YC-FX3",
+          "status": "CREATE",
+          "conflicts": []
+        }
+      ],
+      "links": [
+        {
+          "tor": "dub-a02-r03-tor-a",
+          "spine": "dub-a02-spine-a",
+          "fabric": "A",
+          "prefix": "10.60.0.32/31"
+        },
+        {
+          "tor": "dub-a02-r03-tor-a",
+          "spine": "dub-a02-spine-b",
+          "fabric": "B",
+          "prefix": "10.70.0.32/31"
+        },
+        {
+          "tor": "dub-a02-r03-tor-b",
+          "spine": "dub-a02-spine-a",
+          "fabric": "A",
+          "prefix": "10.60.0.34/31"
+        },
+        {
+          "tor": "dub-a02-r03-tor-b",
+          "spine": "dub-a02-spine-b",
+          "fabric": "B",
+          "prefix": "10.70.0.34/31"
+        },
+        {
+          "tor": "dub-a02-r04-tor-a",
+          "spine": "dub-a02-spine-a",
+          "fabric": "A",
+          "prefix": "10.60.0.36/31"
+        },
+        {
+          "tor": "dub-a02-r04-tor-a",
+          "spine": "dub-a02-spine-b",
+          "fabric": "B",
+          "prefix": "10.70.0.36/31"
+        },
+        {
+          "tor": "dub-a02-r04-tor-b",
+          "spine": "dub-a02-spine-a",
+          "fabric": "A",
+          "prefix": "10.60.0.38/31"
+        },
+        {
+          "tor": "dub-a02-r04-tor-b",
+          "spine": "dub-a02-spine-b",
+          "fabric": "B",
+          "prefix": "10.70.0.38/31"
+        },
+        {
+          "tor": "dub-a02-r05-tor-a",
+          "spine": "dub-a02-spine-a",
+          "fabric": "A",
+          "prefix": "10.60.0.40/31"
+        },
+        {
+          "tor": "dub-a02-r05-tor-a",
+          "spine": "dub-a02-spine-b",
+          "fabric": "B",
+          "prefix": "10.70.0.40/31"
+        },
+        {
+          "tor": "dub-a02-r05-tor-b",
+          "spine": "dub-a02-spine-a",
+          "fabric": "A",
+          "prefix": "10.60.0.42/31"
+        },
+        {
+          "tor": "dub-a02-r05-tor-b",
+          "spine": "dub-a02-spine-b",
+          "fabric": "B",
+          "prefix": "10.70.0.42/31"
+        },
+        {
+          "tor": "dub-a02-r06-tor-a",
+          "spine": "dub-a02-spine-a",
+          "fabric": "A",
+          "prefix": "10.60.0.44/31"
+        },
+        {
+          "tor": "dub-a02-r06-tor-a",
+          "spine": "dub-a02-spine-b",
+          "fabric": "B",
+          "prefix": "10.70.0.44/31"
+        },
+        {
+          "tor": "dub-a02-r06-tor-b",
+          "spine": "dub-a02-spine-a",
+          "fabric": "A",
+          "prefix": "10.60.0.46/31"
+        },
+        {
+          "tor": "dub-a02-r06-tor-b",
+          "spine": "dub-a02-spine-b",
+          "fabric": "B",
+          "prefix": "10.70.0.46/31"
+        },
+        {
+          "tor": "dub-a02-r07-tor-a",
+          "spine": "dub-a02-spine-a",
+          "fabric": "A",
+          "prefix": "10.60.0.48/31"
+        },
+        {
+          "tor": "dub-a02-r07-tor-a",
+          "spine": "dub-a02-spine-b",
+          "fabric": "B",
+          "prefix": "10.70.0.48/31"
+        },
+        {
+          "tor": "dub-a02-r07-tor-b",
+          "spine": "dub-a02-spine-a",
+          "fabric": "A",
+          "prefix": "10.60.0.50/31"
+        },
+        {
+          "tor": "dub-a02-r07-tor-b",
+          "spine": "dub-a02-spine-b",
+          "fabric": "B",
+          "prefix": "10.70.0.50/31"
+        },
+        {
+          "tor": "dub-a02-r08-tor-a",
+          "spine": "dub-a02-spine-a",
+          "fabric": "A",
+          "prefix": "10.60.0.52/31"
+        },
+        {
+          "tor": "dub-a02-r08-tor-a",
+          "spine": "dub-a02-spine-b",
+          "fabric": "B",
+          "prefix": "10.70.0.52/31"
+        },
+        {
+          "tor": "dub-a02-r08-tor-b",
+          "spine": "dub-a02-spine-a",
+          "fabric": "A",
+          "prefix": "10.60.0.54/31"
+        },
+        {
+          "tor": "dub-a02-r08-tor-b",
+          "spine": "dub-a02-spine-b",
+          "fabric": "B",
+          "prefix": "10.70.0.54/31"
+        },
+        {
+          "tor": "dub-a02-r09-tor-a",
+          "spine": "dub-a02-spine-a",
+          "fabric": "A",
+          "prefix": "10.60.0.56/31"
+        },
+        {
+          "tor": "dub-a02-r09-tor-a",
+          "spine": "dub-a02-spine-b",
+          "fabric": "B",
+          "prefix": "10.70.0.56/31"
+        },
+        {
+          "tor": "dub-a02-r09-tor-b",
+          "spine": "dub-a02-spine-a",
+          "fabric": "A",
+          "prefix": "10.60.0.58/31"
+        },
+        {
+          "tor": "dub-a02-r09-tor-b",
+          "spine": "dub-a02-spine-b",
+          "fabric": "B",
+          "prefix": "10.70.0.58/31"
+        }
+      ],
+      "conflicts": [],
+      "status": "CLEAN"
+    },
+    {
+      "name": "BRK-A03",
+      "hall": "A",
+      "row": 3,
+      "fabric_a_prefix": "10.60.0.64/27",
+      "fabric_b_prefix": "10.70.0.64/27",
+      "spines": [
+        {
+          "name": "dub-a03-spine-a",
+          "rack": "DUB-A03-R01",
+          "position": 41,
+          "role": "Spine Switch",
+          "device_type": "Nexus 9364C",
+          "status": "CREATE",
+          "conflicts": []
+        },
+        {
+          "name": "dub-a03-spine-b",
+          "rack": "DUB-A03-R02",
+          "position": 41,
+          "role": "Spine Switch",
+          "device_type": "Nexus 9364C",
+          "status": "CREATE",
+          "conflicts": []
+        }
+      ],
+      "tors": [
+        {
+          "name": "dub-a03-r03-tor-a",
+          "rack": "DUB-A03-R03",
+          "position": 42,
+          "role": "ToR Switch",
+          "device_type": "Nexus 93180YC-FX3",
+          "status": "CREATE",
+          "conflicts": []
+        },
+        {
+          "name": "dub-a03-r03-tor-b",
+          "rack": "DUB-A03-R03",
+          "position": 41,
+          "role": "ToR Switch",
+          "device_type": "Nexus 93180YC-FX3",
+          "status": "CREATE",
+          "conflicts": []
+        },
+        {
+          "name": "dub-a03-r04-tor-a",
+          "rack": "DUB-A03-R04",
+          "position": 42,
+          "role": "ToR Switch",
+          "device_type": "Nexus 93180YC-FX3",
+          "status": "CREATE",
+          "conflicts": []
+        },
+        {
+          "name": "dub-a03-r04-tor-b",
+          "rack": "DUB-A03-R04",
+          "position": 41,
+          "role": "ToR Switch",
+          "device_type": "Nexus 93180YC-FX3",
+          "status": "CREATE",
+          "conflicts": []
+        },
+        {
+          "name": "dub-a03-r05-tor-a",
+          "rack": "DUB-A03-R05",
+          "position": 42,
+          "role": "ToR Switch",
+          "device_type": "Nexus 93180YC-FX3",
+          "status": "CREATE",
+          "conflicts": []
+        },
+        {
+          "name": "dub-a03-r05-tor-b",
+          "rack": "DUB-A03-R05",
+          "position": 41,
+          "role": "ToR Switch",
+          "device_type": "Nexus 93180YC-FX3",
+          "status": "CREATE",
+          "conflicts": []
+        },
+        {
+          "name": "dub-a03-r06-tor-a",
+          "rack": "DUB-A03-R06",
+          "position": 42,
+          "role": "ToR Switch",
+          "device_type": "Nexus 93180YC-FX3",
+          "status": "CREATE",
+          "conflicts": []
+        },
+        {
+          "name": "dub-a03-r06-tor-b",
+          "rack": "DUB-A03-R06",
+          "position": 41,
+          "role": "ToR Switch",
+          "device_type": "Nexus 93180YC-FX3",
+          "status": "CREATE",
+          "conflicts": []
+        },
+        {
+          "name": "dub-a03-r07-tor-a",
+          "rack": "DUB-A03-R07",
+          "position": 42,
+          "role": "ToR Switch",
+          "device_type": "Nexus 93180YC-FX3",
+          "status": "CREATE",
+          "conflicts": []
+        },
+        {
+          "name": "dub-a03-r07-tor-b",
+          "rack": "DUB-A03-R07",
+          "position": 41,
+          "role": "ToR Switch",
+          "device_type": "Nexus 93180YC-FX3",
+          "status": "CREATE",
+          "conflicts": []
+        },
+        {
+          "name": "dub-a03-r08-tor-a",
+          "rack": "DUB-A03-R08",
+          "position": 42,
+          "role": "ToR Switch",
+          "device_type": "Nexus 93180YC-FX3",
+          "status": "CREATE",
+          "conflicts": []
+        },
+        {
+          "name": "dub-a03-r08-tor-b",
+          "rack": "DUB-A03-R08",
+          "position": 41,
+          "role": "ToR Switch",
+          "device_type": "Nexus 93180YC-FX3",
+          "status": "CREATE",
+          "conflicts": []
+        },
+        {
+          "name": "dub-a03-r09-tor-a",
+          "rack": "DUB-A03-R09",
+          "position": 42,
+          "role": "ToR Switch",
+          "device_type": "Nexus 93180YC-FX3",
+          "status": "CREATE",
+          "conflicts": []
+        },
+        {
+          "name": "dub-a03-r09-tor-b",
+          "rack": "DUB-A03-R09",
+          "position": 41,
+          "role": "ToR Switch",
+          "device_type": "Nexus 93180YC-FX3",
+          "status": "CREATE",
+          "conflicts": []
+        }
+      ],
+      "links": [
+        {
+          "tor": "dub-a03-r03-tor-a",
+          "spine": "dub-a03-spine-a",
+          "fabric": "A",
+          "prefix": "10.60.0.64/31"
+        },
+        {
+          "tor": "dub-a03-r03-tor-a",
+          "spine": "dub-a03-spine-b",
+          "fabric": "B",
+          "prefix": "10.70.0.64/31"
+        },
+        {
+          "tor": "dub-a03-r03-tor-b",
+          "spine": "dub-a03-spine-a",
+          "fabric": "A",
+          "prefix": "10.60.0.66/31"
+        },
+        {
+          "tor": "dub-a03-r03-tor-b",
+          "spine": "dub-a03-spine-b",
+          "fabric": "B",
+          "prefix": "10.70.0.66/31"
+        },
+        {
+          "tor": "dub-a03-r04-tor-a",
+          "spine": "dub-a03-spine-a",
+          "fabric": "A",
+          "prefix": "10.60.0.68/31"
+        },
+        {
+          "tor": "dub-a03-r04-tor-a",
+          "spine": "dub-a03-spine-b",
+          "fabric": "B",
+          "prefix": "10.70.0.68/31"
+        },
+        {
+          "tor": "dub-a03-r04-tor-b",
+          "spine": "dub-a03-spine-a",
+          "fabric": "A",
+          "prefix": "10.60.0.70/31"
+        },
+        {
+          "tor": "dub-a03-r04-tor-b",
+          "spine": "dub-a03-spine-b",
+          "fabric": "B",
+          "prefix": "10.70.0.70/31"
+        },
+        {
+          "tor": "dub-a03-r05-tor-a",
+          "spine": "dub-a03-spine-a",
+          "fabric": "A",
+          "prefix": "10.60.0.72/31"
+        },
+        {
+          "tor": "dub-a03-r05-tor-a",
+          "spine": "dub-a03-spine-b",
+          "fabric": "B",
+          "prefix": "10.70.0.72/31"
+        },
+        {
+          "tor": "dub-a03-r05-tor-b",
+          "spine": "dub-a03-spine-a",
+          "fabric": "A",
+          "prefix": "10.60.0.74/31"
+        },
+        {
+          "tor": "dub-a03-r05-tor-b",
+          "spine": "dub-a03-spine-b",
+          "fabric": "B",
+          "prefix": "10.70.0.74/31"
+        },
+        {
+          "tor": "dub-a03-r06-tor-a",
+          "spine": "dub-a03-spine-a",
+          "fabric": "A",
+          "prefix": "10.60.0.76/31"
+        },
+        {
+          "tor": "dub-a03-r06-tor-a",
+          "spine": "dub-a03-spine-b",
+          "fabric": "B",
+          "prefix": "10.70.0.76/31"
+        },
+        {
+          "tor": "dub-a03-r06-tor-b",
+          "spine": "dub-a03-spine-a",
+          "fabric": "A",
+          "prefix": "10.60.0.78/31"
+        },
+        {
+          "tor": "dub-a03-r06-tor-b",
+          "spine": "dub-a03-spine-b",
+          "fabric": "B",
+          "prefix": "10.70.0.78/31"
+        },
+        {
+          "tor": "dub-a03-r07-tor-a",
+          "spine": "dub-a03-spine-a",
+          "fabric": "A",
+          "prefix": "10.60.0.80/31"
+        },
+        {
+          "tor": "dub-a03-r07-tor-a",
+          "spine": "dub-a03-spine-b",
+          "fabric": "B",
+          "prefix": "10.70.0.80/31"
+        },
+        {
+          "tor": "dub-a03-r07-tor-b",
+          "spine": "dub-a03-spine-a",
+          "fabric": "A",
+          "prefix": "10.60.0.82/31"
+        },
+        {
+          "tor": "dub-a03-r07-tor-b",
+          "spine": "dub-a03-spine-b",
+          "fabric": "B",
+          "prefix": "10.70.0.82/31"
+        },
+        {
+          "tor": "dub-a03-r08-tor-a",
+          "spine": "dub-a03-spine-a",
+          "fabric": "A",
+          "prefix": "10.60.0.84/31"
+        },
+        {
+          "tor": "dub-a03-r08-tor-a",
+          "spine": "dub-a03-spine-b",
+          "fabric": "B",
+          "prefix": "10.70.0.84/31"
+        },
+        {
+          "tor": "dub-a03-r08-tor-b",
+          "spine": "dub-a03-spine-a",
+          "fabric": "A",
+          "prefix": "10.60.0.86/31"
+        },
+        {
+          "tor": "dub-a03-r08-tor-b",
+          "spine": "dub-a03-spine-b",
+          "fabric": "B",
+          "prefix": "10.70.0.86/31"
+        },
+        {
+          "tor": "dub-a03-r09-tor-a",
+          "spine": "dub-a03-spine-a",
+          "fabric": "A",
+          "prefix": "10.60.0.88/31"
+        },
+        {
+          "tor": "dub-a03-r09-tor-a",
+          "spine": "dub-a03-spine-b",
+          "fabric": "B",
+          "prefix": "10.70.0.88/31"
+        },
+        {
+          "tor": "dub-a03-r09-tor-b",
+          "spine": "dub-a03-spine-a",
+          "fabric": "A",
+          "prefix": "10.60.0.90/31"
+        },
+        {
+          "tor": "dub-a03-r09-tor-b",
+          "spine": "dub-a03-spine-b",
+          "fabric": "B",
+          "prefix": "10.70.0.90/31"
+        }
+      ],
+      "conflicts": [],
+      "status": "CLEAN"
+    },
+    {
+      "name": "BRK-A04",
+      "hall": "A",
+      "row": 4,
+      "fabric_a_prefix": "10.60.0.96/27",
+      "fabric_b_prefix": "10.70.0.96/27",
+      "spines": [
+        {
+          "name": "dub-a04-spine-a",
+          "rack": "DUB-A04-R01",
+          "position": 41,
+          "role": "Spine Switch",
+          "device_type": "Nexus 9364C",
+          "status": "CREATE",
+          "conflicts": []
+        },
+        {
+          "name": "dub-a04-spine-b",
+          "rack": "DUB-A04-R02",
+          "position": 41,
+          "role": "Spine Switch",
+          "device_type": "Nexus 9364C",
+          "status": "CREATE",
+          "conflicts": []
+        }
+      ],
+      "tors": [
+        {
+          "name": "dub-a04-r03-tor-a",
+          "rack": "DUB-A04-R03",
+          "position": 42,
+          "role": "ToR Switch",
+          "device_type": "Nexus 93180YC-FX3",
+          "status": "CREATE",
+          "conflicts": []
+        },
+        {
+          "name": "dub-a04-r03-tor-b",
+          "rack": "DUB-A04-R03",
+          "position": 41,
+          "role": "ToR Switch",
+          "device_type": "Nexus 93180YC-FX3",
+          "status": "CREATE",
+          "conflicts": []
+        },
+        {
+          "name": "dub-a04-r04-tor-a",
+          "rack": "DUB-A04-R04",
+          "position": 42,
+          "role": "ToR Switch",
+          "device_type": "Nexus 93180YC-FX3",
+          "status": "CREATE",
+          "conflicts": []
+        },
+        {
+          "name": "dub-a04-r04-tor-b",
+          "rack": "DUB-A04-R04",
+          "position": 41,
+          "role": "ToR Switch",
+          "device_type": "Nexus 93180YC-FX3",
+          "status": "CREATE",
+          "conflicts": []
+        },
+        {
+          "name": "dub-a04-r05-tor-a",
+          "rack": "DUB-A04-R05",
+          "position": 42,
+          "role": "ToR Switch",
+          "device_type": "Nexus 93180YC-FX3",
+          "status": "CREATE",
+          "conflicts": []
+        },
+        {
+          "name": "dub-a04-r05-tor-b",
+          "rack": "DUB-A04-R05",
+          "position": 41,
+          "role": "ToR Switch",
+          "device_type": "Nexus 93180YC-FX3",
+          "status": "CREATE",
+          "conflicts": []
+        },
+        {
+          "name": "dub-a04-r06-tor-a",
+          "rack": "DUB-A04-R06",
+          "position": 42,
+          "role": "ToR Switch",
+          "device_type": "Nexus 93180YC-FX3",
+          "status": "CREATE",
+          "conflicts": []
+        },
+        {
+          "name": "dub-a04-r06-tor-b",
+          "rack": "DUB-A04-R06",
+          "position": 41,
+          "role": "ToR Switch",
+          "device_type": "Nexus 93180YC-FX3",
+          "status": "CREATE",
+          "conflicts": []
+        },
+        {
+          "name": "dub-a04-r07-tor-a",
+          "rack": "DUB-A04-R07",
+          "position": 42,
+          "role": "ToR Switch",
+          "device_type": "Nexus 93180YC-FX3",
+          "status": "CREATE",
+          "conflicts": []
+        },
+        {
+          "name": "dub-a04-r07-tor-b",
+          "rack": "DUB-A04-R07",
+          "position": 41,
+          "role": "ToR Switch",
+          "device_type": "Nexus 93180YC-FX3",
+          "status": "CREATE",
+          "conflicts": []
+        },
+        {
+          "name": "dub-a04-r08-tor-a",
+          "rack": "DUB-A04-R08",
+          "position": 42,
+          "role": "ToR Switch",
+          "device_type": "Nexus 93180YC-FX3",
+          "status": "CREATE",
+          "conflicts": []
+        },
+        {
+          "name": "dub-a04-r08-tor-b",
+          "rack": "DUB-A04-R08",
+          "position": 41,
+          "role": "ToR Switch",
+          "device_type": "Nexus 93180YC-FX3",
+          "status": "CREATE",
+          "conflicts": []
+        },
+        {
+          "name": "dub-a04-r09-tor-a",
+          "rack": "DUB-A04-R09",
+          "position": 42,
+          "role": "ToR Switch",
+          "device_type": "Nexus 93180YC-FX3",
+          "status": "CREATE",
+          "conflicts": []
+        },
+        {
+          "name": "dub-a04-r09-tor-b",
+          "rack": "DUB-A04-R09",
+          "position": 41,
+          "role": "ToR Switch",
+          "device_type": "Nexus 93180YC-FX3",
+          "status": "CREATE",
+          "conflicts": []
+        }
+      ],
+      "links": [
+        {
+          "tor": "dub-a04-r03-tor-a",
+          "spine": "dub-a04-spine-a",
+          "fabric": "A",
+          "prefix": "10.60.0.96/31"
+        },
+        {
+          "tor": "dub-a04-r03-tor-a",
+          "spine": "dub-a04-spine-b",
+          "fabric": "B",
+          "prefix": "10.70.0.96/31"
+        },
+        {
+          "tor": "dub-a04-r03-tor-b",
+          "spine": "dub-a04-spine-a",
+          "fabric": "A",
+          "prefix": "10.60.0.98/31"
+        },
+        {
+          "tor": "dub-a04-r03-tor-b",
+          "spine": "dub-a04-spine-b",
+          "fabric": "B",
+          "prefix": "10.70.0.98/31"
+        },
+        {
+          "tor": "dub-a04-r04-tor-a",
+          "spine": "dub-a04-spine-a",
+          "fabric": "A",
+          "prefix": "10.60.0.100/31"
+        },
+        {
+          "tor": "dub-a04-r04-tor-a",
+          "spine": "dub-a04-spine-b",
+          "fabric": "B",
+          "prefix": "10.70.0.100/31"
+        },
+        {
+          "tor": "dub-a04-r04-tor-b",
+          "spine": "dub-a04-spine-a",
+          "fabric": "A",
+          "prefix": "10.60.0.102/31"
+        },
+        {
+          "tor": "dub-a04-r04-tor-b",
+          "spine": "dub-a04-spine-b",
+          "fabric": "B",
+          "prefix": "10.70.0.102/31"
+        },
+        {
+          "tor": "dub-a04-r05-tor-a",
+          "spine": "dub-a04-spine-a",
+          "fabric": "A",
+          "prefix": "10.60.0.104/31"
+        },
+        {
+          "tor": "dub-a04-r05-tor-a",
+          "spine": "dub-a04-spine-b",
+          "fabric": "B",
+          "prefix": "10.70.0.104/31"
+        },
+        {
+          "tor": "dub-a04-r05-tor-b",
+          "spine": "dub-a04-spine-a",
+          "fabric": "A",
+          "prefix": "10.60.0.106/31"
+        },
+        {
+          "tor": "dub-a04-r05-tor-b",
+          "spine": "dub-a04-spine-b",
+          "fabric": "B",
+          "prefix": "10.70.0.106/31"
+        },
+        {
+          "tor": "dub-a04-r06-tor-a",
+          "spine": "dub-a04-spine-a",
+          "fabric": "A",
+          "prefix": "10.60.0.108/31"
+        },
+        {
+          "tor": "dub-a04-r06-tor-a",
+          "spine": "dub-a04-spine-b",
+          "fabric": "B",
+          "prefix": "10.70.0.108/31"
+        },
+        {
+          "tor": "dub-a04-r06-tor-b",
+          "spine": "dub-a04-spine-a",
+          "fabric": "A",
+          "prefix": "10.60.0.110/31"
+        },
+        {
+          "tor": "dub-a04-r06-tor-b",
+          "spine": "dub-a04-spine-b",
+          "fabric": "B",
+          "prefix": "10.70.0.110/31"
+        },
+        {
+          "tor": "dub-a04-r07-tor-a",
+          "spine": "dub-a04-spine-a",
+          "fabric": "A",
+          "prefix": "10.60.0.112/31"
+        },
+        {
+          "tor": "dub-a04-r07-tor-a",
+          "spine": "dub-a04-spine-b",
+          "fabric": "B",
+          "prefix": "10.70.0.112/31"
+        },
+        {
+          "tor": "dub-a04-r07-tor-b",
+          "spine": "dub-a04-spine-a",
+          "fabric": "A",
+          "prefix": "10.60.0.114/31"
+        },
+        {
+          "tor": "dub-a04-r07-tor-b",
+          "spine": "dub-a04-spine-b",
+          "fabric": "B",
+          "prefix": "10.70.0.114/31"
+        },
+        {
+          "tor": "dub-a04-r08-tor-a",
+          "spine": "dub-a04-spine-a",
+          "fabric": "A",
+          "prefix": "10.60.0.116/31"
+        },
+        {
+          "tor": "dub-a04-r08-tor-a",
+          "spine": "dub-a04-spine-b",
+          "fabric": "B",
+          "prefix": "10.70.0.116/31"
+        },
+        {
+          "tor": "dub-a04-r08-tor-b",
+          "spine": "dub-a04-spine-a",
+          "fabric": "A",
+          "prefix": "10.60.0.118/31"
+        },
+        {
+          "tor": "dub-a04-r08-tor-b",
+          "spine": "dub-a04-spine-b",
+          "fabric": "B",
+          "prefix": "10.70.0.118/31"
+        },
+        {
+          "tor": "dub-a04-r09-tor-a",
+          "spine": "dub-a04-spine-a",
+          "fabric": "A",
+          "prefix": "10.60.0.120/31"
+        },
+        {
+          "tor": "dub-a04-r09-tor-a",
+          "spine": "dub-a04-spine-b",
+          "fabric": "B",
+          "prefix": "10.70.0.120/31"
+        },
+        {
+          "tor": "dub-a04-r09-tor-b",
+          "spine": "dub-a04-spine-a",
+          "fabric": "A",
+          "prefix": "10.60.0.122/31"
+        },
+        {
+          "tor": "dub-a04-r09-tor-b",
+          "spine": "dub-a04-spine-b",
+          "fabric": "B",
+          "prefix": "10.70.0.122/31"
+        }
+      ],
+      "conflicts": [],
+      "status": "CLEAN"
+    },
+    {
+      "name": "BRK-A05",
+      "hall": "A",
+      "row": 5,
+      "fabric_a_prefix": "10.60.0.128/27",
+      "fabric_b_prefix": "10.70.0.128/27",
+      "spines": [
+        {
+          "name": "dub-a05-spine-a",
+          "rack": "DUB-A05-R01",
+          "position": 41,
+          "role": "Spine Switch",
+          "device_type": "Nexus 9364C",
+          "status": "CREATE",
+          "conflicts": []
+        },
+        {
+          "name": "dub-a05-spine-b",
+          "rack": "DUB-A05-R02",
+          "position": 41,
+          "role": "Spine Switch",
+          "device_type": "Nexus 9364C",
+          "status": "CREATE",
+          "conflicts": []
+        }
+      ],
+      "tors": [
+        {
+          "name": "dub-a05-r03-tor-a",
+          "rack": "DUB-A05-R03",
+          "position": 42,
+          "role": "ToR Switch",
+          "device_type": "Nexus 93180YC-FX3",
+          "status": "CREATE",
+          "conflicts": []
+        },
+        {
+          "name": "dub-a05-r03-tor-b",
+          "rack": "DUB-A05-R03",
+          "position": 41,
+          "role": "ToR Switch",
+          "device_type": "Nexus 93180YC-FX3",
+          "status": "CREATE",
+          "conflicts": []
+        },
+        {
+          "name": "dub-a05-r04-tor-a",
+          "rack": "DUB-A05-R04",
+          "position": 42,
+          "role": "ToR Switch",
+          "device_type": "Nexus 93180YC-FX3",
+          "status": "CREATE",
+          "conflicts": []
+        },
+        {
+          "name": "dub-a05-r04-tor-b",
+          "rack": "DUB-A05-R04",
+          "position": 41,
+          "role": "ToR Switch",
+          "device_type": "Nexus 93180YC-FX3",
+          "status": "CREATE",
+          "conflicts": []
+        },
+        {
+          "name": "dub-a05-r05-tor-a",
+          "rack": "DUB-A05-R05",
+          "position": 42,
+          "role": "ToR Switch",
+          "device_type": "Nexus 93180YC-FX3",
+          "status": "CREATE",
+          "conflicts": []
+        },
+        {
+          "name": "dub-a05-r05-tor-b",
+          "rack": "DUB-A05-R05",
+          "position": 41,
+          "role": "ToR Switch",
+          "device_type": "Nexus 93180YC-FX3",
+          "status": "CREATE",
+          "conflicts": []
+        },
+        {
+          "name": "dub-a05-r06-tor-a",
+          "rack": "DUB-A05-R06",
+          "position": 42,
+          "role": "ToR Switch",
+          "device_type": "Nexus 93180YC-FX3",
+          "status": "CREATE",
+          "conflicts": []
+        },
+        {
+          "name": "dub-a05-r06-tor-b",
+          "rack": "DUB-A05-R06",
+          "position": 41,
+          "role": "ToR Switch",
+          "device_type": "Nexus 93180YC-FX3",
+          "status": "CREATE",
+          "conflicts": []
+        },
+        {
+          "name": "dub-a05-r07-tor-a",
+          "rack": "DUB-A05-R07",
+          "position": 42,
+          "role": "ToR Switch",
+          "device_type": "Nexus 93180YC-FX3",
+          "status": "CREATE",
+          "conflicts": []
+        },
+        {
+          "name": "dub-a05-r07-tor-b",
+          "rack": "DUB-A05-R07",
+          "position": 41,
+          "role": "ToR Switch",
+          "device_type": "Nexus 93180YC-FX3",
+          "status": "CREATE",
+          "conflicts": []
+        },
+        {
+          "name": "dub-a05-r08-tor-a",
+          "rack": "DUB-A05-R08",
+          "position": 42,
+          "role": "ToR Switch",
+          "device_type": "Nexus 93180YC-FX3",
+          "status": "CREATE",
+          "conflicts": []
+        },
+        {
+          "name": "dub-a05-r08-tor-b",
+          "rack": "DUB-A05-R08",
+          "position": 41,
+          "role": "ToR Switch",
+          "device_type": "Nexus 93180YC-FX3",
+          "status": "CREATE",
+          "conflicts": []
+        },
+        {
+          "name": "dub-a05-r09-tor-a",
+          "rack": "DUB-A05-R09",
+          "position": 42,
+          "role": "ToR Switch",
+          "device_type": "Nexus 93180YC-FX3",
+          "status": "CREATE",
+          "conflicts": []
+        },
+        {
+          "name": "dub-a05-r09-tor-b",
+          "rack": "DUB-A05-R09",
+          "position": 41,
+          "role": "ToR Switch",
+          "device_type": "Nexus 93180YC-FX3",
+          "status": "CREATE",
+          "conflicts": []
+        }
+      ],
+      "links": [
+        {
+          "tor": "dub-a05-r03-tor-a",
+          "spine": "dub-a05-spine-a",
+          "fabric": "A",
+          "prefix": "10.60.0.128/31"
+        },
+        {
+          "tor": "dub-a05-r03-tor-a",
+          "spine": "dub-a05-spine-b",
+          "fabric": "B",
+          "prefix": "10.70.0.128/31"
+        },
+        {
+          "tor": "dub-a05-r03-tor-b",
+          "spine": "dub-a05-spine-a",
+          "fabric": "A",
+          "prefix": "10.60.0.130/31"
+        },
+        {
+          "tor": "dub-a05-r03-tor-b",
+          "spine": "dub-a05-spine-b",
+          "fabric": "B",
+          "prefix": "10.70.0.130/31"
+        },
+        {
+          "tor": "dub-a05-r04-tor-a",
+          "spine": "dub-a05-spine-a",
+          "fabric": "A",
+          "prefix": "10.60.0.132/31"
+        },
+        {
+          "tor": "dub-a05-r04-tor-a",
+          "spine": "dub-a05-spine-b",
+          "fabric": "B",
+          "prefix": "10.70.0.132/31"
+        },
+        {
+          "tor": "dub-a05-r04-tor-b",
+          "spine": "dub-a05-spine-a",
+          "fabric": "A",
+          "prefix": "10.60.0.134/31"
+        },
+        {
+          "tor": "dub-a05-r04-tor-b",
+          "spine": "dub-a05-spine-b",
+          "fabric": "B",
+          "prefix": "10.70.0.134/31"
+        },
+        {
+          "tor": "dub-a05-r05-tor-a",
+          "spine": "dub-a05-spine-a",
+          "fabric": "A",
+          "prefix": "10.60.0.136/31"
+        },
+        {
+          "tor": "dub-a05-r05-tor-a",
+          "spine": "dub-a05-spine-b",
+          "fabric": "B",
+          "prefix": "10.70.0.136/31"
+        },
+        {
+          "tor": "dub-a05-r05-tor-b",
+          "spine": "dub-a05-spine-a",
+          "fabric": "A",
+          "prefix": "10.60.0.138/31"
+        },
+        {
+          "tor": "dub-a05-r05-tor-b",
+          "spine": "dub-a05-spine-b",
+          "fabric": "B",
+          "prefix": "10.70.0.138/31"
+        },
+        {
+          "tor": "dub-a05-r06-tor-a",
+          "spine": "dub-a05-spine-a",
+          "fabric": "A",
+          "prefix": "10.60.0.140/31"
+        },
+        {
+          "tor": "dub-a05-r06-tor-a",
+          "spine": "dub-a05-spine-b",
+          "fabric": "B",
+          "prefix": "10.70.0.140/31"
+        },
+        {
+          "tor": "dub-a05-r06-tor-b",
+          "spine": "dub-a05-spine-a",
+          "fabric": "A",
+          "prefix": "10.60.0.142/31"
+        },
+        {
+          "tor": "dub-a05-r06-tor-b",
+          "spine": "dub-a05-spine-b",
+          "fabric": "B",
+          "prefix": "10.70.0.142/31"
+        },
+        {
+          "tor": "dub-a05-r07-tor-a",
+          "spine": "dub-a05-spine-a",
+          "fabric": "A",
+          "prefix": "10.60.0.144/31"
+        },
+        {
+          "tor": "dub-a05-r07-tor-a",
+          "spine": "dub-a05-spine-b",
+          "fabric": "B",
+          "prefix": "10.70.0.144/31"
+        },
+        {
+          "tor": "dub-a05-r07-tor-b",
+          "spine": "dub-a05-spine-a",
+          "fabric": "A",
+          "prefix": "10.60.0.146/31"
+        },
+        {
+          "tor": "dub-a05-r07-tor-b",
+          "spine": "dub-a05-spine-b",
+          "fabric": "B",
+          "prefix": "10.70.0.146/31"
+        },
+        {
+          "tor": "dub-a05-r08-tor-a",
+          "spine": "dub-a05-spine-a",
+          "fabric": "A",
+          "prefix": "10.60.0.148/31"
+        },
+        {
+          "tor": "dub-a05-r08-tor-a",
+          "spine": "dub-a05-spine-b",
+          "fabric": "B",
+          "prefix": "10.70.0.148/31"
+        },
+        {
+          "tor": "dub-a05-r08-tor-b",
+          "spine": "dub-a05-spine-a",
+          "fabric": "A",
+          "prefix": "10.60.0.150/31"
+        },
+        {
+          "tor": "dub-a05-r08-tor-b",
+          "spine": "dub-a05-spine-b",
+          "fabric": "B",
+          "prefix": "10.70.0.150/31"
+        },
+        {
+          "tor": "dub-a05-r09-tor-a",
+          "spine": "dub-a05-spine-a",
+          "fabric": "A",
+          "prefix": "10.60.0.152/31"
+        },
+        {
+          "tor": "dub-a05-r09-tor-a",
+          "spine": "dub-a05-spine-b",
+          "fabric": "B",
+          "prefix": "10.70.0.152/31"
+        },
+        {
+          "tor": "dub-a05-r09-tor-b",
+          "spine": "dub-a05-spine-a",
+          "fabric": "A",
+          "prefix": "10.60.0.154/31"
+        },
+        {
+          "tor": "dub-a05-r09-tor-b",
+          "spine": "dub-a05-spine-b",
+          "fabric": "B",
+          "prefix": "10.70.0.154/31"
+        }
+      ],
+      "conflicts": [],
+      "status": "CLEAN"
+    },
+    {
+      "name": "BRK-A06",
+      "hall": "A",
+      "row": 6,
+      "fabric_a_prefix": "10.60.0.160/27",
+      "fabric_b_prefix": "10.70.0.160/27",
+      "spines": [
+        {
+          "name": "dub-a06-spine-a",
+          "rack": "DUB-A06-R01",
+          "position": 41,
+          "role": "Spine Switch",
+          "device_type": "Nexus 9364C",
+          "status": "CREATE",
+          "conflicts": []
+        },
+        {
+          "name": "dub-a06-spine-b",
+          "rack": "DUB-A06-R02",
+          "position": 41,
+          "role": "Spine Switch",
+          "device_type": "Nexus 9364C",
+          "status": "CREATE",
+          "conflicts": []
+        }
+      ],
+      "tors": [
+        {
+          "name": "dub-a06-r03-tor-a",
+          "rack": "DUB-A06-R03",
+          "position": 42,
+          "role": "ToR Switch",
+          "device_type": "Nexus 93180YC-FX3",
+          "status": "CREATE",
+          "conflicts": []
+        },
+        {
+          "name": "dub-a06-r03-tor-b",
+          "rack": "DUB-A06-R03",
+          "position": 41,
+          "role": "ToR Switch",
+          "device_type": "Nexus 93180YC-FX3",
+          "status": "CREATE",
+          "conflicts": []
+        },
+        {
+          "name": "dub-a06-r04-tor-a",
+          "rack": "DUB-A06-R04",
+          "position": 42,
+          "role": "ToR Switch",
+          "device_type": "Nexus 93180YC-FX3",
+          "status": "CREATE",
+          "conflicts": []
+        },
+        {
+          "name": "dub-a06-r04-tor-b",
+          "rack": "DUB-A06-R04",
+          "position": 41,
+          "role": "ToR Switch",
+          "device_type": "Nexus 93180YC-FX3",
+          "status": "CREATE",
+          "conflicts": []
+        },
+        {
+          "name": "dub-a06-r05-tor-a",
+          "rack": "DUB-A06-R05",
+          "position": 42,
+          "role": "ToR Switch",
+          "device_type": "Nexus 93180YC-FX3",
+          "status": "CREATE",
+          "conflicts": []
+        },
+        {
+          "name": "dub-a06-r05-tor-b",
+          "rack": "DUB-A06-R05",
+          "position": 41,
+          "role": "ToR Switch",
+          "device_type": "Nexus 93180YC-FX3",
+          "status": "CREATE",
+          "conflicts": []
+        },
+        {
+          "name": "dub-a06-r06-tor-a",
+          "rack": "DUB-A06-R06",
+          "position": 42,
+          "role": "ToR Switch",
+          "device_type": "Nexus 93180YC-FX3",
+          "status": "CREATE",
+          "conflicts": []
+        },
+        {
+          "name": "dub-a06-r06-tor-b",
+          "rack": "DUB-A06-R06",
+          "position": 41,
+          "role": "ToR Switch",
+          "device_type": "Nexus 93180YC-FX3",
+          "status": "CREATE",
+          "conflicts": []
+        },
+        {
+          "name": "dub-a06-r07-tor-a",
+          "rack": "DUB-A06-R07",
+          "position": 42,
+          "role": "ToR Switch",
+          "device_type": "Nexus 93180YC-FX3",
+          "status": "CREATE",
+          "conflicts": []
+        },
+        {
+          "name": "dub-a06-r07-tor-b",
+          "rack": "DUB-A06-R07",
+          "position": 41,
+          "role": "ToR Switch",
+          "device_type": "Nexus 93180YC-FX3",
+          "status": "CREATE",
+          "conflicts": []
+        },
+        {
+          "name": "dub-a06-r08-tor-a",
+          "rack": "DUB-A06-R08",
+          "position": 42,
+          "role": "ToR Switch",
+          "device_type": "Nexus 93180YC-FX3",
+          "status": "CREATE",
+          "conflicts": []
+        },
+        {
+          "name": "dub-a06-r08-tor-b",
+          "rack": "DUB-A06-R08",
+          "position": 41,
+          "role": "ToR Switch",
+          "device_type": "Nexus 93180YC-FX3",
+          "status": "CREATE",
+          "conflicts": []
+        },
+        {
+          "name": "dub-a06-r09-tor-a",
+          "rack": "DUB-A06-R09",
+          "position": 42,
+          "role": "ToR Switch",
+          "device_type": "Nexus 93180YC-FX3",
+          "status": "CREATE",
+          "conflicts": []
+        },
+        {
+          "name": "dub-a06-r09-tor-b",
+          "rack": "DUB-A06-R09",
+          "position": 41,
+          "role": "ToR Switch",
+          "device_type": "Nexus 93180YC-FX3",
+          "status": "CREATE",
+          "conflicts": []
+        }
+      ],
+      "links": [
+        {
+          "tor": "dub-a06-r03-tor-a",
+          "spine": "dub-a06-spine-a",
+          "fabric": "A",
+          "prefix": "10.60.0.160/31"
+        },
+        {
+          "tor": "dub-a06-r03-tor-a",
+          "spine": "dub-a06-spine-b",
+          "fabric": "B",
+          "prefix": "10.70.0.160/31"
+        },
+        {
+          "tor": "dub-a06-r03-tor-b",
+          "spine": "dub-a06-spine-a",
+          "fabric": "A",
+          "prefix": "10.60.0.162/31"
+        },
+        {
+          "tor": "dub-a06-r03-tor-b",
+          "spine": "dub-a06-spine-b",
+          "fabric": "B",
+          "prefix": "10.70.0.162/31"
+        },
+        {
+          "tor": "dub-a06-r04-tor-a",
+          "spine": "dub-a06-spine-a",
+          "fabric": "A",
+          "prefix": "10.60.0.164/31"
+        },
+        {
+          "tor": "dub-a06-r04-tor-a",
+          "spine": "dub-a06-spine-b",
+          "fabric": "B",
+          "prefix": "10.70.0.164/31"
+        },
+        {
+          "tor": "dub-a06-r04-tor-b",
+          "spine": "dub-a06-spine-a",
+          "fabric": "A",
+          "prefix": "10.60.0.166/31"
+        },
+        {
+          "tor": "dub-a06-r04-tor-b",
+          "spine": "dub-a06-spine-b",
+          "fabric": "B",
+          "prefix": "10.70.0.166/31"
+        },
+        {
+          "tor": "dub-a06-r05-tor-a",
+          "spine": "dub-a06-spine-a",
+          "fabric": "A",
+          "prefix": "10.60.0.168/31"
+        },
+        {
+          "tor": "dub-a06-r05-tor-a",
+          "spine": "dub-a06-spine-b",
+          "fabric": "B",
+          "prefix": "10.70.0.168/31"
+        },
+        {
+          "tor": "dub-a06-r05-tor-b",
+          "spine": "dub-a06-spine-a",
+          "fabric": "A",
+          "prefix": "10.60.0.170/31"
+        },
+        {
+          "tor": "dub-a06-r05-tor-b",
+          "spine": "dub-a06-spine-b",
+          "fabric": "B",
+          "prefix": "10.70.0.170/31"
+        },
+        {
+          "tor": "dub-a06-r06-tor-a",
+          "spine": "dub-a06-spine-a",
+          "fabric": "A",
+          "prefix": "10.60.0.172/31"
+        },
+        {
+          "tor": "dub-a06-r06-tor-a",
+          "spine": "dub-a06-spine-b",
+          "fabric": "B",
+          "prefix": "10.70.0.172/31"
+        },
+        {
+          "tor": "dub-a06-r06-tor-b",
+          "spine": "dub-a06-spine-a",
+          "fabric": "A",
+          "prefix": "10.60.0.174/31"
+        },
+        {
+          "tor": "dub-a06-r06-tor-b",
+          "spine": "dub-a06-spine-b",
+          "fabric": "B",
+          "prefix": "10.70.0.174/31"
+        },
+        {
+          "tor": "dub-a06-r07-tor-a",
+          "spine": "dub-a06-spine-a",
+          "fabric": "A",
+          "prefix": "10.60.0.176/31"
+        },
+        {
+          "tor": "dub-a06-r07-tor-a",
+          "spine": "dub-a06-spine-b",
+          "fabric": "B",
+          "prefix": "10.70.0.176/31"
+        },
+        {
+          "tor": "dub-a06-r07-tor-b",
+          "spine": "dub-a06-spine-a",
+          "fabric": "A",
+          "prefix": "10.60.0.178/31"
+        },
+        {
+          "tor": "dub-a06-r07-tor-b",
+          "spine": "dub-a06-spine-b",
+          "fabric": "B",
+          "prefix": "10.70.0.178/31"
+        },
+        {
+          "tor": "dub-a06-r08-tor-a",
+          "spine": "dub-a06-spine-a",
+          "fabric": "A",
+          "prefix": "10.60.0.180/31"
+        },
+        {
+          "tor": "dub-a06-r08-tor-a",
+          "spine": "dub-a06-spine-b",
+          "fabric": "B",
+          "prefix": "10.70.0.180/31"
+        },
+        {
+          "tor": "dub-a06-r08-tor-b",
+          "spine": "dub-a06-spine-a",
+          "fabric": "A",
+          "prefix": "10.60.0.182/31"
+        },
+        {
+          "tor": "dub-a06-r08-tor-b",
+          "spine": "dub-a06-spine-b",
+          "fabric": "B",
+          "prefix": "10.70.0.182/31"
+        },
+        {
+          "tor": "dub-a06-r09-tor-a",
+          "spine": "dub-a06-spine-a",
+          "fabric": "A",
+          "prefix": "10.60.0.184/31"
+        },
+        {
+          "tor": "dub-a06-r09-tor-a",
+          "spine": "dub-a06-spine-b",
+          "fabric": "B",
+          "prefix": "10.70.0.184/31"
+        },
+        {
+          "tor": "dub-a06-r09-tor-b",
+          "spine": "dub-a06-spine-a",
+          "fabric": "A",
+          "prefix": "10.60.0.186/31"
+        },
+        {
+          "tor": "dub-a06-r09-tor-b",
+          "spine": "dub-a06-spine-b",
+          "fabric": "B",
+          "prefix": "10.70.0.186/31"
+        }
+      ],
+      "conflicts": [],
+      "status": "CLEAN"
+    },
+    {
+      "name": "BRK-A07",
+      "hall": "A",
+      "row": 7,
+      "fabric_a_prefix": "10.60.0.192/27",
+      "fabric_b_prefix": "10.70.0.192/27",
+      "spines": [
+        {
+          "name": "dub-a07-spine-a",
+          "rack": "DUB-A07-R01",
+          "position": 41,
+          "role": "Spine Switch",
+          "device_type": "Nexus 9364C",
+          "status": "CREATE",
+          "conflicts": []
+        },
+        {
+          "name": "dub-a07-spine-b",
+          "rack": "DUB-A07-R02",
+          "position": 41,
+          "role": "Spine Switch",
+          "device_type": "Nexus 9364C",
+          "status": "CREATE",
+          "conflicts": []
+        }
+      ],
+      "tors": [
+        {
+          "name": "dub-a07-r03-tor-a",
+          "rack": "DUB-A07-R03",
+          "position": 42,
+          "role": "ToR Switch",
+          "device_type": "Nexus 93180YC-FX3",
+          "status": "CREATE",
+          "conflicts": []
+        },
+        {
+          "name": "dub-a07-r03-tor-b",
+          "rack": "DUB-A07-R03",
+          "position": 41,
+          "role": "ToR Switch",
+          "device_type": "Nexus 93180YC-FX3",
+          "status": "CREATE",
+          "conflicts": []
+        },
+        {
+          "name": "dub-a07-r04-tor-a",
+          "rack": "DUB-A07-R04",
+          "position": 42,
+          "role": "ToR Switch",
+          "device_type": "Nexus 93180YC-FX3",
+          "status": "CREATE",
+          "conflicts": []
+        },
+        {
+          "name": "dub-a07-r04-tor-b",
+          "rack": "DUB-A07-R04",
+          "position": 41,
+          "role": "ToR Switch",
+          "device_type": "Nexus 93180YC-FX3",
+          "status": "CREATE",
+          "conflicts": []
+        },
+        {
+          "name": "dub-a07-r05-tor-a",
+          "rack": "DUB-A07-R05",
+          "position": 42,
+          "role": "ToR Switch",
+          "device_type": "Nexus 93180YC-FX3",
+          "status": "CREATE",
+          "conflicts": []
+        },
+        {
+          "name": "dub-a07-r05-tor-b",
+          "rack": "DUB-A07-R05",
+          "position": 41,
+          "role": "ToR Switch",
+          "device_type": "Nexus 93180YC-FX3",
+          "status": "CREATE",
+          "conflicts": []
+        },
+        {
+          "name": "dub-a07-r06-tor-a",
+          "rack": "DUB-A07-R06",
+          "position": 42,
+          "role": "ToR Switch",
+          "device_type": "Nexus 93180YC-FX3",
+          "status": "CREATE",
+          "conflicts": []
+        },
+        {
+          "name": "dub-a07-r06-tor-b",
+          "rack": "DUB-A07-R06",
+          "position": 41,
+          "role": "ToR Switch",
+          "device_type": "Nexus 93180YC-FX3",
+          "status": "CREATE",
+          "conflicts": []
+        },
+        {
+          "name": "dub-a07-r07-tor-a",
+          "rack": "DUB-A07-R07",
+          "position": 42,
+          "role": "ToR Switch",
+          "device_type": "Nexus 93180YC-FX3",
+          "status": "CREATE",
+          "conflicts": []
+        },
+        {
+          "name": "dub-a07-r07-tor-b",
+          "rack": "DUB-A07-R07",
+          "position": 41,
+          "role": "ToR Switch",
+          "device_type": "Nexus 93180YC-FX3",
+          "status": "CREATE",
+          "conflicts": []
+        },
+        {
+          "name": "dub-a07-r08-tor-a",
+          "rack": "DUB-A07-R08",
+          "position": 42,
+          "role": "ToR Switch",
+          "device_type": "Nexus 93180YC-FX3",
+          "status": "CREATE",
+          "conflicts": []
+        },
+        {
+          "name": "dub-a07-r08-tor-b",
+          "rack": "DUB-A07-R08",
+          "position": 41,
+          "role": "ToR Switch",
+          "device_type": "Nexus 93180YC-FX3",
+          "status": "CREATE",
+          "conflicts": []
+        },
+        {
+          "name": "dub-a07-r09-tor-a",
+          "rack": "DUB-A07-R09",
+          "position": 42,
+          "role": "ToR Switch",
+          "device_type": "Nexus 93180YC-FX3",
+          "status": "CREATE",
+          "conflicts": []
+        },
+        {
+          "name": "dub-a07-r09-tor-b",
+          "rack": "DUB-A07-R09",
+          "position": 41,
+          "role": "ToR Switch",
+          "device_type": "Nexus 93180YC-FX3",
+          "status": "CREATE",
+          "conflicts": []
+        }
+      ],
+      "links": [
+        {
+          "tor": "dub-a07-r03-tor-a",
+          "spine": "dub-a07-spine-a",
+          "fabric": "A",
+          "prefix": "10.60.0.192/31"
+        },
+        {
+          "tor": "dub-a07-r03-tor-a",
+          "spine": "dub-a07-spine-b",
+          "fabric": "B",
+          "prefix": "10.70.0.192/31"
+        },
+        {
+          "tor": "dub-a07-r03-tor-b",
+          "spine": "dub-a07-spine-a",
+          "fabric": "A",
+          "prefix": "10.60.0.194/31"
+        },
+        {
+          "tor": "dub-a07-r03-tor-b",
+          "spine": "dub-a07-spine-b",
+          "fabric": "B",
+          "prefix": "10.70.0.194/31"
+        },
+        {
+          "tor": "dub-a07-r04-tor-a",
+          "spine": "dub-a07-spine-a",
+          "fabric": "A",
+          "prefix": "10.60.0.196/31"
+        },
+        {
+          "tor": "dub-a07-r04-tor-a",
+          "spine": "dub-a07-spine-b",
+          "fabric": "B",
+          "prefix": "10.70.0.196/31"
+        },
+        {
+          "tor": "dub-a07-r04-tor-b",
+          "spine": "dub-a07-spine-a",
+          "fabric": "A",
+          "prefix": "10.60.0.198/31"
+        },
+        {
+          "tor": "dub-a07-r04-tor-b",
+          "spine": "dub-a07-spine-b",
+          "fabric": "B",
+          "prefix": "10.70.0.198/31"
+        },
+        {
+          "tor": "dub-a07-r05-tor-a",
+          "spine": "dub-a07-spine-a",
+          "fabric": "A",
+          "prefix": "10.60.0.200/31"
+        },
+        {
+          "tor": "dub-a07-r05-tor-a",
+          "spine": "dub-a07-spine-b",
+          "fabric": "B",
+          "prefix": "10.70.0.200/31"
+        },
+        {
+          "tor": "dub-a07-r05-tor-b",
+          "spine": "dub-a07-spine-a",
+          "fabric": "A",
+          "prefix": "10.60.0.202/31"
+        },
+        {
+          "tor": "dub-a07-r05-tor-b",
+          "spine": "dub-a07-spine-b",
+          "fabric": "B",
+          "prefix": "10.70.0.202/31"
+        },
+        {
+          "tor": "dub-a07-r06-tor-a",
+          "spine": "dub-a07-spine-a",
+          "fabric": "A",
+          "prefix": "10.60.0.204/31"
+        },
+        {
+          "tor": "dub-a07-r06-tor-a",
+          "spine": "dub-a07-spine-b",
+          "fabric": "B",
+          "prefix": "10.70.0.204/31"
+        },
+        {
+          "tor": "dub-a07-r06-tor-b",
+          "spine": "dub-a07-spine-a",
+          "fabric": "A",
+          "prefix": "10.60.0.206/31"
+        },
+        {
+          "tor": "dub-a07-r06-tor-b",
+          "spine": "dub-a07-spine-b",
+          "fabric": "B",
+          "prefix": "10.70.0.206/31"
+        },
+        {
+          "tor": "dub-a07-r07-tor-a",
+          "spine": "dub-a07-spine-a",
+          "fabric": "A",
+          "prefix": "10.60.0.208/31"
+        },
+        {
+          "tor": "dub-a07-r07-tor-a",
+          "spine": "dub-a07-spine-b",
+          "fabric": "B",
+          "prefix": "10.70.0.208/31"
+        },
+        {
+          "tor": "dub-a07-r07-tor-b",
+          "spine": "dub-a07-spine-a",
+          "fabric": "A",
+          "prefix": "10.60.0.210/31"
+        },
+        {
+          "tor": "dub-a07-r07-tor-b",
+          "spine": "dub-a07-spine-b",
+          "fabric": "B",
+          "prefix": "10.70.0.210/31"
+        },
+        {
+          "tor": "dub-a07-r08-tor-a",
+          "spine": "dub-a07-spine-a",
+          "fabric": "A",
+          "prefix": "10.60.0.212/31"
+        },
+        {
+          "tor": "dub-a07-r08-tor-a",
+          "spine": "dub-a07-spine-b",
+          "fabric": "B",
+          "prefix": "10.70.0.212/31"
+        },
+        {
+          "tor": "dub-a07-r08-tor-b",
+          "spine": "dub-a07-spine-a",
+          "fabric": "A",
+          "prefix": "10.60.0.214/31"
+        },
+        {
+          "tor": "dub-a07-r08-tor-b",
+          "spine": "dub-a07-spine-b",
+          "fabric": "B",
+          "prefix": "10.70.0.214/31"
+        },
+        {
+          "tor": "dub-a07-r09-tor-a",
+          "spine": "dub-a07-spine-a",
+          "fabric": "A",
+          "prefix": "10.60.0.216/31"
+        },
+        {
+          "tor": "dub-a07-r09-tor-a",
+          "spine": "dub-a07-spine-b",
+          "fabric": "B",
+          "prefix": "10.70.0.216/31"
+        },
+        {
+          "tor": "dub-a07-r09-tor-b",
+          "spine": "dub-a07-spine-a",
+          "fabric": "A",
+          "prefix": "10.60.0.218/31"
+        },
+        {
+          "tor": "dub-a07-r09-tor-b",
+          "spine": "dub-a07-spine-b",
+          "fabric": "B",
+          "prefix": "10.70.0.218/31"
+        }
+      ],
+      "conflicts": [],
+      "status": "CLEAN"
+    },
+    {
+      "name": "BRK-A08",
+      "hall": "A",
+      "row": 8,
+      "fabric_a_prefix": "10.60.0.224/27",
+      "fabric_b_prefix": "10.70.0.224/27",
+      "spines": [
+        {
+          "name": "dub-a08-spine-a",
+          "rack": "DUB-A08-R01",
+          "position": 41,
+          "role": "Spine Switch",
+          "device_type": "Nexus 9364C",
+          "status": "CREATE",
+          "conflicts": []
+        },
+        {
+          "name": "dub-a08-spine-b",
+          "rack": "DUB-A08-R02",
+          "position": 41,
+          "role": "Spine Switch",
+          "device_type": "Nexus 9364C",
+          "status": "CREATE",
+          "conflicts": []
+        }
+      ],
+      "tors": [
+        {
+          "name": "dub-a08-r03-tor-a",
+          "rack": "DUB-A08-R03",
+          "position": 42,
+          "role": "ToR Switch",
+          "device_type": "Nexus 93180YC-FX3",
+          "status": "CREATE",
+          "conflicts": []
+        },
+        {
+          "name": "dub-a08-r03-tor-b",
+          "rack": "DUB-A08-R03",
+          "position": 41,
+          "role": "ToR Switch",
+          "device_type": "Nexus 93180YC-FX3",
+          "status": "CREATE",
+          "conflicts": []
+        },
+        {
+          "name": "dub-a08-r04-tor-a",
+          "rack": "DUB-A08-R04",
+          "position": 42,
+          "role": "ToR Switch",
+          "device_type": "Nexus 93180YC-FX3",
+          "status": "CREATE",
+          "conflicts": []
+        },
+        {
+          "name": "dub-a08-r04-tor-b",
+          "rack": "DUB-A08-R04",
+          "position": 41,
+          "role": "ToR Switch",
+          "device_type": "Nexus 93180YC-FX3",
+          "status": "CREATE",
+          "conflicts": []
+        },
+        {
+          "name": "dub-a08-r05-tor-a",
+          "rack": "DUB-A08-R05",
+          "position": 42,
+          "role": "ToR Switch",
+          "device_type": "Nexus 93180YC-FX3",
+          "status": "CREATE",
+          "conflicts": []
+        },
+        {
+          "name": "dub-a08-r05-tor-b",
+          "rack": "DUB-A08-R05",
+          "position": 41,
+          "role": "ToR Switch",
+          "device_type": "Nexus 93180YC-FX3",
+          "status": "CREATE",
+          "conflicts": []
+        },
+        {
+          "name": "dub-a08-r06-tor-a",
+          "rack": "DUB-A08-R06",
+          "position": 42,
+          "role": "ToR Switch",
+          "device_type": "Nexus 93180YC-FX3",
+          "status": "CREATE",
+          "conflicts": []
+        },
+        {
+          "name": "dub-a08-r06-tor-b",
+          "rack": "DUB-A08-R06",
+          "position": 41,
+          "role": "ToR Switch",
+          "device_type": "Nexus 93180YC-FX3",
+          "status": "CREATE",
+          "conflicts": []
+        },
+        {
+          "name": "dub-a08-r07-tor-a",
+          "rack": "DUB-A08-R07",
+          "position": 42,
+          "role": "ToR Switch",
+          "device_type": "Nexus 93180YC-FX3",
+          "status": "CREATE",
+          "conflicts": []
+        },
+        {
+          "name": "dub-a08-r07-tor-b",
+          "rack": "DUB-A08-R07",
+          "position": 41,
+          "role": "ToR Switch",
+          "device_type": "Nexus 93180YC-FX3",
+          "status": "CREATE",
+          "conflicts": []
+        },
+        {
+          "name": "dub-a08-r08-tor-a",
+          "rack": "DUB-A08-R08",
+          "position": 42,
+          "role": "ToR Switch",
+          "device_type": "Nexus 93180YC-FX3",
+          "status": "CREATE",
+          "conflicts": []
+        },
+        {
+          "name": "dub-a08-r08-tor-b",
+          "rack": "DUB-A08-R08",
+          "position": 41,
+          "role": "ToR Switch",
+          "device_type": "Nexus 93180YC-FX3",
+          "status": "CREATE",
+          "conflicts": []
+        },
+        {
+          "name": "dub-a08-r09-tor-a",
+          "rack": "DUB-A08-R09",
+          "position": 42,
+          "role": "ToR Switch",
+          "device_type": "Nexus 93180YC-FX3",
+          "status": "CREATE",
+          "conflicts": []
+        },
+        {
+          "name": "dub-a08-r09-tor-b",
+          "rack": "DUB-A08-R09",
+          "position": 41,
+          "role": "ToR Switch",
+          "device_type": "Nexus 93180YC-FX3",
+          "status": "CREATE",
+          "conflicts": []
+        }
+      ],
+      "links": [
+        {
+          "tor": "dub-a08-r03-tor-a",
+          "spine": "dub-a08-spine-a",
+          "fabric": "A",
+          "prefix": "10.60.0.224/31"
+        },
+        {
+          "tor": "dub-a08-r03-tor-a",
+          "spine": "dub-a08-spine-b",
+          "fabric": "B",
+          "prefix": "10.70.0.224/31"
+        },
+        {
+          "tor": "dub-a08-r03-tor-b",
+          "spine": "dub-a08-spine-a",
+          "fabric": "A",
+          "prefix": "10.60.0.226/31"
+        },
+        {
+          "tor": "dub-a08-r03-tor-b",
+          "spine": "dub-a08-spine-b",
+          "fabric": "B",
+          "prefix": "10.70.0.226/31"
+        },
+        {
+          "tor": "dub-a08-r04-tor-a",
+          "spine": "dub-a08-spine-a",
+          "fabric": "A",
+          "prefix": "10.60.0.228/31"
+        },
+        {
+          "tor": "dub-a08-r04-tor-a",
+          "spine": "dub-a08-spine-b",
+          "fabric": "B",
+          "prefix": "10.70.0.228/31"
+        },
+        {
+          "tor": "dub-a08-r04-tor-b",
+          "spine": "dub-a08-spine-a",
+          "fabric": "A",
+          "prefix": "10.60.0.230/31"
+        },
+        {
+          "tor": "dub-a08-r04-tor-b",
+          "spine": "dub-a08-spine-b",
+          "fabric": "B",
+          "prefix": "10.70.0.230/31"
+        },
+        {
+          "tor": "dub-a08-r05-tor-a",
+          "spine": "dub-a08-spine-a",
+          "fabric": "A",
+          "prefix": "10.60.0.232/31"
+        },
+        {
+          "tor": "dub-a08-r05-tor-a",
+          "spine": "dub-a08-spine-b",
+          "fabric": "B",
+          "prefix": "10.70.0.232/31"
+        },
+        {
+          "tor": "dub-a08-r05-tor-b",
+          "spine": "dub-a08-spine-a",
+          "fabric": "A",
+          "prefix": "10.60.0.234/31"
+        },
+        {
+          "tor": "dub-a08-r05-tor-b",
+          "spine": "dub-a08-spine-b",
+          "fabric": "B",
+          "prefix": "10.70.0.234/31"
+        },
+        {
+          "tor": "dub-a08-r06-tor-a",
+          "spine": "dub-a08-spine-a",
+          "fabric": "A",
+          "prefix": "10.60.0.236/31"
+        },
+        {
+          "tor": "dub-a08-r06-tor-a",
+          "spine": "dub-a08-spine-b",
+          "fabric": "B",
+          "prefix": "10.70.0.236/31"
+        },
+        {
+          "tor": "dub-a08-r06-tor-b",
+          "spine": "dub-a08-spine-a",
+          "fabric": "A",
+          "prefix": "10.60.0.238/31"
+        },
+        {
+          "tor": "dub-a08-r06-tor-b",
+          "spine": "dub-a08-spine-b",
+          "fabric": "B",
+          "prefix": "10.70.0.238/31"
+        },
+        {
+          "tor": "dub-a08-r07-tor-a",
+          "spine": "dub-a08-spine-a",
+          "fabric": "A",
+          "prefix": "10.60.0.240/31"
+        },
+        {
+          "tor": "dub-a08-r07-tor-a",
+          "spine": "dub-a08-spine-b",
+          "fabric": "B",
+          "prefix": "10.70.0.240/31"
+        },
+        {
+          "tor": "dub-a08-r07-tor-b",
+          "spine": "dub-a08-spine-a",
+          "fabric": "A",
+          "prefix": "10.60.0.242/31"
+        },
+        {
+          "tor": "dub-a08-r07-tor-b",
+          "spine": "dub-a08-spine-b",
+          "fabric": "B",
+          "prefix": "10.70.0.242/31"
+        },
+        {
+          "tor": "dub-a08-r08-tor-a",
+          "spine": "dub-a08-spine-a",
+          "fabric": "A",
+          "prefix": "10.60.0.244/31"
+        },
+        {
+          "tor": "dub-a08-r08-tor-a",
+          "spine": "dub-a08-spine-b",
+          "fabric": "B",
+          "prefix": "10.70.0.244/31"
+        },
+        {
+          "tor": "dub-a08-r08-tor-b",
+          "spine": "dub-a08-spine-a",
+          "fabric": "A",
+          "prefix": "10.60.0.246/31"
+        },
+        {
+          "tor": "dub-a08-r08-tor-b",
+          "spine": "dub-a08-spine-b",
+          "fabric": "B",
+          "prefix": "10.70.0.246/31"
+        },
+        {
+          "tor": "dub-a08-r09-tor-a",
+          "spine": "dub-a08-spine-a",
+          "fabric": "A",
+          "prefix": "10.60.0.248/31"
+        },
+        {
+          "tor": "dub-a08-r09-tor-a",
+          "spine": "dub-a08-spine-b",
+          "fabric": "B",
+          "prefix": "10.70.0.248/31"
+        },
+        {
+          "tor": "dub-a08-r09-tor-b",
+          "spine": "dub-a08-spine-a",
+          "fabric": "A",
+          "prefix": "10.60.0.250/31"
+        },
+        {
+          "tor": "dub-a08-r09-tor-b",
+          "spine": "dub-a08-spine-b",
+          "fabric": "B",
+          "prefix": "10.70.0.250/31"
+        }
+      ],
+      "conflicts": [],
+      "status": "CLEAN"
+    },
+    {
+      "name": "BRK-A09",
+      "hall": "A",
+      "row": 9,
+      "fabric_a_prefix": "10.60.1.0/27",
+      "fabric_b_prefix": "10.70.1.0/27",
+      "spines": [
+        {
+          "name": "dub-a09-spine-a",
+          "rack": "DUB-A09-R01",
+          "position": 41,
+          "role": "Spine Switch",
+          "device_type": "Nexus 9364C",
+          "status": "CREATE",
+          "conflicts": []
+        },
+        {
+          "name": "dub-a09-spine-b",
+          "rack": "DUB-A09-R02",
+          "position": 41,
+          "role": "Spine Switch",
+          "device_type": "Nexus 9364C",
+          "status": "CREATE",
+          "conflicts": []
+        }
+      ],
+      "tors": [
+        {
+          "name": "dub-a09-r03-tor-a",
+          "rack": "DUB-A09-R03",
+          "position": 42,
+          "role": "ToR Switch",
+          "device_type": "Nexus 93180YC-FX3",
+          "status": "CREATE",
+          "conflicts": []
+        },
+        {
+          "name": "dub-a09-r03-tor-b",
+          "rack": "DUB-A09-R03",
+          "position": 41,
+          "role": "ToR Switch",
+          "device_type": "Nexus 93180YC-FX3",
+          "status": "CREATE",
+          "conflicts": []
+        },
+        {
+          "name": "dub-a09-r04-tor-a",
+          "rack": "DUB-A09-R04",
+          "position": 42,
+          "role": "ToR Switch",
+          "device_type": "Nexus 93180YC-FX3",
+          "status": "CREATE",
+          "conflicts": []
+        },
+        {
+          "name": "dub-a09-r04-tor-b",
+          "rack": "DUB-A09-R04",
+          "position": 41,
+          "role": "ToR Switch",
+          "device_type": "Nexus 93180YC-FX3",
+          "status": "CREATE",
+          "conflicts": []
+        },
+        {
+          "name": "dub-a09-r05-tor-a",
+          "rack": "DUB-A09-R05",
+          "position": 42,
+          "role": "ToR Switch",
+          "device_type": "Nexus 93180YC-FX3",
+          "status": "CREATE",
+          "conflicts": []
+        },
+        {
+          "name": "dub-a09-r05-tor-b",
+          "rack": "DUB-A09-R05",
+          "position": 41,
+          "role": "ToR Switch",
+          "device_type": "Nexus 93180YC-FX3",
+          "status": "CREATE",
+          "conflicts": []
+        },
+        {
+          "name": "dub-a09-r06-tor-a",
+          "rack": "DUB-A09-R06",
+          "position": 42,
+          "role": "ToR Switch",
+          "device_type": "Nexus 93180YC-FX3",
+          "status": "CREATE",
+          "conflicts": []
+        },
+        {
+          "name": "dub-a09-r06-tor-b",
+          "rack": "DUB-A09-R06",
+          "position": 41,
+          "role": "ToR Switch",
+          "device_type": "Nexus 93180YC-FX3",
+          "status": "CREATE",
+          "conflicts": []
+        },
+        {
+          "name": "dub-a09-r07-tor-a",
+          "rack": "DUB-A09-R07",
+          "position": 42,
+          "role": "ToR Switch",
+          "device_type": "Nexus 93180YC-FX3",
+          "status": "CREATE",
+          "conflicts": []
+        },
+        {
+          "name": "dub-a09-r07-tor-b",
+          "rack": "DUB-A09-R07",
+          "position": 41,
+          "role": "ToR Switch",
+          "device_type": "Nexus 93180YC-FX3",
+          "status": "CREATE",
+          "conflicts": []
+        },
+        {
+          "name": "dub-a09-r08-tor-a",
+          "rack": "DUB-A09-R08",
+          "position": 42,
+          "role": "ToR Switch",
+          "device_type": "Nexus 93180YC-FX3",
+          "status": "CREATE",
+          "conflicts": []
+        },
+        {
+          "name": "dub-a09-r08-tor-b",
+          "rack": "DUB-A09-R08",
+          "position": 41,
+          "role": "ToR Switch",
+          "device_type": "Nexus 93180YC-FX3",
+          "status": "CREATE",
+          "conflicts": []
+        },
+        {
+          "name": "dub-a09-r09-tor-a",
+          "rack": "DUB-A09-R09",
+          "position": 42,
+          "role": "ToR Switch",
+          "device_type": "Nexus 93180YC-FX3",
+          "status": "CREATE",
+          "conflicts": []
+        },
+        {
+          "name": "dub-a09-r09-tor-b",
+          "rack": "DUB-A09-R09",
+          "position": 41,
+          "role": "ToR Switch",
+          "device_type": "Nexus 93180YC-FX3",
+          "status": "CREATE",
+          "conflicts": []
+        }
+      ],
+      "links": [
+        {
+          "tor": "dub-a09-r03-tor-a",
+          "spine": "dub-a09-spine-a",
+          "fabric": "A",
+          "prefix": "10.60.1.0/31"
+        },
+        {
+          "tor": "dub-a09-r03-tor-a",
+          "spine": "dub-a09-spine-b",
+          "fabric": "B",
+          "prefix": "10.70.1.0/31"
+        },
+        {
+          "tor": "dub-a09-r03-tor-b",
+          "spine": "dub-a09-spine-a",
+          "fabric": "A",
+          "prefix": "10.60.1.2/31"
+        },
+        {
+          "tor": "dub-a09-r03-tor-b",
+          "spine": "dub-a09-spine-b",
+          "fabric": "B",
+          "prefix": "10.70.1.2/31"
+        },
+        {
+          "tor": "dub-a09-r04-tor-a",
+          "spine": "dub-a09-spine-a",
+          "fabric": "A",
+          "prefix": "10.60.1.4/31"
+        },
+        {
+          "tor": "dub-a09-r04-tor-a",
+          "spine": "dub-a09-spine-b",
+          "fabric": "B",
+          "prefix": "10.70.1.4/31"
+        },
+        {
+          "tor": "dub-a09-r04-tor-b",
+          "spine": "dub-a09-spine-a",
+          "fabric": "A",
+          "prefix": "10.60.1.6/31"
+        },
+        {
+          "tor": "dub-a09-r04-tor-b",
+          "spine": "dub-a09-spine-b",
+          "fabric": "B",
+          "prefix": "10.70.1.6/31"
+        },
+        {
+          "tor": "dub-a09-r05-tor-a",
+          "spine": "dub-a09-spine-a",
+          "fabric": "A",
+          "prefix": "10.60.1.8/31"
+        },
+        {
+          "tor": "dub-a09-r05-tor-a",
+          "spine": "dub-a09-spine-b",
+          "fabric": "B",
+          "prefix": "10.70.1.8/31"
+        },
+        {
+          "tor": "dub-a09-r05-tor-b",
+          "spine": "dub-a09-spine-a",
+          "fabric": "A",
+          "prefix": "10.60.1.10/31"
+        },
+        {
+          "tor": "dub-a09-r05-tor-b",
+          "spine": "dub-a09-spine-b",
+          "fabric": "B",
+          "prefix": "10.70.1.10/31"
+        },
+        {
+          "tor": "dub-a09-r06-tor-a",
+          "spine": "dub-a09-spine-a",
+          "fabric": "A",
+          "prefix": "10.60.1.12/31"
+        },
+        {
+          "tor": "dub-a09-r06-tor-a",
+          "spine": "dub-a09-spine-b",
+          "fabric": "B",
+          "prefix": "10.70.1.12/31"
+        },
+        {
+          "tor": "dub-a09-r06-tor-b",
+          "spine": "dub-a09-spine-a",
+          "fabric": "A",
+          "prefix": "10.60.1.14/31"
+        },
+        {
+          "tor": "dub-a09-r06-tor-b",
+          "spine": "dub-a09-spine-b",
+          "fabric": "B",
+          "prefix": "10.70.1.14/31"
+        },
+        {
+          "tor": "dub-a09-r07-tor-a",
+          "spine": "dub-a09-spine-a",
+          "fabric": "A",
+          "prefix": "10.60.1.16/31"
+        },
+        {
+          "tor": "dub-a09-r07-tor-a",
+          "spine": "dub-a09-spine-b",
+          "fabric": "B",
+          "prefix": "10.70.1.16/31"
+        },
+        {
+          "tor": "dub-a09-r07-tor-b",
+          "spine": "dub-a09-spine-a",
+          "fabric": "A",
+          "prefix": "10.60.1.18/31"
+        },
+        {
+          "tor": "dub-a09-r07-tor-b",
+          "spine": "dub-a09-spine-b",
+          "fabric": "B",
+          "prefix": "10.70.1.18/31"
+        },
+        {
+          "tor": "dub-a09-r08-tor-a",
+          "spine": "dub-a09-spine-a",
+          "fabric": "A",
+          "prefix": "10.60.1.20/31"
+        },
+        {
+          "tor": "dub-a09-r08-tor-a",
+          "spine": "dub-a09-spine-b",
+          "fabric": "B",
+          "prefix": "10.70.1.20/31"
+        },
+        {
+          "tor": "dub-a09-r08-tor-b",
+          "spine": "dub-a09-spine-a",
+          "fabric": "A",
+          "prefix": "10.60.1.22/31"
+        },
+        {
+          "tor": "dub-a09-r08-tor-b",
+          "spine": "dub-a09-spine-b",
+          "fabric": "B",
+          "prefix": "10.70.1.22/31"
+        },
+        {
+          "tor": "dub-a09-r09-tor-a",
+          "spine": "dub-a09-spine-a",
+          "fabric": "A",
+          "prefix": "10.60.1.24/31"
+        },
+        {
+          "tor": "dub-a09-r09-tor-a",
+          "spine": "dub-a09-spine-b",
+          "fabric": "B",
+          "prefix": "10.70.1.24/31"
+        },
+        {
+          "tor": "dub-a09-r09-tor-b",
+          "spine": "dub-a09-spine-a",
+          "fabric": "A",
+          "prefix": "10.60.1.26/31"
+        },
+        {
+          "tor": "dub-a09-r09-tor-b",
+          "spine": "dub-a09-spine-b",
+          "fabric": "B",
+          "prefix": "10.70.1.26/31"
+        }
+      ],
+      "conflicts": [],
+      "status": "CLEAN"
+    },
+    {
+      "name": "BRK-A10",
+      "hall": "A",
+      "row": 10,
+      "fabric_a_prefix": "10.60.1.32/27",
+      "fabric_b_prefix": "10.70.1.32/27",
+      "spines": [
+        {
+          "name": "dub-a10-spine-a",
+          "rack": "DUB-A10-R01",
+          "position": 41,
+          "role": "Spine Switch",
+          "device_type": "Nexus 9364C",
+          "status": "CREATE",
+          "conflicts": []
+        },
+        {
+          "name": "dub-a10-spine-b",
+          "rack": "DUB-A10-R02",
+          "position": 41,
+          "role": "Spine Switch",
+          "device_type": "Nexus 9364C",
+          "status": "CREATE",
+          "conflicts": []
+        }
+      ],
+      "tors": [
+        {
+          "name": "dub-a10-r03-tor-a",
+          "rack": "DUB-A10-R03",
+          "position": 42,
+          "role": "ToR Switch",
+          "device_type": "Nexus 93180YC-FX3",
+          "status": "CREATE",
+          "conflicts": []
+        },
+        {
+          "name": "dub-a10-r03-tor-b",
+          "rack": "DUB-A10-R03",
+          "position": 41,
+          "role": "ToR Switch",
+          "device_type": "Nexus 93180YC-FX3",
+          "status": "CREATE",
+          "conflicts": []
+        },
+        {
+          "name": "dub-a10-r04-tor-a",
+          "rack": "DUB-A10-R04",
+          "position": 42,
+          "role": "ToR Switch",
+          "device_type": "Nexus 93180YC-FX3",
+          "status": "CREATE",
+          "conflicts": []
+        },
+        {
+          "name": "dub-a10-r04-tor-b",
+          "rack": "DUB-A10-R04",
+          "position": 41,
+          "role": "ToR Switch",
+          "device_type": "Nexus 93180YC-FX3",
+          "status": "CREATE",
+          "conflicts": []
+        },
+        {
+          "name": "dub-a10-r05-tor-a",
+          "rack": "DUB-A10-R05",
+          "position": 42,
+          "role": "ToR Switch",
+          "device_type": "Nexus 93180YC-FX3",
+          "status": "CREATE",
+          "conflicts": []
+        },
+        {
+          "name": "dub-a10-r05-tor-b",
+          "rack": "DUB-A10-R05",
+          "position": 41,
+          "role": "ToR Switch",
+          "device_type": "Nexus 93180YC-FX3",
+          "status": "CREATE",
+          "conflicts": []
+        },
+        {
+          "name": "dub-a10-r06-tor-a",
+          "rack": "DUB-A10-R06",
+          "position": 42,
+          "role": "ToR Switch",
+          "device_type": "Nexus 93180YC-FX3",
+          "status": "CREATE",
+          "conflicts": []
+        },
+        {
+          "name": "dub-a10-r06-tor-b",
+          "rack": "DUB-A10-R06",
+          "position": 41,
+          "role": "ToR Switch",
+          "device_type": "Nexus 93180YC-FX3",
+          "status": "CREATE",
+          "conflicts": []
+        },
+        {
+          "name": "dub-a10-r07-tor-a",
+          "rack": "DUB-A10-R07",
+          "position": 42,
+          "role": "ToR Switch",
+          "device_type": "Nexus 93180YC-FX3",
+          "status": "CREATE",
+          "conflicts": []
+        },
+        {
+          "name": "dub-a10-r07-tor-b",
+          "rack": "DUB-A10-R07",
+          "position": 41,
+          "role": "ToR Switch",
+          "device_type": "Nexus 93180YC-FX3",
+          "status": "CREATE",
+          "conflicts": []
+        },
+        {
+          "name": "dub-a10-r08-tor-a",
+          "rack": "DUB-A10-R08",
+          "position": 42,
+          "role": "ToR Switch",
+          "device_type": "Nexus 93180YC-FX3",
+          "status": "CREATE",
+          "conflicts": []
+        },
+        {
+          "name": "dub-a10-r08-tor-b",
+          "rack": "DUB-A10-R08",
+          "position": 41,
+          "role": "ToR Switch",
+          "device_type": "Nexus 93180YC-FX3",
+          "status": "CREATE",
+          "conflicts": []
+        },
+        {
+          "name": "dub-a10-r09-tor-a",
+          "rack": "DUB-A10-R09",
+          "position": 42,
+          "role": "ToR Switch",
+          "device_type": "Nexus 93180YC-FX3",
+          "status": "CREATE",
+          "conflicts": []
+        },
+        {
+          "name": "dub-a10-r09-tor-b",
+          "rack": "DUB-A10-R09",
+          "position": 41,
+          "role": "ToR Switch",
+          "device_type": "Nexus 93180YC-FX3",
+          "status": "CREATE",
+          "conflicts": []
+        }
+      ],
+      "links": [
+        {
+          "tor": "dub-a10-r03-tor-a",
+          "spine": "dub-a10-spine-a",
+          "fabric": "A",
+          "prefix": "10.60.1.32/31"
+        },
+        {
+          "tor": "dub-a10-r03-tor-a",
+          "spine": "dub-a10-spine-b",
+          "fabric": "B",
+          "prefix": "10.70.1.32/31"
+        },
+        {
+          "tor": "dub-a10-r03-tor-b",
+          "spine": "dub-a10-spine-a",
+          "fabric": "A",
+          "prefix": "10.60.1.34/31"
+        },
+        {
+          "tor": "dub-a10-r03-tor-b",
+          "spine": "dub-a10-spine-b",
+          "fabric": "B",
+          "prefix": "10.70.1.34/31"
+        },
+        {
+          "tor": "dub-a10-r04-tor-a",
+          "spine": "dub-a10-spine-a",
+          "fabric": "A",
+          "prefix": "10.60.1.36/31"
+        },
+        {
+          "tor": "dub-a10-r04-tor-a",
+          "spine": "dub-a10-spine-b",
+          "fabric": "B",
+          "prefix": "10.70.1.36/31"
+        },
+        {
+          "tor": "dub-a10-r04-tor-b",
+          "spine": "dub-a10-spine-a",
+          "fabric": "A",
+          "prefix": "10.60.1.38/31"
+        },
+        {
+          "tor": "dub-a10-r04-tor-b",
+          "spine": "dub-a10-spine-b",
+          "fabric": "B",
+          "prefix": "10.70.1.38/31"
+        },
+        {
+          "tor": "dub-a10-r05-tor-a",
+          "spine": "dub-a10-spine-a",
+          "fabric": "A",
+          "prefix": "10.60.1.40/31"
+        },
+        {
+          "tor": "dub-a10-r05-tor-a",
+          "spine": "dub-a10-spine-b",
+          "fabric": "B",
+          "prefix": "10.70.1.40/31"
+        },
+        {
+          "tor": "dub-a10-r05-tor-b",
+          "spine": "dub-a10-spine-a",
+          "fabric": "A",
+          "prefix": "10.60.1.42/31"
+        },
+        {
+          "tor": "dub-a10-r05-tor-b",
+          "spine": "dub-a10-spine-b",
+          "fabric": "B",
+          "prefix": "10.70.1.42/31"
+        },
+        {
+          "tor": "dub-a10-r06-tor-a",
+          "spine": "dub-a10-spine-a",
+          "fabric": "A",
+          "prefix": "10.60.1.44/31"
+        },
+        {
+          "tor": "dub-a10-r06-tor-a",
+          "spine": "dub-a10-spine-b",
+          "fabric": "B",
+          "prefix": "10.70.1.44/31"
+        },
+        {
+          "tor": "dub-a10-r06-tor-b",
+          "spine": "dub-a10-spine-a",
+          "fabric": "A",
+          "prefix": "10.60.1.46/31"
+        },
+        {
+          "tor": "dub-a10-r06-tor-b",
+          "spine": "dub-a10-spine-b",
+          "fabric": "B",
+          "prefix": "10.70.1.46/31"
+        },
+        {
+          "tor": "dub-a10-r07-tor-a",
+          "spine": "dub-a10-spine-a",
+          "fabric": "A",
+          "prefix": "10.60.1.48/31"
+        },
+        {
+          "tor": "dub-a10-r07-tor-a",
+          "spine": "dub-a10-spine-b",
+          "fabric": "B",
+          "prefix": "10.70.1.48/31"
+        },
+        {
+          "tor": "dub-a10-r07-tor-b",
+          "spine": "dub-a10-spine-a",
+          "fabric": "A",
+          "prefix": "10.60.1.50/31"
+        },
+        {
+          "tor": "dub-a10-r07-tor-b",
+          "spine": "dub-a10-spine-b",
+          "fabric": "B",
+          "prefix": "10.70.1.50/31"
+        },
+        {
+          "tor": "dub-a10-r08-tor-a",
+          "spine": "dub-a10-spine-a",
+          "fabric": "A",
+          "prefix": "10.60.1.52/31"
+        },
+        {
+          "tor": "dub-a10-r08-tor-a",
+          "spine": "dub-a10-spine-b",
+          "fabric": "B",
+          "prefix": "10.70.1.52/31"
+        },
+        {
+          "tor": "dub-a10-r08-tor-b",
+          "spine": "dub-a10-spine-a",
+          "fabric": "A",
+          "prefix": "10.60.1.54/31"
+        },
+        {
+          "tor": "dub-a10-r08-tor-b",
+          "spine": "dub-a10-spine-b",
+          "fabric": "B",
+          "prefix": "10.70.1.54/31"
+        },
+        {
+          "tor": "dub-a10-r09-tor-a",
+          "spine": "dub-a10-spine-a",
+          "fabric": "A",
+          "prefix": "10.60.1.56/31"
+        },
+        {
+          "tor": "dub-a10-r09-tor-a",
+          "spine": "dub-a10-spine-b",
+          "fabric": "B",
+          "prefix": "10.70.1.56/31"
+        },
+        {
+          "tor": "dub-a10-r09-tor-b",
+          "spine": "dub-a10-spine-a",
+          "fabric": "A",
+          "prefix": "10.60.1.58/31"
+        },
+        {
+          "tor": "dub-a10-r09-tor-b",
+          "spine": "dub-a10-spine-b",
+          "fabric": "B",
+          "prefix": "10.70.1.58/31"
+        }
+      ],
+      "conflicts": [],
+      "status": "CLEAN"
+    },
+    {
+      "name": "BRK-B01",
+      "hall": "B",
+      "row": 1,
+      "fabric_a_prefix": "10.60.1.64/27",
+      "fabric_b_prefix": "10.70.1.64/27",
+      "spines": [
+        {
+          "name": "dub-b01-spine-a",
+          "rack": "DUB-B01-R01",
+          "position": 41,
+          "role": "Spine Switch",
+          "device_type": "Nexus 9364C",
+          "status": "CREATE",
+          "conflicts": []
+        },
+        {
+          "name": "dub-b01-spine-b",
+          "rack": "DUB-B01-R02",
+          "position": 41,
+          "role": "Spine Switch",
+          "device_type": "Nexus 9364C",
+          "status": "CREATE",
+          "conflicts": []
+        }
+      ],
+      "tors": [
+        {
+          "name": "dub-b01-r03-tor-a",
+          "rack": "DUB-B01-R03",
+          "position": 42,
+          "role": "ToR Switch",
+          "device_type": "Nexus 93180YC-FX3",
+          "status": "CREATE",
+          "conflicts": []
+        },
+        {
+          "name": "dub-b01-r03-tor-b",
+          "rack": "DUB-B01-R03",
+          "position": 41,
+          "role": "ToR Switch",
+          "device_type": "Nexus 93180YC-FX3",
+          "status": "CREATE",
+          "conflicts": []
+        },
+        {
+          "name": "dub-b01-r04-tor-a",
+          "rack": "DUB-B01-R04",
+          "position": 42,
+          "role": "ToR Switch",
+          "device_type": "Nexus 93180YC-FX3",
+          "status": "CREATE",
+          "conflicts": []
+        },
+        {
+          "name": "dub-b01-r04-tor-b",
+          "rack": "DUB-B01-R04",
+          "position": 41,
+          "role": "ToR Switch",
+          "device_type": "Nexus 93180YC-FX3",
+          "status": "CREATE",
+          "conflicts": []
+        },
+        {
+          "name": "dub-b01-r05-tor-a",
+          "rack": "DUB-B01-R05",
+          "position": 42,
+          "role": "ToR Switch",
+          "device_type": "Nexus 93180YC-FX3",
+          "status": "CREATE",
+          "conflicts": []
+        },
+        {
+          "name": "dub-b01-r05-tor-b",
+          "rack": "DUB-B01-R05",
+          "position": 41,
+          "role": "ToR Switch",
+          "device_type": "Nexus 93180YC-FX3",
+          "status": "CREATE",
+          "conflicts": []
+        },
+        {
+          "name": "dub-b01-r06-tor-a",
+          "rack": "DUB-B01-R06",
+          "position": 42,
+          "role": "ToR Switch",
+          "device_type": "Nexus 93180YC-FX3",
+          "status": "CREATE",
+          "conflicts": []
+        },
+        {
+          "name": "dub-b01-r06-tor-b",
+          "rack": "DUB-B01-R06",
+          "position": 41,
+          "role": "ToR Switch",
+          "device_type": "Nexus 93180YC-FX3",
+          "status": "CREATE",
+          "conflicts": []
+        },
+        {
+          "name": "dub-b01-r07-tor-a",
+          "rack": "DUB-B01-R07",
+          "position": 42,
+          "role": "ToR Switch",
+          "device_type": "Nexus 93180YC-FX3",
+          "status": "CREATE",
+          "conflicts": []
+        },
+        {
+          "name": "dub-b01-r07-tor-b",
+          "rack": "DUB-B01-R07",
+          "position": 41,
+          "role": "ToR Switch",
+          "device_type": "Nexus 93180YC-FX3",
+          "status": "CREATE",
+          "conflicts": []
+        },
+        {
+          "name": "dub-b01-r08-tor-a",
+          "rack": "DUB-B01-R08",
+          "position": 42,
+          "role": "ToR Switch",
+          "device_type": "Nexus 93180YC-FX3",
+          "status": "CREATE",
+          "conflicts": []
+        },
+        {
+          "name": "dub-b01-r08-tor-b",
+          "rack": "DUB-B01-R08",
+          "position": 41,
+          "role": "ToR Switch",
+          "device_type": "Nexus 93180YC-FX3",
+          "status": "CREATE",
+          "conflicts": []
+        },
+        {
+          "name": "dub-b01-r09-tor-a",
+          "rack": "DUB-B01-R09",
+          "position": 42,
+          "role": "ToR Switch",
+          "device_type": "Nexus 93180YC-FX3",
+          "status": "CREATE",
+          "conflicts": []
+        },
+        {
+          "name": "dub-b01-r09-tor-b",
+          "rack": "DUB-B01-R09",
+          "position": 41,
+          "role": "ToR Switch",
+          "device_type": "Nexus 93180YC-FX3",
+          "status": "CREATE",
+          "conflicts": []
+        }
+      ],
+      "links": [
+        {
+          "tor": "dub-b01-r03-tor-a",
+          "spine": "dub-b01-spine-a",
+          "fabric": "A",
+          "prefix": "10.60.1.64/31"
+        },
+        {
+          "tor": "dub-b01-r03-tor-a",
+          "spine": "dub-b01-spine-b",
+          "fabric": "B",
+          "prefix": "10.70.1.64/31"
+        },
+        {
+          "tor": "dub-b01-r03-tor-b",
+          "spine": "dub-b01-spine-a",
+          "fabric": "A",
+          "prefix": "10.60.1.66/31"
+        },
+        {
+          "tor": "dub-b01-r03-tor-b",
+          "spine": "dub-b01-spine-b",
+          "fabric": "B",
+          "prefix": "10.70.1.66/31"
+        },
+        {
+          "tor": "dub-b01-r04-tor-a",
+          "spine": "dub-b01-spine-a",
+          "fabric": "A",
+          "prefix": "10.60.1.68/31"
+        },
+        {
+          "tor": "dub-b01-r04-tor-a",
+          "spine": "dub-b01-spine-b",
+          "fabric": "B",
+          "prefix": "10.70.1.68/31"
+        },
+        {
+          "tor": "dub-b01-r04-tor-b",
+          "spine": "dub-b01-spine-a",
+          "fabric": "A",
+          "prefix": "10.60.1.70/31"
+        },
+        {
+          "tor": "dub-b01-r04-tor-b",
+          "spine": "dub-b01-spine-b",
+          "fabric": "B",
+          "prefix": "10.70.1.70/31"
+        },
+        {
+          "tor": "dub-b01-r05-tor-a",
+          "spine": "dub-b01-spine-a",
+          "fabric": "A",
+          "prefix": "10.60.1.72/31"
+        },
+        {
+          "tor": "dub-b01-r05-tor-a",
+          "spine": "dub-b01-spine-b",
+          "fabric": "B",
+          "prefix": "10.70.1.72/31"
+        },
+        {
+          "tor": "dub-b01-r05-tor-b",
+          "spine": "dub-b01-spine-a",
+          "fabric": "A",
+          "prefix": "10.60.1.74/31"
+        },
+        {
+          "tor": "dub-b01-r05-tor-b",
+          "spine": "dub-b01-spine-b",
+          "fabric": "B",
+          "prefix": "10.70.1.74/31"
+        },
+        {
+          "tor": "dub-b01-r06-tor-a",
+          "spine": "dub-b01-spine-a",
+          "fabric": "A",
+          "prefix": "10.60.1.76/31"
+        },
+        {
+          "tor": "dub-b01-r06-tor-a",
+          "spine": "dub-b01-spine-b",
+          "fabric": "B",
+          "prefix": "10.70.1.76/31"
+        },
+        {
+          "tor": "dub-b01-r06-tor-b",
+          "spine": "dub-b01-spine-a",
+          "fabric": "A",
+          "prefix": "10.60.1.78/31"
+        },
+        {
+          "tor": "dub-b01-r06-tor-b",
+          "spine": "dub-b01-spine-b",
+          "fabric": "B",
+          "prefix": "10.70.1.78/31"
+        },
+        {
+          "tor": "dub-b01-r07-tor-a",
+          "spine": "dub-b01-spine-a",
+          "fabric": "A",
+          "prefix": "10.60.1.80/31"
+        },
+        {
+          "tor": "dub-b01-r07-tor-a",
+          "spine": "dub-b01-spine-b",
+          "fabric": "B",
+          "prefix": "10.70.1.80/31"
+        },
+        {
+          "tor": "dub-b01-r07-tor-b",
+          "spine": "dub-b01-spine-a",
+          "fabric": "A",
+          "prefix": "10.60.1.82/31"
+        },
+        {
+          "tor": "dub-b01-r07-tor-b",
+          "spine": "dub-b01-spine-b",
+          "fabric": "B",
+          "prefix": "10.70.1.82/31"
+        },
+        {
+          "tor": "dub-b01-r08-tor-a",
+          "spine": "dub-b01-spine-a",
+          "fabric": "A",
+          "prefix": "10.60.1.84/31"
+        },
+        {
+          "tor": "dub-b01-r08-tor-a",
+          "spine": "dub-b01-spine-b",
+          "fabric": "B",
+          "prefix": "10.70.1.84/31"
+        },
+        {
+          "tor": "dub-b01-r08-tor-b",
+          "spine": "dub-b01-spine-a",
+          "fabric": "A",
+          "prefix": "10.60.1.86/31"
+        },
+        {
+          "tor": "dub-b01-r08-tor-b",
+          "spine": "dub-b01-spine-b",
+          "fabric": "B",
+          "prefix": "10.70.1.86/31"
+        },
+        {
+          "tor": "dub-b01-r09-tor-a",
+          "spine": "dub-b01-spine-a",
+          "fabric": "A",
+          "prefix": "10.60.1.88/31"
+        },
+        {
+          "tor": "dub-b01-r09-tor-a",
+          "spine": "dub-b01-spine-b",
+          "fabric": "B",
+          "prefix": "10.70.1.88/31"
+        },
+        {
+          "tor": "dub-b01-r09-tor-b",
+          "spine": "dub-b01-spine-a",
+          "fabric": "A",
+          "prefix": "10.60.1.90/31"
+        },
+        {
+          "tor": "dub-b01-r09-tor-b",
+          "spine": "dub-b01-spine-b",
+          "fabric": "B",
+          "prefix": "10.70.1.90/31"
+        }
+      ],
+      "conflicts": [],
+      "status": "CLEAN"
+    },
+    {
+      "name": "BRK-B02",
+      "hall": "B",
+      "row": 2,
+      "fabric_a_prefix": "10.60.1.96/27",
+      "fabric_b_prefix": "10.70.1.96/27",
+      "spines": [
+        {
+          "name": "dub-b02-spine-a",
+          "rack": "DUB-B02-R01",
+          "position": 41,
+          "role": "Spine Switch",
+          "device_type": "Nexus 9364C",
+          "status": "CREATE",
+          "conflicts": []
+        },
+        {
+          "name": "dub-b02-spine-b",
+          "rack": "DUB-B02-R02",
+          "position": 41,
+          "role": "Spine Switch",
+          "device_type": "Nexus 9364C",
+          "status": "CREATE",
+          "conflicts": []
+        }
+      ],
+      "tors": [
+        {
+          "name": "dub-b02-r03-tor-a",
+          "rack": "DUB-B02-R03",
+          "position": 42,
+          "role": "ToR Switch",
+          "device_type": "Nexus 93180YC-FX3",
+          "status": "CREATE",
+          "conflicts": []
+        },
+        {
+          "name": "dub-b02-r03-tor-b",
+          "rack": "DUB-B02-R03",
+          "position": 41,
+          "role": "ToR Switch",
+          "device_type": "Nexus 93180YC-FX3",
+          "status": "CREATE",
+          "conflicts": []
+        },
+        {
+          "name": "dub-b02-r04-tor-a",
+          "rack": "DUB-B02-R04",
+          "position": 42,
+          "role": "ToR Switch",
+          "device_type": "Nexus 93180YC-FX3",
+          "status": "CREATE",
+          "conflicts": []
+        },
+        {
+          "name": "dub-b02-r04-tor-b",
+          "rack": "DUB-B02-R04",
+          "position": 41,
+          "role": "ToR Switch",
+          "device_type": "Nexus 93180YC-FX3",
+          "status": "CREATE",
+          "conflicts": []
+        },
+        {
+          "name": "dub-b02-r05-tor-a",
+          "rack": "DUB-B02-R05",
+          "position": 42,
+          "role": "ToR Switch",
+          "device_type": "Nexus 93180YC-FX3",
+          "status": "CREATE",
+          "conflicts": []
+        },
+        {
+          "name": "dub-b02-r05-tor-b",
+          "rack": "DUB-B02-R05",
+          "position": 41,
+          "role": "ToR Switch",
+          "device_type": "Nexus 93180YC-FX3",
+          "status": "CREATE",
+          "conflicts": []
+        },
+        {
+          "name": "dub-b02-r06-tor-a",
+          "rack": "DUB-B02-R06",
+          "position": 42,
+          "role": "ToR Switch",
+          "device_type": "Nexus 93180YC-FX3",
+          "status": "CREATE",
+          "conflicts": []
+        },
+        {
+          "name": "dub-b02-r06-tor-b",
+          "rack": "DUB-B02-R06",
+          "position": 41,
+          "role": "ToR Switch",
+          "device_type": "Nexus 93180YC-FX3",
+          "status": "CREATE",
+          "conflicts": []
+        },
+        {
+          "name": "dub-b02-r07-tor-a",
+          "rack": "DUB-B02-R07",
+          "position": 42,
+          "role": "ToR Switch",
+          "device_type": "Nexus 93180YC-FX3",
+          "status": "CREATE",
+          "conflicts": []
+        },
+        {
+          "name": "dub-b02-r07-tor-b",
+          "rack": "DUB-B02-R07",
+          "position": 41,
+          "role": "ToR Switch",
+          "device_type": "Nexus 93180YC-FX3",
+          "status": "CREATE",
+          "conflicts": []
+        },
+        {
+          "name": "dub-b02-r08-tor-a",
+          "rack": "DUB-B02-R08",
+          "position": 42,
+          "role": "ToR Switch",
+          "device_type": "Nexus 93180YC-FX3",
+          "status": "CREATE",
+          "conflicts": []
+        },
+        {
+          "name": "dub-b02-r08-tor-b",
+          "rack": "DUB-B02-R08",
+          "position": 41,
+          "role": "ToR Switch",
+          "device_type": "Nexus 93180YC-FX3",
+          "status": "CREATE",
+          "conflicts": []
+        },
+        {
+          "name": "dub-b02-r09-tor-a",
+          "rack": "DUB-B02-R09",
+          "position": 42,
+          "role": "ToR Switch",
+          "device_type": "Nexus 93180YC-FX3",
+          "status": "CREATE",
+          "conflicts": []
+        },
+        {
+          "name": "dub-b02-r09-tor-b",
+          "rack": "DUB-B02-R09",
+          "position": 41,
+          "role": "ToR Switch",
+          "device_type": "Nexus 93180YC-FX3",
+          "status": "CREATE",
+          "conflicts": []
+        }
+      ],
+      "links": [
+        {
+          "tor": "dub-b02-r03-tor-a",
+          "spine": "dub-b02-spine-a",
+          "fabric": "A",
+          "prefix": "10.60.1.96/31"
+        },
+        {
+          "tor": "dub-b02-r03-tor-a",
+          "spine": "dub-b02-spine-b",
+          "fabric": "B",
+          "prefix": "10.70.1.96/31"
+        },
+        {
+          "tor": "dub-b02-r03-tor-b",
+          "spine": "dub-b02-spine-a",
+          "fabric": "A",
+          "prefix": "10.60.1.98/31"
+        },
+        {
+          "tor": "dub-b02-r03-tor-b",
+          "spine": "dub-b02-spine-b",
+          "fabric": "B",
+          "prefix": "10.70.1.98/31"
+        },
+        {
+          "tor": "dub-b02-r04-tor-a",
+          "spine": "dub-b02-spine-a",
+          "fabric": "A",
+          "prefix": "10.60.1.100/31"
+        },
+        {
+          "tor": "dub-b02-r04-tor-a",
+          "spine": "dub-b02-spine-b",
+          "fabric": "B",
+          "prefix": "10.70.1.100/31"
+        },
+        {
+          "tor": "dub-b02-r04-tor-b",
+          "spine": "dub-b02-spine-a",
+          "fabric": "A",
+          "prefix": "10.60.1.102/31"
+        },
+        {
+          "tor": "dub-b02-r04-tor-b",
+          "spine": "dub-b02-spine-b",
+          "fabric": "B",
+          "prefix": "10.70.1.102/31"
+        },
+        {
+          "tor": "dub-b02-r05-tor-a",
+          "spine": "dub-b02-spine-a",
+          "fabric": "A",
+          "prefix": "10.60.1.104/31"
+        },
+        {
+          "tor": "dub-b02-r05-tor-a",
+          "spine": "dub-b02-spine-b",
+          "fabric": "B",
+          "prefix": "10.70.1.104/31"
+        },
+        {
+          "tor": "dub-b02-r05-tor-b",
+          "spine": "dub-b02-spine-a",
+          "fabric": "A",
+          "prefix": "10.60.1.106/31"
+        },
+        {
+          "tor": "dub-b02-r05-tor-b",
+          "spine": "dub-b02-spine-b",
+          "fabric": "B",
+          "prefix": "10.70.1.106/31"
+        },
+        {
+          "tor": "dub-b02-r06-tor-a",
+          "spine": "dub-b02-spine-a",
+          "fabric": "A",
+          "prefix": "10.60.1.108/31"
+        },
+        {
+          "tor": "dub-b02-r06-tor-a",
+          "spine": "dub-b02-spine-b",
+          "fabric": "B",
+          "prefix": "10.70.1.108/31"
+        },
+        {
+          "tor": "dub-b02-r06-tor-b",
+          "spine": "dub-b02-spine-a",
+          "fabric": "A",
+          "prefix": "10.60.1.110/31"
+        },
+        {
+          "tor": "dub-b02-r06-tor-b",
+          "spine": "dub-b02-spine-b",
+          "fabric": "B",
+          "prefix": "10.70.1.110/31"
+        },
+        {
+          "tor": "dub-b02-r07-tor-a",
+          "spine": "dub-b02-spine-a",
+          "fabric": "A",
+          "prefix": "10.60.1.112/31"
+        },
+        {
+          "tor": "dub-b02-r07-tor-a",
+          "spine": "dub-b02-spine-b",
+          "fabric": "B",
+          "prefix": "10.70.1.112/31"
+        },
+        {
+          "tor": "dub-b02-r07-tor-b",
+          "spine": "dub-b02-spine-a",
+          "fabric": "A",
+          "prefix": "10.60.1.114/31"
+        },
+        {
+          "tor": "dub-b02-r07-tor-b",
+          "spine": "dub-b02-spine-b",
+          "fabric": "B",
+          "prefix": "10.70.1.114/31"
+        },
+        {
+          "tor": "dub-b02-r08-tor-a",
+          "spine": "dub-b02-spine-a",
+          "fabric": "A",
+          "prefix": "10.60.1.116/31"
+        },
+        {
+          "tor": "dub-b02-r08-tor-a",
+          "spine": "dub-b02-spine-b",
+          "fabric": "B",
+          "prefix": "10.70.1.116/31"
+        },
+        {
+          "tor": "dub-b02-r08-tor-b",
+          "spine": "dub-b02-spine-a",
+          "fabric": "A",
+          "prefix": "10.60.1.118/31"
+        },
+        {
+          "tor": "dub-b02-r08-tor-b",
+          "spine": "dub-b02-spine-b",
+          "fabric": "B",
+          "prefix": "10.70.1.118/31"
+        },
+        {
+          "tor": "dub-b02-r09-tor-a",
+          "spine": "dub-b02-spine-a",
+          "fabric": "A",
+          "prefix": "10.60.1.120/31"
+        },
+        {
+          "tor": "dub-b02-r09-tor-a",
+          "spine": "dub-b02-spine-b",
+          "fabric": "B",
+          "prefix": "10.70.1.120/31"
+        },
+        {
+          "tor": "dub-b02-r09-tor-b",
+          "spine": "dub-b02-spine-a",
+          "fabric": "A",
+          "prefix": "10.60.1.122/31"
+        },
+        {
+          "tor": "dub-b02-r09-tor-b",
+          "spine": "dub-b02-spine-b",
+          "fabric": "B",
+          "prefix": "10.70.1.122/31"
+        }
+      ],
+      "conflicts": [],
+      "status": "CLEAN"
+    },
+    {
+      "name": "BRK-B03",
+      "hall": "B",
+      "row": 3,
+      "fabric_a_prefix": "10.60.1.128/27",
+      "fabric_b_prefix": "10.70.1.128/27",
+      "spines": [
+        {
+          "name": "dub-b03-spine-a",
+          "rack": "DUB-B03-R01",
+          "position": 41,
+          "role": "Spine Switch",
+          "device_type": "Nexus 9364C",
+          "status": "CREATE",
+          "conflicts": []
+        },
+        {
+          "name": "dub-b03-spine-b",
+          "rack": "DUB-B03-R02",
+          "position": 41,
+          "role": "Spine Switch",
+          "device_type": "Nexus 9364C",
+          "status": "CREATE",
+          "conflicts": []
+        }
+      ],
+      "tors": [
+        {
+          "name": "dub-b03-r03-tor-a",
+          "rack": "DUB-B03-R03",
+          "position": 42,
+          "role": "ToR Switch",
+          "device_type": "Nexus 93180YC-FX3",
+          "status": "CREATE",
+          "conflicts": []
+        },
+        {
+          "name": "dub-b03-r03-tor-b",
+          "rack": "DUB-B03-R03",
+          "position": 41,
+          "role": "ToR Switch",
+          "device_type": "Nexus 93180YC-FX3",
+          "status": "CREATE",
+          "conflicts": []
+        },
+        {
+          "name": "dub-b03-r04-tor-a",
+          "rack": "DUB-B03-R04",
+          "position": 42,
+          "role": "ToR Switch",
+          "device_type": "Nexus 93180YC-FX3",
+          "status": "CREATE",
+          "conflicts": []
+        },
+        {
+          "name": "dub-b03-r04-tor-b",
+          "rack": "DUB-B03-R04",
+          "position": 41,
+          "role": "ToR Switch",
+          "device_type": "Nexus 93180YC-FX3",
+          "status": "CREATE",
+          "conflicts": []
+        },
+        {
+          "name": "dub-b03-r05-tor-a",
+          "rack": "DUB-B03-R05",
+          "position": 42,
+          "role": "ToR Switch",
+          "device_type": "Nexus 93180YC-FX3",
+          "status": "CREATE",
+          "conflicts": []
+        },
+        {
+          "name": "dub-b03-r05-tor-b",
+          "rack": "DUB-B03-R05",
+          "position": 41,
+          "role": "ToR Switch",
+          "device_type": "Nexus 93180YC-FX3",
+          "status": "CREATE",
+          "conflicts": []
+        },
+        {
+          "name": "dub-b03-r06-tor-a",
+          "rack": "DUB-B03-R06",
+          "position": 42,
+          "role": "ToR Switch",
+          "device_type": "Nexus 93180YC-FX3",
+          "status": "CREATE",
+          "conflicts": []
+        },
+        {
+          "name": "dub-b03-r06-tor-b",
+          "rack": "DUB-B03-R06",
+          "position": 41,
+          "role": "ToR Switch",
+          "device_type": "Nexus 93180YC-FX3",
+          "status": "CREATE",
+          "conflicts": []
+        },
+        {
+          "name": "dub-b03-r07-tor-a",
+          "rack": "DUB-B03-R07",
+          "position": 42,
+          "role": "ToR Switch",
+          "device_type": "Nexus 93180YC-FX3",
+          "status": "CREATE",
+          "conflicts": []
+        },
+        {
+          "name": "dub-b03-r07-tor-b",
+          "rack": "DUB-B03-R07",
+          "position": 41,
+          "role": "ToR Switch",
+          "device_type": "Nexus 93180YC-FX3",
+          "status": "CREATE",
+          "conflicts": []
+        },
+        {
+          "name": "dub-b03-r08-tor-a",
+          "rack": "DUB-B03-R08",
+          "position": 42,
+          "role": "ToR Switch",
+          "device_type": "Nexus 93180YC-FX3",
+          "status": "CREATE",
+          "conflicts": []
+        },
+        {
+          "name": "dub-b03-r08-tor-b",
+          "rack": "DUB-B03-R08",
+          "position": 41,
+          "role": "ToR Switch",
+          "device_type": "Nexus 93180YC-FX3",
+          "status": "CREATE",
+          "conflicts": []
+        },
+        {
+          "name": "dub-b03-r09-tor-a",
+          "rack": "DUB-B03-R09",
+          "position": 42,
+          "role": "ToR Switch",
+          "device_type": "Nexus 93180YC-FX3",
+          "status": "CREATE",
+          "conflicts": []
+        },
+        {
+          "name": "dub-b03-r09-tor-b",
+          "rack": "DUB-B03-R09",
+          "position": 41,
+          "role": "ToR Switch",
+          "device_type": "Nexus 93180YC-FX3",
+          "status": "CREATE",
+          "conflicts": []
+        }
+      ],
+      "links": [
+        {
+          "tor": "dub-b03-r03-tor-a",
+          "spine": "dub-b03-spine-a",
+          "fabric": "A",
+          "prefix": "10.60.1.128/31"
+        },
+        {
+          "tor": "dub-b03-r03-tor-a",
+          "spine": "dub-b03-spine-b",
+          "fabric": "B",
+          "prefix": "10.70.1.128/31"
+        },
+        {
+          "tor": "dub-b03-r03-tor-b",
+          "spine": "dub-b03-spine-a",
+          "fabric": "A",
+          "prefix": "10.60.1.130/31"
+        },
+        {
+          "tor": "dub-b03-r03-tor-b",
+          "spine": "dub-b03-spine-b",
+          "fabric": "B",
+          "prefix": "10.70.1.130/31"
+        },
+        {
+          "tor": "dub-b03-r04-tor-a",
+          "spine": "dub-b03-spine-a",
+          "fabric": "A",
+          "prefix": "10.60.1.132/31"
+        },
+        {
+          "tor": "dub-b03-r04-tor-a",
+          "spine": "dub-b03-spine-b",
+          "fabric": "B",
+          "prefix": "10.70.1.132/31"
+        },
+        {
+          "tor": "dub-b03-r04-tor-b",
+          "spine": "dub-b03-spine-a",
+          "fabric": "A",
+          "prefix": "10.60.1.134/31"
+        },
+        {
+          "tor": "dub-b03-r04-tor-b",
+          "spine": "dub-b03-spine-b",
+          "fabric": "B",
+          "prefix": "10.70.1.134/31"
+        },
+        {
+          "tor": "dub-b03-r05-tor-a",
+          "spine": "dub-b03-spine-a",
+          "fabric": "A",
+          "prefix": "10.60.1.136/31"
+        },
+        {
+          "tor": "dub-b03-r05-tor-a",
+          "spine": "dub-b03-spine-b",
+          "fabric": "B",
+          "prefix": "10.70.1.136/31"
+        },
+        {
+          "tor": "dub-b03-r05-tor-b",
+          "spine": "dub-b03-spine-a",
+          "fabric": "A",
+          "prefix": "10.60.1.138/31"
+        },
+        {
+          "tor": "dub-b03-r05-tor-b",
+          "spine": "dub-b03-spine-b",
+          "fabric": "B",
+          "prefix": "10.70.1.138/31"
+        },
+        {
+          "tor": "dub-b03-r06-tor-a",
+          "spine": "dub-b03-spine-a",
+          "fabric": "A",
+          "prefix": "10.60.1.140/31"
+        },
+        {
+          "tor": "dub-b03-r06-tor-a",
+          "spine": "dub-b03-spine-b",
+          "fabric": "B",
+          "prefix": "10.70.1.140/31"
+        },
+        {
+          "tor": "dub-b03-r06-tor-b",
+          "spine": "dub-b03-spine-a",
+          "fabric": "A",
+          "prefix": "10.60.1.142/31"
+        },
+        {
+          "tor": "dub-b03-r06-tor-b",
+          "spine": "dub-b03-spine-b",
+          "fabric": "B",
+          "prefix": "10.70.1.142/31"
+        },
+        {
+          "tor": "dub-b03-r07-tor-a",
+          "spine": "dub-b03-spine-a",
+          "fabric": "A",
+          "prefix": "10.60.1.144/31"
+        },
+        {
+          "tor": "dub-b03-r07-tor-a",
+          "spine": "dub-b03-spine-b",
+          "fabric": "B",
+          "prefix": "10.70.1.144/31"
+        },
+        {
+          "tor": "dub-b03-r07-tor-b",
+          "spine": "dub-b03-spine-a",
+          "fabric": "A",
+          "prefix": "10.60.1.146/31"
+        },
+        {
+          "tor": "dub-b03-r07-tor-b",
+          "spine": "dub-b03-spine-b",
+          "fabric": "B",
+          "prefix": "10.70.1.146/31"
+        },
+        {
+          "tor": "dub-b03-r08-tor-a",
+          "spine": "dub-b03-spine-a",
+          "fabric": "A",
+          "prefix": "10.60.1.148/31"
+        },
+        {
+          "tor": "dub-b03-r08-tor-a",
+          "spine": "dub-b03-spine-b",
+          "fabric": "B",
+          "prefix": "10.70.1.148/31"
+        },
+        {
+          "tor": "dub-b03-r08-tor-b",
+          "spine": "dub-b03-spine-a",
+          "fabric": "A",
+          "prefix": "10.60.1.150/31"
+        },
+        {
+          "tor": "dub-b03-r08-tor-b",
+          "spine": "dub-b03-spine-b",
+          "fabric": "B",
+          "prefix": "10.70.1.150/31"
+        },
+        {
+          "tor": "dub-b03-r09-tor-a",
+          "spine": "dub-b03-spine-a",
+          "fabric": "A",
+          "prefix": "10.60.1.152/31"
+        },
+        {
+          "tor": "dub-b03-r09-tor-a",
+          "spine": "dub-b03-spine-b",
+          "fabric": "B",
+          "prefix": "10.70.1.152/31"
+        },
+        {
+          "tor": "dub-b03-r09-tor-b",
+          "spine": "dub-b03-spine-a",
+          "fabric": "A",
+          "prefix": "10.60.1.154/31"
+        },
+        {
+          "tor": "dub-b03-r09-tor-b",
+          "spine": "dub-b03-spine-b",
+          "fabric": "B",
+          "prefix": "10.70.1.154/31"
+        }
+      ],
+      "conflicts": [],
+      "status": "CLEAN"
+    },
+    {
+      "name": "BRK-B04",
+      "hall": "B",
+      "row": 4,
+      "fabric_a_prefix": "10.60.1.160/27",
+      "fabric_b_prefix": "10.70.1.160/27",
+      "spines": [
+        {
+          "name": "dub-b04-spine-a",
+          "rack": "DUB-B04-R01",
+          "position": 41,
+          "role": "Spine Switch",
+          "device_type": "Nexus 9364C",
+          "status": "CREATE",
+          "conflicts": []
+        },
+        {
+          "name": "dub-b04-spine-b",
+          "rack": "DUB-B04-R02",
+          "position": 41,
+          "role": "Spine Switch",
+          "device_type": "Nexus 9364C",
+          "status": "CREATE",
+          "conflicts": []
+        }
+      ],
+      "tors": [
+        {
+          "name": "dub-b04-r03-tor-a",
+          "rack": "DUB-B04-R03",
+          "position": 42,
+          "role": "ToR Switch",
+          "device_type": "Nexus 93180YC-FX3",
+          "status": "CREATE",
+          "conflicts": []
+        },
+        {
+          "name": "dub-b04-r03-tor-b",
+          "rack": "DUB-B04-R03",
+          "position": 41,
+          "role": "ToR Switch",
+          "device_type": "Nexus 93180YC-FX3",
+          "status": "CREATE",
+          "conflicts": []
+        },
+        {
+          "name": "dub-b04-r04-tor-a",
+          "rack": "DUB-B04-R04",
+          "position": 42,
+          "role": "ToR Switch",
+          "device_type": "Nexus 93180YC-FX3",
+          "status": "CREATE",
+          "conflicts": []
+        },
+        {
+          "name": "dub-b04-r04-tor-b",
+          "rack": "DUB-B04-R04",
+          "position": 41,
+          "role": "ToR Switch",
+          "device_type": "Nexus 93180YC-FX3",
+          "status": "CREATE",
+          "conflicts": []
+        },
+        {
+          "name": "dub-b04-r05-tor-a",
+          "rack": "DUB-B04-R05",
+          "position": 42,
+          "role": "ToR Switch",
+          "device_type": "Nexus 93180YC-FX3",
+          "status": "CREATE",
+          "conflicts": []
+        },
+        {
+          "name": "dub-b04-r05-tor-b",
+          "rack": "DUB-B04-R05",
+          "position": 41,
+          "role": "ToR Switch",
+          "device_type": "Nexus 93180YC-FX3",
+          "status": "CREATE",
+          "conflicts": []
+        },
+        {
+          "name": "dub-b04-r06-tor-a",
+          "rack": "DUB-B04-R06",
+          "position": 42,
+          "role": "ToR Switch",
+          "device_type": "Nexus 93180YC-FX3",
+          "status": "CREATE",
+          "conflicts": []
+        },
+        {
+          "name": "dub-b04-r06-tor-b",
+          "rack": "DUB-B04-R06",
+          "position": 41,
+          "role": "ToR Switch",
+          "device_type": "Nexus 93180YC-FX3",
+          "status": "CREATE",
+          "conflicts": []
+        },
+        {
+          "name": "dub-b04-r07-tor-a",
+          "rack": "DUB-B04-R07",
+          "position": 42,
+          "role": "ToR Switch",
+          "device_type": "Nexus 93180YC-FX3",
+          "status": "CREATE",
+          "conflicts": []
+        },
+        {
+          "name": "dub-b04-r07-tor-b",
+          "rack": "DUB-B04-R07",
+          "position": 41,
+          "role": "ToR Switch",
+          "device_type": "Nexus 93180YC-FX3",
+          "status": "CREATE",
+          "conflicts": []
+        },
+        {
+          "name": "dub-b04-r08-tor-a",
+          "rack": "DUB-B04-R08",
+          "position": 42,
+          "role": "ToR Switch",
+          "device_type": "Nexus 93180YC-FX3",
+          "status": "CREATE",
+          "conflicts": []
+        },
+        {
+          "name": "dub-b04-r08-tor-b",
+          "rack": "DUB-B04-R08",
+          "position": 41,
+          "role": "ToR Switch",
+          "device_type": "Nexus 93180YC-FX3",
+          "status": "CREATE",
+          "conflicts": []
+        },
+        {
+          "name": "dub-b04-r09-tor-a",
+          "rack": "DUB-B04-R09",
+          "position": 42,
+          "role": "ToR Switch",
+          "device_type": "Nexus 93180YC-FX3",
+          "status": "CREATE",
+          "conflicts": []
+        },
+        {
+          "name": "dub-b04-r09-tor-b",
+          "rack": "DUB-B04-R09",
+          "position": 41,
+          "role": "ToR Switch",
+          "device_type": "Nexus 93180YC-FX3",
+          "status": "CREATE",
+          "conflicts": []
+        }
+      ],
+      "links": [
+        {
+          "tor": "dub-b04-r03-tor-a",
+          "spine": "dub-b04-spine-a",
+          "fabric": "A",
+          "prefix": "10.60.1.160/31"
+        },
+        {
+          "tor": "dub-b04-r03-tor-a",
+          "spine": "dub-b04-spine-b",
+          "fabric": "B",
+          "prefix": "10.70.1.160/31"
+        },
+        {
+          "tor": "dub-b04-r03-tor-b",
+          "spine": "dub-b04-spine-a",
+          "fabric": "A",
+          "prefix": "10.60.1.162/31"
+        },
+        {
+          "tor": "dub-b04-r03-tor-b",
+          "spine": "dub-b04-spine-b",
+          "fabric": "B",
+          "prefix": "10.70.1.162/31"
+        },
+        {
+          "tor": "dub-b04-r04-tor-a",
+          "spine": "dub-b04-spine-a",
+          "fabric": "A",
+          "prefix": "10.60.1.164/31"
+        },
+        {
+          "tor": "dub-b04-r04-tor-a",
+          "spine": "dub-b04-spine-b",
+          "fabric": "B",
+          "prefix": "10.70.1.164/31"
+        },
+        {
+          "tor": "dub-b04-r04-tor-b",
+          "spine": "dub-b04-spine-a",
+          "fabric": "A",
+          "prefix": "10.60.1.166/31"
+        },
+        {
+          "tor": "dub-b04-r04-tor-b",
+          "spine": "dub-b04-spine-b",
+          "fabric": "B",
+          "prefix": "10.70.1.166/31"
+        },
+        {
+          "tor": "dub-b04-r05-tor-a",
+          "spine": "dub-b04-spine-a",
+          "fabric": "A",
+          "prefix": "10.60.1.168/31"
+        },
+        {
+          "tor": "dub-b04-r05-tor-a",
+          "spine": "dub-b04-spine-b",
+          "fabric": "B",
+          "prefix": "10.70.1.168/31"
+        },
+        {
+          "tor": "dub-b04-r05-tor-b",
+          "spine": "dub-b04-spine-a",
+          "fabric": "A",
+          "prefix": "10.60.1.170/31"
+        },
+        {
+          "tor": "dub-b04-r05-tor-b",
+          "spine": "dub-b04-spine-b",
+          "fabric": "B",
+          "prefix": "10.70.1.170/31"
+        },
+        {
+          "tor": "dub-b04-r06-tor-a",
+          "spine": "dub-b04-spine-a",
+          "fabric": "A",
+          "prefix": "10.60.1.172/31"
+        },
+        {
+          "tor": "dub-b04-r06-tor-a",
+          "spine": "dub-b04-spine-b",
+          "fabric": "B",
+          "prefix": "10.70.1.172/31"
+        },
+        {
+          "tor": "dub-b04-r06-tor-b",
+          "spine": "dub-b04-spine-a",
+          "fabric": "A",
+          "prefix": "10.60.1.174/31"
+        },
+        {
+          "tor": "dub-b04-r06-tor-b",
+          "spine": "dub-b04-spine-b",
+          "fabric": "B",
+          "prefix": "10.70.1.174/31"
+        },
+        {
+          "tor": "dub-b04-r07-tor-a",
+          "spine": "dub-b04-spine-a",
+          "fabric": "A",
+          "prefix": "10.60.1.176/31"
+        },
+        {
+          "tor": "dub-b04-r07-tor-a",
+          "spine": "dub-b04-spine-b",
+          "fabric": "B",
+          "prefix": "10.70.1.176/31"
+        },
+        {
+          "tor": "dub-b04-r07-tor-b",
+          "spine": "dub-b04-spine-a",
+          "fabric": "A",
+          "prefix": "10.60.1.178/31"
+        },
+        {
+          "tor": "dub-b04-r07-tor-b",
+          "spine": "dub-b04-spine-b",
+          "fabric": "B",
+          "prefix": "10.70.1.178/31"
+        },
+        {
+          "tor": "dub-b04-r08-tor-a",
+          "spine": "dub-b04-spine-a",
+          "fabric": "A",
+          "prefix": "10.60.1.180/31"
+        },
+        {
+          "tor": "dub-b04-r08-tor-a",
+          "spine": "dub-b04-spine-b",
+          "fabric": "B",
+          "prefix": "10.70.1.180/31"
+        },
+        {
+          "tor": "dub-b04-r08-tor-b",
+          "spine": "dub-b04-spine-a",
+          "fabric": "A",
+          "prefix": "10.60.1.182/31"
+        },
+        {
+          "tor": "dub-b04-r08-tor-b",
+          "spine": "dub-b04-spine-b",
+          "fabric": "B",
+          "prefix": "10.70.1.182/31"
+        },
+        {
+          "tor": "dub-b04-r09-tor-a",
+          "spine": "dub-b04-spine-a",
+          "fabric": "A",
+          "prefix": "10.60.1.184/31"
+        },
+        {
+          "tor": "dub-b04-r09-tor-a",
+          "spine": "dub-b04-spine-b",
+          "fabric": "B",
+          "prefix": "10.70.1.184/31"
+        },
+        {
+          "tor": "dub-b04-r09-tor-b",
+          "spine": "dub-b04-spine-a",
+          "fabric": "A",
+          "prefix": "10.60.1.186/31"
+        },
+        {
+          "tor": "dub-b04-r09-tor-b",
+          "spine": "dub-b04-spine-b",
+          "fabric": "B",
+          "prefix": "10.70.1.186/31"
+        }
+      ],
+      "conflicts": [],
+      "status": "CLEAN"
+    },
+    {
+      "name": "BRK-B05",
+      "hall": "B",
+      "row": 5,
+      "fabric_a_prefix": "10.60.1.192/27",
+      "fabric_b_prefix": "10.70.1.192/27",
+      "spines": [
+        {
+          "name": "dub-b05-spine-a",
+          "rack": "DUB-B05-R01",
+          "position": 41,
+          "role": "Spine Switch",
+          "device_type": "Nexus 9364C",
+          "status": "CREATE",
+          "conflicts": []
+        },
+        {
+          "name": "dub-b05-spine-b",
+          "rack": "DUB-B05-R02",
+          "position": 41,
+          "role": "Spine Switch",
+          "device_type": "Nexus 9364C",
+          "status": "CREATE",
+          "conflicts": []
+        }
+      ],
+      "tors": [
+        {
+          "name": "dub-b05-r03-tor-a",
+          "rack": "DUB-B05-R03",
+          "position": 42,
+          "role": "ToR Switch",
+          "device_type": "Nexus 93180YC-FX3",
+          "status": "CREATE",
+          "conflicts": []
+        },
+        {
+          "name": "dub-b05-r03-tor-b",
+          "rack": "DUB-B05-R03",
+          "position": 41,
+          "role": "ToR Switch",
+          "device_type": "Nexus 93180YC-FX3",
+          "status": "CREATE",
+          "conflicts": []
+        },
+        {
+          "name": "dub-b05-r04-tor-a",
+          "rack": "DUB-B05-R04",
+          "position": 42,
+          "role": "ToR Switch",
+          "device_type": "Nexus 93180YC-FX3",
+          "status": "CREATE",
+          "conflicts": []
+        },
+        {
+          "name": "dub-b05-r04-tor-b",
+          "rack": "DUB-B05-R04",
+          "position": 41,
+          "role": "ToR Switch",
+          "device_type": "Nexus 93180YC-FX3",
+          "status": "CREATE",
+          "conflicts": []
+        },
+        {
+          "name": "dub-b05-r05-tor-a",
+          "rack": "DUB-B05-R05",
+          "position": 42,
+          "role": "ToR Switch",
+          "device_type": "Nexus 93180YC-FX3",
+          "status": "CREATE",
+          "conflicts": []
+        },
+        {
+          "name": "dub-b05-r05-tor-b",
+          "rack": "DUB-B05-R05",
+          "position": 41,
+          "role": "ToR Switch",
+          "device_type": "Nexus 93180YC-FX3",
+          "status": "CREATE",
+          "conflicts": []
+        },
+        {
+          "name": "dub-b05-r06-tor-a",
+          "rack": "DUB-B05-R06",
+          "position": 42,
+          "role": "ToR Switch",
+          "device_type": "Nexus 93180YC-FX3",
+          "status": "CREATE",
+          "conflicts": []
+        },
+        {
+          "name": "dub-b05-r06-tor-b",
+          "rack": "DUB-B05-R06",
+          "position": 41,
+          "role": "ToR Switch",
+          "device_type": "Nexus 93180YC-FX3",
+          "status": "CREATE",
+          "conflicts": []
+        },
+        {
+          "name": "dub-b05-r07-tor-a",
+          "rack": "DUB-B05-R07",
+          "position": 42,
+          "role": "ToR Switch",
+          "device_type": "Nexus 93180YC-FX3",
+          "status": "CREATE",
+          "conflicts": []
+        },
+        {
+          "name": "dub-b05-r07-tor-b",
+          "rack": "DUB-B05-R07",
+          "position": 41,
+          "role": "ToR Switch",
+          "device_type": "Nexus 93180YC-FX3",
+          "status": "CREATE",
+          "conflicts": []
+        },
+        {
+          "name": "dub-b05-r08-tor-a",
+          "rack": "DUB-B05-R08",
+          "position": 42,
+          "role": "ToR Switch",
+          "device_type": "Nexus 93180YC-FX3",
+          "status": "CREATE",
+          "conflicts": []
+        },
+        {
+          "name": "dub-b05-r08-tor-b",
+          "rack": "DUB-B05-R08",
+          "position": 41,
+          "role": "ToR Switch",
+          "device_type": "Nexus 93180YC-FX3",
+          "status": "CREATE",
+          "conflicts": []
+        },
+        {
+          "name": "dub-b05-r09-tor-a",
+          "rack": "DUB-B05-R09",
+          "position": 42,
+          "role": "ToR Switch",
+          "device_type": "Nexus 93180YC-FX3",
+          "status": "CREATE",
+          "conflicts": []
+        },
+        {
+          "name": "dub-b05-r09-tor-b",
+          "rack": "DUB-B05-R09",
+          "position": 41,
+          "role": "ToR Switch",
+          "device_type": "Nexus 93180YC-FX3",
+          "status": "CREATE",
+          "conflicts": []
+        }
+      ],
+      "links": [
+        {
+          "tor": "dub-b05-r03-tor-a",
+          "spine": "dub-b05-spine-a",
+          "fabric": "A",
+          "prefix": "10.60.1.192/31"
+        },
+        {
+          "tor": "dub-b05-r03-tor-a",
+          "spine": "dub-b05-spine-b",
+          "fabric": "B",
+          "prefix": "10.70.1.192/31"
+        },
+        {
+          "tor": "dub-b05-r03-tor-b",
+          "spine": "dub-b05-spine-a",
+          "fabric": "A",
+          "prefix": "10.60.1.194/31"
+        },
+        {
+          "tor": "dub-b05-r03-tor-b",
+          "spine": "dub-b05-spine-b",
+          "fabric": "B",
+          "prefix": "10.70.1.194/31"
+        },
+        {
+          "tor": "dub-b05-r04-tor-a",
+          "spine": "dub-b05-spine-a",
+          "fabric": "A",
+          "prefix": "10.60.1.196/31"
+        },
+        {
+          "tor": "dub-b05-r04-tor-a",
+          "spine": "dub-b05-spine-b",
+          "fabric": "B",
+          "prefix": "10.70.1.196/31"
+        },
+        {
+          "tor": "dub-b05-r04-tor-b",
+          "spine": "dub-b05-spine-a",
+          "fabric": "A",
+          "prefix": "10.60.1.198/31"
+        },
+        {
+          "tor": "dub-b05-r04-tor-b",
+          "spine": "dub-b05-spine-b",
+          "fabric": "B",
+          "prefix": "10.70.1.198/31"
+        },
+        {
+          "tor": "dub-b05-r05-tor-a",
+          "spine": "dub-b05-spine-a",
+          "fabric": "A",
+          "prefix": "10.60.1.200/31"
+        },
+        {
+          "tor": "dub-b05-r05-tor-a",
+          "spine": "dub-b05-spine-b",
+          "fabric": "B",
+          "prefix": "10.70.1.200/31"
+        },
+        {
+          "tor": "dub-b05-r05-tor-b",
+          "spine": "dub-b05-spine-a",
+          "fabric": "A",
+          "prefix": "10.60.1.202/31"
+        },
+        {
+          "tor": "dub-b05-r05-tor-b",
+          "spine": "dub-b05-spine-b",
+          "fabric": "B",
+          "prefix": "10.70.1.202/31"
+        },
+        {
+          "tor": "dub-b05-r06-tor-a",
+          "spine": "dub-b05-spine-a",
+          "fabric": "A",
+          "prefix": "10.60.1.204/31"
+        },
+        {
+          "tor": "dub-b05-r06-tor-a",
+          "spine": "dub-b05-spine-b",
+          "fabric": "B",
+          "prefix": "10.70.1.204/31"
+        },
+        {
+          "tor": "dub-b05-r06-tor-b",
+          "spine": "dub-b05-spine-a",
+          "fabric": "A",
+          "prefix": "10.60.1.206/31"
+        },
+        {
+          "tor": "dub-b05-r06-tor-b",
+          "spine": "dub-b05-spine-b",
+          "fabric": "B",
+          "prefix": "10.70.1.206/31"
+        },
+        {
+          "tor": "dub-b05-r07-tor-a",
+          "spine": "dub-b05-spine-a",
+          "fabric": "A",
+          "prefix": "10.60.1.208/31"
+        },
+        {
+          "tor": "dub-b05-r07-tor-a",
+          "spine": "dub-b05-spine-b",
+          "fabric": "B",
+          "prefix": "10.70.1.208/31"
+        },
+        {
+          "tor": "dub-b05-r07-tor-b",
+          "spine": "dub-b05-spine-a",
+          "fabric": "A",
+          "prefix": "10.60.1.210/31"
+        },
+        {
+          "tor": "dub-b05-r07-tor-b",
+          "spine": "dub-b05-spine-b",
+          "fabric": "B",
+          "prefix": "10.70.1.210/31"
+        },
+        {
+          "tor": "dub-b05-r08-tor-a",
+          "spine": "dub-b05-spine-a",
+          "fabric": "A",
+          "prefix": "10.60.1.212/31"
+        },
+        {
+          "tor": "dub-b05-r08-tor-a",
+          "spine": "dub-b05-spine-b",
+          "fabric": "B",
+          "prefix": "10.70.1.212/31"
+        },
+        {
+          "tor": "dub-b05-r08-tor-b",
+          "spine": "dub-b05-spine-a",
+          "fabric": "A",
+          "prefix": "10.60.1.214/31"
+        },
+        {
+          "tor": "dub-b05-r08-tor-b",
+          "spine": "dub-b05-spine-b",
+          "fabric": "B",
+          "prefix": "10.70.1.214/31"
+        },
+        {
+          "tor": "dub-b05-r09-tor-a",
+          "spine": "dub-b05-spine-a",
+          "fabric": "A",
+          "prefix": "10.60.1.216/31"
+        },
+        {
+          "tor": "dub-b05-r09-tor-a",
+          "spine": "dub-b05-spine-b",
+          "fabric": "B",
+          "prefix": "10.70.1.216/31"
+        },
+        {
+          "tor": "dub-b05-r09-tor-b",
+          "spine": "dub-b05-spine-a",
+          "fabric": "A",
+          "prefix": "10.60.1.218/31"
+        },
+        {
+          "tor": "dub-b05-r09-tor-b",
+          "spine": "dub-b05-spine-b",
+          "fabric": "B",
+          "prefix": "10.70.1.218/31"
+        }
+      ],
+      "conflicts": [],
+      "status": "CLEAN"
+    },
+    {
+      "name": "BRK-B06",
+      "hall": "B",
+      "row": 6,
+      "fabric_a_prefix": "10.60.1.224/27",
+      "fabric_b_prefix": "10.70.1.224/27",
+      "spines": [
+        {
+          "name": "dub-b06-spine-a",
+          "rack": "DUB-B06-R01",
+          "position": 41,
+          "role": "Spine Switch",
+          "device_type": "Nexus 9364C",
+          "status": "CREATE",
+          "conflicts": []
+        },
+        {
+          "name": "dub-b06-spine-b",
+          "rack": "DUB-B06-R02",
+          "position": 41,
+          "role": "Spine Switch",
+          "device_type": "Nexus 9364C",
+          "status": "CREATE",
+          "conflicts": []
+        }
+      ],
+      "tors": [
+        {
+          "name": "dub-b06-r03-tor-a",
+          "rack": "DUB-B06-R03",
+          "position": 42,
+          "role": "ToR Switch",
+          "device_type": "Nexus 93180YC-FX3",
+          "status": "CREATE",
+          "conflicts": []
+        },
+        {
+          "name": "dub-b06-r03-tor-b",
+          "rack": "DUB-B06-R03",
+          "position": 41,
+          "role": "ToR Switch",
+          "device_type": "Nexus 93180YC-FX3",
+          "status": "CREATE",
+          "conflicts": []
+        },
+        {
+          "name": "dub-b06-r04-tor-a",
+          "rack": "DUB-B06-R04",
+          "position": 42,
+          "role": "ToR Switch",
+          "device_type": "Nexus 93180YC-FX3",
+          "status": "CREATE",
+          "conflicts": []
+        },
+        {
+          "name": "dub-b06-r04-tor-b",
+          "rack": "DUB-B06-R04",
+          "position": 41,
+          "role": "ToR Switch",
+          "device_type": "Nexus 93180YC-FX3",
+          "status": "CREATE",
+          "conflicts": []
+        },
+        {
+          "name": "dub-b06-r05-tor-a",
+          "rack": "DUB-B06-R05",
+          "position": 42,
+          "role": "ToR Switch",
+          "device_type": "Nexus 93180YC-FX3",
+          "status": "CREATE",
+          "conflicts": []
+        },
+        {
+          "name": "dub-b06-r05-tor-b",
+          "rack": "DUB-B06-R05",
+          "position": 41,
+          "role": "ToR Switch",
+          "device_type": "Nexus 93180YC-FX3",
+          "status": "CREATE",
+          "conflicts": []
+        },
+        {
+          "name": "dub-b06-r06-tor-a",
+          "rack": "DUB-B06-R06",
+          "position": 42,
+          "role": "ToR Switch",
+          "device_type": "Nexus 93180YC-FX3",
+          "status": "CREATE",
+          "conflicts": []
+        },
+        {
+          "name": "dub-b06-r06-tor-b",
+          "rack": "DUB-B06-R06",
+          "position": 41,
+          "role": "ToR Switch",
+          "device_type": "Nexus 93180YC-FX3",
+          "status": "CREATE",
+          "conflicts": []
+        },
+        {
+          "name": "dub-b06-r07-tor-a",
+          "rack": "DUB-B06-R07",
+          "position": 42,
+          "role": "ToR Switch",
+          "device_type": "Nexus 93180YC-FX3",
+          "status": "CREATE",
+          "conflicts": []
+        },
+        {
+          "name": "dub-b06-r07-tor-b",
+          "rack": "DUB-B06-R07",
+          "position": 41,
+          "role": "ToR Switch",
+          "device_type": "Nexus 93180YC-FX3",
+          "status": "CREATE",
+          "conflicts": []
+        },
+        {
+          "name": "dub-b06-r08-tor-a",
+          "rack": "DUB-B06-R08",
+          "position": 42,
+          "role": "ToR Switch",
+          "device_type": "Nexus 93180YC-FX3",
+          "status": "CREATE",
+          "conflicts": []
+        },
+        {
+          "name": "dub-b06-r08-tor-b",
+          "rack": "DUB-B06-R08",
+          "position": 41,
+          "role": "ToR Switch",
+          "device_type": "Nexus 93180YC-FX3",
+          "status": "CREATE",
+          "conflicts": []
+        },
+        {
+          "name": "dub-b06-r09-tor-a",
+          "rack": "DUB-B06-R09",
+          "position": 42,
+          "role": "ToR Switch",
+          "device_type": "Nexus 93180YC-FX3",
+          "status": "CREATE",
+          "conflicts": []
+        },
+        {
+          "name": "dub-b06-r09-tor-b",
+          "rack": "DUB-B06-R09",
+          "position": 41,
+          "role": "ToR Switch",
+          "device_type": "Nexus 93180YC-FX3",
+          "status": "CREATE",
+          "conflicts": []
+        }
+      ],
+      "links": [
+        {
+          "tor": "dub-b06-r03-tor-a",
+          "spine": "dub-b06-spine-a",
+          "fabric": "A",
+          "prefix": "10.60.1.224/31"
+        },
+        {
+          "tor": "dub-b06-r03-tor-a",
+          "spine": "dub-b06-spine-b",
+          "fabric": "B",
+          "prefix": "10.70.1.224/31"
+        },
+        {
+          "tor": "dub-b06-r03-tor-b",
+          "spine": "dub-b06-spine-a",
+          "fabric": "A",
+          "prefix": "10.60.1.226/31"
+        },
+        {
+          "tor": "dub-b06-r03-tor-b",
+          "spine": "dub-b06-spine-b",
+          "fabric": "B",
+          "prefix": "10.70.1.226/31"
+        },
+        {
+          "tor": "dub-b06-r04-tor-a",
+          "spine": "dub-b06-spine-a",
+          "fabric": "A",
+          "prefix": "10.60.1.228/31"
+        },
+        {
+          "tor": "dub-b06-r04-tor-a",
+          "spine": "dub-b06-spine-b",
+          "fabric": "B",
+          "prefix": "10.70.1.228/31"
+        },
+        {
+          "tor": "dub-b06-r04-tor-b",
+          "spine": "dub-b06-spine-a",
+          "fabric": "A",
+          "prefix": "10.60.1.230/31"
+        },
+        {
+          "tor": "dub-b06-r04-tor-b",
+          "spine": "dub-b06-spine-b",
+          "fabric": "B",
+          "prefix": "10.70.1.230/31"
+        },
+        {
+          "tor": "dub-b06-r05-tor-a",
+          "spine": "dub-b06-spine-a",
+          "fabric": "A",
+          "prefix": "10.60.1.232/31"
+        },
+        {
+          "tor": "dub-b06-r05-tor-a",
+          "spine": "dub-b06-spine-b",
+          "fabric": "B",
+          "prefix": "10.70.1.232/31"
+        },
+        {
+          "tor": "dub-b06-r05-tor-b",
+          "spine": "dub-b06-spine-a",
+          "fabric": "A",
+          "prefix": "10.60.1.234/31"
+        },
+        {
+          "tor": "dub-b06-r05-tor-b",
+          "spine": "dub-b06-spine-b",
+          "fabric": "B",
+          "prefix": "10.70.1.234/31"
+        },
+        {
+          "tor": "dub-b06-r06-tor-a",
+          "spine": "dub-b06-spine-a",
+          "fabric": "A",
+          "prefix": "10.60.1.236/31"
+        },
+        {
+          "tor": "dub-b06-r06-tor-a",
+          "spine": "dub-b06-spine-b",
+          "fabric": "B",
+          "prefix": "10.70.1.236/31"
+        },
+        {
+          "tor": "dub-b06-r06-tor-b",
+          "spine": "dub-b06-spine-a",
+          "fabric": "A",
+          "prefix": "10.60.1.238/31"
+        },
+        {
+          "tor": "dub-b06-r06-tor-b",
+          "spine": "dub-b06-spine-b",
+          "fabric": "B",
+          "prefix": "10.70.1.238/31"
+        },
+        {
+          "tor": "dub-b06-r07-tor-a",
+          "spine": "dub-b06-spine-a",
+          "fabric": "A",
+          "prefix": "10.60.1.240/31"
+        },
+        {
+          "tor": "dub-b06-r07-tor-a",
+          "spine": "dub-b06-spine-b",
+          "fabric": "B",
+          "prefix": "10.70.1.240/31"
+        },
+        {
+          "tor": "dub-b06-r07-tor-b",
+          "spine": "dub-b06-spine-a",
+          "fabric": "A",
+          "prefix": "10.60.1.242/31"
+        },
+        {
+          "tor": "dub-b06-r07-tor-b",
+          "spine": "dub-b06-spine-b",
+          "fabric": "B",
+          "prefix": "10.70.1.242/31"
+        },
+        {
+          "tor": "dub-b06-r08-tor-a",
+          "spine": "dub-b06-spine-a",
+          "fabric": "A",
+          "prefix": "10.60.1.244/31"
+        },
+        {
+          "tor": "dub-b06-r08-tor-a",
+          "spine": "dub-b06-spine-b",
+          "fabric": "B",
+          "prefix": "10.70.1.244/31"
+        },
+        {
+          "tor": "dub-b06-r08-tor-b",
+          "spine": "dub-b06-spine-a",
+          "fabric": "A",
+          "prefix": "10.60.1.246/31"
+        },
+        {
+          "tor": "dub-b06-r08-tor-b",
+          "spine": "dub-b06-spine-b",
+          "fabric": "B",
+          "prefix": "10.70.1.246/31"
+        },
+        {
+          "tor": "dub-b06-r09-tor-a",
+          "spine": "dub-b06-spine-a",
+          "fabric": "A",
+          "prefix": "10.60.1.248/31"
+        },
+        {
+          "tor": "dub-b06-r09-tor-a",
+          "spine": "dub-b06-spine-b",
+          "fabric": "B",
+          "prefix": "10.70.1.248/31"
+        },
+        {
+          "tor": "dub-b06-r09-tor-b",
+          "spine": "dub-b06-spine-a",
+          "fabric": "A",
+          "prefix": "10.60.1.250/31"
+        },
+        {
+          "tor": "dub-b06-r09-tor-b",
+          "spine": "dub-b06-spine-b",
+          "fabric": "B",
+          "prefix": "10.70.1.250/31"
+        }
+      ],
+      "conflicts": [],
+      "status": "CLEAN"
+    },
+    {
+      "name": "BRK-B07",
+      "hall": "B",
+      "row": 7,
+      "fabric_a_prefix": "10.60.2.0/27",
+      "fabric_b_prefix": "10.70.2.0/27",
+      "spines": [
+        {
+          "name": "dub-b07-spine-a",
+          "rack": "DUB-B07-R01",
+          "position": 41,
+          "role": "Spine Switch",
+          "device_type": "Nexus 9364C",
+          "status": "CREATE",
+          "conflicts": []
+        },
+        {
+          "name": "dub-b07-spine-b",
+          "rack": "DUB-B07-R02",
+          "position": 41,
+          "role": "Spine Switch",
+          "device_type": "Nexus 9364C",
+          "status": "CREATE",
+          "conflicts": []
+        }
+      ],
+      "tors": [
+        {
+          "name": "dub-b07-r03-tor-a",
+          "rack": "DUB-B07-R03",
+          "position": 42,
+          "role": "ToR Switch",
+          "device_type": "Nexus 93180YC-FX3",
+          "status": "CREATE",
+          "conflicts": []
+        },
+        {
+          "name": "dub-b07-r03-tor-b",
+          "rack": "DUB-B07-R03",
+          "position": 41,
+          "role": "ToR Switch",
+          "device_type": "Nexus 93180YC-FX3",
+          "status": "CREATE",
+          "conflicts": []
+        },
+        {
+          "name": "dub-b07-r04-tor-a",
+          "rack": "DUB-B07-R04",
+          "position": 42,
+          "role": "ToR Switch",
+          "device_type": "Nexus 93180YC-FX3",
+          "status": "CREATE",
+          "conflicts": []
+        },
+        {
+          "name": "dub-b07-r04-tor-b",
+          "rack": "DUB-B07-R04",
+          "position": 41,
+          "role": "ToR Switch",
+          "device_type": "Nexus 93180YC-FX3",
+          "status": "CREATE",
+          "conflicts": []
+        },
+        {
+          "name": "dub-b07-r05-tor-a",
+          "rack": "DUB-B07-R05",
+          "position": 42,
+          "role": "ToR Switch",
+          "device_type": "Nexus 93180YC-FX3",
+          "status": "CREATE",
+          "conflicts": []
+        },
+        {
+          "name": "dub-b07-r05-tor-b",
+          "rack": "DUB-B07-R05",
+          "position": 41,
+          "role": "ToR Switch",
+          "device_type": "Nexus 93180YC-FX3",
+          "status": "CREATE",
+          "conflicts": []
+        },
+        {
+          "name": "dub-b07-r06-tor-a",
+          "rack": "DUB-B07-R06",
+          "position": 42,
+          "role": "ToR Switch",
+          "device_type": "Nexus 93180YC-FX3",
+          "status": "CREATE",
+          "conflicts": []
+        },
+        {
+          "name": "dub-b07-r06-tor-b",
+          "rack": "DUB-B07-R06",
+          "position": 41,
+          "role": "ToR Switch",
+          "device_type": "Nexus 93180YC-FX3",
+          "status": "CREATE",
+          "conflicts": []
+        },
+        {
+          "name": "dub-b07-r07-tor-a",
+          "rack": "DUB-B07-R07",
+          "position": 42,
+          "role": "ToR Switch",
+          "device_type": "Nexus 93180YC-FX3",
+          "status": "CREATE",
+          "conflicts": []
+        },
+        {
+          "name": "dub-b07-r07-tor-b",
+          "rack": "DUB-B07-R07",
+          "position": 41,
+          "role": "ToR Switch",
+          "device_type": "Nexus 93180YC-FX3",
+          "status": "CREATE",
+          "conflicts": []
+        },
+        {
+          "name": "dub-b07-r08-tor-a",
+          "rack": "DUB-B07-R08",
+          "position": 42,
+          "role": "ToR Switch",
+          "device_type": "Nexus 93180YC-FX3",
+          "status": "CREATE",
+          "conflicts": []
+        },
+        {
+          "name": "dub-b07-r08-tor-b",
+          "rack": "DUB-B07-R08",
+          "position": 41,
+          "role": "ToR Switch",
+          "device_type": "Nexus 93180YC-FX3",
+          "status": "CREATE",
+          "conflicts": []
+        },
+        {
+          "name": "dub-b07-r09-tor-a",
+          "rack": "DUB-B07-R09",
+          "position": 42,
+          "role": "ToR Switch",
+          "device_type": "Nexus 93180YC-FX3",
+          "status": "CREATE",
+          "conflicts": []
+        },
+        {
+          "name": "dub-b07-r09-tor-b",
+          "rack": "DUB-B07-R09",
+          "position": 41,
+          "role": "ToR Switch",
+          "device_type": "Nexus 93180YC-FX3",
+          "status": "CREATE",
+          "conflicts": []
+        }
+      ],
+      "links": [
+        {
+          "tor": "dub-b07-r03-tor-a",
+          "spine": "dub-b07-spine-a",
+          "fabric": "A",
+          "prefix": "10.60.2.0/31"
+        },
+        {
+          "tor": "dub-b07-r03-tor-a",
+          "spine": "dub-b07-spine-b",
+          "fabric": "B",
+          "prefix": "10.70.2.0/31"
+        },
+        {
+          "tor": "dub-b07-r03-tor-b",
+          "spine": "dub-b07-spine-a",
+          "fabric": "A",
+          "prefix": "10.60.2.2/31"
+        },
+        {
+          "tor": "dub-b07-r03-tor-b",
+          "spine": "dub-b07-spine-b",
+          "fabric": "B",
+          "prefix": "10.70.2.2/31"
+        },
+        {
+          "tor": "dub-b07-r04-tor-a",
+          "spine": "dub-b07-spine-a",
+          "fabric": "A",
+          "prefix": "10.60.2.4/31"
+        },
+        {
+          "tor": "dub-b07-r04-tor-a",
+          "spine": "dub-b07-spine-b",
+          "fabric": "B",
+          "prefix": "10.70.2.4/31"
+        },
+        {
+          "tor": "dub-b07-r04-tor-b",
+          "spine": "dub-b07-spine-a",
+          "fabric": "A",
+          "prefix": "10.60.2.6/31"
+        },
+        {
+          "tor": "dub-b07-r04-tor-b",
+          "spine": "dub-b07-spine-b",
+          "fabric": "B",
+          "prefix": "10.70.2.6/31"
+        },
+        {
+          "tor": "dub-b07-r05-tor-a",
+          "spine": "dub-b07-spine-a",
+          "fabric": "A",
+          "prefix": "10.60.2.8/31"
+        },
+        {
+          "tor": "dub-b07-r05-tor-a",
+          "spine": "dub-b07-spine-b",
+          "fabric": "B",
+          "prefix": "10.70.2.8/31"
+        },
+        {
+          "tor": "dub-b07-r05-tor-b",
+          "spine": "dub-b07-spine-a",
+          "fabric": "A",
+          "prefix": "10.60.2.10/31"
+        },
+        {
+          "tor": "dub-b07-r05-tor-b",
+          "spine": "dub-b07-spine-b",
+          "fabric": "B",
+          "prefix": "10.70.2.10/31"
+        },
+        {
+          "tor": "dub-b07-r06-tor-a",
+          "spine": "dub-b07-spine-a",
+          "fabric": "A",
+          "prefix": "10.60.2.12/31"
+        },
+        {
+          "tor": "dub-b07-r06-tor-a",
+          "spine": "dub-b07-spine-b",
+          "fabric": "B",
+          "prefix": "10.70.2.12/31"
+        },
+        {
+          "tor": "dub-b07-r06-tor-b",
+          "spine": "dub-b07-spine-a",
+          "fabric": "A",
+          "prefix": "10.60.2.14/31"
+        },
+        {
+          "tor": "dub-b07-r06-tor-b",
+          "spine": "dub-b07-spine-b",
+          "fabric": "B",
+          "prefix": "10.70.2.14/31"
+        },
+        {
+          "tor": "dub-b07-r07-tor-a",
+          "spine": "dub-b07-spine-a",
+          "fabric": "A",
+          "prefix": "10.60.2.16/31"
+        },
+        {
+          "tor": "dub-b07-r07-tor-a",
+          "spine": "dub-b07-spine-b",
+          "fabric": "B",
+          "prefix": "10.70.2.16/31"
+        },
+        {
+          "tor": "dub-b07-r07-tor-b",
+          "spine": "dub-b07-spine-a",
+          "fabric": "A",
+          "prefix": "10.60.2.18/31"
+        },
+        {
+          "tor": "dub-b07-r07-tor-b",
+          "spine": "dub-b07-spine-b",
+          "fabric": "B",
+          "prefix": "10.70.2.18/31"
+        },
+        {
+          "tor": "dub-b07-r08-tor-a",
+          "spine": "dub-b07-spine-a",
+          "fabric": "A",
+          "prefix": "10.60.2.20/31"
+        },
+        {
+          "tor": "dub-b07-r08-tor-a",
+          "spine": "dub-b07-spine-b",
+          "fabric": "B",
+          "prefix": "10.70.2.20/31"
+        },
+        {
+          "tor": "dub-b07-r08-tor-b",
+          "spine": "dub-b07-spine-a",
+          "fabric": "A",
+          "prefix": "10.60.2.22/31"
+        },
+        {
+          "tor": "dub-b07-r08-tor-b",
+          "spine": "dub-b07-spine-b",
+          "fabric": "B",
+          "prefix": "10.70.2.22/31"
+        },
+        {
+          "tor": "dub-b07-r09-tor-a",
+          "spine": "dub-b07-spine-a",
+          "fabric": "A",
+          "prefix": "10.60.2.24/31"
+        },
+        {
+          "tor": "dub-b07-r09-tor-a",
+          "spine": "dub-b07-spine-b",
+          "fabric": "B",
+          "prefix": "10.70.2.24/31"
+        },
+        {
+          "tor": "dub-b07-r09-tor-b",
+          "spine": "dub-b07-spine-a",
+          "fabric": "A",
+          "prefix": "10.60.2.26/31"
+        },
+        {
+          "tor": "dub-b07-r09-tor-b",
+          "spine": "dub-b07-spine-b",
+          "fabric": "B",
+          "prefix": "10.70.2.26/31"
+        }
+      ],
+      "conflicts": [],
+      "status": "CLEAN"
+    },
+    {
+      "name": "BRK-B08",
+      "hall": "B",
+      "row": 8,
+      "fabric_a_prefix": "10.60.2.32/27",
+      "fabric_b_prefix": "10.70.2.32/27",
+      "spines": [
+        {
+          "name": "dub-b08-spine-a",
+          "rack": "DUB-B08-R01",
+          "position": 41,
+          "role": "Spine Switch",
+          "device_type": "Nexus 9364C",
+          "status": "CREATE",
+          "conflicts": []
+        },
+        {
+          "name": "dub-b08-spine-b",
+          "rack": "DUB-B08-R02",
+          "position": 41,
+          "role": "Spine Switch",
+          "device_type": "Nexus 9364C",
+          "status": "CREATE",
+          "conflicts": []
+        }
+      ],
+      "tors": [
+        {
+          "name": "dub-b08-r03-tor-a",
+          "rack": "DUB-B08-R03",
+          "position": 42,
+          "role": "ToR Switch",
+          "device_type": "Nexus 93180YC-FX3",
+          "status": "CREATE",
+          "conflicts": []
+        },
+        {
+          "name": "dub-b08-r03-tor-b",
+          "rack": "DUB-B08-R03",
+          "position": 41,
+          "role": "ToR Switch",
+          "device_type": "Nexus 93180YC-FX3",
+          "status": "CREATE",
+          "conflicts": []
+        },
+        {
+          "name": "dub-b08-r04-tor-a",
+          "rack": "DUB-B08-R04",
+          "position": 42,
+          "role": "ToR Switch",
+          "device_type": "Nexus 93180YC-FX3",
+          "status": "CREATE",
+          "conflicts": []
+        },
+        {
+          "name": "dub-b08-r04-tor-b",
+          "rack": "DUB-B08-R04",
+          "position": 41,
+          "role": "ToR Switch",
+          "device_type": "Nexus 93180YC-FX3",
+          "status": "CREATE",
+          "conflicts": []
+        },
+        {
+          "name": "dub-b08-r05-tor-a",
+          "rack": "DUB-B08-R05",
+          "position": 42,
+          "role": "ToR Switch",
+          "device_type": "Nexus 93180YC-FX3",
+          "status": "CREATE",
+          "conflicts": []
+        },
+        {
+          "name": "dub-b08-r05-tor-b",
+          "rack": "DUB-B08-R05",
+          "position": 41,
+          "role": "ToR Switch",
+          "device_type": "Nexus 93180YC-FX3",
+          "status": "CREATE",
+          "conflicts": []
+        },
+        {
+          "name": "dub-b08-r06-tor-a",
+          "rack": "DUB-B08-R06",
+          "position": 42,
+          "role": "ToR Switch",
+          "device_type": "Nexus 93180YC-FX3",
+          "status": "CREATE",
+          "conflicts": []
+        },
+        {
+          "name": "dub-b08-r06-tor-b",
+          "rack": "DUB-B08-R06",
+          "position": 41,
+          "role": "ToR Switch",
+          "device_type": "Nexus 93180YC-FX3",
+          "status": "CREATE",
+          "conflicts": []
+        },
+        {
+          "name": "dub-b08-r07-tor-a",
+          "rack": "DUB-B08-R07",
+          "position": 42,
+          "role": "ToR Switch",
+          "device_type": "Nexus 93180YC-FX3",
+          "status": "CREATE",
+          "conflicts": []
+        },
+        {
+          "name": "dub-b08-r07-tor-b",
+          "rack": "DUB-B08-R07",
+          "position": 41,
+          "role": "ToR Switch",
+          "device_type": "Nexus 93180YC-FX3",
+          "status": "CREATE",
+          "conflicts": []
+        },
+        {
+          "name": "dub-b08-r08-tor-a",
+          "rack": "DUB-B08-R08",
+          "position": 42,
+          "role": "ToR Switch",
+          "device_type": "Nexus 93180YC-FX3",
+          "status": "CREATE",
+          "conflicts": []
+        },
+        {
+          "name": "dub-b08-r08-tor-b",
+          "rack": "DUB-B08-R08",
+          "position": 41,
+          "role": "ToR Switch",
+          "device_type": "Nexus 93180YC-FX3",
+          "status": "CREATE",
+          "conflicts": []
+        },
+        {
+          "name": "dub-b08-r09-tor-a",
+          "rack": "DUB-B08-R09",
+          "position": 42,
+          "role": "ToR Switch",
+          "device_type": "Nexus 93180YC-FX3",
+          "status": "CREATE",
+          "conflicts": []
+        },
+        {
+          "name": "dub-b08-r09-tor-b",
+          "rack": "DUB-B08-R09",
+          "position": 41,
+          "role": "ToR Switch",
+          "device_type": "Nexus 93180YC-FX3",
+          "status": "CREATE",
+          "conflicts": []
+        }
+      ],
+      "links": [
+        {
+          "tor": "dub-b08-r03-tor-a",
+          "spine": "dub-b08-spine-a",
+          "fabric": "A",
+          "prefix": "10.60.2.32/31"
+        },
+        {
+          "tor": "dub-b08-r03-tor-a",
+          "spine": "dub-b08-spine-b",
+          "fabric": "B",
+          "prefix": "10.70.2.32/31"
+        },
+        {
+          "tor": "dub-b08-r03-tor-b",
+          "spine": "dub-b08-spine-a",
+          "fabric": "A",
+          "prefix": "10.60.2.34/31"
+        },
+        {
+          "tor": "dub-b08-r03-tor-b",
+          "spine": "dub-b08-spine-b",
+          "fabric": "B",
+          "prefix": "10.70.2.34/31"
+        },
+        {
+          "tor": "dub-b08-r04-tor-a",
+          "spine": "dub-b08-spine-a",
+          "fabric": "A",
+          "prefix": "10.60.2.36/31"
+        },
+        {
+          "tor": "dub-b08-r04-tor-a",
+          "spine": "dub-b08-spine-b",
+          "fabric": "B",
+          "prefix": "10.70.2.36/31"
+        },
+        {
+          "tor": "dub-b08-r04-tor-b",
+          "spine": "dub-b08-spine-a",
+          "fabric": "A",
+          "prefix": "10.60.2.38/31"
+        },
+        {
+          "tor": "dub-b08-r04-tor-b",
+          "spine": "dub-b08-spine-b",
+          "fabric": "B",
+          "prefix": "10.70.2.38/31"
+        },
+        {
+          "tor": "dub-b08-r05-tor-a",
+          "spine": "dub-b08-spine-a",
+          "fabric": "A",
+          "prefix": "10.60.2.40/31"
+        },
+        {
+          "tor": "dub-b08-r05-tor-a",
+          "spine": "dub-b08-spine-b",
+          "fabric": "B",
+          "prefix": "10.70.2.40/31"
+        },
+        {
+          "tor": "dub-b08-r05-tor-b",
+          "spine": "dub-b08-spine-a",
+          "fabric": "A",
+          "prefix": "10.60.2.42/31"
+        },
+        {
+          "tor": "dub-b08-r05-tor-b",
+          "spine": "dub-b08-spine-b",
+          "fabric": "B",
+          "prefix": "10.70.2.42/31"
+        },
+        {
+          "tor": "dub-b08-r06-tor-a",
+          "spine": "dub-b08-spine-a",
+          "fabric": "A",
+          "prefix": "10.60.2.44/31"
+        },
+        {
+          "tor": "dub-b08-r06-tor-a",
+          "spine": "dub-b08-spine-b",
+          "fabric": "B",
+          "prefix": "10.70.2.44/31"
+        },
+        {
+          "tor": "dub-b08-r06-tor-b",
+          "spine": "dub-b08-spine-a",
+          "fabric": "A",
+          "prefix": "10.60.2.46/31"
+        },
+        {
+          "tor": "dub-b08-r06-tor-b",
+          "spine": "dub-b08-spine-b",
+          "fabric": "B",
+          "prefix": "10.70.2.46/31"
+        },
+        {
+          "tor": "dub-b08-r07-tor-a",
+          "spine": "dub-b08-spine-a",
+          "fabric": "A",
+          "prefix": "10.60.2.48/31"
+        },
+        {
+          "tor": "dub-b08-r07-tor-a",
+          "spine": "dub-b08-spine-b",
+          "fabric": "B",
+          "prefix": "10.70.2.48/31"
+        },
+        {
+          "tor": "dub-b08-r07-tor-b",
+          "spine": "dub-b08-spine-a",
+          "fabric": "A",
+          "prefix": "10.60.2.50/31"
+        },
+        {
+          "tor": "dub-b08-r07-tor-b",
+          "spine": "dub-b08-spine-b",
+          "fabric": "B",
+          "prefix": "10.70.2.50/31"
+        },
+        {
+          "tor": "dub-b08-r08-tor-a",
+          "spine": "dub-b08-spine-a",
+          "fabric": "A",
+          "prefix": "10.60.2.52/31"
+        },
+        {
+          "tor": "dub-b08-r08-tor-a",
+          "spine": "dub-b08-spine-b",
+          "fabric": "B",
+          "prefix": "10.70.2.52/31"
+        },
+        {
+          "tor": "dub-b08-r08-tor-b",
+          "spine": "dub-b08-spine-a",
+          "fabric": "A",
+          "prefix": "10.60.2.54/31"
+        },
+        {
+          "tor": "dub-b08-r08-tor-b",
+          "spine": "dub-b08-spine-b",
+          "fabric": "B",
+          "prefix": "10.70.2.54/31"
+        },
+        {
+          "tor": "dub-b08-r09-tor-a",
+          "spine": "dub-b08-spine-a",
+          "fabric": "A",
+          "prefix": "10.60.2.56/31"
+        },
+        {
+          "tor": "dub-b08-r09-tor-a",
+          "spine": "dub-b08-spine-b",
+          "fabric": "B",
+          "prefix": "10.70.2.56/31"
+        },
+        {
+          "tor": "dub-b08-r09-tor-b",
+          "spine": "dub-b08-spine-a",
+          "fabric": "A",
+          "prefix": "10.60.2.58/31"
+        },
+        {
+          "tor": "dub-b08-r09-tor-b",
+          "spine": "dub-b08-spine-b",
+          "fabric": "B",
+          "prefix": "10.70.2.58/31"
+        }
+      ],
+      "conflicts": [],
+      "status": "CLEAN"
+    },
+    {
+      "name": "BRK-B09",
+      "hall": "B",
+      "row": 9,
+      "fabric_a_prefix": "10.60.2.64/27",
+      "fabric_b_prefix": "10.70.2.64/27",
+      "spines": [
+        {
+          "name": "dub-b09-spine-a",
+          "rack": "DUB-B09-R01",
+          "position": 41,
+          "role": "Spine Switch",
+          "device_type": "Nexus 9364C",
+          "status": "CREATE",
+          "conflicts": []
+        },
+        {
+          "name": "dub-b09-spine-b",
+          "rack": "DUB-B09-R02",
+          "position": 41,
+          "role": "Spine Switch",
+          "device_type": "Nexus 9364C",
+          "status": "CREATE",
+          "conflicts": []
+        }
+      ],
+      "tors": [
+        {
+          "name": "dub-b09-r03-tor-a",
+          "rack": "DUB-B09-R03",
+          "position": 42,
+          "role": "ToR Switch",
+          "device_type": "Nexus 93180YC-FX3",
+          "status": "CREATE",
+          "conflicts": []
+        },
+        {
+          "name": "dub-b09-r03-tor-b",
+          "rack": "DUB-B09-R03",
+          "position": 41,
+          "role": "ToR Switch",
+          "device_type": "Nexus 93180YC-FX3",
+          "status": "CREATE",
+          "conflicts": []
+        },
+        {
+          "name": "dub-b09-r04-tor-a",
+          "rack": "DUB-B09-R04",
+          "position": 42,
+          "role": "ToR Switch",
+          "device_type": "Nexus 93180YC-FX3",
+          "status": "CREATE",
+          "conflicts": []
+        },
+        {
+          "name": "dub-b09-r04-tor-b",
+          "rack": "DUB-B09-R04",
+          "position": 41,
+          "role": "ToR Switch",
+          "device_type": "Nexus 93180YC-FX3",
+          "status": "CREATE",
+          "conflicts": []
+        },
+        {
+          "name": "dub-b09-r05-tor-a",
+          "rack": "DUB-B09-R05",
+          "position": 42,
+          "role": "ToR Switch",
+          "device_type": "Nexus 93180YC-FX3",
+          "status": "CREATE",
+          "conflicts": []
+        },
+        {
+          "name": "dub-b09-r05-tor-b",
+          "rack": "DUB-B09-R05",
+          "position": 41,
+          "role": "ToR Switch",
+          "device_type": "Nexus 93180YC-FX3",
+          "status": "CREATE",
+          "conflicts": []
+        },
+        {
+          "name": "dub-b09-r06-tor-a",
+          "rack": "DUB-B09-R06",
+          "position": 42,
+          "role": "ToR Switch",
+          "device_type": "Nexus 93180YC-FX3",
+          "status": "CREATE",
+          "conflicts": []
+        },
+        {
+          "name": "dub-b09-r06-tor-b",
+          "rack": "DUB-B09-R06",
+          "position": 41,
+          "role": "ToR Switch",
+          "device_type": "Nexus 93180YC-FX3",
+          "status": "CREATE",
+          "conflicts": []
+        },
+        {
+          "name": "dub-b09-r07-tor-a",
+          "rack": "DUB-B09-R07",
+          "position": 42,
+          "role": "ToR Switch",
+          "device_type": "Nexus 93180YC-FX3",
+          "status": "CREATE",
+          "conflicts": []
+        },
+        {
+          "name": "dub-b09-r07-tor-b",
+          "rack": "DUB-B09-R07",
+          "position": 41,
+          "role": "ToR Switch",
+          "device_type": "Nexus 93180YC-FX3",
+          "status": "CREATE",
+          "conflicts": []
+        },
+        {
+          "name": "dub-b09-r08-tor-a",
+          "rack": "DUB-B09-R08",
+          "position": 42,
+          "role": "ToR Switch",
+          "device_type": "Nexus 93180YC-FX3",
+          "status": "CREATE",
+          "conflicts": []
+        },
+        {
+          "name": "dub-b09-r08-tor-b",
+          "rack": "DUB-B09-R08",
+          "position": 41,
+          "role": "ToR Switch",
+          "device_type": "Nexus 93180YC-FX3",
+          "status": "CREATE",
+          "conflicts": []
+        },
+        {
+          "name": "dub-b09-r09-tor-a",
+          "rack": "DUB-B09-R09",
+          "position": 42,
+          "role": "ToR Switch",
+          "device_type": "Nexus 93180YC-FX3",
+          "status": "CREATE",
+          "conflicts": []
+        },
+        {
+          "name": "dub-b09-r09-tor-b",
+          "rack": "DUB-B09-R09",
+          "position": 41,
+          "role": "ToR Switch",
+          "device_type": "Nexus 93180YC-FX3",
+          "status": "CREATE",
+          "conflicts": []
+        }
+      ],
+      "links": [
+        {
+          "tor": "dub-b09-r03-tor-a",
+          "spine": "dub-b09-spine-a",
+          "fabric": "A",
+          "prefix": "10.60.2.64/31"
+        },
+        {
+          "tor": "dub-b09-r03-tor-a",
+          "spine": "dub-b09-spine-b",
+          "fabric": "B",
+          "prefix": "10.70.2.64/31"
+        },
+        {
+          "tor": "dub-b09-r03-tor-b",
+          "spine": "dub-b09-spine-a",
+          "fabric": "A",
+          "prefix": "10.60.2.66/31"
+        },
+        {
+          "tor": "dub-b09-r03-tor-b",
+          "spine": "dub-b09-spine-b",
+          "fabric": "B",
+          "prefix": "10.70.2.66/31"
+        },
+        {
+          "tor": "dub-b09-r04-tor-a",
+          "spine": "dub-b09-spine-a",
+          "fabric": "A",
+          "prefix": "10.60.2.68/31"
+        },
+        {
+          "tor": "dub-b09-r04-tor-a",
+          "spine": "dub-b09-spine-b",
+          "fabric": "B",
+          "prefix": "10.70.2.68/31"
+        },
+        {
+          "tor": "dub-b09-r04-tor-b",
+          "spine": "dub-b09-spine-a",
+          "fabric": "A",
+          "prefix": "10.60.2.70/31"
+        },
+        {
+          "tor": "dub-b09-r04-tor-b",
+          "spine": "dub-b09-spine-b",
+          "fabric": "B",
+          "prefix": "10.70.2.70/31"
+        },
+        {
+          "tor": "dub-b09-r05-tor-a",
+          "spine": "dub-b09-spine-a",
+          "fabric": "A",
+          "prefix": "10.60.2.72/31"
+        },
+        {
+          "tor": "dub-b09-r05-tor-a",
+          "spine": "dub-b09-spine-b",
+          "fabric": "B",
+          "prefix": "10.70.2.72/31"
+        },
+        {
+          "tor": "dub-b09-r05-tor-b",
+          "spine": "dub-b09-spine-a",
+          "fabric": "A",
+          "prefix": "10.60.2.74/31"
+        },
+        {
+          "tor": "dub-b09-r05-tor-b",
+          "spine": "dub-b09-spine-b",
+          "fabric": "B",
+          "prefix": "10.70.2.74/31"
+        },
+        {
+          "tor": "dub-b09-r06-tor-a",
+          "spine": "dub-b09-spine-a",
+          "fabric": "A",
+          "prefix": "10.60.2.76/31"
+        },
+        {
+          "tor": "dub-b09-r06-tor-a",
+          "spine": "dub-b09-spine-b",
+          "fabric": "B",
+          "prefix": "10.70.2.76/31"
+        },
+        {
+          "tor": "dub-b09-r06-tor-b",
+          "spine": "dub-b09-spine-a",
+          "fabric": "A",
+          "prefix": "10.60.2.78/31"
+        },
+        {
+          "tor": "dub-b09-r06-tor-b",
+          "spine": "dub-b09-spine-b",
+          "fabric": "B",
+          "prefix": "10.70.2.78/31"
+        },
+        {
+          "tor": "dub-b09-r07-tor-a",
+          "spine": "dub-b09-spine-a",
+          "fabric": "A",
+          "prefix": "10.60.2.80/31"
+        },
+        {
+          "tor": "dub-b09-r07-tor-a",
+          "spine": "dub-b09-spine-b",
+          "fabric": "B",
+          "prefix": "10.70.2.80/31"
+        },
+        {
+          "tor": "dub-b09-r07-tor-b",
+          "spine": "dub-b09-spine-a",
+          "fabric": "A",
+          "prefix": "10.60.2.82/31"
+        },
+        {
+          "tor": "dub-b09-r07-tor-b",
+          "spine": "dub-b09-spine-b",
+          "fabric": "B",
+          "prefix": "10.70.2.82/31"
+        },
+        {
+          "tor": "dub-b09-r08-tor-a",
+          "spine": "dub-b09-spine-a",
+          "fabric": "A",
+          "prefix": "10.60.2.84/31"
+        },
+        {
+          "tor": "dub-b09-r08-tor-a",
+          "spine": "dub-b09-spine-b",
+          "fabric": "B",
+          "prefix": "10.70.2.84/31"
+        },
+        {
+          "tor": "dub-b09-r08-tor-b",
+          "spine": "dub-b09-spine-a",
+          "fabric": "A",
+          "prefix": "10.60.2.86/31"
+        },
+        {
+          "tor": "dub-b09-r08-tor-b",
+          "spine": "dub-b09-spine-b",
+          "fabric": "B",
+          "prefix": "10.70.2.86/31"
+        },
+        {
+          "tor": "dub-b09-r09-tor-a",
+          "spine": "dub-b09-spine-a",
+          "fabric": "A",
+          "prefix": "10.60.2.88/31"
+        },
+        {
+          "tor": "dub-b09-r09-tor-a",
+          "spine": "dub-b09-spine-b",
+          "fabric": "B",
+          "prefix": "10.70.2.88/31"
+        },
+        {
+          "tor": "dub-b09-r09-tor-b",
+          "spine": "dub-b09-spine-a",
+          "fabric": "A",
+          "prefix": "10.60.2.90/31"
+        },
+        {
+          "tor": "dub-b09-r09-tor-b",
+          "spine": "dub-b09-spine-b",
+          "fabric": "B",
+          "prefix": "10.70.2.90/31"
+        }
+      ],
+      "conflicts": [],
+      "status": "CLEAN"
+    },
+    {
+      "name": "BRK-B10",
+      "hall": "B",
+      "row": 10,
+      "fabric_a_prefix": "10.60.2.96/27",
+      "fabric_b_prefix": "10.70.2.96/27",
+      "spines": [
+        {
+          "name": "dub-b10-spine-a",
+          "rack": "DUB-B10-R01",
+          "position": 41,
+          "role": "Spine Switch",
+          "device_type": "Nexus 9364C",
+          "status": "CREATE",
+          "conflicts": []
+        },
+        {
+          "name": "dub-b10-spine-b",
+          "rack": "DUB-B10-R02",
+          "position": 41,
+          "role": "Spine Switch",
+          "device_type": "Nexus 9364C",
+          "status": "CREATE",
+          "conflicts": []
+        }
+      ],
+      "tors": [
+        {
+          "name": "dub-b10-r03-tor-a",
+          "rack": "DUB-B10-R03",
+          "position": 42,
+          "role": "ToR Switch",
+          "device_type": "Nexus 93180YC-FX3",
+          "status": "CREATE",
+          "conflicts": []
+        },
+        {
+          "name": "dub-b10-r03-tor-b",
+          "rack": "DUB-B10-R03",
+          "position": 41,
+          "role": "ToR Switch",
+          "device_type": "Nexus 93180YC-FX3",
+          "status": "CREATE",
+          "conflicts": []
+        },
+        {
+          "name": "dub-b10-r04-tor-a",
+          "rack": "DUB-B10-R04",
+          "position": 42,
+          "role": "ToR Switch",
+          "device_type": "Nexus 93180YC-FX3",
+          "status": "CREATE",
+          "conflicts": []
+        },
+        {
+          "name": "dub-b10-r04-tor-b",
+          "rack": "DUB-B10-R04",
+          "position": 41,
+          "role": "ToR Switch",
+          "device_type": "Nexus 93180YC-FX3",
+          "status": "CREATE",
+          "conflicts": []
+        },
+        {
+          "name": "dub-b10-r05-tor-a",
+          "rack": "DUB-B10-R05",
+          "position": 42,
+          "role": "ToR Switch",
+          "device_type": "Nexus 93180YC-FX3",
+          "status": "CREATE",
+          "conflicts": []
+        },
+        {
+          "name": "dub-b10-r05-tor-b",
+          "rack": "DUB-B10-R05",
+          "position": 41,
+          "role": "ToR Switch",
+          "device_type": "Nexus 93180YC-FX3",
+          "status": "CREATE",
+          "conflicts": []
+        },
+        {
+          "name": "dub-b10-r06-tor-a",
+          "rack": "DUB-B10-R06",
+          "position": 42,
+          "role": "ToR Switch",
+          "device_type": "Nexus 93180YC-FX3",
+          "status": "CREATE",
+          "conflicts": []
+        },
+        {
+          "name": "dub-b10-r06-tor-b",
+          "rack": "DUB-B10-R06",
+          "position": 41,
+          "role": "ToR Switch",
+          "device_type": "Nexus 93180YC-FX3",
+          "status": "CREATE",
+          "conflicts": []
+        },
+        {
+          "name": "dub-b10-r07-tor-a",
+          "rack": "DUB-B10-R07",
+          "position": 42,
+          "role": "ToR Switch",
+          "device_type": "Nexus 93180YC-FX3",
+          "status": "CREATE",
+          "conflicts": []
+        },
+        {
+          "name": "dub-b10-r07-tor-b",
+          "rack": "DUB-B10-R07",
+          "position": 41,
+          "role": "ToR Switch",
+          "device_type": "Nexus 93180YC-FX3",
+          "status": "CREATE",
+          "conflicts": []
+        },
+        {
+          "name": "dub-b10-r08-tor-a",
+          "rack": "DUB-B10-R08",
+          "position": 42,
+          "role": "ToR Switch",
+          "device_type": "Nexus 93180YC-FX3",
+          "status": "CREATE",
+          "conflicts": []
+        },
+        {
+          "name": "dub-b10-r08-tor-b",
+          "rack": "DUB-B10-R08",
+          "position": 41,
+          "role": "ToR Switch",
+          "device_type": "Nexus 93180YC-FX3",
+          "status": "CREATE",
+          "conflicts": []
+        },
+        {
+          "name": "dub-b10-r09-tor-a",
+          "rack": "DUB-B10-R09",
+          "position": 42,
+          "role": "ToR Switch",
+          "device_type": "Nexus 93180YC-FX3",
+          "status": "CREATE",
+          "conflicts": []
+        },
+        {
+          "name": "dub-b10-r09-tor-b",
+          "rack": "DUB-B10-R09",
+          "position": 41,
+          "role": "ToR Switch",
+          "device_type": "Nexus 93180YC-FX3",
+          "status": "CREATE",
+          "conflicts": []
+        }
+      ],
+      "links": [
+        {
+          "tor": "dub-b10-r03-tor-a",
+          "spine": "dub-b10-spine-a",
+          "fabric": "A",
+          "prefix": "10.60.2.96/31"
+        },
+        {
+          "tor": "dub-b10-r03-tor-a",
+          "spine": "dub-b10-spine-b",
+          "fabric": "B",
+          "prefix": "10.70.2.96/31"
+        },
+        {
+          "tor": "dub-b10-r03-tor-b",
+          "spine": "dub-b10-spine-a",
+          "fabric": "A",
+          "prefix": "10.60.2.98/31"
+        },
+        {
+          "tor": "dub-b10-r03-tor-b",
+          "spine": "dub-b10-spine-b",
+          "fabric": "B",
+          "prefix": "10.70.2.98/31"
+        },
+        {
+          "tor": "dub-b10-r04-tor-a",
+          "spine": "dub-b10-spine-a",
+          "fabric": "A",
+          "prefix": "10.60.2.100/31"
+        },
+        {
+          "tor": "dub-b10-r04-tor-a",
+          "spine": "dub-b10-spine-b",
+          "fabric": "B",
+          "prefix": "10.70.2.100/31"
+        },
+        {
+          "tor": "dub-b10-r04-tor-b",
+          "spine": "dub-b10-spine-a",
+          "fabric": "A",
+          "prefix": "10.60.2.102/31"
+        },
+        {
+          "tor": "dub-b10-r04-tor-b",
+          "spine": "dub-b10-spine-b",
+          "fabric": "B",
+          "prefix": "10.70.2.102/31"
+        },
+        {
+          "tor": "dub-b10-r05-tor-a",
+          "spine": "dub-b10-spine-a",
+          "fabric": "A",
+          "prefix": "10.60.2.104/31"
+        },
+        {
+          "tor": "dub-b10-r05-tor-a",
+          "spine": "dub-b10-spine-b",
+          "fabric": "B",
+          "prefix": "10.70.2.104/31"
+        },
+        {
+          "tor": "dub-b10-r05-tor-b",
+          "spine": "dub-b10-spine-a",
+          "fabric": "A",
+          "prefix": "10.60.2.106/31"
+        },
+        {
+          "tor": "dub-b10-r05-tor-b",
+          "spine": "dub-b10-spine-b",
+          "fabric": "B",
+          "prefix": "10.70.2.106/31"
+        },
+        {
+          "tor": "dub-b10-r06-tor-a",
+          "spine": "dub-b10-spine-a",
+          "fabric": "A",
+          "prefix": "10.60.2.108/31"
+        },
+        {
+          "tor": "dub-b10-r06-tor-a",
+          "spine": "dub-b10-spine-b",
+          "fabric": "B",
+          "prefix": "10.70.2.108/31"
+        },
+        {
+          "tor": "dub-b10-r06-tor-b",
+          "spine": "dub-b10-spine-a",
+          "fabric": "A",
+          "prefix": "10.60.2.110/31"
+        },
+        {
+          "tor": "dub-b10-r06-tor-b",
+          "spine": "dub-b10-spine-b",
+          "fabric": "B",
+          "prefix": "10.70.2.110/31"
+        },
+        {
+          "tor": "dub-b10-r07-tor-a",
+          "spine": "dub-b10-spine-a",
+          "fabric": "A",
+          "prefix": "10.60.2.112/31"
+        },
+        {
+          "tor": "dub-b10-r07-tor-a",
+          "spine": "dub-b10-spine-b",
+          "fabric": "B",
+          "prefix": "10.70.2.112/31"
+        },
+        {
+          "tor": "dub-b10-r07-tor-b",
+          "spine": "dub-b10-spine-a",
+          "fabric": "A",
+          "prefix": "10.60.2.114/31"
+        },
+        {
+          "tor": "dub-b10-r07-tor-b",
+          "spine": "dub-b10-spine-b",
+          "fabric": "B",
+          "prefix": "10.70.2.114/31"
+        },
+        {
+          "tor": "dub-b10-r08-tor-a",
+          "spine": "dub-b10-spine-a",
+          "fabric": "A",
+          "prefix": "10.60.2.116/31"
+        },
+        {
+          "tor": "dub-b10-r08-tor-a",
+          "spine": "dub-b10-spine-b",
+          "fabric": "B",
+          "prefix": "10.70.2.116/31"
+        },
+        {
+          "tor": "dub-b10-r08-tor-b",
+          "spine": "dub-b10-spine-a",
+          "fabric": "A",
+          "prefix": "10.60.2.118/31"
+        },
+        {
+          "tor": "dub-b10-r08-tor-b",
+          "spine": "dub-b10-spine-b",
+          "fabric": "B",
+          "prefix": "10.70.2.118/31"
+        },
+        {
+          "tor": "dub-b10-r09-tor-a",
+          "spine": "dub-b10-spine-a",
+          "fabric": "A",
+          "prefix": "10.60.2.120/31"
+        },
+        {
+          "tor": "dub-b10-r09-tor-a",
+          "spine": "dub-b10-spine-b",
+          "fabric": "B",
+          "prefix": "10.70.2.120/31"
+        },
+        {
+          "tor": "dub-b10-r09-tor-b",
+          "spine": "dub-b10-spine-a",
+          "fabric": "A",
+          "prefix": "10.60.2.122/31"
+        },
+        {
+          "tor": "dub-b10-r09-tor-b",
+          "spine": "dub-b10-spine-b",
+          "fabric": "B",
+          "prefix": "10.70.2.122/31"
+        }
+      ],
+      "conflicts": [],
+      "status": "CLEAN"
+    }
+  ]
+}
