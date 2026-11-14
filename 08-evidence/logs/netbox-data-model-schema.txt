@@ -1,0 +1,2827 @@
+NETBOX DATA MODEL & FIELD DISCOVERY
+========================================================================================
+
+Applications inspected: 9
+Model endpoints       : 138
+Writable fields       : 2368
+
+========================================================================================
+APPLICATION: CIRCUITS
+========================================================================================
+
+circuits.circuit-group-assignments
+Endpoint: /api/circuits/circuit-group-assignments/
+  - id                           integer            [READ-ONLY]
+  - url                          field              [READ-ONLY]
+  - display_url                  field              [READ-ONLY]
+  - display                      field              [READ-ONLY]
+  - group                        nested object      [REQUIRED]
+  - member_type                  field              [REQUIRED]
+  - member_id                    integer            [REQUIRED]
+  - member                       field              [READ-ONLY]
+  - priority                     field             
+  - tags                         field             
+  - created                      datetime           [READ-ONLY]
+  - last_updated                 datetime           [READ-ONLY]
+
+circuits.circuit-groups
+Endpoint: /api/circuits/circuit-groups/
+  - id                           integer            [READ-ONLY]
+  - url                          field              [READ-ONLY]
+  - display_url                  field              [READ-ONLY]
+  - display                      field              [READ-ONLY]
+  - name                         string             [REQUIRED]
+  - slug                         slug               [REQUIRED]
+  - description                  string            
+  - tenant                       nested object     
+  - owner                        nested object     
+  - comments                     string            
+  - tags                         field             
+  - custom_fields                field             
+  - created                      datetime           [READ-ONLY]
+  - last_updated                 datetime           [READ-ONLY]
+  - circuit_count                field              [READ-ONLY]
+
+circuits.circuit-terminations
+Endpoint: /api/circuits/circuit-terminations/
+  - id                           integer            [READ-ONLY]
+  - url                          field              [READ-ONLY]
+  - display_url                  field              [READ-ONLY]
+  - display                      field              [READ-ONLY]
+  - circuit                      nested object      [REQUIRED]
+  - term_side                    choice             [REQUIRED]
+  - termination_type             field             
+  - termination_id               integer           
+  - termination                  field              [READ-ONLY]
+  - port_speed                   integer           
+  - upstream_speed               integer           
+  - xconnect_id                  string            
+  - pp_info                      string            
+  - description                  string            
+  - mark_connected               boolean           
+  - cable                        nested object      [READ-ONLY]
+  - cable_end                    choice             [READ-ONLY]
+  - link_peers                   field              [READ-ONLY]
+  - link_peers_type              field              [READ-ONLY]
+  - tags                         field             
+  - custom_fields                field             
+  - created                      datetime           [READ-ONLY]
+  - last_updated                 datetime           [READ-ONLY]
+  - _occupied                    field              [READ-ONLY]
+
+circuits.circuit-types
+Endpoint: /api/circuits/circuit-types/
+  - id                           integer            [READ-ONLY]
+  - url                          field              [READ-ONLY]
+  - display_url                  field              [READ-ONLY]
+  - display                      field              [READ-ONLY]
+  - name                         string             [REQUIRED]
+  - slug                         slug               [REQUIRED]
+  - color                        string            
+  - description                  string            
+  - owner                        nested object     
+  - comments                     string            
+  - tags                         field             
+  - custom_fields                field             
+  - created                      datetime           [READ-ONLY]
+  - last_updated                 datetime           [READ-ONLY]
+  - circuit_count                field              [READ-ONLY]
+
+circuits.circuits
+Endpoint: /api/circuits/circuits/
+  - id                           integer            [READ-ONLY]
+  - url                          field              [READ-ONLY]
+  - display_url                  field              [READ-ONLY]
+  - display                      field              [READ-ONLY]
+  - cid                          string             [REQUIRED]
+  - provider                     nested object      [REQUIRED]
+  - provider_account             nested object     
+  - type                         nested object      [REQUIRED]
+  - status                       field             
+  - tenant                       nested object     
+  - install_date                 date              
+  - termination_date             date              
+  - commit_rate                  integer           
+  - description                  string            
+  - distance                     decimal           
+  - distance_unit                field             
+  - termination_a                nested object      [READ-ONLY]
+  - termination_z                nested object      [READ-ONLY]
+  - owner                        nested object     
+  - comments                     string            
+  - tags                         field             
+  - custom_fields                field             
+  - created                      datetime           [READ-ONLY]
+  - last_updated                 datetime           [READ-ONLY]
+  - assignments                  field             
+
+circuits.provider-accounts
+Endpoint: /api/circuits/provider-accounts/
+  - id                           integer            [READ-ONLY]
+  - url                          field              [READ-ONLY]
+  - display_url                  field              [READ-ONLY]
+  - display                      field              [READ-ONLY]
+  - provider                     nested object      [REQUIRED]
+  - name                         string            
+  - account                      string             [REQUIRED]
+  - description                  string            
+  - owner                        nested object     
+  - comments                     string            
+  - tags                         field             
+  - custom_fields                field             
+  - created                      datetime           [READ-ONLY]
+  - last_updated                 datetime           [READ-ONLY]
+
+circuits.provider-networks
+Endpoint: /api/circuits/provider-networks/
+  - id                           integer            [READ-ONLY]
+  - url                          field              [READ-ONLY]
+  - display_url                  field              [READ-ONLY]
+  - display                      field              [READ-ONLY]
+  - provider                     nested object      [REQUIRED]
+  - name                         string             [REQUIRED]
+  - service_id                   string            
+  - description                  string            
+  - owner                        nested object     
+  - comments                     string            
+  - tags                         field             
+  - custom_fields                field             
+  - created                      datetime           [READ-ONLY]
+  - last_updated                 datetime           [READ-ONLY]
+
+circuits.providers
+Endpoint: /api/circuits/providers/
+  - id                           integer            [READ-ONLY]
+  - url                          field              [READ-ONLY]
+  - display_url                  field              [READ-ONLY]
+  - display                      field              [READ-ONLY]
+  - name                         string             [REQUIRED]
+  - slug                         slug               [REQUIRED]
+  - accounts                     field             
+  - description                  string            
+  - owner                        nested object     
+  - comments                     string            
+  - asns                         field             
+  - tags                         field             
+  - custom_fields                field             
+  - created                      datetime           [READ-ONLY]
+  - last_updated                 datetime           [READ-ONLY]
+  - circuit_count                field              [READ-ONLY]
+
+circuits.virtual-circuit-terminations
+Endpoint: /api/circuits/virtual-circuit-terminations/
+  - id                           integer            [READ-ONLY]
+  - url                          field              [READ-ONLY]
+  - display_url                  field              [READ-ONLY]
+  - display                      field              [READ-ONLY]
+  - virtual_circuit              nested object      [REQUIRED]
+  - role                         field             
+  - interface                    nested object      [REQUIRED]
+  - description                  string            
+  - tags                         field             
+  - custom_fields                field             
+  - created                      datetime           [READ-ONLY]
+  - last_updated                 datetime           [READ-ONLY]
+
+circuits.virtual-circuit-types
+Endpoint: /api/circuits/virtual-circuit-types/
+  - id                           integer            [READ-ONLY]
+  - url                          field              [READ-ONLY]
+  - display_url                  field              [READ-ONLY]
+  - display                      field              [READ-ONLY]
+  - name                         string             [REQUIRED]
+  - slug                         slug               [REQUIRED]
+  - color                        string            
+  - description                  string            
+  - owner                        nested object     
+  - comments                     string            
+  - tags                         field             
+  - custom_fields                field             
+  - created                      datetime           [READ-ONLY]
+  - last_updated                 datetime           [READ-ONLY]
+  - virtual_circuit_count        field              [READ-ONLY]
+
+circuits.virtual-circuits
+Endpoint: /api/circuits/virtual-circuits/
+  - id                           integer            [READ-ONLY]
+  - url                          field              [READ-ONLY]
+  - display_url                  field              [READ-ONLY]
+  - display                      field              [READ-ONLY]
+  - cid                          string             [REQUIRED]
+  - provider_network             nested object      [REQUIRED]
+  - provider_account             nested object     
+  - type                         nested object      [REQUIRED]
+  - status                       field             
+  - tenant                       nested object     
+  - description                  string            
+  - owner                        nested object     
+  - comments                     string            
+  - tags                         field             
+  - custom_fields                field             
+  - created                      datetime           [READ-ONLY]
+  - last_updated                 datetime           [READ-ONLY]
+========================================================================================
+APPLICATION: CORE
+========================================================================================
+
+core.background-queues
+Endpoint: /api/core/background-queues/
+  No writable POST fields reported.
+
+core.background-tasks
+Endpoint: /api/core/background-tasks/
+  No writable POST fields reported.
+
+core.background-workers
+Endpoint: /api/core/background-workers/
+  No writable POST fields reported.
+
+core.data-files
+Endpoint: /api/core/data-files/
+  No writable POST fields reported.
+
+core.data-sources
+Endpoint: /api/core/data-sources/
+  - id                           integer            [READ-ONLY]
+  - url                          field              [READ-ONLY]
+  - display_url                  field              [READ-ONLY]
+  - display                      field              [READ-ONLY]
+  - name                         string             [REQUIRED]
+  - type                         field              [REQUIRED]
+  - source_url                   string             [REQUIRED]
+  - enabled                      boolean           
+  - status                       field              [READ-ONLY]
+  - description                  string            
+  - sync_interval                choice            
+  - parameters                   field             
+  - ignore_rules                 string            
+  - owner                        nested object     
+  - comments                     string            
+  - tags                         field             
+  - custom_fields                field             
+  - created                      datetime           [READ-ONLY]
+  - last_updated                 datetime           [READ-ONLY]
+  - last_synced                  datetime           [READ-ONLY]
+  - file_count                   field              [READ-ONLY]
+
+core.jobs
+Endpoint: /api/core/jobs/
+  No writable POST fields reported.
+
+core.object-changes
+Endpoint: /api/core/object-changes/
+  No writable POST fields reported.
+
+core.object-types
+Endpoint: /api/core/object-types/
+  No writable POST fields reported.
+========================================================================================
+APPLICATION: DCIM
+========================================================================================
+
+dcim.cable-bundles
+Endpoint: /api/dcim/cable-bundles/
+  - id                           integer            [READ-ONLY]
+  - url                          field              [READ-ONLY]
+  - display_url                  field              [READ-ONLY]
+  - display                      field              [READ-ONLY]
+  - name                         string             [REQUIRED]
+  - description                  string            
+  - owner                        nested object     
+  - comments                     string            
+  - tags                         field             
+  - custom_fields                field             
+  - created                      datetime           [READ-ONLY]
+  - last_updated                 datetime           [READ-ONLY]
+  - cable_count                  integer            [READ-ONLY]
+
+dcim.cable-terminations
+Endpoint: /api/dcim/cable-terminations/
+  No writable POST fields reported.
+
+dcim.cables
+Endpoint: /api/dcim/cables/
+  - id                           integer            [READ-ONLY]
+  - url                          field              [READ-ONLY]
+  - display_url                  field              [READ-ONLY]
+  - display                      field              [READ-ONLY]
+  - type                         choice            
+  - a_terminations               field             
+  - b_terminations               field             
+  - status                       field             
+  - profile                      field             
+  - tenant                       nested object     
+  - bundle                       nested object     
+  - label                        string            
+  - color                        string            
+  - length                       decimal           
+  - length_unit                  field             
+  - description                  string            
+  - owner                        nested object     
+  - comments                     string            
+  - tags                         field             
+  - custom_fields                field             
+  - created                      datetime           [READ-ONLY]
+  - last_updated                 datetime           [READ-ONLY]
+
+dcim.connected-device
+Endpoint: /api/dcim/connected-device/
+  No writable POST fields reported.
+
+dcim.console-port-templates
+Endpoint: /api/dcim/console-port-templates/
+  - id                           integer            [READ-ONLY]
+  - url                          field              [READ-ONLY]
+  - display                      field              [READ-ONLY]
+  - device_type                  nested object     
+  - module_type                  nested object     
+  - name                         string             [REQUIRED]
+  - label                        string            
+  - type                         field             
+  - description                  string            
+  - created                      datetime           [READ-ONLY]
+  - last_updated                 datetime           [READ-ONLY]
+
+dcim.console-ports
+Endpoint: /api/dcim/console-ports/
+  - id                           integer            [READ-ONLY]
+  - url                          field              [READ-ONLY]
+  - display_url                  field              [READ-ONLY]
+  - display                      field              [READ-ONLY]
+  - device                       nested object      [REQUIRED]
+  - module                       nested object     
+  - name                         string             [REQUIRED]
+  - label                        string            
+  - type                         field             
+  - speed                        field             
+  - description                  string            
+  - mark_connected               boolean           
+  - cable                        nested object      [READ-ONLY]
+  - cable_end                    choice             [READ-ONLY]
+  - link_peers                   field              [READ-ONLY]
+  - link_peers_type              field              [READ-ONLY]
+  - connected_endpoints          field              [READ-ONLY]
+  - connected_endpoints_type     field              [READ-ONLY]
+  - connected_endpoints_reachable field              [READ-ONLY]
+  - owner                        nested object     
+  - tags                         field             
+  - custom_fields                field             
+  - created                      datetime           [READ-ONLY]
+  - last_updated                 datetime           [READ-ONLY]
+  - _occupied                    field              [READ-ONLY]
+
+dcim.console-server-port-templates
+Endpoint: /api/dcim/console-server-port-templates/
+  - id                           integer            [READ-ONLY]
+  - url                          field              [READ-ONLY]
+  - display                      field              [READ-ONLY]
+  - device_type                  nested object     
+  - module_type                  nested object     
+  - name                         string             [REQUIRED]
+  - label                        string            
+  - type                         field             
+  - description                  string            
+  - created                      datetime           [READ-ONLY]
+  - last_updated                 datetime           [READ-ONLY]
+
+dcim.console-server-ports
+Endpoint: /api/dcim/console-server-ports/
+  - id                           integer            [READ-ONLY]
+  - url                          field              [READ-ONLY]
+  - display_url                  field              [READ-ONLY]
+  - display                      field              [READ-ONLY]
+  - device                       nested object      [REQUIRED]
+  - module                       nested object     
+  - name                         string             [REQUIRED]
+  - label                        string            
+  - type                         field             
+  - speed                        field             
+  - description                  string            
+  - mark_connected               boolean           
+  - cable                        nested object      [READ-ONLY]
+  - cable_end                    choice             [READ-ONLY]
+  - link_peers                   field              [READ-ONLY]
+  - link_peers_type              field              [READ-ONLY]
+  - connected_endpoints          field              [READ-ONLY]
+  - connected_endpoints_type     field              [READ-ONLY]
+  - connected_endpoints_reachable field              [READ-ONLY]
+  - owner                        nested object     
+  - tags                         field             
+  - custom_fields                field             
+  - created                      datetime           [READ-ONLY]
+  - last_updated                 datetime           [READ-ONLY]
+  - _occupied                    field              [READ-ONLY]
+
+dcim.cooling-feeds
+Endpoint: /api/dcim/cooling-feeds/
+  - id                           integer            [READ-ONLY]
+  - url                          field              [READ-ONLY]
+  - display_url                  field              [READ-ONLY]
+  - display                      field              [READ-ONLY]
+  - cooling_source               nested object      [REQUIRED]
+  - rack                         nested object     
+  - name                         string             [REQUIRED]
+  - status                       field             
+  - cooling_capacity             decimal           
+  - max_flow                     decimal           
+  - max_flow_unit                field             
+  - description                  string            
+  - tenant                       nested object     
+  - owner                        nested object     
+  - comments                     string            
+  - tags                         field             
+  - custom_fields                field             
+  - created                      datetime           [READ-ONLY]
+  - last_updated                 datetime           [READ-ONLY]
+
+dcim.cooling-intake-templates
+Endpoint: /api/dcim/cooling-intake-templates/
+  - id                           integer            [READ-ONLY]
+  - url                          field              [READ-ONLY]
+  - display                      field              [READ-ONLY]
+  - device_type                  nested object     
+  - module_type                  nested object     
+  - name                         string             [REQUIRED]
+  - label                        string            
+  - type                         field             
+  - diameter                     decimal           
+  - diameter_unit                field             
+  - max_flow                     decimal           
+  - max_flow_unit                field             
+  - description                  string            
+  - created                      datetime           [READ-ONLY]
+  - last_updated                 datetime           [READ-ONLY]
+
+dcim.cooling-intakes
+Endpoint: /api/dcim/cooling-intakes/
+  - id                           integer            [READ-ONLY]
+  - url                          field              [READ-ONLY]
+  - display_url                  field              [READ-ONLY]
+  - display                      field              [READ-ONLY]
+  - device                       nested object      [REQUIRED]
+  - module                       nested object     
+  - name                         string             [REQUIRED]
+  - label                        string            
+  - type                         field             
+  - diameter                     decimal           
+  - diameter_unit                field             
+  - max_flow                     decimal           
+  - max_flow_unit                field             
+  - cooling_outflow              nested object     
+  - description                  string            
+  - owner                        nested object     
+  - tags                         field             
+  - custom_fields                field             
+  - created                      datetime           [READ-ONLY]
+  - last_updated                 datetime           [READ-ONLY]
+
+dcim.cooling-outflow-templates
+Endpoint: /api/dcim/cooling-outflow-templates/
+  - id                           integer            [READ-ONLY]
+  - url                          field              [READ-ONLY]
+  - display                      field              [READ-ONLY]
+  - device_type                  nested object     
+  - module_type                  nested object     
+  - name                         string             [REQUIRED]
+  - label                        string            
+  - type                         field             
+  - diameter                     decimal           
+  - diameter_unit                field             
+  - cooling_intake               nested object     
+  - description                  string            
+  - created                      datetime           [READ-ONLY]
+  - last_updated                 datetime           [READ-ONLY]
+
+dcim.cooling-outflows
+Endpoint: /api/dcim/cooling-outflows/
+  - id                           integer            [READ-ONLY]
+  - url                          field              [READ-ONLY]
+  - display_url                  field              [READ-ONLY]
+  - display                      field              [READ-ONLY]
+  - device                       nested object      [REQUIRED]
+  - module                       nested object     
+  - name                         string             [REQUIRED]
+  - label                        string            
+  - type                         field             
+  - diameter                     decimal           
+  - diameter_unit                field             
+  - cooling_intake               nested object     
+  - description                  string            
+  - owner                        nested object     
+  - tags                         field             
+  - custom_fields                field             
+  - created                      datetime           [READ-ONLY]
+  - last_updated                 datetime           [READ-ONLY]
+
+dcim.cooling-sources
+Endpoint: /api/dcim/cooling-sources/
+  - id                           integer            [READ-ONLY]
+  - url                          field              [READ-ONLY]
+  - display_url                  field              [READ-ONLY]
+  - display                      field              [READ-ONLY]
+  - site                         nested object      [REQUIRED]
+  - location                     nested object     
+  - name                         string             [REQUIRED]
+  - type                         field              [REQUIRED]
+  - status                       field             
+  - fluid_type                   field             
+  - cooling_capacity             decimal           
+  - description                  string            
+  - owner                        nested object     
+  - comments                     string            
+  - tags                         field             
+  - custom_fields                field             
+  - coolingfeed_count            field              [READ-ONLY]
+  - created                      datetime           [READ-ONLY]
+  - last_updated                 datetime           [READ-ONLY]
+
+dcim.device-bay-templates
+Endpoint: /api/dcim/device-bay-templates/
+  - id                           integer            [READ-ONLY]
+  - url                          field              [READ-ONLY]
+  - display                      field              [READ-ONLY]
+  - device_type                  nested object      [REQUIRED]
+  - name                         string             [REQUIRED]
+  - label                        string            
+  - enabled                      boolean           
+  - description                  string            
+  - created                      datetime           [READ-ONLY]
+  - last_updated                 datetime           [READ-ONLY]
+
+dcim.device-bays
+Endpoint: /api/dcim/device-bays/
+  - id                           integer            [READ-ONLY]
+  - url                          field              [READ-ONLY]
+  - display_url                  field              [READ-ONLY]
+  - display                      field              [READ-ONLY]
+  - device                       nested object      [REQUIRED]
+  - name                         string             [REQUIRED]
+  - label                        string            
+  - enabled                      boolean           
+  - description                  string            
+  - installed_device             nested object     
+  - owner                        nested object     
+  - tags                         field             
+  - custom_fields                field             
+  - created                      datetime           [READ-ONLY]
+  - last_updated                 datetime           [READ-ONLY]
+  - _occupied                    boolean            [READ-ONLY]
+
+dcim.device-roles
+Endpoint: /api/dcim/device-roles/
+  - id                           integer            [READ-ONLY]
+  - url                          field              [READ-ONLY]
+  - display_url                  field              [READ-ONLY]
+  - display                      field              [READ-ONLY]
+  - name                         string             [REQUIRED]
+  - slug                         slug               [REQUIRED]
+  - color                        string            
+  - vm_role                      boolean           
+  - config_template              nested object     
+  - parent                       nested object     
+  - description                  string            
+  - tags                         field             
+  - custom_fields                field             
+  - created                      datetime           [READ-ONLY]
+  - last_updated                 datetime           [READ-ONLY]
+  - device_count                 integer            [READ-ONLY]
+  - virtualmachine_count         integer            [READ-ONLY]
+  - owner                        nested object     
+  - comments                     string            
+  - _depth                       integer            [READ-ONLY]
+
+dcim.device-types
+Endpoint: /api/dcim/device-types/
+  - id                           integer            [READ-ONLY]
+  - url                          field              [READ-ONLY]
+  - display_url                  field              [READ-ONLY]
+  - display                      field              [READ-ONLY]
+  - manufacturer                 nested object      [REQUIRED]
+  - default_platform             nested object     
+  - model                        string             [REQUIRED]
+  - slug                         slug               [REQUIRED]
+  - part_number                  string            
+  - u_height                     decimal           
+  - exclude_from_utilization     boolean           
+  - is_full_depth                boolean           
+  - subdevice_role               field             
+  - airflow                      field             
+  - cooling_method               field             
+  - weight                       decimal           
+  - weight_unit                  field             
+  - end_of_life                  date              
+  - front_image                  image upload      
+  - rear_image                   image upload      
+  - description                  string            
+  - owner                        nested object     
+  - comments                     string            
+  - tags                         field             
+  - custom_fields                field             
+  - created                      datetime           [READ-ONLY]
+  - last_updated                 datetime           [READ-ONLY]
+  - device_count                 integer            [READ-ONLY]
+  - console_port_template_count  integer            [READ-ONLY]
+  - console_server_port_template_count integer            [READ-ONLY]
+  - power_port_template_count    integer            [READ-ONLY]
+  - power_outlet_template_count  integer            [READ-ONLY]
+  - cooling_intake_template_count integer            [READ-ONLY]
+  - cooling_outflow_template_count integer            [READ-ONLY]
+  - interface_template_count     integer            [READ-ONLY]
+  - front_port_template_count    integer            [READ-ONLY]
+  - rear_port_template_count     integer            [READ-ONLY]
+  - device_bay_template_count    integer            [READ-ONLY]
+  - module_bay_template_count    integer            [READ-ONLY]
+  - inventory_item_template_count integer            [READ-ONLY]
+
+dcim.devices
+Endpoint: /api/dcim/devices/
+  - id                           integer            [READ-ONLY]
+  - url                          field              [READ-ONLY]
+  - display_url                  field              [READ-ONLY]
+  - display                      field              [READ-ONLY]
+  - name                         string            
+  - device_type                  nested object      [REQUIRED]
+  - role                         nested object      [REQUIRED]
+  - tenant                       nested object     
+  - platform                     nested object     
+  - serial                       string            
+  - asset_tag                    string            
+  - site                         nested object      [REQUIRED]
+  - location                     nested object     
+  - rack                         nested object     
+  - position                     decimal           
+  - face                         field             
+  - latitude                     decimal           
+  - longitude                    decimal           
+  - parent_device                field              [READ-ONLY]
+  - status                       field             
+  - airflow                      field             
+  - cooling_method               field             
+  - primary_ip                   nested object      [READ-ONLY]
+  - primary_ip4                  nested object     
+  - primary_ip6                  nested object     
+  - oob_ip                       nested object     
+  - cluster                      nested object     
+  - virtual_chassis              nested object     
+  - vc_position                  integer           
+  - vc_priority                  integer           
+  - description                  string            
+  - owner                        nested object     
+  - comments                     string            
+  - config_template              nested object     
+  - config_context               field              [READ-ONLY]
+  - local_context_data           field             
+  - tags                         field             
+  - custom_fields                field             
+  - created                      datetime           [READ-ONLY]
+  - last_updated                 datetime           [READ-ONLY]
+  - console_port_count           integer            [READ-ONLY]
+  - console_server_port_count    integer            [READ-ONLY]
+  - power_port_count             integer            [READ-ONLY]
+  - power_outlet_count           integer            [READ-ONLY]
+  - cooling_intake_count         integer            [READ-ONLY]
+  - cooling_outflow_count        integer            [READ-ONLY]
+  - interface_count              integer            [READ-ONLY]
+  - front_port_count             integer            [READ-ONLY]
+  - rear_port_count              integer            [READ-ONLY]
+  - device_bay_count             integer            [READ-ONLY]
+  - module_bay_count             integer            [READ-ONLY]
+  - inventory_item_count         integer            [READ-ONLY]
+
+dcim.front-port-templates
+Endpoint: /api/dcim/front-port-templates/
+  - id                           integer            [READ-ONLY]
+  - url                          field              [READ-ONLY]
+  - display                      field              [READ-ONLY]
+  - device_type                  nested object     
+  - module_type                  nested object     
+  - name                         string             [REQUIRED]
+  - label                        string            
+  - type                         field              [REQUIRED]
+  - color                        string            
+  - positions                    integer           
+  - rear_ports                   field             
+  - description                  string            
+  - created                      datetime           [READ-ONLY]
+  - last_updated                 datetime           [READ-ONLY]
+
+dcim.front-ports
+Endpoint: /api/dcim/front-ports/
+  - id                           integer            [READ-ONLY]
+  - url                          field              [READ-ONLY]
+  - display_url                  field              [READ-ONLY]
+  - display                      field              [READ-ONLY]
+  - device                       nested object      [REQUIRED]
+  - module                       nested object     
+  - name                         string             [REQUIRED]
+  - label                        string            
+  - type                         field              [REQUIRED]
+  - color                        string            
+  - positions                    integer           
+  - rear_ports                   field             
+  - description                  string            
+  - mark_connected               boolean           
+  - cable                        nested object      [READ-ONLY]
+  - cable_end                    choice             [READ-ONLY]
+  - link_peers                   field              [READ-ONLY]
+  - link_peers_type              field              [READ-ONLY]
+  - owner                        nested object     
+  - tags                         field             
+  - custom_fields                field             
+  - created                      datetime           [READ-ONLY]
+  - last_updated                 datetime           [READ-ONLY]
+  - _occupied                    field              [READ-ONLY]
+
+dcim.interface-templates
+Endpoint: /api/dcim/interface-templates/
+  - id                           integer            [READ-ONLY]
+  - url                          field              [READ-ONLY]
+  - display                      field              [READ-ONLY]
+  - device_type                  nested object     
+  - module_type                  nested object     
+  - name                         string             [REQUIRED]
+  - label                        string            
+  - type                         field              [REQUIRED]
+  - channels                     integer           
+  - channel_id                   integer           
+  - enabled                      boolean           
+  - mgmt_only                    boolean           
+  - description                  string            
+  - parent                       nested object     
+  - bridge                       nested object     
+  - poe_mode                     field             
+  - poe_type                     field             
+  - rf_role                      field             
+  - created                      datetime           [READ-ONLY]
+  - last_updated                 datetime           [READ-ONLY]
+
+dcim.interfaces
+Endpoint: /api/dcim/interfaces/
+  - id                           integer            [READ-ONLY]
+  - url                          field              [READ-ONLY]
+  - display_url                  field              [READ-ONLY]
+  - display                      field              [READ-ONLY]
+  - device                       nested object      [REQUIRED]
+  - vdcs                         field             
+  - module                       nested object     
+  - name                         string             [REQUIRED]
+  - label                        string            
+  - type                         field              [REQUIRED]
+  - channels                     integer           
+  - channel_id                   integer           
+  - enabled                      boolean           
+  - parent                       nested object     
+  - bridge                       nested object     
+  - bridge_interfaces            field              [READ-ONLY]
+  - lag                          nested object     
+  - mtu                          integer           
+  - mac_address                  string            
+  - primary_mac_address          nested object     
+  - mac_addresses                field              [READ-ONLY]
+  - speed                        integer           
+  - duplex                       field             
+  - wwn                          string            
+  - mgmt_only                    boolean           
+  - description                  string            
+  - mode                         field             
+  - rf_role                      field             
+  - rf_channel                   field             
+  - poe_mode                     field             
+  - poe_type                     field             
+  - rf_channel_frequency         decimal           
+  - rf_channel_width             decimal           
+  - tx_power                     integer           
+  - untagged_vlan                nested object     
+  - tagged_vlans                 field             
+  - qinq_svlan                   nested object     
+  - vlan_translation_policy      nested object     
+  - mark_connected               boolean           
+  - cable                        nested object      [READ-ONLY]
+  - cable_end                    choice             [READ-ONLY]
+  - wireless_link                nested object      [READ-ONLY]
+  - link_peers                   field              [READ-ONLY]
+  - link_peers_type              field              [READ-ONLY]
+  - wireless_lans                field             
+  - vrf                          nested object     
+  - l2vpn_termination            nested object      [READ-ONLY]
+  - connected_endpoints          field              [READ-ONLY]
+  - connected_endpoints_type     field              [READ-ONLY]
+  - connected_endpoints_reachable field              [READ-ONLY]
+  - owner                        nested object     
+  - tags                         field             
+  - custom_fields                field             
+  - created                      datetime           [READ-ONLY]
+  - last_updated                 datetime           [READ-ONLY]
+  - count_ipaddresses            integer            [READ-ONLY]
+  - count_fhrp_groups            integer            [READ-ONLY]
+  - _occupied                    field              [READ-ONLY]
+
+dcim.inventory-item-roles
+Endpoint: /api/dcim/inventory-item-roles/
+  - id                           integer            [READ-ONLY]
+  - url                          field              [READ-ONLY]
+  - display_url                  field              [READ-ONLY]
+  - display                      field              [READ-ONLY]
+  - name                         string             [REQUIRED]
+  - slug                         slug               [REQUIRED]
+  - color                        string            
+  - description                  string            
+  - owner                        nested object     
+  - comments                     string            
+  - tags                         field             
+  - custom_fields                field             
+  - created                      datetime           [READ-ONLY]
+  - last_updated                 datetime           [READ-ONLY]
+  - inventoryitem_count          field              [READ-ONLY]
+
+dcim.inventory-item-templates
+Endpoint: /api/dcim/inventory-item-templates/
+  - id                           integer            [READ-ONLY]
+  - url                          field              [READ-ONLY]
+  - display                      field              [READ-ONLY]
+  - device_type                  nested object      [REQUIRED]
+  - parent                       field             
+  - name                         string             [REQUIRED]
+  - label                        string            
+  - role                         nested object     
+  - manufacturer                 nested object     
+  - part_id                      string            
+  - description                  string            
+  - component_type               field             
+  - component_id                 integer           
+  - component                    field              [READ-ONLY]
+  - created                      datetime           [READ-ONLY]
+  - last_updated                 datetime           [READ-ONLY]
+  - _depth                       integer            [READ-ONLY]
+
+dcim.inventory-items
+Endpoint: /api/dcim/inventory-items/
+  - id                           integer            [READ-ONLY]
+  - url                          field              [READ-ONLY]
+  - display_url                  field              [READ-ONLY]
+  - display                      field              [READ-ONLY]
+  - device                       nested object      [REQUIRED]
+  - parent                       field             
+  - name                         string             [REQUIRED]
+  - label                        string            
+  - status                       field             
+  - role                         nested object     
+  - manufacturer                 nested object     
+  - part_id                      string            
+  - serial                       string            
+  - asset_tag                    string            
+  - discovered                   boolean           
+  - description                  string            
+  - component_type               field             
+  - component_id                 integer           
+  - component                    field              [READ-ONLY]
+  - owner                        nested object     
+  - tags                         field             
+  - custom_fields                field             
+  - created                      datetime           [READ-ONLY]
+  - last_updated                 datetime           [READ-ONLY]
+  - _depth                       integer            [READ-ONLY]
+
+dcim.locations
+Endpoint: /api/dcim/locations/
+  - id                           integer            [READ-ONLY]
+  - url                          field              [READ-ONLY]
+  - display_url                  field              [READ-ONLY]
+  - display                      field              [READ-ONLY]
+  - name                         string             [REQUIRED]
+  - slug                         slug               [REQUIRED]
+  - site                         nested object      [REQUIRED]
+  - parent                       nested object     
+  - status                       field             
+  - tenant                       nested object     
+  - facility                     string            
+  - description                  string            
+  - tags                         field             
+  - custom_fields                field             
+  - created                      datetime           [READ-ONLY]
+  - last_updated                 datetime           [READ-ONLY]
+  - rack_count                   integer            [READ-ONLY]
+  - device_count                 integer            [READ-ONLY]
+  - prefix_count                 field              [READ-ONLY]
+  - owner                        nested object     
+  - comments                     string            
+  - _depth                       integer            [READ-ONLY]
+
+dcim.mac-addresses
+Endpoint: /api/dcim/mac-addresses/
+  - id                           integer            [READ-ONLY]
+  - url                          field              [READ-ONLY]
+  - display_url                  field              [READ-ONLY]
+  - display                      field              [READ-ONLY]
+  - mac_address                  field              [REQUIRED]
+  - assigned_object_type         field             
+  - assigned_object_id           integer           
+  - assigned_object              field              [READ-ONLY]
+  - is_primary                   boolean            [READ-ONLY]
+  - description                  string            
+  - owner                        nested object     
+  - comments                     string            
+  - tags                         field             
+  - custom_fields                field             
+  - created                      datetime           [READ-ONLY]
+  - last_updated                 datetime           [READ-ONLY]
+
+dcim.manufacturers
+Endpoint: /api/dcim/manufacturers/
+  - id                           integer            [READ-ONLY]
+  - url                          field              [READ-ONLY]
+  - display_url                  field              [READ-ONLY]
+  - display                      field              [READ-ONLY]
+  - name                         string             [REQUIRED]
+  - slug                         slug               [REQUIRED]
+  - description                  string            
+  - owner                        nested object     
+  - comments                     string            
+  - tags                         field             
+  - custom_fields                field             
+  - created                      datetime           [READ-ONLY]
+  - last_updated                 datetime           [READ-ONLY]
+  - devicetype_count             field              [READ-ONLY]
+  - moduletype_count             field              [READ-ONLY]
+  - inventoryitem_count          field              [READ-ONLY]
+  - platform_count               field              [READ-ONLY]
+
+dcim.module-bay-templates
+Endpoint: /api/dcim/module-bay-templates/
+  - id                           integer            [READ-ONLY]
+  - url                          field              [READ-ONLY]
+  - display                      field              [READ-ONLY]
+  - device_type                  nested object     
+  - module_type                  nested object     
+  - name                         string             [REQUIRED]
+  - label                        string            
+  - position                     string            
+  - enabled                      boolean           
+  - description                  string            
+  - module_bay_types             field             
+  - created                      datetime           [READ-ONLY]
+  - last_updated                 datetime           [READ-ONLY]
+
+dcim.module-bay-types
+Endpoint: /api/dcim/module-bay-types/
+  - id                           integer            [READ-ONLY]
+  - url                          field              [READ-ONLY]
+  - display_url                  field              [READ-ONLY]
+  - display                      field              [READ-ONLY]
+  - name                         string             [REQUIRED]
+  - slug                         slug               [REQUIRED]
+  - manufacturer                 nested object     
+  - color                        string            
+  - description                  string            
+  - owner                        nested object     
+  - comments                     string            
+  - tags                         field             
+  - custom_fields                field             
+  - created                      datetime           [READ-ONLY]
+  - last_updated                 datetime           [READ-ONLY]
+
+dcim.module-bays
+Endpoint: /api/dcim/module-bays/
+  - id                           integer            [READ-ONLY]
+  - url                          field              [READ-ONLY]
+  - display_url                  field              [READ-ONLY]
+  - display                      field              [READ-ONLY]
+  - device                       nested object      [REQUIRED]
+  - module                       nested object     
+  - name                         string             [REQUIRED]
+  - label                        string            
+  - position                     string            
+  - enabled                      boolean           
+  - description                  string            
+  - module_bay_types             field             
+  - installed_module             nested object     
+  - owner                        nested object     
+  - tags                         field             
+  - custom_fields                field             
+  - created                      datetime           [READ-ONLY]
+  - last_updated                 datetime           [READ-ONLY]
+  - _occupied                    boolean            [READ-ONLY]
+  - is_module_compatible         boolean            [READ-ONLY]
+
+dcim.module-type-profiles
+Endpoint: /api/dcim/module-type-profiles/
+  - id                           integer            [READ-ONLY]
+  - url                          field              [READ-ONLY]
+  - display_url                  field              [READ-ONLY]
+  - display                      field              [READ-ONLY]
+  - name                         string             [REQUIRED]
+  - description                  string            
+  - schema                       field             
+  - owner                        nested object     
+  - comments                     string            
+  - tags                         field             
+  - custom_fields                field             
+  - created                      datetime           [READ-ONLY]
+  - last_updated                 datetime           [READ-ONLY]
+
+dcim.module-types
+Endpoint: /api/dcim/module-types/
+  - id                           integer            [READ-ONLY]
+  - url                          field              [READ-ONLY]
+  - display_url                  field              [READ-ONLY]
+  - display                      field              [READ-ONLY]
+  - profile                      nested object     
+  - manufacturer                 nested object      [REQUIRED]
+  - model                        string             [REQUIRED]
+  - part_number                  string            
+  - airflow                      field             
+  - cooling_method               field             
+  - weight                       decimal           
+  - weight_unit                  field             
+  - end_of_life                  date              
+  - description                  string            
+  - attributes                   field             
+  - module_bay_types             field             
+  - owner                        nested object     
+  - comments                     string            
+  - tags                         field             
+  - custom_fields                field             
+  - created                      datetime           [READ-ONLY]
+  - last_updated                 datetime           [READ-ONLY]
+  - module_count                 integer            [READ-ONLY]
+  - console_port_template_count  integer            [READ-ONLY]
+  - console_server_port_template_count integer            [READ-ONLY]
+  - power_port_template_count    integer            [READ-ONLY]
+  - power_outlet_template_count  integer            [READ-ONLY]
+  - cooling_intake_template_count integer            [READ-ONLY]
+  - cooling_outflow_template_count integer            [READ-ONLY]
+  - interface_template_count     integer            [READ-ONLY]
+  - front_port_template_count    integer            [READ-ONLY]
+  - rear_port_template_count     integer            [READ-ONLY]
+  - module_bay_template_count    integer            [READ-ONLY]
+
+dcim.modules
+Endpoint: /api/dcim/modules/
+  - id                           integer            [READ-ONLY]
+  - url                          field              [READ-ONLY]
+  - display_url                  field              [READ-ONLY]
+  - display                      field              [READ-ONLY]
+  - device                       nested object      [REQUIRED]
+  - module_bay                   nested object      [REQUIRED]
+  - module_type                  nested object      [REQUIRED]
+  - status                       field             
+  - serial                       string            
+  - asset_tag                    string            
+  - description                  string            
+  - owner                        nested object     
+  - comments                     string            
+  - tags                         field             
+  - custom_fields                field             
+  - created                      datetime           [READ-ONLY]
+  - last_updated                 datetime           [READ-ONLY]
+  - replicate_components         boolean           
+  - adopt_components             boolean           
+  - is_bay_compatible            boolean            [READ-ONLY]
+
+dcim.platforms
+Endpoint: /api/dcim/platforms/
+  - id                           integer            [READ-ONLY]
+  - url                          field              [READ-ONLY]
+  - display_url                  field              [READ-ONLY]
+  - display                      field              [READ-ONLY]
+  - parent                       nested object     
+  - name                         string             [REQUIRED]
+  - slug                         slug               [REQUIRED]
+  - manufacturer                 nested object     
+  - config_template              nested object     
+  - description                  string            
+  - owner                        nested object     
+  - comments                     string            
+  - tags                         field             
+  - custom_fields                field             
+  - created                      datetime           [READ-ONLY]
+  - last_updated                 datetime           [READ-ONLY]
+  - device_count                 integer            [READ-ONLY]
+  - virtualmachine_count         integer            [READ-ONLY]
+  - _depth                       integer            [READ-ONLY]
+
+dcim.power-feeds
+Endpoint: /api/dcim/power-feeds/
+  - id                           integer            [READ-ONLY]
+  - url                          field              [READ-ONLY]
+  - display_url                  field              [READ-ONLY]
+  - display                      field              [READ-ONLY]
+  - power_panel                  nested object      [REQUIRED]
+  - rack                         nested object     
+  - name                         string             [REQUIRED]
+  - status                       field             
+  - type                         field             
+  - supply                       field             
+  - phase                        field             
+  - voltage                      integer           
+  - amperage                     integer           
+  - max_utilization              integer           
+  - mark_connected               boolean           
+  - cable                        nested object      [READ-ONLY]
+  - cable_end                    choice             [READ-ONLY]
+  - link_peers                   field              [READ-ONLY]
+  - link_peers_type              field              [READ-ONLY]
+  - connected_endpoints          field              [READ-ONLY]
+  - connected_endpoints_type     field              [READ-ONLY]
+  - connected_endpoints_reachable field              [READ-ONLY]
+  - description                  string            
+  - tenant                       nested object     
+  - owner                        nested object     
+  - comments                     string            
+  - tags                         field             
+  - custom_fields                field             
+  - created                      datetime           [READ-ONLY]
+  - last_updated                 datetime           [READ-ONLY]
+  - _occupied                    field              [READ-ONLY]
+
+dcim.power-outlet-templates
+Endpoint: /api/dcim/power-outlet-templates/
+  - id                           integer            [READ-ONLY]
+  - url                          field              [READ-ONLY]
+  - display                      field              [READ-ONLY]
+  - device_type                  nested object     
+  - module_type                  nested object     
+  - name                         string             [REQUIRED]
+  - label                        string            
+  - type                         field             
+  - color                        string            
+  - power_port                   nested object     
+  - feed_leg                     field             
+  - description                  string            
+  - created                      datetime           [READ-ONLY]
+  - last_updated                 datetime           [READ-ONLY]
+
+dcim.power-outlets
+Endpoint: /api/dcim/power-outlets/
+  - id                           integer            [READ-ONLY]
+  - url                          field              [READ-ONLY]
+  - display_url                  field              [READ-ONLY]
+  - display                      field              [READ-ONLY]
+  - device                       nested object      [REQUIRED]
+  - module                       nested object     
+  - name                         string             [REQUIRED]
+  - label                        string            
+  - type                         field             
+  - status                       field             
+  - color                        string            
+  - power_port                   nested object     
+  - feed_leg                     field             
+  - description                  string            
+  - mark_connected               boolean           
+  - cable                        nested object      [READ-ONLY]
+  - cable_end                    choice             [READ-ONLY]
+  - link_peers                   field              [READ-ONLY]
+  - link_peers_type              field              [READ-ONLY]
+  - connected_endpoints          field              [READ-ONLY]
+  - connected_endpoints_type     field              [READ-ONLY]
+  - connected_endpoints_reachable field              [READ-ONLY]
+  - owner                        nested object     
+  - tags                         field             
+  - custom_fields                field             
+  - created                      datetime           [READ-ONLY]
+  - last_updated                 datetime           [READ-ONLY]
+  - _occupied                    field              [READ-ONLY]
+
+dcim.power-panels
+Endpoint: /api/dcim/power-panels/
+  - id                           integer            [READ-ONLY]
+  - url                          field              [READ-ONLY]
+  - display_url                  field              [READ-ONLY]
+  - display                      field              [READ-ONLY]
+  - site                         nested object      [REQUIRED]
+  - location                     nested object     
+  - name                         string             [REQUIRED]
+  - description                  string            
+  - owner                        nested object     
+  - comments                     string            
+  - tags                         field             
+  - custom_fields                field             
+  - powerfeed_count              field              [READ-ONLY]
+  - created                      datetime           [READ-ONLY]
+  - last_updated                 datetime           [READ-ONLY]
+
+dcim.power-port-templates
+Endpoint: /api/dcim/power-port-templates/
+  - id                           integer            [READ-ONLY]
+  - url                          field              [READ-ONLY]
+  - display                      field              [READ-ONLY]
+  - device_type                  nested object     
+  - module_type                  nested object     
+  - name                         string             [REQUIRED]
+  - label                        string            
+  - type                         field             
+  - maximum_draw                 integer           
+  - allocated_draw               integer           
+  - description                  string            
+  - created                      datetime           [READ-ONLY]
+  - last_updated                 datetime           [READ-ONLY]
+
+dcim.power-ports
+Endpoint: /api/dcim/power-ports/
+  - id                           integer            [READ-ONLY]
+  - url                          field              [READ-ONLY]
+  - display_url                  field              [READ-ONLY]
+  - display                      field              [READ-ONLY]
+  - device                       nested object      [REQUIRED]
+  - module                       nested object     
+  - name                         string             [REQUIRED]
+  - label                        string            
+  - type                         field             
+  - maximum_draw                 integer           
+  - allocated_draw               integer           
+  - description                  string            
+  - mark_connected               boolean           
+  - cable                        nested object      [READ-ONLY]
+  - cable_end                    choice             [READ-ONLY]
+  - link_peers                   field              [READ-ONLY]
+  - link_peers_type              field              [READ-ONLY]
+  - connected_endpoints          field              [READ-ONLY]
+  - connected_endpoints_type     field              [READ-ONLY]
+  - connected_endpoints_reachable field              [READ-ONLY]
+  - owner                        nested object     
+  - tags                         field             
+  - custom_fields                field             
+  - created                      datetime           [READ-ONLY]
+  - last_updated                 datetime           [READ-ONLY]
+  - _occupied                    field              [READ-ONLY]
+
+dcim.rack-groups
+Endpoint: /api/dcim/rack-groups/
+  - id                           integer            [READ-ONLY]
+  - url                          field              [READ-ONLY]
+  - display_url                  field              [READ-ONLY]
+  - display                      field              [READ-ONLY]
+  - name                         string             [REQUIRED]
+  - slug                         slug               [REQUIRED]
+  - description                  string            
+  - owner                        nested object     
+  - comments                     string            
+  - tags                         field             
+  - custom_fields                field             
+  - created                      datetime           [READ-ONLY]
+  - last_updated                 datetime           [READ-ONLY]
+  - rack_count                   field              [READ-ONLY]
+
+dcim.rack-reservations
+Endpoint: /api/dcim/rack-reservations/
+  - id                           integer            [READ-ONLY]
+  - url                          field              [READ-ONLY]
+  - display_url                  field              [READ-ONLY]
+  - display                      field              [READ-ONLY]
+  - rack                         nested object      [REQUIRED]
+  - units                        list               [REQUIRED]
+  - unit_count                   field              [READ-ONLY]
+  - status                       field             
+  - created                      datetime           [READ-ONLY]
+  - last_updated                 datetime           [READ-ONLY]
+  - user                         nested object      [REQUIRED]
+  - tenant                       nested object     
+  - description                  string             [REQUIRED]
+  - owner                        nested object     
+  - comments                     string            
+  - tags                         field             
+  - custom_fields                field             
+
+dcim.rack-roles
+Endpoint: /api/dcim/rack-roles/
+  - id                           integer            [READ-ONLY]
+  - url                          field              [READ-ONLY]
+  - display_url                  field              [READ-ONLY]
+  - display                      field              [READ-ONLY]
+  - name                         string             [REQUIRED]
+  - slug                         slug               [REQUIRED]
+  - color                        string            
+  - description                  string            
+  - owner                        nested object     
+  - comments                     string            
+  - tags                         field             
+  - custom_fields                field             
+  - created                      datetime           [READ-ONLY]
+  - last_updated                 datetime           [READ-ONLY]
+  - rack_count                   field              [READ-ONLY]
+
+dcim.rack-types
+Endpoint: /api/dcim/rack-types/
+  - id                           integer            [READ-ONLY]
+  - url                          field              [READ-ONLY]
+  - display_url                  field              [READ-ONLY]
+  - display                      field              [READ-ONLY]
+  - manufacturer                 nested object      [REQUIRED]
+  - model                        string             [REQUIRED]
+  - slug                         slug               [REQUIRED]
+  - description                  string            
+  - form_factor                  field              [REQUIRED]
+  - width                        field             
+  - u_height                     integer           
+  - starting_unit                integer           
+  - desc_units                   boolean           
+  - outer_width                  integer           
+  - outer_height                 integer           
+  - outer_depth                  integer           
+  - outer_unit                   field             
+  - weight                       decimal           
+  - max_weight                   integer           
+  - weight_unit                  field             
+  - mounting_depth               integer           
+  - cooling_capability           field             
+  - cooling_capacity             decimal           
+  - owner                        nested object     
+  - comments                     string            
+  - tags                         field             
+  - custom_fields                field             
+  - created                      datetime           [READ-ONLY]
+  - last_updated                 datetime           [READ-ONLY]
+  - rack_count                   integer            [READ-ONLY]
+
+dcim.racks
+Endpoint: /api/dcim/racks/
+  - id                           integer            [READ-ONLY]
+  - url                          field              [READ-ONLY]
+  - display_url                  field              [READ-ONLY]
+  - display                      field              [READ-ONLY]
+  - name                         string             [REQUIRED]
+  - facility_id                  string            
+  - site                         nested object      [REQUIRED]
+  - location                     nested object     
+  - group                        nested object     
+  - tenant                       nested object     
+  - status                       field             
+  - role                         nested object     
+  - serial                       string            
+  - asset_tag                    string            
+  - rack_type                    nested object     
+  - form_factor                  field             
+  - width                        field             
+  - u_height                     integer           
+  - starting_unit                integer           
+  - weight                       decimal           
+  - max_weight                   integer           
+  - weight_unit                  field             
+  - desc_units                   boolean           
+  - outer_width                  integer           
+  - outer_height                 integer           
+  - outer_depth                  integer           
+  - outer_unit                   field             
+  - mounting_depth               integer           
+  - airflow                      field             
+  - cooling_capability           field             
+  - cooling_capacity             decimal           
+  - description                  string            
+  - owner                        nested object     
+  - comments                     string            
+  - tags                         field             
+  - custom_fields                field             
+  - created                      datetime           [READ-ONLY]
+  - last_updated                 datetime           [READ-ONLY]
+  - device_count                 field              [READ-ONLY]
+  - powerfeed_count              field              [READ-ONLY]
+
+dcim.rear-port-templates
+Endpoint: /api/dcim/rear-port-templates/
+  - id                           integer            [READ-ONLY]
+  - url                          field              [READ-ONLY]
+  - display                      field              [READ-ONLY]
+  - device_type                  nested object     
+  - module_type                  nested object     
+  - name                         string             [REQUIRED]
+  - label                        string            
+  - type                         field              [REQUIRED]
+  - color                        string            
+  - positions                    integer           
+  - front_ports                  field             
+  - description                  string            
+  - created                      datetime           [READ-ONLY]
+  - last_updated                 datetime           [READ-ONLY]
+
+dcim.rear-ports
+Endpoint: /api/dcim/rear-ports/
+  - id                           integer            [READ-ONLY]
+  - url                          field              [READ-ONLY]
+  - display_url                  field              [READ-ONLY]
+  - display                      field              [READ-ONLY]
+  - device                       nested object      [REQUIRED]
+  - module                       nested object     
+  - name                         string             [REQUIRED]
+  - label                        string            
+  - type                         field              [REQUIRED]
+  - color                        string            
+  - positions                    integer           
+  - front_ports                  field             
+  - description                  string            
+  - mark_connected               boolean           
+  - cable                        nested object      [READ-ONLY]
+  - cable_end                    choice             [READ-ONLY]
+  - link_peers                   field              [READ-ONLY]
+  - link_peers_type              field              [READ-ONLY]
+  - owner                        nested object     
+  - tags                         field             
+  - custom_fields                field             
+  - created                      datetime           [READ-ONLY]
+  - last_updated                 datetime           [READ-ONLY]
+  - _occupied                    field              [READ-ONLY]
+
+dcim.regions
+Endpoint: /api/dcim/regions/
+  - id                           integer            [READ-ONLY]
+  - url                          field              [READ-ONLY]
+  - display_url                  field              [READ-ONLY]
+  - display                      field              [READ-ONLY]
+  - name                         string             [REQUIRED]
+  - slug                         slug               [REQUIRED]
+  - parent                       nested object     
+  - description                  string            
+  - tags                         field             
+  - custom_fields                field             
+  - created                      datetime           [READ-ONLY]
+  - last_updated                 datetime           [READ-ONLY]
+  - site_count                   integer            [READ-ONLY]
+  - prefix_count                 field              [READ-ONLY]
+  - owner                        nested object     
+  - comments                     string            
+  - _depth                       integer            [READ-ONLY]
+
+dcim.site-groups
+Endpoint: /api/dcim/site-groups/
+  - id                           integer            [READ-ONLY]
+  - url                          field              [READ-ONLY]
+  - display_url                  field              [READ-ONLY]
+  - display                      field              [READ-ONLY]
+  - name                         string             [REQUIRED]
+  - slug                         slug               [REQUIRED]
+  - parent                       nested object     
+  - description                  string            
+  - tags                         field             
+  - custom_fields                field             
+  - created                      datetime           [READ-ONLY]
+  - last_updated                 datetime           [READ-ONLY]
+  - site_count                   integer            [READ-ONLY]
+  - prefix_count                 field              [READ-ONLY]
+  - owner                        nested object     
+  - comments                     string            
+  - _depth                       integer            [READ-ONLY]
+
+dcim.sites
+Endpoint: /api/dcim/sites/
+  - id                           integer            [READ-ONLY]
+  - url                          field              [READ-ONLY]
+  - display_url                  field              [READ-ONLY]
+  - display                      field              [READ-ONLY]
+  - name                         string             [REQUIRED]
+  - slug                         slug               [REQUIRED]
+  - status                       field             
+  - region                       nested object     
+  - group                        nested object     
+  - tenant                       nested object     
+  - facility                     string            
+  - time_zone                    string            
+  - description                  string            
+  - physical_address             string            
+  - shipping_address             string            
+  - latitude                     decimal           
+  - longitude                    decimal           
+  - owner                        nested object     
+  - comments                     string            
+  - asns                         field             
+  - tags                         field             
+  - custom_fields                field             
+  - created                      datetime           [READ-ONLY]
+  - last_updated                 datetime           [READ-ONLY]
+  - circuit_count                field              [READ-ONLY]
+  - device_count                 field              [READ-ONLY]
+  - prefix_count                 field              [READ-ONLY]
+  - rack_count                   field              [READ-ONLY]
+  - virtualmachine_count         field              [READ-ONLY]
+  - vlan_count                   field              [READ-ONLY]
+
+dcim.virtual-chassis
+Endpoint: /api/dcim/virtual-chassis/
+  - id                           integer            [READ-ONLY]
+  - url                          field              [READ-ONLY]
+  - display_url                  field              [READ-ONLY]
+  - display                      field              [READ-ONLY]
+  - name                         string             [REQUIRED]
+  - domain                       string            
+  - master                       nested object     
+  - description                  string            
+  - owner                        nested object     
+  - comments                     string            
+  - tags                         field             
+  - custom_fields                field             
+  - created                      datetime           [READ-ONLY]
+  - last_updated                 datetime           [READ-ONLY]
+  - member_count                 integer            [READ-ONLY]
+  - members                      field              [READ-ONLY]
+
+dcim.virtual-device-contexts
+Endpoint: /api/dcim/virtual-device-contexts/
+  - id                           integer            [READ-ONLY]
+  - url                          field              [READ-ONLY]
+  - display_url                  field              [READ-ONLY]
+  - display                      field              [READ-ONLY]
+  - name                         string             [REQUIRED]
+  - device                       nested object      [REQUIRED]
+  - identifier                   integer           
+  - tenant                       nested object     
+  - primary_ip                   nested object      [READ-ONLY]
+  - primary_ip4                  nested object     
+  - primary_ip6                  nested object     
+  - status                       field              [REQUIRED]
+  - description                  string            
+  - owner                        nested object     
+  - comments                     string            
+  - tags                         field             
+  - custom_fields                field             
+  - created                      datetime           [READ-ONLY]
+  - last_updated                 datetime           [READ-ONLY]
+  - interface_count              field              [READ-ONLY]
+========================================================================================
+APPLICATION: EXTRAS
+========================================================================================
+
+extras.bookmarks
+Endpoint: /api/extras/bookmarks/
+  - id                           integer            [READ-ONLY]
+  - url                          field              [READ-ONLY]
+  - display                      field              [READ-ONLY]
+  - object_type                  field              [REQUIRED]
+  - object_id                    integer            [REQUIRED]
+  - object                       field              [READ-ONLY]
+  - user                         nested object      [REQUIRED]
+  - created                      datetime           [READ-ONLY]
+
+extras.config-context-profiles
+Endpoint: /api/extras/config-context-profiles/
+  - id                           integer            [READ-ONLY]
+  - url                          field              [READ-ONLY]
+  - display_url                  field              [READ-ONLY]
+  - display                      field              [READ-ONLY]
+  - name                         string             [REQUIRED]
+  - description                  string            
+  - schema                       field             
+  - tags                         field             
+  - owner                        nested object     
+  - comments                     string            
+  - data_source                  nested object     
+  - data_path                    string             [READ-ONLY]
+  - data_file                    nested object     
+  - data_synced                  datetime           [READ-ONLY]
+  - created                      datetime           [READ-ONLY]
+  - last_updated                 datetime           [READ-ONLY]
+
+extras.config-contexts
+Endpoint: /api/extras/config-contexts/
+  - id                           integer            [READ-ONLY]
+  - url                          field              [READ-ONLY]
+  - display_url                  field              [READ-ONLY]
+  - display                      field              [READ-ONLY]
+  - name                         string             [REQUIRED]
+  - weight                       integer           
+  - profile                      nested object     
+  - description                  string            
+  - is_active                    boolean           
+  - regions                      field             
+  - site_groups                  field             
+  - sites                        field             
+  - locations                    field             
+  - device_types                 field             
+  - roles                        field             
+  - platforms                    field             
+  - cluster_types                field             
+  - cluster_groups               field             
+  - clusters                     field             
+  - tenant_groups                field             
+  - tenants                      field             
+  - owner                        nested object     
+  - tags                         field             
+  - data_source                  nested object     
+  - data_path                    string             [READ-ONLY]
+  - data_file                    nested object     
+  - data_synced                  datetime           [READ-ONLY]
+  - data                         field              [REQUIRED]
+  - created                      datetime           [READ-ONLY]
+  - last_updated                 datetime           [READ-ONLY]
+
+extras.config-templates
+Endpoint: /api/extras/config-templates/
+  - id                           integer            [READ-ONLY]
+  - url                          field              [READ-ONLY]
+  - display_url                  field              [READ-ONLY]
+  - display                      field              [READ-ONLY]
+  - name                         string             [REQUIRED]
+  - description                  string            
+  - environment_params           field             
+  - template_code                string             [REQUIRED]
+  - mime_type                    string            
+  - file_name                    string            
+  - file_extension               string            
+  - as_attachment                boolean           
+  - debug                        boolean           
+  - data_source                  nested object     
+  - data_path                    string             [READ-ONLY]
+  - data_file                    nested object     
+  - auto_sync_enabled            boolean           
+  - data_synced                  datetime           [READ-ONLY]
+  - owner                        nested object     
+  - tags                         field             
+  - created                      datetime           [READ-ONLY]
+  - last_updated                 datetime           [READ-ONLY]
+
+extras.custom-field-choice-sets
+Endpoint: /api/extras/custom-field-choice-sets/
+  - id                           integer            [READ-ONLY]
+  - url                          field              [READ-ONLY]
+  - display_url                  field              [READ-ONLY]
+  - display                      field              [READ-ONLY]
+  - name                         string             [REQUIRED]
+  - description                  string            
+  - base_choices                 field             
+  - extra_choices                list               [REQUIRED]
+  - choice_colors                nested object     
+  - order_alphabetically         boolean           
+  - choices_count                integer            [READ-ONLY]
+  - owner                        nested object     
+  - created                      datetime           [READ-ONLY]
+  - last_updated                 datetime           [READ-ONLY]
+
+extras.custom-fields
+Endpoint: /api/extras/custom-fields/
+  - id                           integer            [READ-ONLY]
+  - url                          field              [READ-ONLY]
+  - display_url                  field              [READ-ONLY]
+  - display                      field              [READ-ONLY]
+  - object_types                 field              [REQUIRED]
+  - type                         field              [REQUIRED]
+  - related_object_type          field             
+  - data_type                    field              [READ-ONLY]
+  - name                         string             [REQUIRED]
+  - label                        string            
+  - group_name                   string            
+  - description                  string            
+  - required                     boolean           
+  - unique                       boolean           
+  - search_weight                integer           
+  - filter_logic                 field             
+  - ui_visible                   field             
+  - ui_editable                  field             
+  - is_cloneable                 boolean           
+  - nulls_first                  boolean           
+  - default                      field             
+  - related_object_filter        field             
+  - weight                       integer           
+  - validation_minimum           decimal           
+  - validation_maximum           decimal           
+  - validation_regex             string            
+  - validation_schema            field             
+  - choice_set                   nested object     
+  - status                       field              [READ-ONLY]
+  - owner                        nested object     
+  - comments                     string            
+  - created                      datetime           [READ-ONLY]
+  - last_updated                 datetime           [READ-ONLY]
+
+extras.custom-links
+Endpoint: /api/extras/custom-links/
+  - id                           integer            [READ-ONLY]
+  - url                          field              [READ-ONLY]
+  - display_url                  field              [READ-ONLY]
+  - display                      field              [READ-ONLY]
+  - object_types                 field              [REQUIRED]
+  - name                         string             [REQUIRED]
+  - enabled                      boolean           
+  - link_text                    string             [REQUIRED]
+  - link_url                     string             [REQUIRED]
+  - weight                       integer           
+  - group_name                   string            
+  - button_class                 choice            
+  - new_window                   boolean           
+  - owner                        nested object     
+  - created                      datetime           [READ-ONLY]
+  - last_updated                 datetime           [READ-ONLY]
+
+extras.event-rules
+Endpoint: /api/extras/event-rules/
+  - id                           integer            [READ-ONLY]
+  - url                          field              [READ-ONLY]
+  - display_url                  field              [READ-ONLY]
+  - display                      field              [READ-ONLY]
+  - object_types                 field              [REQUIRED]
+  - name                         string             [REQUIRED]
+  - enabled                      boolean           
+  - event_types                  list               [REQUIRED]
+  - conditions                   field             
+  - action_type                  field              [REQUIRED]
+  - action_object_type           field             
+  - action_object_id             integer           
+  - action_object                field              [READ-ONLY]
+  - action_is_available          boolean            [READ-ONLY]
+  - description                  string            
+  - custom_fields                field             
+  - owner                        nested object     
+  - tags                         field             
+  - created                      datetime           [READ-ONLY]
+  - last_updated                 datetime           [READ-ONLY]
+
+extras.export-templates
+Endpoint: /api/extras/export-templates/
+  - id                           integer            [READ-ONLY]
+  - url                          field              [READ-ONLY]
+  - display_url                  field              [READ-ONLY]
+  - display                      field              [READ-ONLY]
+  - object_types                 field              [REQUIRED]
+  - name                         string             [REQUIRED]
+  - description                  string            
+  - environment_params           field             
+  - template_code                string             [REQUIRED]
+  - mime_type                    string            
+  - file_name                    string            
+  - file_extension               string            
+  - as_attachment                boolean           
+  - data_source                  nested object     
+  - data_path                    string             [READ-ONLY]
+  - data_file                    nested object      [READ-ONLY]
+  - data_synced                  datetime           [READ-ONLY]
+  - owner                        nested object     
+  - created                      datetime           [READ-ONLY]
+  - last_updated                 datetime           [READ-ONLY]
+
+extras.image-attachments
+Endpoint: /api/extras/image-attachments/
+  - id                           integer            [READ-ONLY]
+  - url                          field              [READ-ONLY]
+  - display                      field              [READ-ONLY]
+  - object_type                  field              [REQUIRED]
+  - object_id                    integer            [REQUIRED]
+  - parent                       field              [READ-ONLY]
+  - name                         string            
+  - image                        image upload       [REQUIRED]
+  - description                  string            
+  - image_height                 integer            [READ-ONLY]
+  - image_width                  integer            [READ-ONLY]
+  - image_size                   integer            [READ-ONLY]
+  - created                      datetime           [READ-ONLY]
+  - last_updated                 datetime           [READ-ONLY]
+
+extras.journal-entries
+Endpoint: /api/extras/journal-entries/
+  - id                           integer            [READ-ONLY]
+  - url                          field              [READ-ONLY]
+  - display_url                  field              [READ-ONLY]
+  - display                      field              [READ-ONLY]
+  - assigned_object_type         field              [REQUIRED]
+  - assigned_object_id           integer            [REQUIRED]
+  - assigned_object              field              [READ-ONLY]
+  - created                      datetime           [READ-ONLY]
+  - created_by                   field             
+  - kind                         field             
+  - comments                     string             [REQUIRED]
+  - tags                         field             
+  - custom_fields                field             
+  - last_updated                 datetime           [READ-ONLY]
+
+extras.notification-groups
+Endpoint: /api/extras/notification-groups/
+  - id                           integer            [READ-ONLY]
+  - url                          field              [READ-ONLY]
+  - display                      field              [READ-ONLY]
+  - display_url                  field              [READ-ONLY]
+  - name                         string             [REQUIRED]
+  - description                  string            
+  - groups                       field             
+  - users                        field             
+
+extras.notifications
+Endpoint: /api/extras/notifications/
+  - id                           integer            [READ-ONLY]
+  - url                          field              [READ-ONLY]
+  - display                      field              [READ-ONLY]
+  - object_type                  field              [REQUIRED]
+  - object_id                    integer            [REQUIRED]
+  - object                       field              [READ-ONLY]
+  - user                         nested object      [REQUIRED]
+  - created                      datetime           [READ-ONLY]
+  - read                         datetime          
+  - event_type                   choice             [REQUIRED]
+
+extras.saved-filters
+Endpoint: /api/extras/saved-filters/
+  - id                           integer            [READ-ONLY]
+  - url                          field              [READ-ONLY]
+  - display_url                  field              [READ-ONLY]
+  - display                      field              [READ-ONLY]
+  - object_types                 field              [REQUIRED]
+  - name                         string             [REQUIRED]
+  - slug                         slug               [REQUIRED]
+  - description                  string            
+  - user                         field             
+  - weight                       integer           
+  - enabled                      boolean           
+  - shared                       boolean           
+  - parameters                   field              [REQUIRED]
+  - owner                        nested object     
+  - created                      datetime           [READ-ONLY]
+  - last_updated                 datetime           [READ-ONLY]
+
+extras.scripts
+Endpoint: /api/extras/scripts/
+  No writable POST fields reported.
+
+extras.scripts/upload
+Endpoint: /api/extras/scripts/upload/
+  - id                           integer            [READ-ONLY]
+  - display                      field              [READ-ONLY]
+  - file_path                    string             [READ-ONLY]
+  - file                         file upload        [REQUIRED]
+  - created                      datetime           [READ-ONLY]
+  - last_updated                 datetime           [READ-ONLY]
+
+extras.subscriptions
+Endpoint: /api/extras/subscriptions/
+  - id                           integer            [READ-ONLY]
+  - url                          field              [READ-ONLY]
+  - display                      field              [READ-ONLY]
+  - object_type                  field              [REQUIRED]
+  - object_id                    integer            [REQUIRED]
+  - object                       field              [READ-ONLY]
+  - user                         nested object      [REQUIRED]
+  - created                      datetime           [READ-ONLY]
+
+extras.table-configs
+Endpoint: /api/extras/table-configs/
+  - id                           integer            [READ-ONLY]
+  - url                          field              [READ-ONLY]
+  - display_url                  field              [READ-ONLY]
+  - display                      field              [READ-ONLY]
+  - object_type                  field              [REQUIRED]
+  - table                        string             [REQUIRED]
+  - name                         string             [REQUIRED]
+  - description                  string            
+  - user                         field             
+  - weight                       integer           
+  - enabled                      boolean           
+  - shared                       boolean           
+  - columns                      list               [REQUIRED]
+  - ordering                     list              
+  - created                      datetime           [READ-ONLY]
+  - last_updated                 datetime           [READ-ONLY]
+
+extras.tagged-objects
+Endpoint: /api/extras/tagged-objects/
+  No writable POST fields reported.
+
+extras.tags
+Endpoint: /api/extras/tags/
+  - id                           integer            [READ-ONLY]
+  - url                          field              [READ-ONLY]
+  - display_url                  field              [READ-ONLY]
+  - display                      field              [READ-ONLY]
+  - name                         string             [REQUIRED]
+  - slug                         slug               [REQUIRED]
+  - color                        string            
+  - description                  string            
+  - weight                       integer           
+  - object_types                 field             
+  - tagged_items                 field              [READ-ONLY]
+  - created                      datetime           [READ-ONLY]
+  - last_updated                 datetime           [READ-ONLY]
+
+extras.webhooks
+Endpoint: /api/extras/webhooks/
+  - id                           integer            [READ-ONLY]
+  - url                          field              [READ-ONLY]
+  - display_url                  field              [READ-ONLY]
+  - display                      field              [READ-ONLY]
+  - name                         string             [REQUIRED]
+  - description                  string            
+  - payload_url                  string             [REQUIRED]
+  - http_method                  choice            
+  - http_content_type            string            
+  - additional_headers           string            
+  - body_template                string            
+  - secret                       string            
+  - ssl_verification             boolean           
+  - ca_file_path                 string            
+  - timeout                      integer           
+  - custom_fields                field             
+  - owner                        nested object     
+  - tags                         field             
+  - created                      datetime           [READ-ONLY]
+  - last_updated                 datetime           [READ-ONLY]
+========================================================================================
+APPLICATION: IPAM
+========================================================================================
+
+ipam.aggregates
+Endpoint: /api/ipam/aggregates/
+  - id                           integer            [READ-ONLY]
+  - url                          field              [READ-ONLY]
+  - display_url                  field              [READ-ONLY]
+  - display                      field              [READ-ONLY]
+  - family                       field              [READ-ONLY]
+  - prefix                       string             [REQUIRED]
+  - rir                          nested object      [REQUIRED]
+  - tenant                       nested object     
+  - date_added                   date              
+  - description                  string            
+  - owner                        nested object     
+  - comments                     string            
+  - tags                         field             
+  - custom_fields                field             
+  - created                      datetime           [READ-ONLY]
+  - last_updated                 datetime           [READ-ONLY]
+
+ipam.asn-ranges
+Endpoint: /api/ipam/asn-ranges/
+  - id                           integer            [READ-ONLY]
+  - url                          field              [READ-ONLY]
+  - display_url                  field              [READ-ONLY]
+  - display                      field              [READ-ONLY]
+  - name                         string             [REQUIRED]
+  - slug                         slug               [REQUIRED]
+  - rir                          nested object      [REQUIRED]
+  - start                        integer            [REQUIRED]
+  - end                          integer            [REQUIRED]
+  - tenant                       nested object     
+  - description                  string            
+  - owner                        nested object     
+  - comments                     string            
+  - tags                         field             
+  - custom_fields                field             
+  - created                      datetime           [READ-ONLY]
+  - last_updated                 datetime           [READ-ONLY]
+  - asn_count                    integer            [READ-ONLY]
+
+ipam.asns
+Endpoint: /api/ipam/asns/
+  - id                           integer            [READ-ONLY]
+  - url                          field              [READ-ONLY]
+  - display_url                  field              [READ-ONLY]
+  - display                      field              [READ-ONLY]
+  - asn                          integer            [REQUIRED]
+  - rir                          nested object     
+  - role                         nested object     
+  - tenant                       nested object     
+  - description                  string            
+  - owner                        nested object     
+  - comments                     string            
+  - tags                         field             
+  - custom_fields                field             
+  - created                      datetime           [READ-ONLY]
+  - last_updated                 datetime           [READ-ONLY]
+  - site_count                   field              [READ-ONLY]
+  - provider_count               field              [READ-ONLY]
+  - sites                        field             
+
+ipam.fhrp-group-assignments
+Endpoint: /api/ipam/fhrp-group-assignments/
+  - id                           integer            [READ-ONLY]
+  - url                          field              [READ-ONLY]
+  - display                      field              [READ-ONLY]
+  - group                        nested object      [REQUIRED]
+  - interface_type               field              [REQUIRED]
+  - interface_id                 integer            [REQUIRED]
+  - interface                    field              [READ-ONLY]
+  - priority                     integer            [REQUIRED]
+  - created                      datetime           [READ-ONLY]
+  - last_updated                 datetime           [READ-ONLY]
+
+ipam.fhrp-groups
+Endpoint: /api/ipam/fhrp-groups/
+  - id                           integer            [READ-ONLY]
+  - name                         string            
+  - url                          field              [READ-ONLY]
+  - display_url                  field              [READ-ONLY]
+  - display                      field              [READ-ONLY]
+  - protocol                     choice             [REQUIRED]
+  - group_id                     integer            [REQUIRED]
+  - auth_type                    choice            
+  - auth_key                     string            
+  - description                  string            
+  - owner                        nested object     
+  - comments                     string            
+  - tags                         field             
+  - custom_fields                field             
+  - created                      datetime           [READ-ONLY]
+  - last_updated                 datetime           [READ-ONLY]
+  - ip_addresses                 field              [READ-ONLY]
+
+ipam.ip-addresses
+Endpoint: /api/ipam/ip-addresses/
+  - id                           integer            [READ-ONLY]
+  - url                          field              [READ-ONLY]
+  - display_url                  field              [READ-ONLY]
+  - display                      field              [READ-ONLY]
+  - family                       field              [READ-ONLY]
+  - address                      string             [REQUIRED]
+  - vrf                          nested object     
+  - tenant                       nested object     
+  - status                       field             
+  - role                         field             
+  - assigned_object_type         field             
+  - assigned_object_id           integer           
+  - assigned_object              field              [READ-ONLY]
+  - nat_inside                   nested object     
+  - nat_outside                  field              [READ-ONLY]
+  - dns_name                     string            
+  - description                  string            
+  - owner                        nested object     
+  - comments                     string            
+  - tags                         field             
+  - custom_fields                field             
+  - created                      datetime           [READ-ONLY]
+  - last_updated                 datetime           [READ-ONLY]
+
+ipam.ip-ranges
+Endpoint: /api/ipam/ip-ranges/
+  - id                           integer            [READ-ONLY]
+  - url                          field              [READ-ONLY]
+  - display_url                  field              [READ-ONLY]
+  - display                      field              [READ-ONLY]
+  - family                       field              [READ-ONLY]
+  - start_address                string             [REQUIRED]
+  - end_address                  string             [REQUIRED]
+  - size                         integer            [READ-ONLY]
+  - vrf                          nested object     
+  - tenant                       nested object     
+  - status                       field             
+  - role                         nested object     
+  - description                  string            
+  - owner                        nested object     
+  - comments                     string            
+  - tags                         field             
+  - custom_fields                field             
+  - created                      datetime           [READ-ONLY]
+  - last_updated                 datetime           [READ-ONLY]
+  - mark_populated               boolean           
+  - mark_utilized                boolean           
+
+ipam.prefixes
+Endpoint: /api/ipam/prefixes/
+  - id                           integer            [READ-ONLY]
+  - url                          field              [READ-ONLY]
+  - display_url                  field              [READ-ONLY]
+  - display                      field              [READ-ONLY]
+  - family                       field              [READ-ONLY]
+  - prefix                       string             [REQUIRED]
+  - vrf                          nested object     
+  - scope_type                   field             
+  - scope_id                     integer           
+  - scope                        field              [READ-ONLY]
+  - tenant                       nested object     
+  - vlan                         nested object     
+  - status                       field             
+  - role                         nested object     
+  - is_pool                      boolean           
+  - mark_utilized                boolean           
+  - description                  string            
+  - owner                        nested object     
+  - comments                     string            
+  - tags                         field             
+  - custom_fields                field             
+  - created                      datetime           [READ-ONLY]
+  - last_updated                 datetime           [READ-ONLY]
+  - children                     integer            [READ-ONLY]
+  - _depth                       integer            [READ-ONLY]
+
+ipam.rirs
+Endpoint: /api/ipam/rirs/
+  - id                           integer            [READ-ONLY]
+  - url                          field              [READ-ONLY]
+  - display_url                  field              [READ-ONLY]
+  - display                      field              [READ-ONLY]
+  - name                         string             [REQUIRED]
+  - slug                         slug               [REQUIRED]
+  - is_private                   boolean           
+  - description                  string            
+  - owner                        nested object     
+  - comments                     string            
+  - tags                         field             
+  - custom_fields                field             
+  - created                      datetime           [READ-ONLY]
+  - last_updated                 datetime           [READ-ONLY]
+  - aggregate_count              field              [READ-ONLY]
+
+ipam.roles
+Endpoint: /api/ipam/roles/
+  - id                           integer            [READ-ONLY]
+  - url                          field              [READ-ONLY]
+  - display_url                  field              [READ-ONLY]
+  - display                      field              [READ-ONLY]
+  - name                         string             [REQUIRED]
+  - slug                         slug               [REQUIRED]
+  - weight                       integer           
+  - description                  string            
+  - owner                        nested object     
+  - comments                     string            
+  - tags                         field             
+  - custom_fields                field             
+  - created                      datetime           [READ-ONLY]
+  - last_updated                 datetime           [READ-ONLY]
+  - prefix_count                 field              [READ-ONLY]
+  - vlan_count                   field              [READ-ONLY]
+  - asn_count                    field              [READ-ONLY]
+
+ipam.route-targets
+Endpoint: /api/ipam/route-targets/
+  - id                           integer            [READ-ONLY]
+  - url                          field              [READ-ONLY]
+  - display_url                  field              [READ-ONLY]
+  - display                      field              [READ-ONLY]
+  - name                         string             [REQUIRED]
+  - tenant                       nested object     
+  - description                  string            
+  - owner                        nested object     
+  - comments                     string            
+  - tags                         field             
+  - custom_fields                field             
+  - created                      datetime           [READ-ONLY]
+  - last_updated                 datetime           [READ-ONLY]
+
+ipam.service-templates
+Endpoint: /api/ipam/service-templates/
+  - id                           integer            [READ-ONLY]
+  - url                          field              [READ-ONLY]
+  - display_url                  field              [READ-ONLY]
+  - display                      field              [READ-ONLY]
+  - name                         string             [REQUIRED]
+  - port_mappings                list              
+  - protocol                     field             
+  - ports                        list              
+  - description                  string            
+  - owner                        nested object     
+  - comments                     string            
+  - tags                         field             
+  - custom_fields                field             
+  - created                      datetime           [READ-ONLY]
+  - last_updated                 datetime           [READ-ONLY]
+
+ipam.services
+Endpoint: /api/ipam/services/
+  - id                           integer            [READ-ONLY]
+  - url                          field              [READ-ONLY]
+  - display_url                  field              [READ-ONLY]
+  - display                      field              [READ-ONLY]
+  - parent_object_type           field              [REQUIRED]
+  - parent_object_id             integer            [REQUIRED]
+  - parent                       field              [READ-ONLY]
+  - name                         string             [REQUIRED]
+  - port_mappings                list              
+  - protocol                     field             
+  - ports                        list              
+  - ipaddresses                  field             
+  - description                  string            
+  - owner                        nested object     
+  - comments                     string            
+  - tags                         field             
+  - custom_fields                field             
+  - created                      datetime           [READ-ONLY]
+  - last_updated                 datetime           [READ-ONLY]
+
+ipam.vlan-groups
+Endpoint: /api/ipam/vlan-groups/
+  - id                           integer            [READ-ONLY]
+  - url                          field              [READ-ONLY]
+  - display_url                  field              [READ-ONLY]
+  - display                      field              [READ-ONLY]
+  - name                         string             [REQUIRED]
+  - slug                         slug               [REQUIRED]
+  - scope_type                   field             
+  - scope_id                     integer           
+  - scope                        field              [READ-ONLY]
+  - vid_ranges                   field             
+  - total_vlan_ids               integer            [READ-ONLY]
+  - tenant                       nested object     
+  - description                  string            
+  - owner                        nested object     
+  - comments                     string            
+  - tags                         field             
+  - custom_fields                field             
+  - created                      datetime           [READ-ONLY]
+  - last_updated                 datetime           [READ-ONLY]
+  - vlan_count                   field              [READ-ONLY]
+  - utilization                  string             [READ-ONLY]
+
+ipam.vlan-translation-policies
+Endpoint: /api/ipam/vlan-translation-policies/
+  - id                           integer            [READ-ONLY]
+  - url                          field              [READ-ONLY]
+  - display_url                  field              [READ-ONLY]
+  - display                      field              [READ-ONLY]
+  - name                         string             [REQUIRED]
+  - description                  string            
+  - rules                        field              [READ-ONLY]
+  - owner                        nested object     
+  - comments                     string            
+  - tags                         field             
+  - custom_fields                field             
+  - created                      datetime           [READ-ONLY]
+  - last_updated                 datetime           [READ-ONLY]
+
+ipam.vlan-translation-rules
+Endpoint: /api/ipam/vlan-translation-rules/
+  - id                           integer            [READ-ONLY]
+  - url                          field              [READ-ONLY]
+  - display_url                  field              [READ-ONLY]
+  - display                      field              [READ-ONLY]
+  - policy                       field              [REQUIRED]
+  - local_vid                    integer            [REQUIRED]
+  - remote_vid                   integer            [REQUIRED]
+  - description                  string            
+  - tags                         field             
+  - custom_fields                field             
+  - created                      datetime           [READ-ONLY]
+  - last_updated                 datetime           [READ-ONLY]
+
+ipam.vlans
+Endpoint: /api/ipam/vlans/
+  - id                           integer            [READ-ONLY]
+  - url                          field              [READ-ONLY]
+  - display_url                  field              [READ-ONLY]
+  - display                      field              [READ-ONLY]
+  - site                         nested object     
+  - group                        nested object     
+  - vid                          integer            [REQUIRED]
+  - name                         string             [REQUIRED]
+  - tenant                       nested object     
+  - status                       field             
+  - role                         nested object     
+  - description                  string            
+  - qinq_role                    field             
+  - qinq_svlan                   nested object     
+  - owner                        nested object     
+  - comments                     string            
+  - l2vpn_termination            nested object      [READ-ONLY]
+  - tags                         field             
+  - custom_fields                field             
+  - created                      datetime           [READ-ONLY]
+  - last_updated                 datetime           [READ-ONLY]
+  - prefix_count                 field              [READ-ONLY]
+
+ipam.vrfs
+Endpoint: /api/ipam/vrfs/
+  - id                           integer            [READ-ONLY]
+  - url                          field              [READ-ONLY]
+  - display_url                  field              [READ-ONLY]
+  - display                      field              [READ-ONLY]
+  - name                         string             [REQUIRED]
+  - rd                           string            
+  - tenant                       nested object     
+  - enforce_unique               boolean           
+  - description                  string            
+  - owner                        nested object     
+  - comments                     string            
+  - import_targets               field             
+  - export_targets               field             
+  - tags                         field             
+  - custom_fields                field             
+  - created                      datetime           [READ-ONLY]
+  - last_updated                 datetime           [READ-ONLY]
+  - ipaddress_count              field              [READ-ONLY]
+  - prefix_count                 field              [READ-ONLY]
+========================================================================================
+APPLICATION: TENANCY
+========================================================================================
+
+tenancy.contact-assignments
+Endpoint: /api/tenancy/contact-assignments/
+  - id                           integer            [READ-ONLY]
+  - url                          field              [READ-ONLY]
+  - display                      field              [READ-ONLY]
+  - object_type                  field              [REQUIRED]
+  - object_id                    integer            [REQUIRED]
+  - object                       field              [READ-ONLY]
+  - contact                      nested object      [REQUIRED]
+  - role                         nested object     
+  - priority                     field             
+  - tags                         field             
+  - custom_fields                field             
+  - created                      datetime           [READ-ONLY]
+  - last_updated                 datetime           [READ-ONLY]
+
+tenancy.contact-groups
+Endpoint: /api/tenancy/contact-groups/
+  - id                           integer            [READ-ONLY]
+  - url                          field              [READ-ONLY]
+  - display_url                  field              [READ-ONLY]
+  - display                      field              [READ-ONLY]
+  - name                         string             [REQUIRED]
+  - slug                         slug               [REQUIRED]
+  - parent                       nested object     
+  - description                  string            
+  - tags                         field             
+  - custom_fields                field             
+  - created                      datetime           [READ-ONLY]
+  - last_updated                 datetime           [READ-ONLY]
+  - contact_count                integer            [READ-ONLY]
+  - owner                        nested object     
+  - comments                     string            
+  - _depth                       integer            [READ-ONLY]
+
+tenancy.contact-roles
+Endpoint: /api/tenancy/contact-roles/
+  - id                           integer            [READ-ONLY]
+  - url                          field              [READ-ONLY]
+  - display_url                  field              [READ-ONLY]
+  - display                      field              [READ-ONLY]
+  - name                         string             [REQUIRED]
+  - slug                         slug               [REQUIRED]
+  - description                  string            
+  - owner                        nested object     
+  - comments                     string            
+  - tags                         field             
+  - custom_fields                field             
+  - created                      datetime           [READ-ONLY]
+  - last_updated                 datetime           [READ-ONLY]
+
+tenancy.contacts
+Endpoint: /api/tenancy/contacts/
+  - id                           integer            [READ-ONLY]
+  - url                          field              [READ-ONLY]
+  - display_url                  field              [READ-ONLY]
+  - display                      field              [READ-ONLY]
+  - groups                       field             
+  - name                         string             [REQUIRED]
+  - title                        string            
+  - phone                        string            
+  - email                        email             
+  - address                      string            
+  - link                         url               
+  - description                  string            
+  - owner                        nested object     
+  - comments                     string            
+  - tags                         field             
+  - custom_fields                field             
+  - created                      datetime           [READ-ONLY]
+  - last_updated                 datetime           [READ-ONLY]
+
+tenancy.tenant-groups
+Endpoint: /api/tenancy/tenant-groups/
+  - id                           integer            [READ-ONLY]
+  - url                          field              [READ-ONLY]
+  - display_url                  field              [READ-ONLY]
+  - display                      field              [READ-ONLY]
+  - name                         string             [REQUIRED]
+  - slug                         slug               [REQUIRED]
+  - parent                       nested object     
+  - description                  string            
+  - tags                         field             
+  - custom_fields                field             
+  - created                      datetime           [READ-ONLY]
+  - last_updated                 datetime           [READ-ONLY]
+  - tenant_count                 integer            [READ-ONLY]
+  - owner                        nested object     
+  - comments                     string            
+  - _depth                       integer            [READ-ONLY]
+
+tenancy.tenants
+Endpoint: /api/tenancy/tenants/
+  - id                           integer            [READ-ONLY]
+  - url                          field              [READ-ONLY]
+  - display_url                  field              [READ-ONLY]
+  - display                      field              [READ-ONLY]
+  - name                         string             [REQUIRED]
+  - slug                         slug               [REQUIRED]
+  - group                        nested object     
+  - description                  string            
+  - owner                        nested object     
+  - comments                     string            
+  - tags                         field             
+  - custom_fields                field             
+  - created                      datetime           [READ-ONLY]
+  - last_updated                 datetime           [READ-ONLY]
+  - circuit_count                field              [READ-ONLY]
+  - device_count                 field              [READ-ONLY]
+  - ipaddress_count              field              [READ-ONLY]
+  - prefix_count                 field              [READ-ONLY]
+  - rack_count                   field              [READ-ONLY]
+  - site_count                   field              [READ-ONLY]
+  - virtualmachine_count         field              [READ-ONLY]
+  - vlan_count                   field              [READ-ONLY]
+  - vrf_count                    field              [READ-ONLY]
+  - cluster_count                field              [READ-ONLY]
+========================================================================================
+APPLICATION: VIRTUALIZATION
+========================================================================================
+
+virtualization.cluster-groups
+Endpoint: /api/virtualization/cluster-groups/
+  - id                           integer            [READ-ONLY]
+  - url                          field              [READ-ONLY]
+  - display_url                  field              [READ-ONLY]
+  - display                      field              [READ-ONLY]
+  - name                         string             [REQUIRED]
+  - slug                         slug               [REQUIRED]
+  - description                  string            
+  - owner                        nested object     
+  - comments                     string            
+  - tags                         field             
+  - custom_fields                field             
+  - created                      datetime           [READ-ONLY]
+  - last_updated                 datetime           [READ-ONLY]
+  - cluster_count                field              [READ-ONLY]
+
+virtualization.cluster-types
+Endpoint: /api/virtualization/cluster-types/
+  - id                           integer            [READ-ONLY]
+  - url                          field              [READ-ONLY]
+  - display_url                  field              [READ-ONLY]
+  - display                      field              [READ-ONLY]
+  - name                         string             [REQUIRED]
+  - slug                         slug               [REQUIRED]
+  - description                  string            
+  - owner                        nested object     
+  - comments                     string            
+  - tags                         field             
+  - custom_fields                field             
+  - created                      datetime           [READ-ONLY]
+  - last_updated                 datetime           [READ-ONLY]
+  - cluster_count                field              [READ-ONLY]
+
+virtualization.clusters
+Endpoint: /api/virtualization/clusters/
+  - id                           integer            [READ-ONLY]
+  - url                          field              [READ-ONLY]
+  - display_url                  field              [READ-ONLY]
+  - display                      field              [READ-ONLY]
+  - name                         string             [REQUIRED]
+  - type                         nested object      [REQUIRED]
+  - group                        nested object     
+  - status                       field             
+  - tenant                       nested object     
+  - scope_type                   field             
+  - scope_id                     integer           
+  - scope                        field              [READ-ONLY]
+  - description                  string            
+  - owner                        nested object     
+  - comments                     string            
+  - tags                         field             
+  - custom_fields                field             
+  - created                      datetime           [READ-ONLY]
+  - last_updated                 datetime           [READ-ONLY]
+  - device_count                 field              [READ-ONLY]
+  - virtualmachine_count         field              [READ-ONLY]
+  - allocated_vcpus              decimal            [READ-ONLY]
+  - allocated_memory             integer            [READ-ONLY]
+  - allocated_disk               integer            [READ-ONLY]
+
+virtualization.interfaces
+Endpoint: /api/virtualization/interfaces/
+  - id                           integer            [READ-ONLY]
+  - url                          field              [READ-ONLY]
+  - display_url                  field              [READ-ONLY]
+  - display                      field              [READ-ONLY]
+  - virtual_machine              nested object      [REQUIRED]
+  - name                         string             [REQUIRED]
+  - enabled                      boolean           
+  - parent                       nested object     
+  - bridge                       nested object     
+  - mtu                          integer           
+  - mac_address                  string            
+  - primary_mac_address          nested object     
+  - mac_addresses                field              [READ-ONLY]
+  - description                  string            
+  - mode                         field             
+  - untagged_vlan                nested object     
+  - tagged_vlans                 field             
+  - qinq_svlan                   nested object     
+  - vlan_translation_policy      nested object     
+  - vrf                          nested object     
+  - l2vpn_termination            nested object      [READ-ONLY]
+  - owner                        nested object     
+  - tags                         field             
+  - custom_fields                field             
+  - created                      datetime           [READ-ONLY]
+  - last_updated                 datetime           [READ-ONLY]
+  - count_ipaddresses            integer            [READ-ONLY]
+  - count_fhrp_groups            integer            [READ-ONLY]
+
+virtualization.virtual-disks
+Endpoint: /api/virtualization/virtual-disks/
+  - id                           integer            [READ-ONLY]
+  - url                          field              [READ-ONLY]
+  - display_url                  field              [READ-ONLY]
+  - display                      field              [READ-ONLY]
+  - virtual_machine              nested object      [REQUIRED]
+  - name                         string             [REQUIRED]
+  - description                  string            
+  - size                         integer            [REQUIRED]
+  - owner                        nested object     
+  - tags                         field             
+  - custom_fields                field             
+  - created                      datetime           [READ-ONLY]
+  - last_updated                 datetime           [READ-ONLY]
+
+virtualization.virtual-machine-types
+Endpoint: /api/virtualization/virtual-machine-types/
+  - id                           integer            [READ-ONLY]
+  - url                          field              [READ-ONLY]
+  - display_url                  field              [READ-ONLY]
+  - display                      field              [READ-ONLY]
+  - name                         string             [REQUIRED]
+  - slug                         slug               [REQUIRED]
+  - default_platform             nested object     
+  - default_vcpus                decimal           
+  - default_memory               integer           
+  - description                  string            
+  - owner                        nested object     
+  - comments                     string            
+  - tags                         field             
+  - custom_fields                field             
+  - created                      datetime           [READ-ONLY]
+  - last_updated                 datetime           [READ-ONLY]
+  - virtual_machine_count        integer            [READ-ONLY]
+
+virtualization.virtual-machines
+Endpoint: /api/virtualization/virtual-machines/
+  - id                           integer            [READ-ONLY]
+  - url                          field              [READ-ONLY]
+  - display_url                  field              [READ-ONLY]
+  - display                      field              [READ-ONLY]
+  - name                         string             [REQUIRED]
+  - virtual_machine_type         nested object     
+  - role                         nested object     
+  - status                       field             
+  - start_on_boot                field             
+  - site                         nested object     
+  - cluster                      nested object     
+  - device                       nested object     
+  - platform                     nested object     
+  - primary_ip                   nested object      [READ-ONLY]
+  - primary_ip4                  nested object     
+  - primary_ip6                  nested object     
+  - vcpus                        decimal           
+  - memory                       integer           
+  - disk                         integer           
+  - description                  string            
+  - serial                       string            
+  - tenant                       nested object     
+  - owner                        nested object     
+  - comments                     string            
+  - tags                         field             
+  - local_context_data           field             
+  - config_template              nested object     
+  - custom_fields                field             
+  - created                      datetime           [READ-ONLY]
+  - last_updated                 datetime           [READ-ONLY]
+  - interface_count              integer            [READ-ONLY]
+  - virtual_disk_count           integer            [READ-ONLY]
+  - config_context               field              [READ-ONLY]
+========================================================================================
+APPLICATION: VPN
+========================================================================================
+
+vpn.ike-policies
+Endpoint: /api/vpn/ike-policies/
+  - id                           integer            [READ-ONLY]
+  - url                          field              [READ-ONLY]
+  - display_url                  field              [READ-ONLY]
+  - display                      field              [READ-ONLY]
+  - name                         string             [REQUIRED]
+  - description                  string            
+  - version                      field              [REQUIRED]
+  - mode                         field             
+  - proposals                    field             
+  - preshared_key                string            
+  - owner                        nested object     
+  - comments                     string            
+  - tags                         field             
+  - custom_fields                field             
+  - created                      datetime           [READ-ONLY]
+  - last_updated                 datetime           [READ-ONLY]
+
+vpn.ike-proposals
+Endpoint: /api/vpn/ike-proposals/
+  - id                           integer            [READ-ONLY]
+  - url                          field              [READ-ONLY]
+  - display_url                  field              [READ-ONLY]
+  - display                      field              [READ-ONLY]
+  - name                         string             [REQUIRED]
+  - description                  string            
+  - authentication_method        field              [REQUIRED]
+  - encryption_algorithm         field              [REQUIRED]
+  - authentication_algorithm     field             
+  - group                        field              [REQUIRED]
+  - sa_lifetime                  integer           
+  - owner                        nested object     
+  - comments                     string            
+  - tags                         field             
+  - custom_fields                field             
+  - created                      datetime           [READ-ONLY]
+  - last_updated                 datetime           [READ-ONLY]
+
+vpn.ipsec-policies
+Endpoint: /api/vpn/ipsec-policies/
+  - id                           integer            [READ-ONLY]
+  - url                          field              [READ-ONLY]
+  - display_url                  field              [READ-ONLY]
+  - display                      field              [READ-ONLY]
+  - name                         string             [REQUIRED]
+  - description                  string            
+  - proposals                    field             
+  - pfs_group                    field             
+  - owner                        nested object     
+  - comments                     string            
+  - tags                         field             
+  - custom_fields                field             
+  - created                      datetime           [READ-ONLY]
+  - last_updated                 datetime           [READ-ONLY]
+
+vpn.ipsec-profiles
+Endpoint: /api/vpn/ipsec-profiles/
+  - id                           integer            [READ-ONLY]
+  - url                          field              [READ-ONLY]
+  - display_url                  field              [READ-ONLY]
+  - display                      field              [READ-ONLY]
+  - name                         string             [REQUIRED]
+  - description                  string            
+  - mode                         field              [REQUIRED]
+  - ike_policy                   nested object      [REQUIRED]
+  - ipsec_policy                 nested object      [REQUIRED]
+  - owner                        nested object     
+  - comments                     string            
+  - tags                         field             
+  - custom_fields                field             
+  - created                      datetime           [READ-ONLY]
+  - last_updated                 datetime           [READ-ONLY]
+
+vpn.ipsec-proposals
+Endpoint: /api/vpn/ipsec-proposals/
+  - id                           integer            [READ-ONLY]
+  - url                          field              [READ-ONLY]
+  - display_url                  field              [READ-ONLY]
+  - display                      field              [READ-ONLY]
+  - name                         string             [REQUIRED]
+  - description                  string            
+  - encryption_algorithm         field             
+  - authentication_algorithm     field             
+  - sa_lifetime_seconds          integer           
+  - sa_lifetime_data             integer           
+  - owner                        nested object     
+  - comments                     string            
+  - tags                         field             
+  - custom_fields                field             
+  - created                      datetime           [READ-ONLY]
+  - last_updated                 datetime           [READ-ONLY]
+
+vpn.l2vpn-terminations
+Endpoint: /api/vpn/l2vpn-terminations/
+  - id                           integer            [READ-ONLY]
+  - url                          field              [READ-ONLY]
+  - display_url                  field              [READ-ONLY]
+  - display                      field              [READ-ONLY]
+  - l2vpn                        nested object      [REQUIRED]
+  - assigned_object_type         field              [REQUIRED]
+  - assigned_object_id           integer            [REQUIRED]
+  - assigned_object              field              [READ-ONLY]
+  - tags                         field             
+  - custom_fields                field             
+  - created                      datetime           [READ-ONLY]
+  - last_updated                 datetime           [READ-ONLY]
+
+vpn.l2vpns
+Endpoint: /api/vpn/l2vpns/
+  - id                           integer            [READ-ONLY]
+  - url                          field              [READ-ONLY]
+  - display_url                  field              [READ-ONLY]
+  - display                      field              [READ-ONLY]
+  - identifier                   integer           
+  - name                         string             [REQUIRED]
+  - slug                         slug               [REQUIRED]
+  - type                         field              [REQUIRED]
+  - status                       field             
+  - import_targets               field             
+  - export_targets               field             
+  - description                  string            
+  - owner                        nested object     
+  - comments                     string            
+  - tenant                       nested object     
+  - tags                         field             
+  - custom_fields                field             
+  - created                      datetime           [READ-ONLY]
+  - last_updated                 datetime           [READ-ONLY]
+
+vpn.tunnel-groups
+Endpoint: /api/vpn/tunnel-groups/
+  - id                           integer            [READ-ONLY]
+  - url                          field              [READ-ONLY]
+  - display_url                  field              [READ-ONLY]
+  - display                      field              [READ-ONLY]
+  - name                         string             [REQUIRED]
+  - slug                         slug               [REQUIRED]
+  - description                  string            
+  - owner                        nested object     
+  - comments                     string            
+  - tags                         field             
+  - custom_fields                field             
+  - created                      datetime           [READ-ONLY]
+  - last_updated                 datetime           [READ-ONLY]
+  - tunnel_count                 field              [READ-ONLY]
+
+vpn.tunnel-terminations
+Endpoint: /api/vpn/tunnel-terminations/
+  - id                           integer            [READ-ONLY]
+  - url                          field              [READ-ONLY]
+  - display_url                  field              [READ-ONLY]
+  - display                      field              [READ-ONLY]
+  - tunnel                       nested object      [REQUIRED]
+  - role                         field              [REQUIRED]
+  - termination_type             field              [REQUIRED]
+  - termination_id               integer           
+  - termination                  field              [READ-ONLY]
+  - outside_ip                   nested object     
+  - tags                         field             
+  - custom_fields                field             
+  - created                      datetime           [READ-ONLY]
+  - last_updated                 datetime           [READ-ONLY]
+
+vpn.tunnels
+Endpoint: /api/vpn/tunnels/
+  - id                           integer            [READ-ONLY]
+  - url                          field              [READ-ONLY]
+  - display_url                  field              [READ-ONLY]
+  - display                      field              [READ-ONLY]
+  - name                         string             [REQUIRED]
+  - status                       field              [REQUIRED]
+  - group                        nested object     
+  - encapsulation                field              [REQUIRED]
+  - ipsec_profile                nested object     
+  - tenant                       nested object     
+  - tunnel_id                    integer           
+  - description                  string            
+  - owner                        nested object     
+  - comments                     string            
+  - tags                         field             
+  - custom_fields                field             
+  - created                      datetime           [READ-ONLY]
+  - last_updated                 datetime           [READ-ONLY]
+  - terminations_count           field              [READ-ONLY]
+========================================================================================
+APPLICATION: WIRELESS
+========================================================================================
+
+wireless.wireless-lan-groups
+Endpoint: /api/wireless/wireless-lan-groups/
+  - id                           integer            [READ-ONLY]
+  - url                          field              [READ-ONLY]
+  - display_url                  field              [READ-ONLY]
+  - display                      field              [READ-ONLY]
+  - name                         string             [REQUIRED]
+  - slug                         slug               [REQUIRED]
+  - parent                       nested object     
+  - description                  string            
+  - tags                         field             
+  - custom_fields                field             
+  - created                      datetime           [READ-ONLY]
+  - last_updated                 datetime           [READ-ONLY]
+  - wirelesslan_count            integer            [READ-ONLY]
+  - owner                        nested object     
+  - comments                     string            
+  - _depth                       integer            [READ-ONLY]
+
+wireless.wireless-lans
+Endpoint: /api/wireless/wireless-lans/
+  - id                           integer            [READ-ONLY]
+  - url                          field              [READ-ONLY]
+  - display_url                  field              [READ-ONLY]
+  - display                      field              [READ-ONLY]
+  - ssid                         string             [REQUIRED]
+  - description                  string            
+  - group                        nested object     
+  - status                       field             
+  - vlan                         nested object     
+  - scope_type                   field             
+  - scope_id                     integer           
+  - scope                        field              [READ-ONLY]
+  - tenant                       nested object     
+  - auth_type                    field             
+  - auth_cipher                  field             
+  - auth_psk                     string            
+  - owner                        nested object     
+  - comments                     string            
+  - tags                         field             
+  - custom_fields                field             
+  - created                      datetime           [READ-ONLY]
+  - last_updated                 datetime           [READ-ONLY]
+
+wireless.wireless-links
+Endpoint: /api/wireless/wireless-links/
+  - id                           integer            [READ-ONLY]
+  - url                          field              [READ-ONLY]
+  - display_url                  field              [READ-ONLY]
+  - display                      field              [READ-ONLY]
+  - interface_a                  nested object      [REQUIRED]
+  - interface_b                  nested object      [REQUIRED]
+  - ssid                         string            
+  - status                       field             
+  - tenant                       nested object     
+  - auth_type                    field             
+  - auth_cipher                  field             
+  - auth_psk                     string            
+  - distance                     decimal           
+  - distance_unit                field             
+  - description                  string            
+  - owner                        nested object     
+  - comments                     string            
+  - tags                         field             
+  - custom_fields                field             
+  - created                      datetime           [READ-ONLY]
+  - last_updated                 datetime           [READ-ONLY]
