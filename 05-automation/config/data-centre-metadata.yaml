@@ -1,0 +1,423 @@
+project:
+  name: Private Data Centre IPAM
+  architecture: AWS-inspired hyperscale private data centre
+  production_topology_claim: false
+
+principles:
+  prefer_native_netbox_fields: true
+  duplicate_native_fields: false
+  use_choice_sets_for_controlled_values: true
+  use_tags_for_classification: true
+  use_custom_fields_only_for_missing_metadata: true
+
+native_fields:
+  dcim.device:
+    - name
+    - device_type
+    - role
+    - tenant
+    - platform
+    - serial
+    - asset_tag
+    - site
+    - location
+    - rack
+    - position
+    - face
+    - status
+    - primary_ip4
+    - primary_ip6
+    - oob_ip
+    - cluster
+    - description
+    - comments
+    - tags
+
+choice_sets:
+
+  operational_owner:
+    name: DC Operational Owner
+    values:
+      - network
+      - dco
+      - dceo
+      - sre
+      - cloud
+      - security
+
+  lifecycle_state:
+    name: DC Lifecycle State
+    values:
+      - planned
+      - staging
+      - active
+      - maintenance
+      - degraded
+      - decommissioning
+      - decommissioned
+
+  commissioning_state:
+    name: DC Commissioning State
+    values:
+      - not_started
+      - precheck
+      - deployment
+      - validation
+      - complete
+      - failed
+
+  fabric_domain:
+    name: Fabric Domain
+    values:
+      - fabric_a
+      - fabric_b
+      - dual_fabric
+      - shared
+      - not_applicable
+
+  failure_domain:
+    name: Failure Domain
+    values:
+      - a
+      - b
+      - shared
+      - independent
+      - not_applicable
+
+  criticality:
+    name: Service Criticality
+    values:
+      - low
+      - medium
+      - high
+      - critical
+
+  service_tier:
+    name: Service Tier
+    values:
+      - tier_0
+      - tier_1
+      - tier_2
+      - tier_3
+      - non_production
+
+  management_method:
+    name: Management Method
+    values:
+      - none
+      - network
+      - console
+      - bmc
+      - network_console
+      - bmc_os
+      - multiple
+
+  monitoring_profile:
+    name: Monitoring Profile
+    values:
+      - none
+      - basic
+      - network
+      - server
+      - storage
+      - power
+      - critical
+
+  power_redundancy:
+    name: Power Redundancy Class
+    values:
+      - none
+      - n
+      - n_plus_1
+      - dual_a_b
+      - two_n
+
+  automation_owner:
+    name: Automation Owner
+    values:
+      - manual
+      - python
+      - terraform
+      - ansible
+      - mixed
+
+  desired_state:
+    name: Desired State
+    values:
+      - present
+      - maintenance
+      - drained
+      - retired
+
+  aws_sync_state:
+    name: AWS Synchronisation State
+    values:
+      - not_applicable
+      - pending
+      - synced
+      - drift
+      - error
+
+  research_dataset:
+    name: Research Dataset Role
+    values:
+      - manual_baseline
+      - netbox_automated
+      - validation
+      - failure_test
+      - excluded
+
+custom_fields:
+
+  - name: brick_id
+    label: Brick ID
+    type: text
+    group_name: Data Centre Identity
+    object_types:
+      - dcim.device
+      - dcim.rack
+      - ipam.prefix
+    description: Logical Brick identifier such as BRK-B01.
+
+  - name: fabric_domain
+    label: Fabric Domain
+    type: selection
+    choice_set: fabric_domain
+    group_name: Data Centre Identity
+    object_types:
+      - dcim.device
+      - dcim.interface
+      - ipam.prefix
+
+  - name: failure_domain
+    label: Failure Domain
+    type: selection
+    choice_set: failure_domain
+    group_name: Data Centre Identity
+    object_types:
+      - dcim.device
+      - dcim.rack
+      - dcim.powerfeed
+
+  - name: operational_owner
+    label: Operational Owner
+    type: selection
+    choice_set: operational_owner
+    group_name: Operations
+    object_types:
+      - dcim.device
+      - dcim.rack
+      - circuits.circuit
+
+  - name: lifecycle_state
+    label: Lifecycle State
+    type: selection
+    choice_set: lifecycle_state
+    group_name: Operations
+    object_types:
+      - dcim.device
+      - virtualization.virtualmachine
+
+  - name: commissioning_state
+    label: Commissioning State
+    type: selection
+    choice_set: commissioning_state
+    group_name: Operations
+    object_types:
+      - dcim.device
+      - dcim.rack
+
+  - name: service_tier
+    label: Service Tier
+    type: selection
+    choice_set: service_tier
+    group_name: Service Management
+    object_types:
+      - dcim.device
+      - virtualization.virtualmachine
+
+  - name: criticality
+    label: Criticality
+    type: selection
+    choice_set: criticality
+    group_name: Service Management
+    object_types:
+      - dcim.device
+      - virtualization.virtualmachine
+      - circuits.circuit
+
+  - name: management_method
+    label: Management Method
+    type: selection
+    choice_set: management_method
+    group_name: Remote Management
+    object_types:
+      - dcim.device
+
+  - name: console_required
+    label: Console Required
+    type: boolean
+    group_name: Remote Management
+    object_types:
+      - dcim.device
+
+  - name: bmc_required
+    label: BMC Required
+    type: boolean
+    group_name: Remote Management
+    object_types:
+      - dcim.device
+
+  - name: monitoring_profile
+    label: Monitoring Profile
+    type: selection
+    choice_set: monitoring_profile
+    group_name: Monitoring
+    object_types:
+      - dcim.device
+      - virtualization.virtualmachine
+
+  - name: telemetry_enabled
+    label: Telemetry Enabled
+    type: boolean
+    group_name: Monitoring
+    object_types:
+      - dcim.device
+      - virtualization.virtualmachine
+
+  - name: alerting_enabled
+    label: Alerting Enabled
+    type: boolean
+    group_name: Monitoring
+    object_types:
+      - dcim.device
+      - virtualization.virtualmachine
+
+  - name: change_ticket
+    label: Change Ticket
+    type: text
+    group_name: Change and Incident
+    object_types:
+      - dcim.device
+      - circuits.circuit
+
+  - name: incident_ticket
+    label: Incident Ticket
+    type: text
+    group_name: Change and Incident
+    object_types:
+      - dcim.device
+      - circuits.circuit
+
+  - name: replacement_ticket
+    label: Replacement Ticket
+    type: text
+    group_name: Change and Incident
+    object_types:
+      - dcim.device
+
+  - name: replacement_authorized
+    label: Replacement Authorized
+    type: boolean
+    group_name: Change and Incident
+    object_types:
+      - dcim.device
+
+  - name: power_redundancy_class
+    label: Power Redundancy Class
+    type: selection
+    choice_set: power_redundancy
+    group_name: Power and Resilience
+    object_types:
+      - dcim.device
+
+  - name: automation_owner
+    label: Automation Owner
+    type: selection
+    choice_set: automation_owner
+    group_name: Automation
+    object_types:
+      - dcim.device
+      - dcim.rack
+      - ipam.prefix
+
+  - name: desired_state
+    label: Desired State
+    type: selection
+    choice_set: desired_state
+    group_name: Automation
+    object_types:
+      - dcim.device
+
+  - name: terraform_managed
+    label: Terraform Managed
+    type: boolean
+    group_name: Automation
+    object_types:
+      - dcim.device
+      - ipam.prefix
+      - virtualization.virtualmachine
+
+  - name: ansible_managed
+    label: Ansible Managed
+    type: boolean
+    group_name: Automation
+    object_types:
+      - dcim.device
+      - virtualization.virtualmachine
+
+  - name: aws_sync_state
+    label: AWS Sync State
+    type: selection
+    choice_set: aws_sync_state
+    group_name: Hybrid Cloud
+    object_types:
+      - ipam.prefix
+      - virtualization.virtualmachine
+
+  - name: research_dataset
+    label: Research Dataset Role
+    type: selection
+    choice_set: research_dataset
+    group_name: Research
+    object_types:
+      - ipam.ipaddress
+      - ipam.prefix
+
+tags:
+
+  - name: Brownfield
+    slug: brownfield
+
+  - name: Canary
+    slug: canary
+
+  - name: Brick
+    slug: brick
+
+  - name: Fabric-A
+    slug: fabric-a
+
+  - name: Fabric-B
+    slug: fabric-b
+
+  - name: OOB
+    slug: oob
+
+  - name: Critical
+    slug: critical
+
+  - name: Managed-Python
+    slug: managed-python
+
+  - name: Managed-Terraform
+    slug: managed-terraform
+
+  - name: Managed-Ansible
+    slug: managed-ansible
+
+  - name: Replacement-Controlled
+    slug: replacement-controlled
+
+  - name: Research
+    slug: research
