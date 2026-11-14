@@ -1,0 +1,9 @@
+IPAM ROUTING FOUNDATION PLAN
+================================================================================
+VRF: DUB-FABRIC-UNDERLAY
+ASN Range: 65000-65199
+Planned ASNs: 22
+Fabric roots: 2
+Brick containers: 40
+Routed /31 links: 560
+Spare /31 links: 80

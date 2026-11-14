@@ -1,0 +1,53 @@
+vrf:
+  name: DUB-FABRIC-UNDERLAY
+  enforce_unique: true
+  description: Private data centre routed fabric underlay.
+
+rir:
+  name: RFC 6996 Private ASN
+  slug: rfc6996-private-asn
+  private: true
+
+asn:
+  range_name: DUB Private BGP ASN
+  range_slug: dub-private-bgp-asn
+  start: 65000
+  end: 65199
+
+  spine_a: 65001
+  spine_b: 65002
+
+  brick_tor_start: 65101
+
+fabrics:
+  fabric_a:
+    prefix: 10.60.0.0/16
+  fabric_b:
+    prefix: 10.70.0.0/16
+
+brick_order:
+  - BRK-A01
+  - BRK-A02
+  - BRK-A03
+  - BRK-A04
+  - BRK-A05
+  - BRK-A06
+  - BRK-A07
+  - BRK-A08
+  - BRK-A09
+  - BRK-A10
+  - BRK-B01
+  - BRK-B02
+  - BRK-B03
+  - BRK-B04
+  - BRK-B05
+  - BRK-B06
+  - BRK-B07
+  - BRK-B08
+  - BRK-B09
+  - BRK-B10
+
+brick_prefix_length: 27
+link_prefix_length: 31
+links_per_brick_per_fabric: 14
+spare_links_per_brick_per_fabric: 2
