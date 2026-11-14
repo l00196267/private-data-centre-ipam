@@ -1,0 +1,101 @@
+NETBOX FULL DATA CENTRE COVERAGE AUDIT
+====================================================================================================
+
+Checks             : 93
+Baseline failures  : 0
+Core gaps          : 9
+Extension gaps     : 54
+
+Organisation     COMPLETE           1 Regions
+Organisation     COMPLETE           1 Site Groups
+Organisation     COMPLETE           1 Sites
+Organisation     COMPLETE           2 Locations
+Organisation     COMPLETE          20 Rack Groups
+Organisation     COMPLETE           5 Rack Roles
+Organisation     COMPLETE           1 Rack Types
+Organisation     COMPLETE         200 Racks
+Organisation     PLANNED            0 Tenants
+Organisation     PLANNED            0 Contacts
+Organisation     PLANNED            0 Contact Roles
+Organisation     PLANNED            0 Contact Groups
+Organisation     PLANNED            0 Contact Assignments
+Devices          COMPLETE           2 Manufacturers
+Devices          COMPLETE           4 Device Types
+Devices          COMPLETE          10 Device Roles
+Devices          CORE_GAP           0 Platforms
+Devices          COMPLETE          23 Devices
+Devices          COMPLETE         911 Interfaces
+Devices          CORE_GAP           0 MAC Addresses
+Devices          PLANNED            0 Inventory Item Roles
+Devices          PLANNED            0 Inventory Items
+Devices          PLANNED            0 Module Types
+Devices          PLANNED            0 Modules
+Connections      CORE_GAP           0 Cables
+Connections      PLANNED            0 Cable Bundles
+Connections      STARTED           16 Console Ports
+Connections      CORE_GAP           0 Console Server Ports
+Connections      STARTED           32 Power Ports
+Connections      PLANNED            0 Power Outlets
+Connections      PLANNED            0 Front Ports
+Connections      PLANNED            0 Rear Ports
+Devices          OPTIONAL           0 Virtual Chassis
+Devices          OPTIONAL           0 Virtual Device Contexts
+IPAM             CORE_GAP           0 VRFs
+IPAM             CORE_GAP           0 Route Targets
+IPAM             OPTIONAL           0 RIRs
+IPAM             OPTIONAL           0 Aggregates
+IPAM             CORE_GAP           0 ASNs
+IPAM             CORE_GAP           0 ASN Ranges
+IPAM             COMPLETE          18 Prefixes
+IPAM             CORE_GAP           0 IP Ranges
+IPAM             COMPLETE           7 IP Addresses
+IPAM             PLANNED            0 FHRP Groups
+IPAM             PLANNED            0 FHRP Assignments
+IPAM             COMPLETE           1 VLAN Groups
+IPAM             COMPLETE          10 VLANs
+IPAM             OPTIONAL           0 VLAN Translation Policies
+IPAM             PLANNED            0 Services
+IPAM             PLANNED            0 Service Templates
+Wireless         PLANNED            0 Wireless LAN Groups
+Wireless         PLANNED            0 Wireless LANs
+Wireless         OPTIONAL           0 Wireless Links
+VPN              PLANNED            0 IKE Proposals
+VPN              PLANNED            0 IKE Policies
+VPN              PLANNED            0 IPsec Proposals
+VPN              PLANNED            0 IPsec Policies
+VPN              PLANNED            0 IPsec Profiles
+VPN              PLANNED            0 Tunnel Groups
+VPN              PLANNED            0 Tunnels
+VPN              PLANNED            0 Tunnel Terminations
+VPN              OPTIONAL           0 L2VPNs
+Virtualization   PLANNED            0 Cluster Groups
+Virtualization   PLANNED            0 Cluster Types
+Virtualization   PLANNED            0 Clusters
+Virtualization   PLANNED            0 VM Types
+Virtualization   PLANNED            0 Virtual Machines
+Virtualization   PLANNED            0 VM Interfaces
+Virtualization   PLANNED            0 Virtual Disks
+Circuits         PLANNED            0 Providers
+Circuits         PLANNED            0 Provider Accounts
+Circuits         PLANNED            0 Provider Networks
+Circuits         PLANNED            0 Circuit Types
+Circuits         PLANNED            0 Circuit Groups
+Circuits         PLANNED            0 Circuits
+Circuits         PLANNED            0 Circuit Terminations
+Circuits         OPTIONAL           0 Virtual Circuits
+Power            PLANNED            0 Power Panels
+Power            PLANNED            0 Power Feeds
+Cooling          PLANNED            0 Cooling Sources
+Cooling          PLANNED            0 Cooling Feeds
+Cooling          PLANNED            0 Cooling Intakes
+Cooling          PLANNED            0 Cooling Outflows
+Provisioning     PLANNED            0 Config Context Profiles
+Provisioning     PLANNED            0 Config Contexts
+Provisioning     PLANNED            0 Config Templates
+Operations       COMPLETE          14 Custom Field Choice Sets
+Operations       COMPLETE          25 Custom Fields
+Operations       COMPLETE          12 Tags
+Operations       PLANNED            0 Event Rules
+Operations       PLANNED            0 Webhooks
+Operations       PLANNED            0 Journal Entries
+Operations       PLANNED            0 Notification Groups
