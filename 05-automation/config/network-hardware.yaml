@@ -1,0 +1,74 @@
+project:
+  architecture: AWS-inspired hyperscale private data centre
+  production_topology_claim: false
+
+network_hardware:
+
+  tor:
+    manufacturer: Cisco
+    model: Nexus 93180YC-FX3
+    part_number: N9K-C93180YC-FX3
+    u_height: 1
+    airflow: front-to-rear
+    full_depth: true
+
+    management:
+      name: mgmt0
+      type: 1000base-t
+
+    downlinks:
+      prefix: Ethernet1/
+      start: 1
+      end: 48
+      type: 25gbase-x-sfp28
+
+    uplinks:
+      prefix: Ethernet1/
+      start: 49
+      end: 54
+      type: 100gbase-x-qsfp28
+
+    console:
+      name: Console
+      type: rj-45
+      speed: 9600
+
+    power:
+      - name: PSU1
+        type: iec-60320-c14
+      - name: PSU2
+        type: iec-60320-c14
+
+  spine:
+    manufacturer: Cisco
+    model: Nexus 9364C
+    u_height: 2
+    airflow: front-to-rear
+    full_depth: true
+
+    management:
+      name: mgmt0
+      type: 1000base-t
+
+    fabric_ports:
+      prefix: Ethernet1/
+      start: 1
+      end: 64
+      type: 100gbase-x-qsfp28
+
+    service_ports:
+      prefix: Ethernet1/
+      start: 65
+      end: 66
+      type: 10gbase-x-sfpp
+
+    console:
+      name: Console
+      type: rj-45
+      speed: 9600
+
+    power:
+      - name: PSU1
+        type: iec-60320-c14
+      - name: PSU2
+        type: iec-60320-c14
