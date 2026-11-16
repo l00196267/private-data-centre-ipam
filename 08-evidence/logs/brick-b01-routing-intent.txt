@@ -1,0 +1,62 @@
+BRK-B01 ROUTING INTENT
+================================================================================
+
+VRF: DUB-FABRIC-UNDERLAY
+Loopback pool: 10.60.254.0/23
+
+Policy:
+  Protocol: eBGP
+  Transport: direct /31
+  BFD: enabled
+  ECMP: 2 paths
+  Loopback peering: disabled
+  Advertise P2P links: no
+  Multipath-relax intent: yes
+
+Loopbacks:
+  dub-b01-spine-a: 10.60.254.1/32
+  dub-b01-spine-b: 10.60.254.2/32
+  dub-b01-r03-tor-a: 10.60.254.11/32
+  dub-b01-r03-tor-b: 10.60.254.12/32
+  dub-b01-r04-tor-a: 10.60.254.13/32
+  dub-b01-r04-tor-b: 10.60.254.14/32
+  dub-b01-r05-tor-a: 10.60.254.15/32
+  dub-b01-r05-tor-b: 10.60.254.16/32
+  dub-b01-r06-tor-a: 10.60.254.17/32
+  dub-b01-r06-tor-b: 10.60.254.18/32
+  dub-b01-r07-tor-a: 10.60.254.19/32
+  dub-b01-r07-tor-b: 10.60.254.20/32
+  dub-b01-r08-tor-a: 10.60.254.21/32
+  dub-b01-r08-tor-b: 10.60.254.22/32
+  dub-b01-r09-tor-a: 10.60.254.23/32
+  dub-b01-r09-tor-b: 10.60.254.24/32
+
+Sessions:
+  A dub-b01-spine-a AS65001 10.60.1.64 <-> dub-b01-r03-tor-a AS65111 10.60.1.65
+  B dub-b01-spine-b AS65002 10.70.1.64 <-> dub-b01-r03-tor-a AS65111 10.70.1.65
+  A dub-b01-spine-a AS65001 10.60.1.66 <-> dub-b01-r03-tor-b AS65111 10.60.1.67
+  B dub-b01-spine-b AS65002 10.70.1.66 <-> dub-b01-r03-tor-b AS65111 10.70.1.67
+  A dub-b01-spine-a AS65001 10.60.1.68 <-> dub-b01-r04-tor-a AS65111 10.60.1.69
+  B dub-b01-spine-b AS65002 10.70.1.68 <-> dub-b01-r04-tor-a AS65111 10.70.1.69
+  A dub-b01-spine-a AS65001 10.60.1.70 <-> dub-b01-r04-tor-b AS65111 10.60.1.71
+  B dub-b01-spine-b AS65002 10.70.1.70 <-> dub-b01-r04-tor-b AS65111 10.70.1.71
+  A dub-b01-spine-a AS65001 10.60.1.72 <-> dub-b01-r05-tor-a AS65111 10.60.1.73
+  B dub-b01-spine-b AS65002 10.70.1.72 <-> dub-b01-r05-tor-a AS65111 10.70.1.73
+  A dub-b01-spine-a AS65001 10.60.1.74 <-> dub-b01-r05-tor-b AS65111 10.60.1.75
+  B dub-b01-spine-b AS65002 10.70.1.74 <-> dub-b01-r05-tor-b AS65111 10.70.1.75
+  A dub-b01-spine-a AS65001 10.60.1.76 <-> dub-b01-r06-tor-a AS65111 10.60.1.77
+  B dub-b01-spine-b AS65002 10.70.1.76 <-> dub-b01-r06-tor-a AS65111 10.70.1.77
+  A dub-b01-spine-a AS65001 10.60.1.78 <-> dub-b01-r06-tor-b AS65111 10.60.1.79
+  B dub-b01-spine-b AS65002 10.70.1.78 <-> dub-b01-r06-tor-b AS65111 10.70.1.79
+  A dub-b01-spine-a AS65001 10.60.1.80 <-> dub-b01-r07-tor-a AS65111 10.60.1.81
+  B dub-b01-spine-b AS65002 10.70.1.80 <-> dub-b01-r07-tor-a AS65111 10.70.1.81
+  A dub-b01-spine-a AS65001 10.60.1.82 <-> dub-b01-r07-tor-b AS65111 10.60.1.83
+  B dub-b01-spine-b AS65002 10.70.1.82 <-> dub-b01-r07-tor-b AS65111 10.70.1.83
+  A dub-b01-spine-a AS65001 10.60.1.84 <-> dub-b01-r08-tor-a AS65111 10.60.1.85
+  B dub-b01-spine-b AS65002 10.70.1.84 <-> dub-b01-r08-tor-a AS65111 10.70.1.85
+  A dub-b01-spine-a AS65001 10.60.1.86 <-> dub-b01-r08-tor-b AS65111 10.60.1.87
+  B dub-b01-spine-b AS65002 10.70.1.86 <-> dub-b01-r08-tor-b AS65111 10.70.1.87
+  A dub-b01-spine-a AS65001 10.60.1.88 <-> dub-b01-r09-tor-a AS65111 10.60.1.89
+  B dub-b01-spine-b AS65002 10.70.1.88 <-> dub-b01-r09-tor-a AS65111 10.70.1.89
+  A dub-b01-spine-a AS65001 10.60.1.90 <-> dub-b01-r09-tor-b AS65111 10.60.1.91
+  B dub-b01-spine-b AS65002 10.70.1.90 <-> dub-b01-r09-tor-b AS65111 10.70.1.91
