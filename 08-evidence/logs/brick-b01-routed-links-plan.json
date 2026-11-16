@@ -1,0 +1,405 @@
+{
+  "brick": "BRK-B01",
+  "vrf": "DUB-FABRIC-UNDERLAY",
+  "topology": "dual-homed-leaf-spine",
+  "links": [
+    {
+      "fabric": "A",
+      "prefix": "10.60.1.64/31",
+      "spine": {
+        "device": "dub-b01-spine-a",
+        "interface": "Ethernet1/1",
+        "ip": "10.60.1.64/31"
+      },
+      "tor": {
+        "device": "dub-b01-r03-tor-a",
+        "interface": "Ethernet1/49",
+        "ip": "10.60.1.65/31"
+      }
+    },
+    {
+      "fabric": "B",
+      "prefix": "10.70.1.64/31",
+      "spine": {
+        "device": "dub-b01-spine-b",
+        "interface": "Ethernet1/1",
+        "ip": "10.70.1.64/31"
+      },
+      "tor": {
+        "device": "dub-b01-r03-tor-a",
+        "interface": "Ethernet1/50",
+        "ip": "10.70.1.65/31"
+      }
+    },
+    {
+      "fabric": "A",
+      "prefix": "10.60.1.66/31",
+      "spine": {
+        "device": "dub-b01-spine-a",
+        "interface": "Ethernet1/2",
+        "ip": "10.60.1.66/31"
+      },
+      "tor": {
+        "device": "dub-b01-r03-tor-b",
+        "interface": "Ethernet1/49",
+        "ip": "10.60.1.67/31"
+      }
+    },
+    {
+      "fabric": "B",
+      "prefix": "10.70.1.66/31",
+      "spine": {
+        "device": "dub-b01-spine-b",
+        "interface": "Ethernet1/2",
+        "ip": "10.70.1.66/31"
+      },
+      "tor": {
+        "device": "dub-b01-r03-tor-b",
+        "interface": "Ethernet1/50",
+        "ip": "10.70.1.67/31"
+      }
+    },
+    {
+      "fabric": "A",
+      "prefix": "10.60.1.68/31",
+      "spine": {
+        "device": "dub-b01-spine-a",
+        "interface": "Ethernet1/3",
+        "ip": "10.60.1.68/31"
+      },
+      "tor": {
+        "device": "dub-b01-r04-tor-a",
+        "interface": "Ethernet1/49",
+        "ip": "10.60.1.69/31"
+      }
+    },
+    {
+      "fabric": "B",
+      "prefix": "10.70.1.68/31",
+      "spine": {
+        "device": "dub-b01-spine-b",
+        "interface": "Ethernet1/3",
+        "ip": "10.70.1.68/31"
+      },
+      "tor": {
+        "device": "dub-b01-r04-tor-a",
+        "interface": "Ethernet1/50",
+        "ip": "10.70.1.69/31"
+      }
+    },
+    {
+      "fabric": "A",
+      "prefix": "10.60.1.70/31",
+      "spine": {
+        "device": "dub-b01-spine-a",
+        "interface": "Ethernet1/4",
+        "ip": "10.60.1.70/31"
+      },
+      "tor": {
+        "device": "dub-b01-r04-tor-b",
+        "interface": "Ethernet1/49",
+        "ip": "10.60.1.71/31"
+      }
+    },
+    {
+      "fabric": "B",
+      "prefix": "10.70.1.70/31",
+      "spine": {
+        "device": "dub-b01-spine-b",
+        "interface": "Ethernet1/4",
+        "ip": "10.70.1.70/31"
+      },
+      "tor": {
+        "device": "dub-b01-r04-tor-b",
+        "interface": "Ethernet1/50",
+        "ip": "10.70.1.71/31"
+      }
+    },
+    {
+      "fabric": "A",
+      "prefix": "10.60.1.72/31",
+      "spine": {
+        "device": "dub-b01-spine-a",
+        "interface": "Ethernet1/5",
+        "ip": "10.60.1.72/31"
+      },
+      "tor": {
+        "device": "dub-b01-r05-tor-a",
+        "interface": "Ethernet1/49",
+        "ip": "10.60.1.73/31"
+      }
+    },
+    {
+      "fabric": "B",
+      "prefix": "10.70.1.72/31",
+      "spine": {
+        "device": "dub-b01-spine-b",
+        "interface": "Ethernet1/5",
+        "ip": "10.70.1.72/31"
+      },
+      "tor": {
+        "device": "dub-b01-r05-tor-a",
+        "interface": "Ethernet1/50",
+        "ip": "10.70.1.73/31"
+      }
+    },
+    {
+      "fabric": "A",
+      "prefix": "10.60.1.74/31",
+      "spine": {
+        "device": "dub-b01-spine-a",
+        "interface": "Ethernet1/6",
+        "ip": "10.60.1.74/31"
+      },
+      "tor": {
+        "device": "dub-b01-r05-tor-b",
+        "interface": "Ethernet1/49",
+        "ip": "10.60.1.75/31"
+      }
+    },
+    {
+      "fabric": "B",
+      "prefix": "10.70.1.74/31",
+      "spine": {
+        "device": "dub-b01-spine-b",
+        "interface": "Ethernet1/6",
+        "ip": "10.70.1.74/31"
+      },
+      "tor": {
+        "device": "dub-b01-r05-tor-b",
+        "interface": "Ethernet1/50",
+        "ip": "10.70.1.75/31"
+      }
+    },
+    {
+      "fabric": "A",
+      "prefix": "10.60.1.76/31",
+      "spine": {
+        "device": "dub-b01-spine-a",
+        "interface": "Ethernet1/7",
+        "ip": "10.60.1.76/31"
+      },
+      "tor": {
+        "device": "dub-b01-r06-tor-a",
+        "interface": "Ethernet1/49",
+        "ip": "10.60.1.77/31"
+      }
+    },
+    {
+      "fabric": "B",
+      "prefix": "10.70.1.76/31",
+      "spine": {
+        "device": "dub-b01-spine-b",
+        "interface": "Ethernet1/7",
+        "ip": "10.70.1.76/31"
+      },
+      "tor": {
+        "device": "dub-b01-r06-tor-a",
+        "interface": "Ethernet1/50",
+        "ip": "10.70.1.77/31"
+      }
+    },
+    {
+      "fabric": "A",
+      "prefix": "10.60.1.78/31",
+      "spine": {
+        "device": "dub-b01-spine-a",
+        "interface": "Ethernet1/8",
+        "ip": "10.60.1.78/31"
+      },
+      "tor": {
+        "device": "dub-b01-r06-tor-b",
+        "interface": "Ethernet1/49",
+        "ip": "10.60.1.79/31"
+      }
+    },
+    {
+      "fabric": "B",
+      "prefix": "10.70.1.78/31",
+      "spine": {
+        "device": "dub-b01-spine-b",
+        "interface": "Ethernet1/8",
+        "ip": "10.70.1.78/31"
+      },
+      "tor": {
+        "device": "dub-b01-r06-tor-b",
+        "interface": "Ethernet1/50",
+        "ip": "10.70.1.79/31"
+      }
+    },
+    {
+      "fabric": "A",
+      "prefix": "10.60.1.80/31",
+      "spine": {
+        "device": "dub-b01-spine-a",
+        "interface": "Ethernet1/9",
+        "ip": "10.60.1.80/31"
+      },
+      "tor": {
+        "device": "dub-b01-r07-tor-a",
+        "interface": "Ethernet1/49",
+        "ip": "10.60.1.81/31"
+      }
+    },
+    {
+      "fabric": "B",
+      "prefix": "10.70.1.80/31",
+      "spine": {
+        "device": "dub-b01-spine-b",
+        "interface": "Ethernet1/9",
+        "ip": "10.70.1.80/31"
+      },
+      "tor": {
+        "device": "dub-b01-r07-tor-a",
+        "interface": "Ethernet1/50",
+        "ip": "10.70.1.81/31"
+      }
+    },
+    {
+      "fabric": "A",
+      "prefix": "10.60.1.82/31",
+      "spine": {
+        "device": "dub-b01-spine-a",
+        "interface": "Ethernet1/10",
+        "ip": "10.60.1.82/31"
+      },
+      "tor": {
+        "device": "dub-b01-r07-tor-b",
+        "interface": "Ethernet1/49",
+        "ip": "10.60.1.83/31"
+      }
+    },
+    {
+      "fabric": "B",
+      "prefix": "10.70.1.82/31",
+      "spine": {
+        "device": "dub-b01-spine-b",
+        "interface": "Ethernet1/10",
+        "ip": "10.70.1.82/31"
+      },
+      "tor": {
+        "device": "dub-b01-r07-tor-b",
+        "interface": "Ethernet1/50",
+        "ip": "10.70.1.83/31"
+      }
+    },
+    {
+      "fabric": "A",
+      "prefix": "10.60.1.84/31",
+      "spine": {
+        "device": "dub-b01-spine-a",
+        "interface": "Ethernet1/11",
+        "ip": "10.60.1.84/31"
+      },
+      "tor": {
+        "device": "dub-b01-r08-tor-a",
+        "interface": "Ethernet1/49",
+        "ip": "10.60.1.85/31"
+      }
+    },
+    {
+      "fabric": "B",
+      "prefix": "10.70.1.84/31",
+      "spine": {
+        "device": "dub-b01-spine-b",
+        "interface": "Ethernet1/11",
+        "ip": "10.70.1.84/31"
+      },
+      "tor": {
+        "device": "dub-b01-r08-tor-a",
+        "interface": "Ethernet1/50",
+        "ip": "10.70.1.85/31"
+      }
+    },
+    {
+      "fabric": "A",
+      "prefix": "10.60.1.86/31",
+      "spine": {
+        "device": "dub-b01-spine-a",
+        "interface": "Ethernet1/12",
+        "ip": "10.60.1.86/31"
+      },
+      "tor": {
+        "device": "dub-b01-r08-tor-b",
+        "interface": "Ethernet1/49",
+        "ip": "10.60.1.87/31"
+      }
+    },
+    {
+      "fabric": "B",
+      "prefix": "10.70.1.86/31",
+      "spine": {
+        "device": "dub-b01-spine-b",
+        "interface": "Ethernet1/12",
+        "ip": "10.70.1.86/31"
+      },
+      "tor": {
+        "device": "dub-b01-r08-tor-b",
+        "interface": "Ethernet1/50",
+        "ip": "10.70.1.87/31"
+      }
+    },
+    {
+      "fabric": "A",
+      "prefix": "10.60.1.88/31",
+      "spine": {
+        "device": "dub-b01-spine-a",
+        "interface": "Ethernet1/13",
+        "ip": "10.60.1.88/31"
+      },
+      "tor": {
+        "device": "dub-b01-r09-tor-a",
+        "interface": "Ethernet1/49",
+        "ip": "10.60.1.89/31"
+      }
+    },
+    {
+      "fabric": "B",
+      "prefix": "10.70.1.88/31",
+      "spine": {
+        "device": "dub-b01-spine-b",
+        "interface": "Ethernet1/13",
+        "ip": "10.70.1.88/31"
+      },
+      "tor": {
+        "device": "dub-b01-r09-tor-a",
+        "interface": "Ethernet1/50",
+        "ip": "10.70.1.89/31"
+      }
+    },
+    {
+      "fabric": "A",
+      "prefix": "10.60.1.90/31",
+      "spine": {
+        "device": "dub-b01-spine-a",
+        "interface": "Ethernet1/14",
+        "ip": "10.60.1.90/31"
+      },
+      "tor": {
+        "device": "dub-b01-r09-tor-b",
+        "interface": "Ethernet1/49",
+        "ip": "10.60.1.91/31"
+      }
+    },
+    {
+      "fabric": "B",
+      "prefix": "10.70.1.90/31",
+      "spine": {
+        "device": "dub-b01-spine-b",
+        "interface": "Ethernet1/14",
+        "ip": "10.70.1.90/31"
+      },
+      "tor": {
+        "device": "dub-b01-r09-tor-b",
+        "interface": "Ethernet1/50",
+        "ip": "10.70.1.91/31"
+      }
+    }
+  ],
+  "summary": {
+    "links": 28,
+    "fabric_a_links": 14,
+    "fabric_b_links": 14,
+    "interface_ips": 56
+  }
+}
