@@ -1,0 +1,101 @@
+{
+  "brick": "BRK-B01",
+  "reason": "Replace shared ToR ASN with unique per-ToR ASNs to preserve normal BGP AS_PATH loop protection.",
+  "spine_asns": {
+    "dub-b01-spine-a": 65001,
+    "dub-b01-spine-b": 65002
+  },
+  "tor_asns": {
+    "dub-b01-r03-tor-a": 65111,
+    "dub-b01-r03-tor-b": 65112,
+    "dub-b01-r04-tor-a": 65113,
+    "dub-b01-r04-tor-b": 65114,
+    "dub-b01-r05-tor-a": 65115,
+    "dub-b01-r05-tor-b": 65116,
+    "dub-b01-r06-tor-a": 65117,
+    "dub-b01-r06-tor-b": 65118,
+    "dub-b01-r07-tor-a": 65119,
+    "dub-b01-r07-tor-b": 65120,
+    "dub-b01-r08-tor-a": 65121,
+    "dub-b01-r08-tor-b": 65122,
+    "dub-b01-r09-tor-a": 65123,
+    "dub-b01-r09-tor-b": 65124
+  },
+  "netbox_create": [
+    {
+      "asn": 65112,
+      "device": "dub-b01-r03-tor-b",
+      "description": "BRK-B01 ToR ASN - dub-b01-r03-tor-b"
+    },
+    {
+      "asn": 65113,
+      "device": "dub-b01-r04-tor-a",
+      "description": "BRK-B01 ToR ASN - dub-b01-r04-tor-a"
+    },
+    {
+      "asn": 65114,
+      "device": "dub-b01-r04-tor-b",
+      "description": "BRK-B01 ToR ASN - dub-b01-r04-tor-b"
+    },
+    {
+      "asn": 65115,
+      "device": "dub-b01-r05-tor-a",
+      "description": "BRK-B01 ToR ASN - dub-b01-r05-tor-a"
+    },
+    {
+      "asn": 65116,
+      "device": "dub-b01-r05-tor-b",
+      "description": "BRK-B01 ToR ASN - dub-b01-r05-tor-b"
+    },
+    {
+      "asn": 65117,
+      "device": "dub-b01-r06-tor-a",
+      "description": "BRK-B01 ToR ASN - dub-b01-r06-tor-a"
+    },
+    {
+      "asn": 65118,
+      "device": "dub-b01-r06-tor-b",
+      "description": "BRK-B01 ToR ASN - dub-b01-r06-tor-b"
+    },
+    {
+      "asn": 65119,
+      "device": "dub-b01-r07-tor-a",
+      "description": "BRK-B01 ToR ASN - dub-b01-r07-tor-a"
+    },
+    {
+      "asn": 65120,
+      "device": "dub-b01-r07-tor-b",
+      "description": "BRK-B01 ToR ASN - dub-b01-r07-tor-b"
+    },
+    {
+      "asn": 65121,
+      "device": "dub-b01-r08-tor-a",
+      "description": "BRK-B01 ToR ASN - dub-b01-r08-tor-a"
+    },
+    {
+      "asn": 65122,
+      "device": "dub-b01-r08-tor-b",
+      "description": "BRK-B01 ToR ASN - dub-b01-r08-tor-b"
+    },
+    {
+      "asn": 65123,
+      "device": "dub-b01-r09-tor-a",
+      "description": "BRK-B01 ToR ASN - dub-b01-r09-tor-a"
+    },
+    {
+      "asn": 65124,
+      "device": "dub-b01-r09-tor-b",
+      "description": "BRK-B01 ToR ASN - dub-b01-r09-tor-b"
+    }
+  ],
+  "netbox_reuse": [
+    65111
+  ],
+  "summary": {
+    "spines": 2,
+    "tors": 14,
+    "unique_tor_asns": 14,
+    "asn_objects_to_create": 13,
+    "ebgp_sessions": 28
+  }
+}

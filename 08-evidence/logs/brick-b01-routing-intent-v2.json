@@ -1,0 +1,739 @@
+{
+  "brick": "BRK-B01",
+  "vrf": "DUB-FABRIC-UNDERLAY",
+  "loopback_pool": "10.60.254.0/23",
+  "loopbacks": {
+    "dub-b01-spine-a": "10.60.254.1/32",
+    "dub-b01-spine-b": "10.60.254.2/32",
+    "dub-b01-r03-tor-a": "10.60.254.11/32",
+    "dub-b01-r03-tor-b": "10.60.254.12/32",
+    "dub-b01-r04-tor-a": "10.60.254.13/32",
+    "dub-b01-r04-tor-b": "10.60.254.14/32",
+    "dub-b01-r05-tor-a": "10.60.254.15/32",
+    "dub-b01-r05-tor-b": "10.60.254.16/32",
+    "dub-b01-r06-tor-a": "10.60.254.17/32",
+    "dub-b01-r06-tor-b": "10.60.254.18/32",
+    "dub-b01-r07-tor-a": "10.60.254.19/32",
+    "dub-b01-r07-tor-b": "10.60.254.20/32",
+    "dub-b01-r08-tor-a": "10.60.254.21/32",
+    "dub-b01-r08-tor-b": "10.60.254.22/32",
+    "dub-b01-r09-tor-a": "10.60.254.23/32",
+    "dub-b01-r09-tor-b": "10.60.254.24/32"
+  },
+  "routing_policy": {
+    "protocol": "ebgp",
+    "transport": "direct-connected-/31",
+    "ebgp_multihop": false,
+    "bfd": true,
+    "maximum_paths": 2,
+    "ecmp": true,
+    "multipath_relax_required": true,
+    "advertise_point_to_point_links": false,
+    "loopback_sessions": false,
+    "loopback_purpose": "router-id-and-operational-reachability"
+  },
+  "sessions": [
+    {
+      "fabric": "A",
+      "prefix": "10.60.1.64/31",
+      "spine": {
+        "device": "dub-b01-spine-a",
+        "interface": "Ethernet1/1",
+        "local_ip": "10.60.1.64",
+        "local_asn": 65001,
+        "neighbor_ip": "10.60.1.65",
+        "remote_asn": 65111
+      },
+      "tor": {
+        "device": "dub-b01-r03-tor-a",
+        "interface": "Ethernet1/49",
+        "local_ip": "10.60.1.65",
+        "local_asn": 65111,
+        "neighbor_ip": "10.60.1.64",
+        "remote_asn": 65001
+      },
+      "address_family": "ipv4-unicast",
+      "session_type": "ebgp-single-hop",
+      "bfd": true,
+      "enabled": true
+    },
+    {
+      "fabric": "B",
+      "prefix": "10.70.1.64/31",
+      "spine": {
+        "device": "dub-b01-spine-b",
+        "interface": "Ethernet1/1",
+        "local_ip": "10.70.1.64",
+        "local_asn": 65002,
+        "neighbor_ip": "10.70.1.65",
+        "remote_asn": 65111
+      },
+      "tor": {
+        "device": "dub-b01-r03-tor-a",
+        "interface": "Ethernet1/50",
+        "local_ip": "10.70.1.65",
+        "local_asn": 65111,
+        "neighbor_ip": "10.70.1.64",
+        "remote_asn": 65002
+      },
+      "address_family": "ipv4-unicast",
+      "session_type": "ebgp-single-hop",
+      "bfd": true,
+      "enabled": true
+    },
+    {
+      "fabric": "A",
+      "prefix": "10.60.1.66/31",
+      "spine": {
+        "device": "dub-b01-spine-a",
+        "interface": "Ethernet1/2",
+        "local_ip": "10.60.1.66",
+        "local_asn": 65001,
+        "neighbor_ip": "10.60.1.67",
+        "remote_asn": 65112
+      },
+      "tor": {
+        "device": "dub-b01-r03-tor-b",
+        "interface": "Ethernet1/49",
+        "local_ip": "10.60.1.67",
+        "local_asn": 65112,
+        "neighbor_ip": "10.60.1.66",
+        "remote_asn": 65001
+      },
+      "address_family": "ipv4-unicast",
+      "session_type": "ebgp-single-hop",
+      "bfd": true,
+      "enabled": true
+    },
+    {
+      "fabric": "B",
+      "prefix": "10.70.1.66/31",
+      "spine": {
+        "device": "dub-b01-spine-b",
+        "interface": "Ethernet1/2",
+        "local_ip": "10.70.1.66",
+        "local_asn": 65002,
+        "neighbor_ip": "10.70.1.67",
+        "remote_asn": 65112
+      },
+      "tor": {
+        "device": "dub-b01-r03-tor-b",
+        "interface": "Ethernet1/50",
+        "local_ip": "10.70.1.67",
+        "local_asn": 65112,
+        "neighbor_ip": "10.70.1.66",
+        "remote_asn": 65002
+      },
+      "address_family": "ipv4-unicast",
+      "session_type": "ebgp-single-hop",
+      "bfd": true,
+      "enabled": true
+    },
+    {
+      "fabric": "A",
+      "prefix": "10.60.1.68/31",
+      "spine": {
+        "device": "dub-b01-spine-a",
+        "interface": "Ethernet1/3",
+        "local_ip": "10.60.1.68",
+        "local_asn": 65001,
+        "neighbor_ip": "10.60.1.69",
+        "remote_asn": 65113
+      },
+      "tor": {
+        "device": "dub-b01-r04-tor-a",
+        "interface": "Ethernet1/49",
+        "local_ip": "10.60.1.69",
+        "local_asn": 65113,
+        "neighbor_ip": "10.60.1.68",
+        "remote_asn": 65001
+      },
+      "address_family": "ipv4-unicast",
+      "session_type": "ebgp-single-hop",
+      "bfd": true,
+      "enabled": true
+    },
+    {
+      "fabric": "B",
+      "prefix": "10.70.1.68/31",
+      "spine": {
+        "device": "dub-b01-spine-b",
+        "interface": "Ethernet1/3",
+        "local_ip": "10.70.1.68",
+        "local_asn": 65002,
+        "neighbor_ip": "10.70.1.69",
+        "remote_asn": 65113
+      },
+      "tor": {
+        "device": "dub-b01-r04-tor-a",
+        "interface": "Ethernet1/50",
+        "local_ip": "10.70.1.69",
+        "local_asn": 65113,
+        "neighbor_ip": "10.70.1.68",
+        "remote_asn": 65002
+      },
+      "address_family": "ipv4-unicast",
+      "session_type": "ebgp-single-hop",
+      "bfd": true,
+      "enabled": true
+    },
+    {
+      "fabric": "A",
+      "prefix": "10.60.1.70/31",
+      "spine": {
+        "device": "dub-b01-spine-a",
+        "interface": "Ethernet1/4",
+        "local_ip": "10.60.1.70",
+        "local_asn": 65001,
+        "neighbor_ip": "10.60.1.71",
+        "remote_asn": 65114
+      },
+      "tor": {
+        "device": "dub-b01-r04-tor-b",
+        "interface": "Ethernet1/49",
+        "local_ip": "10.60.1.71",
+        "local_asn": 65114,
+        "neighbor_ip": "10.60.1.70",
+        "remote_asn": 65001
+      },
+      "address_family": "ipv4-unicast",
+      "session_type": "ebgp-single-hop",
+      "bfd": true,
+      "enabled": true
+    },
+    {
+      "fabric": "B",
+      "prefix": "10.70.1.70/31",
+      "spine": {
+        "device": "dub-b01-spine-b",
+        "interface": "Ethernet1/4",
+        "local_ip": "10.70.1.70",
+        "local_asn": 65002,
+        "neighbor_ip": "10.70.1.71",
+        "remote_asn": 65114
+      },
+      "tor": {
+        "device": "dub-b01-r04-tor-b",
+        "interface": "Ethernet1/50",
+        "local_ip": "10.70.1.71",
+        "local_asn": 65114,
+        "neighbor_ip": "10.70.1.70",
+        "remote_asn": 65002
+      },
+      "address_family": "ipv4-unicast",
+      "session_type": "ebgp-single-hop",
+      "bfd": true,
+      "enabled": true
+    },
+    {
+      "fabric": "A",
+      "prefix": "10.60.1.72/31",
+      "spine": {
+        "device": "dub-b01-spine-a",
+        "interface": "Ethernet1/5",
+        "local_ip": "10.60.1.72",
+        "local_asn": 65001,
+        "neighbor_ip": "10.60.1.73",
+        "remote_asn": 65115
+      },
+      "tor": {
+        "device": "dub-b01-r05-tor-a",
+        "interface": "Ethernet1/49",
+        "local_ip": "10.60.1.73",
+        "local_asn": 65115,
+        "neighbor_ip": "10.60.1.72",
+        "remote_asn": 65001
+      },
+      "address_family": "ipv4-unicast",
+      "session_type": "ebgp-single-hop",
+      "bfd": true,
+      "enabled": true
+    },
+    {
+      "fabric": "B",
+      "prefix": "10.70.1.72/31",
+      "spine": {
+        "device": "dub-b01-spine-b",
+        "interface": "Ethernet1/5",
+        "local_ip": "10.70.1.72",
+        "local_asn": 65002,
+        "neighbor_ip": "10.70.1.73",
+        "remote_asn": 65115
+      },
+      "tor": {
+        "device": "dub-b01-r05-tor-a",
+        "interface": "Ethernet1/50",
+        "local_ip": "10.70.1.73",
+        "local_asn": 65115,
+        "neighbor_ip": "10.70.1.72",
+        "remote_asn": 65002
+      },
+      "address_family": "ipv4-unicast",
+      "session_type": "ebgp-single-hop",
+      "bfd": true,
+      "enabled": true
+    },
+    {
+      "fabric": "A",
+      "prefix": "10.60.1.74/31",
+      "spine": {
+        "device": "dub-b01-spine-a",
+        "interface": "Ethernet1/6",
+        "local_ip": "10.60.1.74",
+        "local_asn": 65001,
+        "neighbor_ip": "10.60.1.75",
+        "remote_asn": 65116
+      },
+      "tor": {
+        "device": "dub-b01-r05-tor-b",
+        "interface": "Ethernet1/49",
+        "local_ip": "10.60.1.75",
+        "local_asn": 65116,
+        "neighbor_ip": "10.60.1.74",
+        "remote_asn": 65001
+      },
+      "address_family": "ipv4-unicast",
+      "session_type": "ebgp-single-hop",
+      "bfd": true,
+      "enabled": true
+    },
+    {
+      "fabric": "B",
+      "prefix": "10.70.1.74/31",
+      "spine": {
+        "device": "dub-b01-spine-b",
+        "interface": "Ethernet1/6",
+        "local_ip": "10.70.1.74",
+        "local_asn": 65002,
+        "neighbor_ip": "10.70.1.75",
+        "remote_asn": 65116
+      },
+      "tor": {
+        "device": "dub-b01-r05-tor-b",
+        "interface": "Ethernet1/50",
+        "local_ip": "10.70.1.75",
+        "local_asn": 65116,
+        "neighbor_ip": "10.70.1.74",
+        "remote_asn": 65002
+      },
+      "address_family": "ipv4-unicast",
+      "session_type": "ebgp-single-hop",
+      "bfd": true,
+      "enabled": true
+    },
+    {
+      "fabric": "A",
+      "prefix": "10.60.1.76/31",
+      "spine": {
+        "device": "dub-b01-spine-a",
+        "interface": "Ethernet1/7",
+        "local_ip": "10.60.1.76",
+        "local_asn": 65001,
+        "neighbor_ip": "10.60.1.77",
+        "remote_asn": 65117
+      },
+      "tor": {
+        "device": "dub-b01-r06-tor-a",
+        "interface": "Ethernet1/49",
+        "local_ip": "10.60.1.77",
+        "local_asn": 65117,
+        "neighbor_ip": "10.60.1.76",
+        "remote_asn": 65001
+      },
+      "address_family": "ipv4-unicast",
+      "session_type": "ebgp-single-hop",
+      "bfd": true,
+      "enabled": true
+    },
+    {
+      "fabric": "B",
+      "prefix": "10.70.1.76/31",
+      "spine": {
+        "device": "dub-b01-spine-b",
+        "interface": "Ethernet1/7",
+        "local_ip": "10.70.1.76",
+        "local_asn": 65002,
+        "neighbor_ip": "10.70.1.77",
+        "remote_asn": 65117
+      },
+      "tor": {
+        "device": "dub-b01-r06-tor-a",
+        "interface": "Ethernet1/50",
+        "local_ip": "10.70.1.77",
+        "local_asn": 65117,
+        "neighbor_ip": "10.70.1.76",
+        "remote_asn": 65002
+      },
+      "address_family": "ipv4-unicast",
+      "session_type": "ebgp-single-hop",
+      "bfd": true,
+      "enabled": true
+    },
+    {
+      "fabric": "A",
+      "prefix": "10.60.1.78/31",
+      "spine": {
+        "device": "dub-b01-spine-a",
+        "interface": "Ethernet1/8",
+        "local_ip": "10.60.1.78",
+        "local_asn": 65001,
+        "neighbor_ip": "10.60.1.79",
+        "remote_asn": 65118
+      },
+      "tor": {
+        "device": "dub-b01-r06-tor-b",
+        "interface": "Ethernet1/49",
+        "local_ip": "10.60.1.79",
+        "local_asn": 65118,
+        "neighbor_ip": "10.60.1.78",
+        "remote_asn": 65001
+      },
+      "address_family": "ipv4-unicast",
+      "session_type": "ebgp-single-hop",
+      "bfd": true,
+      "enabled": true
+    },
+    {
+      "fabric": "B",
+      "prefix": "10.70.1.78/31",
+      "spine": {
+        "device": "dub-b01-spine-b",
+        "interface": "Ethernet1/8",
+        "local_ip": "10.70.1.78",
+        "local_asn": 65002,
+        "neighbor_ip": "10.70.1.79",
+        "remote_asn": 65118
+      },
+      "tor": {
+        "device": "dub-b01-r06-tor-b",
+        "interface": "Ethernet1/50",
+        "local_ip": "10.70.1.79",
+        "local_asn": 65118,
+        "neighbor_ip": "10.70.1.78",
+        "remote_asn": 65002
+      },
+      "address_family": "ipv4-unicast",
+      "session_type": "ebgp-single-hop",
+      "bfd": true,
+      "enabled": true
+    },
+    {
+      "fabric": "A",
+      "prefix": "10.60.1.80/31",
+      "spine": {
+        "device": "dub-b01-spine-a",
+        "interface": "Ethernet1/9",
+        "local_ip": "10.60.1.80",
+        "local_asn": 65001,
+        "neighbor_ip": "10.60.1.81",
+        "remote_asn": 65119
+      },
+      "tor": {
+        "device": "dub-b01-r07-tor-a",
+        "interface": "Ethernet1/49",
+        "local_ip": "10.60.1.81",
+        "local_asn": 65119,
+        "neighbor_ip": "10.60.1.80",
+        "remote_asn": 65001
+      },
+      "address_family": "ipv4-unicast",
+      "session_type": "ebgp-single-hop",
+      "bfd": true,
+      "enabled": true
+    },
+    {
+      "fabric": "B",
+      "prefix": "10.70.1.80/31",
+      "spine": {
+        "device": "dub-b01-spine-b",
+        "interface": "Ethernet1/9",
+        "local_ip": "10.70.1.80",
+        "local_asn": 65002,
+        "neighbor_ip": "10.70.1.81",
+        "remote_asn": 65119
+      },
+      "tor": {
+        "device": "dub-b01-r07-tor-a",
+        "interface": "Ethernet1/50",
+        "local_ip": "10.70.1.81",
+        "local_asn": 65119,
+        "neighbor_ip": "10.70.1.80",
+        "remote_asn": 65002
+      },
+      "address_family": "ipv4-unicast",
+      "session_type": "ebgp-single-hop",
+      "bfd": true,
+      "enabled": true
+    },
+    {
+      "fabric": "A",
+      "prefix": "10.60.1.82/31",
+      "spine": {
+        "device": "dub-b01-spine-a",
+        "interface": "Ethernet1/10",
+        "local_ip": "10.60.1.82",
+        "local_asn": 65001,
+        "neighbor_ip": "10.60.1.83",
+        "remote_asn": 65120
+      },
+      "tor": {
+        "device": "dub-b01-r07-tor-b",
+        "interface": "Ethernet1/49",
+        "local_ip": "10.60.1.83",
+        "local_asn": 65120,
+        "neighbor_ip": "10.60.1.82",
+        "remote_asn": 65001
+      },
+      "address_family": "ipv4-unicast",
+      "session_type": "ebgp-single-hop",
+      "bfd": true,
+      "enabled": true
+    },
+    {
+      "fabric": "B",
+      "prefix": "10.70.1.82/31",
+      "spine": {
+        "device": "dub-b01-spine-b",
+        "interface": "Ethernet1/10",
+        "local_ip": "10.70.1.82",
+        "local_asn": 65002,
+        "neighbor_ip": "10.70.1.83",
+        "remote_asn": 65120
+      },
+      "tor": {
+        "device": "dub-b01-r07-tor-b",
+        "interface": "Ethernet1/50",
+        "local_ip": "10.70.1.83",
+        "local_asn": 65120,
+        "neighbor_ip": "10.70.1.82",
+        "remote_asn": 65002
+      },
+      "address_family": "ipv4-unicast",
+      "session_type": "ebgp-single-hop",
+      "bfd": true,
+      "enabled": true
+    },
+    {
+      "fabric": "A",
+      "prefix": "10.60.1.84/31",
+      "spine": {
+        "device": "dub-b01-spine-a",
+        "interface": "Ethernet1/11",
+        "local_ip": "10.60.1.84",
+        "local_asn": 65001,
+        "neighbor_ip": "10.60.1.85",
+        "remote_asn": 65121
+      },
+      "tor": {
+        "device": "dub-b01-r08-tor-a",
+        "interface": "Ethernet1/49",
+        "local_ip": "10.60.1.85",
+        "local_asn": 65121,
+        "neighbor_ip": "10.60.1.84",
+        "remote_asn": 65001
+      },
+      "address_family": "ipv4-unicast",
+      "session_type": "ebgp-single-hop",
+      "bfd": true,
+      "enabled": true
+    },
+    {
+      "fabric": "B",
+      "prefix": "10.70.1.84/31",
+      "spine": {
+        "device": "dub-b01-spine-b",
+        "interface": "Ethernet1/11",
+        "local_ip": "10.70.1.84",
+        "local_asn": 65002,
+        "neighbor_ip": "10.70.1.85",
+        "remote_asn": 65121
+      },
+      "tor": {
+        "device": "dub-b01-r08-tor-a",
+        "interface": "Ethernet1/50",
+        "local_ip": "10.70.1.85",
+        "local_asn": 65121,
+        "neighbor_ip": "10.70.1.84",
+        "remote_asn": 65002
+      },
+      "address_family": "ipv4-unicast",
+      "session_type": "ebgp-single-hop",
+      "bfd": true,
+      "enabled": true
+    },
+    {
+      "fabric": "A",
+      "prefix": "10.60.1.86/31",
+      "spine": {
+        "device": "dub-b01-spine-a",
+        "interface": "Ethernet1/12",
+        "local_ip": "10.60.1.86",
+        "local_asn": 65001,
+        "neighbor_ip": "10.60.1.87",
+        "remote_asn": 65122
+      },
+      "tor": {
+        "device": "dub-b01-r08-tor-b",
+        "interface": "Ethernet1/49",
+        "local_ip": "10.60.1.87",
+        "local_asn": 65122,
+        "neighbor_ip": "10.60.1.86",
+        "remote_asn": 65001
+      },
+      "address_family": "ipv4-unicast",
+      "session_type": "ebgp-single-hop",
+      "bfd": true,
+      "enabled": true
+    },
+    {
+      "fabric": "B",
+      "prefix": "10.70.1.86/31",
+      "spine": {
+        "device": "dub-b01-spine-b",
+        "interface": "Ethernet1/12",
+        "local_ip": "10.70.1.86",
+        "local_asn": 65002,
+        "neighbor_ip": "10.70.1.87",
+        "remote_asn": 65122
+      },
+      "tor": {
+        "device": "dub-b01-r08-tor-b",
+        "interface": "Ethernet1/50",
+        "local_ip": "10.70.1.87",
+        "local_asn": 65122,
+        "neighbor_ip": "10.70.1.86",
+        "remote_asn": 65002
+      },
+      "address_family": "ipv4-unicast",
+      "session_type": "ebgp-single-hop",
+      "bfd": true,
+      "enabled": true
+    },
+    {
+      "fabric": "A",
+      "prefix": "10.60.1.88/31",
+      "spine": {
+        "device": "dub-b01-spine-a",
+        "interface": "Ethernet1/13",
+        "local_ip": "10.60.1.88",
+        "local_asn": 65001,
+        "neighbor_ip": "10.60.1.89",
+        "remote_asn": 65123
+      },
+      "tor": {
+        "device": "dub-b01-r09-tor-a",
+        "interface": "Ethernet1/49",
+        "local_ip": "10.60.1.89",
+        "local_asn": 65123,
+        "neighbor_ip": "10.60.1.88",
+        "remote_asn": 65001
+      },
+      "address_family": "ipv4-unicast",
+      "session_type": "ebgp-single-hop",
+      "bfd": true,
+      "enabled": true
+    },
+    {
+      "fabric": "B",
+      "prefix": "10.70.1.88/31",
+      "spine": {
+        "device": "dub-b01-spine-b",
+        "interface": "Ethernet1/13",
+        "local_ip": "10.70.1.88",
+        "local_asn": 65002,
+        "neighbor_ip": "10.70.1.89",
+        "remote_asn": 65123
+      },
+      "tor": {
+        "device": "dub-b01-r09-tor-a",
+        "interface": "Ethernet1/50",
+        "local_ip": "10.70.1.89",
+        "local_asn": 65123,
+        "neighbor_ip": "10.70.1.88",
+        "remote_asn": 65002
+      },
+      "address_family": "ipv4-unicast",
+      "session_type": "ebgp-single-hop",
+      "bfd": true,
+      "enabled": true
+    },
+    {
+      "fabric": "A",
+      "prefix": "10.60.1.90/31",
+      "spine": {
+        "device": "dub-b01-spine-a",
+        "interface": "Ethernet1/14",
+        "local_ip": "10.60.1.90",
+        "local_asn": 65001,
+        "neighbor_ip": "10.60.1.91",
+        "remote_asn": 65124
+      },
+      "tor": {
+        "device": "dub-b01-r09-tor-b",
+        "interface": "Ethernet1/49",
+        "local_ip": "10.60.1.91",
+        "local_asn": 65124,
+        "neighbor_ip": "10.60.1.90",
+        "remote_asn": 65001
+      },
+      "address_family": "ipv4-unicast",
+      "session_type": "ebgp-single-hop",
+      "bfd": true,
+      "enabled": true
+    },
+    {
+      "fabric": "B",
+      "prefix": "10.70.1.90/31",
+      "spine": {
+        "device": "dub-b01-spine-b",
+        "interface": "Ethernet1/14",
+        "local_ip": "10.70.1.90",
+        "local_asn": 65002,
+        "neighbor_ip": "10.70.1.91",
+        "remote_asn": 65124
+      },
+      "tor": {
+        "device": "dub-b01-r09-tor-b",
+        "interface": "Ethernet1/50",
+        "local_ip": "10.70.1.91",
+        "local_asn": 65124,
+        "neighbor_ip": "10.70.1.90",
+        "remote_asn": 65002
+      },
+      "address_family": "ipv4-unicast",
+      "session_type": "ebgp-single-hop",
+      "bfd": true,
+      "enabled": true
+    }
+  ],
+  "summary": {
+    "devices": 16,
+    "loopbacks": 16,
+    "ebgp_sessions": 28,
+    "sessions_per_tor": 2,
+    "bfd_sessions": 28,
+    "ecmp_paths_per_tor": 2
+  },
+  "asn_strategy": {
+    "spine_a": 65001,
+    "spine_b": 65002,
+    "tor_mode": "unique-per-tor-within-brick",
+    "tor_asns": {
+      "dub-b01-r03-tor-a": 65111,
+      "dub-b01-r03-tor-b": 65112,
+      "dub-b01-r04-tor-a": 65113,
+      "dub-b01-r04-tor-b": 65114,
+      "dub-b01-r05-tor-a": 65115,
+      "dub-b01-r05-tor-b": 65116,
+      "dub-b01-r06-tor-a": 65117,
+      "dub-b01-r06-tor-b": 65118,
+      "dub-b01-r07-tor-a": 65119,
+      "dub-b01-r07-tor-b": 65120,
+      "dub-b01-r08-tor-a": 65121,
+      "dub-b01-r08-tor-b": 65122,
+      "dub-b01-r09-tor-a": 65123,
+      "dub-b01-r09-tor-b": 65124
+    },
+    "future_scale": "ASN positions may be reused across Bricks only with an explicit AS-loop policy such as allowas-in, or migrated to four-octet private ASNs."
+  }
+}

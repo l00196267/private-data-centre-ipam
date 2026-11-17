@@ -1,0 +1,19 @@
+BRK-B01 ASN CORRECTION PLAN
+================================================================================
+Spine-A: AS65001
+Spine-B: AS65002
+
+dub-b01-r03-tor-a: AS65111
+dub-b01-r03-tor-b: AS65112
+dub-b01-r04-tor-a: AS65113
+dub-b01-r04-tor-b: AS65114
+dub-b01-r05-tor-a: AS65115
+dub-b01-r05-tor-b: AS65116
+dub-b01-r06-tor-a: AS65117
+dub-b01-r06-tor-b: AS65118
+dub-b01-r07-tor-a: AS65119
+dub-b01-r07-tor-b: AS65120
+dub-b01-r08-tor-a: AS65121
+dub-b01-r08-tor-b: AS65122
+dub-b01-r09-tor-a: AS65123
+dub-b01-r09-tor-b: AS65124
