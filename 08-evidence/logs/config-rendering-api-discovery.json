@@ -1,0 +1,2566 @@
+{
+  "mode": "read-only",
+  "resources": {
+    "platforms": {
+      "path": "/api/dcim/platforms/",
+      "count": 0,
+      "required_fields": [
+        "name",
+        "slug"
+      ],
+      "writable_fields": [
+        "comments",
+        "config_template",
+        "custom_fields",
+        "description",
+        "manufacturer",
+        "name",
+        "owner",
+        "parent",
+        "slug",
+        "tags"
+      ],
+      "options": {
+        "status_code": 200,
+        "allow": "GET, POST, PUT, PATCH, DELETE, HEAD, OPTIONS",
+        "body": {
+          "name": "Platform List",
+          "description": "",
+          "renders": [
+            "application/json",
+            "text/html"
+          ],
+          "parses": [
+            "application/json",
+            "multipart/form-data"
+          ],
+          "actions": {
+            "PUT": {
+              "id": {
+                "type": "integer",
+                "required": false,
+                "read_only": true,
+                "label": "ID"
+              },
+              "url": {
+                "type": "field",
+                "required": false,
+                "read_only": true,
+                "label": "Url"
+              },
+              "display_url": {
+                "type": "field",
+                "required": false,
+                "read_only": true,
+                "label": "Display url"
+              },
+              "display": {
+                "type": "field",
+                "required": false,
+                "read_only": true,
+                "label": "Display"
+              },
+              "parent": {
+                "type": "nested object",
+                "required": false,
+                "read_only": false,
+                "label": "Parent",
+                "children": {
+                  "id": {
+                    "type": "integer",
+                    "required": false,
+                    "read_only": true,
+                    "label": "ID"
+                  },
+                  "url": {
+                    "type": "field",
+                    "required": false,
+                    "read_only": true,
+                    "label": "Url"
+                  },
+                  "display_url": {
+                    "type": "field",
+                    "required": false,
+                    "read_only": true,
+                    "label": "Display url"
+                  },
+                  "display": {
+                    "type": "field",
+                    "required": false,
+                    "read_only": true,
+                    "label": "Display"
+                  },
+                  "name": {
+                    "type": "string",
+                    "required": true,
+                    "read_only": false,
+                    "label": "Name",
+                    "max_length": 100
+                  }
+                }
+              },
+              "name": {
+                "type": "string",
+                "required": true,
+                "read_only": false,
+                "label": "Name",
+                "max_length": 100
+              },
+              "slug": {
+                "type": "slug",
+                "required": true,
+                "read_only": false,
+                "label": "Slug",
+                "max_length": 100
+              },
+              "manufacturer": {
+                "type": "nested object",
+                "required": false,
+                "read_only": false,
+                "label": "Manufacturer",
+                "children": {
+                  "id": {
+                    "type": "integer",
+                    "required": false,
+                    "read_only": true,
+                    "label": "ID"
+                  },
+                  "url": {
+                    "type": "field",
+                    "required": false,
+                    "read_only": true,
+                    "label": "Url"
+                  },
+                  "display": {
+                    "type": "field",
+                    "required": false,
+                    "read_only": true,
+                    "label": "Display"
+                  },
+                  "name": {
+                    "type": "string",
+                    "required": true,
+                    "read_only": false,
+                    "label": "Name",
+                    "max_length": 100
+                  },
+                  "slug": {
+                    "type": "slug",
+                    "required": true,
+                    "read_only": false,
+                    "label": "Slug",
+                    "max_length": 100
+                  },
+                  "description": {
+                    "type": "string",
+                    "required": false,
+                    "read_only": false,
+                    "label": "Description",
+                    "max_length": 200
+                  }
+                }
+              },
+              "config_template": {
+                "type": "nested object",
+                "required": false,
+                "read_only": false,
+                "label": "Config template",
+                "children": {
+                  "id": {
+                    "type": "integer",
+                    "required": false,
+                    "read_only": true,
+                    "label": "ID"
+                  },
+                  "url": {
+                    "type": "field",
+                    "required": false,
+                    "read_only": true,
+                    "label": "Url"
+                  },
+                  "display": {
+                    "type": "field",
+                    "required": false,
+                    "read_only": true,
+                    "label": "Display"
+                  },
+                  "name": {
+                    "type": "string",
+                    "required": true,
+                    "read_only": false,
+                    "label": "Name",
+                    "max_length": 100
+                  },
+                  "description": {
+                    "type": "string",
+                    "required": false,
+                    "read_only": false,
+                    "label": "Description",
+                    "max_length": 200
+                  }
+                }
+              },
+              "description": {
+                "type": "string",
+                "required": false,
+                "read_only": false,
+                "label": "Description",
+                "max_length": 200
+              },
+              "owner": {
+                "type": "nested object",
+                "required": false,
+                "read_only": false,
+                "label": "Owner",
+                "children": {
+                  "id": {
+                    "type": "integer",
+                    "required": false,
+                    "read_only": true,
+                    "label": "ID"
+                  },
+                  "url": {
+                    "type": "field",
+                    "required": false,
+                    "read_only": true,
+                    "label": "Url"
+                  },
+                  "display": {
+                    "type": "field",
+                    "required": false,
+                    "read_only": true,
+                    "label": "Display"
+                  },
+                  "name": {
+                    "type": "string",
+                    "required": true,
+                    "read_only": false,
+                    "label": "Name",
+                    "max_length": 100
+                  },
+                  "description": {
+                    "type": "string",
+                    "required": false,
+                    "read_only": false,
+                    "label": "Description",
+                    "max_length": 200
+                  }
+                }
+              },
+              "comments": {
+                "type": "string",
+                "required": false,
+                "read_only": false,
+                "label": "Comments"
+              },
+              "tags": {
+                "type": "field",
+                "required": false,
+                "read_only": false,
+                "label": "Tags",
+                "child": {
+                  "type": "nested object",
+                  "required": false,
+                  "read_only": false,
+                  "children": {
+                    "id": {
+                      "type": "integer",
+                      "required": false,
+                      "read_only": true,
+                      "label": "Id"
+                    },
+                    "url": {
+                      "type": "field",
+                      "required": false,
+                      "read_only": true,
+                      "label": "Url"
+                    },
+                    "display_url": {
+                      "type": "field",
+                      "required": false,
+                      "read_only": true,
+                      "label": "Display url"
+                    },
+                    "display": {
+                      "type": "field",
+                      "required": false,
+                      "read_only": true,
+                      "label": "Display"
+                    },
+                    "name": {
+                      "type": "string",
+                      "required": true,
+                      "read_only": false,
+                      "label": "Name",
+                      "max_length": 100
+                    },
+                    "slug": {
+                      "type": "slug",
+                      "required": true,
+                      "read_only": false,
+                      "label": "Slug",
+                      "max_length": 100
+                    },
+                    "color": {
+                      "type": "string",
+                      "required": false,
+                      "read_only": false,
+                      "label": "Color",
+                      "max_length": 6
+                    }
+                  }
+                }
+              },
+              "custom_fields": {
+                "type": "field",
+                "required": false,
+                "read_only": false,
+                "label": "Custom fields"
+              },
+              "created": {
+                "type": "datetime",
+                "required": false,
+                "read_only": true,
+                "label": "Created"
+              },
+              "last_updated": {
+                "type": "datetime",
+                "required": false,
+                "read_only": true,
+                "label": "Last updated"
+              },
+              "device_count": {
+                "type": "integer",
+                "required": false,
+                "read_only": true,
+                "label": "Device count"
+              },
+              "virtualmachine_count": {
+                "type": "integer",
+                "required": false,
+                "read_only": true,
+                "label": "Virtualmachine count"
+              },
+              "_depth": {
+                "type": "integer",
+                "required": false,
+                "read_only": true,
+                "label": " depth"
+              }
+            },
+            "POST": {
+              "id": {
+                "type": "integer",
+                "required": false,
+                "read_only": true,
+                "label": "ID"
+              },
+              "url": {
+                "type": "field",
+                "required": false,
+                "read_only": true,
+                "label": "Url"
+              },
+              "display_url": {
+                "type": "field",
+                "required": false,
+                "read_only": true,
+                "label": "Display url"
+              },
+              "display": {
+                "type": "field",
+                "required": false,
+                "read_only": true,
+                "label": "Display"
+              },
+              "parent": {
+                "type": "nested object",
+                "required": false,
+                "read_only": false,
+                "label": "Parent",
+                "children": {
+                  "id": {
+                    "type": "integer",
+                    "required": false,
+                    "read_only": true,
+                    "label": "ID"
+                  },
+                  "url": {
+                    "type": "field",
+                    "required": false,
+                    "read_only": true,
+                    "label": "Url"
+                  },
+                  "display_url": {
+                    "type": "field",
+                    "required": false,
+                    "read_only": true,
+                    "label": "Display url"
+                  },
+                  "display": {
+                    "type": "field",
+                    "required": false,
+                    "read_only": true,
+                    "label": "Display"
+                  },
+                  "name": {
+                    "type": "string",
+                    "required": true,
+                    "read_only": false,
+                    "label": "Name",
+                    "max_length": 100
+                  }
+                }
+              },
+              "name": {
+                "type": "string",
+                "required": true,
+                "read_only": false,
+                "label": "Name",
+                "max_length": 100
+              },
+              "slug": {
+                "type": "slug",
+                "required": true,
+                "read_only": false,
+                "label": "Slug",
+                "max_length": 100
+              },
+              "manufacturer": {
+                "type": "nested object",
+                "required": false,
+                "read_only": false,
+                "label": "Manufacturer",
+                "children": {
+                  "id": {
+                    "type": "integer",
+                    "required": false,
+                    "read_only": true,
+                    "label": "ID"
+                  },
+                  "url": {
+                    "type": "field",
+                    "required": false,
+                    "read_only": true,
+                    "label": "Url"
+                  },
+                  "display": {
+                    "type": "field",
+                    "required": false,
+                    "read_only": true,
+                    "label": "Display"
+                  },
+                  "name": {
+                    "type": "string",
+                    "required": true,
+                    "read_only": false,
+                    "label": "Name",
+                    "max_length": 100
+                  },
+                  "slug": {
+                    "type": "slug",
+                    "required": true,
+                    "read_only": false,
+                    "label": "Slug",
+                    "max_length": 100
+                  },
+                  "description": {
+                    "type": "string",
+                    "required": false,
+                    "read_only": false,
+                    "label": "Description",
+                    "max_length": 200
+                  }
+                }
+              },
+              "config_template": {
+                "type": "nested object",
+                "required": false,
+                "read_only": false,
+                "label": "Config template",
+                "children": {
+                  "id": {
+                    "type": "integer",
+                    "required": false,
+                    "read_only": true,
+                    "label": "ID"
+                  },
+                  "url": {
+                    "type": "field",
+                    "required": false,
+                    "read_only": true,
+                    "label": "Url"
+                  },
+                  "display": {
+                    "type": "field",
+                    "required": false,
+                    "read_only": true,
+                    "label": "Display"
+                  },
+                  "name": {
+                    "type": "string",
+                    "required": true,
+                    "read_only": false,
+                    "label": "Name",
+                    "max_length": 100
+                  },
+                  "description": {
+                    "type": "string",
+                    "required": false,
+                    "read_only": false,
+                    "label": "Description",
+                    "max_length": 200
+                  }
+                }
+              },
+              "description": {
+                "type": "string",
+                "required": false,
+                "read_only": false,
+                "label": "Description",
+                "max_length": 200
+              },
+              "owner": {
+                "type": "nested object",
+                "required": false,
+                "read_only": false,
+                "label": "Owner",
+                "children": {
+                  "id": {
+                    "type": "integer",
+                    "required": false,
+                    "read_only": true,
+                    "label": "ID"
+                  },
+                  "url": {
+                    "type": "field",
+                    "required": false,
+                    "read_only": true,
+                    "label": "Url"
+                  },
+                  "display": {
+                    "type": "field",
+                    "required": false,
+                    "read_only": true,
+                    "label": "Display"
+                  },
+                  "name": {
+                    "type": "string",
+                    "required": true,
+                    "read_only": false,
+                    "label": "Name",
+                    "max_length": 100
+                  },
+                  "description": {
+                    "type": "string",
+                    "required": false,
+                    "read_only": false,
+                    "label": "Description",
+                    "max_length": 200
+                  }
+                }
+              },
+              "comments": {
+                "type": "string",
+                "required": false,
+                "read_only": false,
+                "label": "Comments"
+              },
+              "tags": {
+                "type": "field",
+                "required": false,
+                "read_only": false,
+                "label": "Tags",
+                "child": {
+                  "type": "nested object",
+                  "required": false,
+                  "read_only": false,
+                  "children": {
+                    "id": {
+                      "type": "integer",
+                      "required": false,
+                      "read_only": true,
+                      "label": "Id"
+                    },
+                    "url": {
+                      "type": "field",
+                      "required": false,
+                      "read_only": true,
+                      "label": "Url"
+                    },
+                    "display_url": {
+                      "type": "field",
+                      "required": false,
+                      "read_only": true,
+                      "label": "Display url"
+                    },
+                    "display": {
+                      "type": "field",
+                      "required": false,
+                      "read_only": true,
+                      "label": "Display"
+                    },
+                    "name": {
+                      "type": "string",
+                      "required": true,
+                      "read_only": false,
+                      "label": "Name",
+                      "max_length": 100
+                    },
+                    "slug": {
+                      "type": "slug",
+                      "required": true,
+                      "read_only": false,
+                      "label": "Slug",
+                      "max_length": 100
+                    },
+                    "color": {
+                      "type": "string",
+                      "required": false,
+                      "read_only": false,
+                      "label": "Color",
+                      "max_length": 6
+                    }
+                  }
+                }
+              },
+              "custom_fields": {
+                "type": "field",
+                "required": false,
+                "read_only": false,
+                "label": "Custom fields"
+              },
+              "created": {
+                "type": "datetime",
+                "required": false,
+                "read_only": true,
+                "label": "Created"
+              },
+              "last_updated": {
+                "type": "datetime",
+                "required": false,
+                "read_only": true,
+                "label": "Last updated"
+              },
+              "device_count": {
+                "type": "integer",
+                "required": false,
+                "read_only": true,
+                "label": "Device count"
+              },
+              "virtualmachine_count": {
+                "type": "integer",
+                "required": false,
+                "read_only": true,
+                "label": "Virtualmachine count"
+              },
+              "_depth": {
+                "type": "integer",
+                "required": false,
+                "read_only": true,
+                "label": " depth"
+              }
+            }
+          }
+        }
+      }
+    },
+    "config_context_profiles": {
+      "path": "/api/extras/config-context-profiles/",
+      "count": 0,
+      "required_fields": [
+        "name"
+      ],
+      "writable_fields": [
+        "comments",
+        "data_file",
+        "data_source",
+        "description",
+        "name",
+        "owner",
+        "schema",
+        "tags"
+      ],
+      "options": {
+        "status_code": 200,
+        "allow": "GET, POST, PUT, PATCH, DELETE, HEAD, OPTIONS",
+        "body": {
+          "name": "Config Context Profile List",
+          "description": "",
+          "renders": [
+            "application/json",
+            "text/html"
+          ],
+          "parses": [
+            "application/json",
+            "multipart/form-data"
+          ],
+          "actions": {
+            "PUT": {
+              "id": {
+                "type": "integer",
+                "required": false,
+                "read_only": true,
+                "label": "ID"
+              },
+              "url": {
+                "type": "field",
+                "required": false,
+                "read_only": true,
+                "label": "Url"
+              },
+              "display_url": {
+                "type": "field",
+                "required": false,
+                "read_only": true,
+                "label": "Display url"
+              },
+              "display": {
+                "type": "field",
+                "required": false,
+                "read_only": true,
+                "label": "Display"
+              },
+              "name": {
+                "type": "string",
+                "required": true,
+                "read_only": false,
+                "label": "Name",
+                "max_length": 100
+              },
+              "description": {
+                "type": "string",
+                "required": false,
+                "read_only": false,
+                "label": "Description",
+                "max_length": 200
+              },
+              "schema": {
+                "type": "field",
+                "required": false,
+                "read_only": false,
+                "label": "Schema",
+                "help_text": "A JSON schema specifying the structure of the context data for this profile"
+              },
+              "tags": {
+                "type": "field",
+                "required": false,
+                "read_only": false,
+                "label": "Tags",
+                "child": {
+                  "type": "nested object",
+                  "required": false,
+                  "read_only": false,
+                  "children": {
+                    "id": {
+                      "type": "integer",
+                      "required": false,
+                      "read_only": true,
+                      "label": "Id"
+                    },
+                    "url": {
+                      "type": "field",
+                      "required": false,
+                      "read_only": true,
+                      "label": "Url"
+                    },
+                    "display_url": {
+                      "type": "field",
+                      "required": false,
+                      "read_only": true,
+                      "label": "Display url"
+                    },
+                    "display": {
+                      "type": "field",
+                      "required": false,
+                      "read_only": true,
+                      "label": "Display"
+                    },
+                    "name": {
+                      "type": "string",
+                      "required": true,
+                      "read_only": false,
+                      "label": "Name",
+                      "max_length": 100
+                    },
+                    "slug": {
+                      "type": "slug",
+                      "required": true,
+                      "read_only": false,
+                      "label": "Slug",
+                      "max_length": 100
+                    },
+                    "color": {
+                      "type": "string",
+                      "required": false,
+                      "read_only": false,
+                      "label": "Color",
+                      "max_length": 6
+                    }
+                  }
+                }
+              },
+              "owner": {
+                "type": "nested object",
+                "required": false,
+                "read_only": false,
+                "label": "Owner",
+                "children": {
+                  "id": {
+                    "type": "integer",
+                    "required": false,
+                    "read_only": true,
+                    "label": "ID"
+                  },
+                  "url": {
+                    "type": "field",
+                    "required": false,
+                    "read_only": true,
+                    "label": "Url"
+                  },
+                  "display": {
+                    "type": "field",
+                    "required": false,
+                    "read_only": true,
+                    "label": "Display"
+                  },
+                  "name": {
+                    "type": "string",
+                    "required": true,
+                    "read_only": false,
+                    "label": "Name",
+                    "max_length": 100
+                  },
+                  "description": {
+                    "type": "string",
+                    "required": false,
+                    "read_only": false,
+                    "label": "Description",
+                    "max_length": 200
+                  }
+                }
+              },
+              "comments": {
+                "type": "string",
+                "required": false,
+                "read_only": false,
+                "label": "Comments"
+              },
+              "data_source": {
+                "type": "nested object",
+                "required": false,
+                "read_only": false,
+                "label": "Data source",
+                "children": {
+                  "id": {
+                    "type": "integer",
+                    "required": false,
+                    "read_only": true,
+                    "label": "ID"
+                  },
+                  "url": {
+                    "type": "field",
+                    "required": false,
+                    "read_only": true,
+                    "label": "Url"
+                  },
+                  "display": {
+                    "type": "field",
+                    "required": false,
+                    "read_only": true,
+                    "label": "Display"
+                  },
+                  "name": {
+                    "type": "string",
+                    "required": true,
+                    "read_only": false,
+                    "label": "Name",
+                    "max_length": 100
+                  },
+                  "description": {
+                    "type": "string",
+                    "required": false,
+                    "read_only": false,
+                    "label": "Description",
+                    "max_length": 200
+                  }
+                }
+              },
+              "data_path": {
+                "type": "string",
+                "required": false,
+                "read_only": true,
+                "label": "Data path",
+                "help_text": "Path to remote file (relative to data source root)"
+              },
+              "data_file": {
+                "type": "nested object",
+                "required": false,
+                "read_only": false,
+                "label": "Data file",
+                "children": {
+                  "id": {
+                    "type": "integer",
+                    "required": false,
+                    "read_only": true,
+                    "label": "ID"
+                  },
+                  "url": {
+                    "type": "field",
+                    "required": false,
+                    "read_only": true,
+                    "label": "Url"
+                  },
+                  "display": {
+                    "type": "field",
+                    "required": false,
+                    "read_only": true,
+                    "label": "Display"
+                  },
+                  "path": {
+                    "type": "string",
+                    "required": false,
+                    "read_only": true,
+                    "label": "Path",
+                    "help_text": "File path relative to the data source's root"
+                  }
+                }
+              },
+              "data_synced": {
+                "type": "datetime",
+                "required": false,
+                "read_only": true,
+                "label": "Date synced"
+              },
+              "created": {
+                "type": "datetime",
+                "required": false,
+                "read_only": true,
+                "label": "Created"
+              },
+              "last_updated": {
+                "type": "datetime",
+                "required": false,
+                "read_only": true,
+                "label": "Last updated"
+              }
+            },
+            "POST": {
+              "id": {
+                "type": "integer",
+                "required": false,
+                "read_only": true,
+                "label": "ID"
+              },
+              "url": {
+                "type": "field",
+                "required": false,
+                "read_only": true,
+                "label": "Url"
+              },
+              "display_url": {
+                "type": "field",
+                "required": false,
+                "read_only": true,
+                "label": "Display url"
+              },
+              "display": {
+                "type": "field",
+                "required": false,
+                "read_only": true,
+                "label": "Display"
+              },
+              "name": {
+                "type": "string",
+                "required": true,
+                "read_only": false,
+                "label": "Name",
+                "max_length": 100
+              },
+              "description": {
+                "type": "string",
+                "required": false,
+                "read_only": false,
+                "label": "Description",
+                "max_length": 200
+              },
+              "schema": {
+                "type": "field",
+                "required": false,
+                "read_only": false,
+                "label": "Schema",
+                "help_text": "A JSON schema specifying the structure of the context data for this profile"
+              },
+              "tags": {
+                "type": "field",
+                "required": false,
+                "read_only": false,
+                "label": "Tags",
+                "child": {
+                  "type": "nested object",
+                  "required": false,
+                  "read_only": false,
+                  "children": {
+                    "id": {
+                      "type": "integer",
+                      "required": false,
+                      "read_only": true,
+                      "label": "Id"
+                    },
+                    "url": {
+                      "type": "field",
+                      "required": false,
+                      "read_only": true,
+                      "label": "Url"
+                    },
+                    "display_url": {
+                      "type": "field",
+                      "required": false,
+                      "read_only": true,
+                      "label": "Display url"
+                    },
+                    "display": {
+                      "type": "field",
+                      "required": false,
+                      "read_only": true,
+                      "label": "Display"
+                    },
+                    "name": {
+                      "type": "string",
+                      "required": true,
+                      "read_only": false,
+                      "label": "Name",
+                      "max_length": 100
+                    },
+                    "slug": {
+                      "type": "slug",
+                      "required": true,
+                      "read_only": false,
+                      "label": "Slug",
+                      "max_length": 100
+                    },
+                    "color": {
+                      "type": "string",
+                      "required": false,
+                      "read_only": false,
+                      "label": "Color",
+                      "max_length": 6
+                    }
+                  }
+                }
+              },
+              "owner": {
+                "type": "nested object",
+                "required": false,
+                "read_only": false,
+                "label": "Owner",
+                "children": {
+                  "id": {
+                    "type": "integer",
+                    "required": false,
+                    "read_only": true,
+                    "label": "ID"
+                  },
+                  "url": {
+                    "type": "field",
+                    "required": false,
+                    "read_only": true,
+                    "label": "Url"
+                  },
+                  "display": {
+                    "type": "field",
+                    "required": false,
+                    "read_only": true,
+                    "label": "Display"
+                  },
+                  "name": {
+                    "type": "string",
+                    "required": true,
+                    "read_only": false,
+                    "label": "Name",
+                    "max_length": 100
+                  },
+                  "description": {
+                    "type": "string",
+                    "required": false,
+                    "read_only": false,
+                    "label": "Description",
+                    "max_length": 200
+                  }
+                }
+              },
+              "comments": {
+                "type": "string",
+                "required": false,
+                "read_only": false,
+                "label": "Comments"
+              },
+              "data_source": {
+                "type": "nested object",
+                "required": false,
+                "read_only": false,
+                "label": "Data source",
+                "children": {
+                  "id": {
+                    "type": "integer",
+                    "required": false,
+                    "read_only": true,
+                    "label": "ID"
+                  },
+                  "url": {
+                    "type": "field",
+                    "required": false,
+                    "read_only": true,
+                    "label": "Url"
+                  },
+                  "display": {
+                    "type": "field",
+                    "required": false,
+                    "read_only": true,
+                    "label": "Display"
+                  },
+                  "name": {
+                    "type": "string",
+                    "required": true,
+                    "read_only": false,
+                    "label": "Name",
+                    "max_length": 100
+                  },
+                  "description": {
+                    "type": "string",
+                    "required": false,
+                    "read_only": false,
+                    "label": "Description",
+                    "max_length": 200
+                  }
+                }
+              },
+              "data_path": {
+                "type": "string",
+                "required": false,
+                "read_only": true,
+                "label": "Data path",
+                "help_text": "Path to remote file (relative to data source root)"
+              },
+              "data_file": {
+                "type": "nested object",
+                "required": false,
+                "read_only": false,
+                "label": "Data file",
+                "children": {
+                  "id": {
+                    "type": "integer",
+                    "required": false,
+                    "read_only": true,
+                    "label": "ID"
+                  },
+                  "url": {
+                    "type": "field",
+                    "required": false,
+                    "read_only": true,
+                    "label": "Url"
+                  },
+                  "display": {
+                    "type": "field",
+                    "required": false,
+                    "read_only": true,
+                    "label": "Display"
+                  },
+                  "path": {
+                    "type": "string",
+                    "required": false,
+                    "read_only": true,
+                    "label": "Path",
+                    "help_text": "File path relative to the data source's root"
+                  }
+                }
+              },
+              "data_synced": {
+                "type": "datetime",
+                "required": false,
+                "read_only": true,
+                "label": "Date synced"
+              },
+              "created": {
+                "type": "datetime",
+                "required": false,
+                "read_only": true,
+                "label": "Created"
+              },
+              "last_updated": {
+                "type": "datetime",
+                "required": false,
+                "read_only": true,
+                "label": "Last updated"
+              }
+            }
+          }
+        }
+      }
+    },
+    "config_contexts": {
+      "path": "/api/extras/config-contexts/",
+      "count": 0,
+      "required_fields": [
+        "data",
+        "name"
+      ],
+      "writable_fields": [
+        "cluster_groups",
+        "cluster_types",
+        "clusters",
+        "data",
+        "data_file",
+        "data_source",
+        "description",
+        "device_types",
+        "is_active",
+        "locations",
+        "name",
+        "owner",
+        "platforms",
+        "profile",
+        "regions",
+        "roles",
+        "site_groups",
+        "sites",
+        "tags",
+        "tenant_groups",
+        "tenants",
+        "weight"
+      ],
+      "options": {
+        "status_code": 200,
+        "allow": "GET, POST, PUT, PATCH, DELETE, HEAD, OPTIONS",
+        "body": {
+          "name": "Config Context List",
+          "description": "",
+          "renders": [
+            "application/json",
+            "text/html"
+          ],
+          "parses": [
+            "application/json",
+            "multipart/form-data"
+          ],
+          "actions": {
+            "PUT": {
+              "id": {
+                "type": "integer",
+                "required": false,
+                "read_only": true,
+                "label": "ID"
+              },
+              "url": {
+                "type": "field",
+                "required": false,
+                "read_only": true,
+                "label": "Url"
+              },
+              "display_url": {
+                "type": "field",
+                "required": false,
+                "read_only": true,
+                "label": "Display url"
+              },
+              "display": {
+                "type": "field",
+                "required": false,
+                "read_only": true,
+                "label": "Display"
+              },
+              "name": {
+                "type": "string",
+                "required": true,
+                "read_only": false,
+                "label": "Name",
+                "max_length": 100
+              },
+              "weight": {
+                "type": "integer",
+                "required": false,
+                "read_only": false,
+                "label": "Weight",
+                "min_value": 0,
+                "max_value": 32767
+              },
+              "profile": {
+                "type": "nested object",
+                "required": false,
+                "read_only": false,
+                "label": "Profile",
+                "children": {
+                  "id": {
+                    "type": "integer",
+                    "required": false,
+                    "read_only": true,
+                    "label": "ID"
+                  },
+                  "url": {
+                    "type": "field",
+                    "required": false,
+                    "read_only": true,
+                    "label": "Url"
+                  },
+                  "display": {
+                    "type": "field",
+                    "required": false,
+                    "read_only": true,
+                    "label": "Display"
+                  },
+                  "name": {
+                    "type": "string",
+                    "required": true,
+                    "read_only": false,
+                    "label": "Name",
+                    "max_length": 100
+                  },
+                  "description": {
+                    "type": "string",
+                    "required": false,
+                    "read_only": false,
+                    "label": "Description",
+                    "max_length": 200
+                  }
+                }
+              },
+              "description": {
+                "type": "string",
+                "required": false,
+                "read_only": false,
+                "label": "Description",
+                "max_length": 200
+              },
+              "is_active": {
+                "type": "boolean",
+                "required": false,
+                "read_only": false,
+                "label": "Is active"
+              },
+              "regions": {
+                "type": "field",
+                "required": false,
+                "read_only": false,
+                "label": "Regions"
+              },
+              "site_groups": {
+                "type": "field",
+                "required": false,
+                "read_only": false,
+                "label": "Site groups"
+              },
+              "sites": {
+                "type": "field",
+                "required": false,
+                "read_only": false,
+                "label": "Sites"
+              },
+              "locations": {
+                "type": "field",
+                "required": false,
+                "read_only": false,
+                "label": "Locations"
+              },
+              "device_types": {
+                "type": "field",
+                "required": false,
+                "read_only": false,
+                "label": "Device types"
+              },
+              "roles": {
+                "type": "field",
+                "required": false,
+                "read_only": false,
+                "label": "Roles"
+              },
+              "platforms": {
+                "type": "field",
+                "required": false,
+                "read_only": false,
+                "label": "Platforms"
+              },
+              "cluster_types": {
+                "type": "field",
+                "required": false,
+                "read_only": false,
+                "label": "Cluster types"
+              },
+              "cluster_groups": {
+                "type": "field",
+                "required": false,
+                "read_only": false,
+                "label": "Cluster groups"
+              },
+              "clusters": {
+                "type": "field",
+                "required": false,
+                "read_only": false,
+                "label": "Clusters"
+              },
+              "tenant_groups": {
+                "type": "field",
+                "required": false,
+                "read_only": false,
+                "label": "Tenant groups"
+              },
+              "tenants": {
+                "type": "field",
+                "required": false,
+                "read_only": false,
+                "label": "Tenants"
+              },
+              "owner": {
+                "type": "nested object",
+                "required": false,
+                "read_only": false,
+                "label": "Owner",
+                "children": {
+                  "id": {
+                    "type": "integer",
+                    "required": false,
+                    "read_only": true,
+                    "label": "ID"
+                  },
+                  "url": {
+                    "type": "field",
+                    "required": false,
+                    "read_only": true,
+                    "label": "Url"
+                  },
+                  "display": {
+                    "type": "field",
+                    "required": false,
+                    "read_only": true,
+                    "label": "Display"
+                  },
+                  "name": {
+                    "type": "string",
+                    "required": true,
+                    "read_only": false,
+                    "label": "Name",
+                    "max_length": 100
+                  },
+                  "description": {
+                    "type": "string",
+                    "required": false,
+                    "read_only": false,
+                    "label": "Description",
+                    "max_length": 200
+                  }
+                }
+              },
+              "tags": {
+                "type": "field",
+                "required": false,
+                "read_only": false,
+                "label": "Tags"
+              },
+              "data_source": {
+                "type": "nested object",
+                "required": false,
+                "read_only": false,
+                "label": "Data source",
+                "children": {
+                  "id": {
+                    "type": "integer",
+                    "required": false,
+                    "read_only": true,
+                    "label": "ID"
+                  },
+                  "url": {
+                    "type": "field",
+                    "required": false,
+                    "read_only": true,
+                    "label": "Url"
+                  },
+                  "display": {
+                    "type": "field",
+                    "required": false,
+                    "read_only": true,
+                    "label": "Display"
+                  },
+                  "name": {
+                    "type": "string",
+                    "required": true,
+                    "read_only": false,
+                    "label": "Name",
+                    "max_length": 100
+                  },
+                  "description": {
+                    "type": "string",
+                    "required": false,
+                    "read_only": false,
+                    "label": "Description",
+                    "max_length": 200
+                  }
+                }
+              },
+              "data_path": {
+                "type": "string",
+                "required": false,
+                "read_only": true,
+                "label": "Data path",
+                "help_text": "Path to remote file (relative to data source root)"
+              },
+              "data_file": {
+                "type": "nested object",
+                "required": false,
+                "read_only": false,
+                "label": "Data file",
+                "children": {
+                  "id": {
+                    "type": "integer",
+                    "required": false,
+                    "read_only": true,
+                    "label": "ID"
+                  },
+                  "url": {
+                    "type": "field",
+                    "required": false,
+                    "read_only": true,
+                    "label": "Url"
+                  },
+                  "display": {
+                    "type": "field",
+                    "required": false,
+                    "read_only": true,
+                    "label": "Display"
+                  },
+                  "path": {
+                    "type": "string",
+                    "required": false,
+                    "read_only": true,
+                    "label": "Path",
+                    "help_text": "File path relative to the data source's root"
+                  }
+                }
+              },
+              "data_synced": {
+                "type": "datetime",
+                "required": false,
+                "read_only": true,
+                "label": "Date synced"
+              },
+              "data": {
+                "type": "field",
+                "required": true,
+                "read_only": false,
+                "label": "Data"
+              },
+              "created": {
+                "type": "datetime",
+                "required": false,
+                "read_only": true,
+                "label": "Created"
+              },
+              "last_updated": {
+                "type": "datetime",
+                "required": false,
+                "read_only": true,
+                "label": "Last updated"
+              }
+            },
+            "POST": {
+              "id": {
+                "type": "integer",
+                "required": false,
+                "read_only": true,
+                "label": "ID"
+              },
+              "url": {
+                "type": "field",
+                "required": false,
+                "read_only": true,
+                "label": "Url"
+              },
+              "display_url": {
+                "type": "field",
+                "required": false,
+                "read_only": true,
+                "label": "Display url"
+              },
+              "display": {
+                "type": "field",
+                "required": false,
+                "read_only": true,
+                "label": "Display"
+              },
+              "name": {
+                "type": "string",
+                "required": true,
+                "read_only": false,
+                "label": "Name",
+                "max_length": 100
+              },
+              "weight": {
+                "type": "integer",
+                "required": false,
+                "read_only": false,
+                "label": "Weight",
+                "min_value": 0,
+                "max_value": 32767
+              },
+              "profile": {
+                "type": "nested object",
+                "required": false,
+                "read_only": false,
+                "label": "Profile",
+                "children": {
+                  "id": {
+                    "type": "integer",
+                    "required": false,
+                    "read_only": true,
+                    "label": "ID"
+                  },
+                  "url": {
+                    "type": "field",
+                    "required": false,
+                    "read_only": true,
+                    "label": "Url"
+                  },
+                  "display": {
+                    "type": "field",
+                    "required": false,
+                    "read_only": true,
+                    "label": "Display"
+                  },
+                  "name": {
+                    "type": "string",
+                    "required": true,
+                    "read_only": false,
+                    "label": "Name",
+                    "max_length": 100
+                  },
+                  "description": {
+                    "type": "string",
+                    "required": false,
+                    "read_only": false,
+                    "label": "Description",
+                    "max_length": 200
+                  }
+                }
+              },
+              "description": {
+                "type": "string",
+                "required": false,
+                "read_only": false,
+                "label": "Description",
+                "max_length": 200
+              },
+              "is_active": {
+                "type": "boolean",
+                "required": false,
+                "read_only": false,
+                "label": "Is active"
+              },
+              "regions": {
+                "type": "field",
+                "required": false,
+                "read_only": false,
+                "label": "Regions"
+              },
+              "site_groups": {
+                "type": "field",
+                "required": false,
+                "read_only": false,
+                "label": "Site groups"
+              },
+              "sites": {
+                "type": "field",
+                "required": false,
+                "read_only": false,
+                "label": "Sites"
+              },
+              "locations": {
+                "type": "field",
+                "required": false,
+                "read_only": false,
+                "label": "Locations"
+              },
+              "device_types": {
+                "type": "field",
+                "required": false,
+                "read_only": false,
+                "label": "Device types"
+              },
+              "roles": {
+                "type": "field",
+                "required": false,
+                "read_only": false,
+                "label": "Roles"
+              },
+              "platforms": {
+                "type": "field",
+                "required": false,
+                "read_only": false,
+                "label": "Platforms"
+              },
+              "cluster_types": {
+                "type": "field",
+                "required": false,
+                "read_only": false,
+                "label": "Cluster types"
+              },
+              "cluster_groups": {
+                "type": "field",
+                "required": false,
+                "read_only": false,
+                "label": "Cluster groups"
+              },
+              "clusters": {
+                "type": "field",
+                "required": false,
+                "read_only": false,
+                "label": "Clusters"
+              },
+              "tenant_groups": {
+                "type": "field",
+                "required": false,
+                "read_only": false,
+                "label": "Tenant groups"
+              },
+              "tenants": {
+                "type": "field",
+                "required": false,
+                "read_only": false,
+                "label": "Tenants"
+              },
+              "owner": {
+                "type": "nested object",
+                "required": false,
+                "read_only": false,
+                "label": "Owner",
+                "children": {
+                  "id": {
+                    "type": "integer",
+                    "required": false,
+                    "read_only": true,
+                    "label": "ID"
+                  },
+                  "url": {
+                    "type": "field",
+                    "required": false,
+                    "read_only": true,
+                    "label": "Url"
+                  },
+                  "display": {
+                    "type": "field",
+                    "required": false,
+                    "read_only": true,
+                    "label": "Display"
+                  },
+                  "name": {
+                    "type": "string",
+                    "required": true,
+                    "read_only": false,
+                    "label": "Name",
+                    "max_length": 100
+                  },
+                  "description": {
+                    "type": "string",
+                    "required": false,
+                    "read_only": false,
+                    "label": "Description",
+                    "max_length": 200
+                  }
+                }
+              },
+              "tags": {
+                "type": "field",
+                "required": false,
+                "read_only": false,
+                "label": "Tags"
+              },
+              "data_source": {
+                "type": "nested object",
+                "required": false,
+                "read_only": false,
+                "label": "Data source",
+                "children": {
+                  "id": {
+                    "type": "integer",
+                    "required": false,
+                    "read_only": true,
+                    "label": "ID"
+                  },
+                  "url": {
+                    "type": "field",
+                    "required": false,
+                    "read_only": true,
+                    "label": "Url"
+                  },
+                  "display": {
+                    "type": "field",
+                    "required": false,
+                    "read_only": true,
+                    "label": "Display"
+                  },
+                  "name": {
+                    "type": "string",
+                    "required": true,
+                    "read_only": false,
+                    "label": "Name",
+                    "max_length": 100
+                  },
+                  "description": {
+                    "type": "string",
+                    "required": false,
+                    "read_only": false,
+                    "label": "Description",
+                    "max_length": 200
+                  }
+                }
+              },
+              "data_path": {
+                "type": "string",
+                "required": false,
+                "read_only": true,
+                "label": "Data path",
+                "help_text": "Path to remote file (relative to data source root)"
+              },
+              "data_file": {
+                "type": "nested object",
+                "required": false,
+                "read_only": false,
+                "label": "Data file",
+                "children": {
+                  "id": {
+                    "type": "integer",
+                    "required": false,
+                    "read_only": true,
+                    "label": "ID"
+                  },
+                  "url": {
+                    "type": "field",
+                    "required": false,
+                    "read_only": true,
+                    "label": "Url"
+                  },
+                  "display": {
+                    "type": "field",
+                    "required": false,
+                    "read_only": true,
+                    "label": "Display"
+                  },
+                  "path": {
+                    "type": "string",
+                    "required": false,
+                    "read_only": true,
+                    "label": "Path",
+                    "help_text": "File path relative to the data source's root"
+                  }
+                }
+              },
+              "data_synced": {
+                "type": "datetime",
+                "required": false,
+                "read_only": true,
+                "label": "Date synced"
+              },
+              "data": {
+                "type": "field",
+                "required": true,
+                "read_only": false,
+                "label": "Data"
+              },
+              "created": {
+                "type": "datetime",
+                "required": false,
+                "read_only": true,
+                "label": "Created"
+              },
+              "last_updated": {
+                "type": "datetime",
+                "required": false,
+                "read_only": true,
+                "label": "Last updated"
+              }
+            }
+          }
+        }
+      }
+    },
+    "config_templates": {
+      "path": "/api/extras/config-templates/",
+      "count": 0,
+      "required_fields": [
+        "name",
+        "template_code"
+      ],
+      "writable_fields": [
+        "as_attachment",
+        "auto_sync_enabled",
+        "data_file",
+        "data_source",
+        "debug",
+        "description",
+        "environment_params",
+        "file_extension",
+        "file_name",
+        "mime_type",
+        "name",
+        "owner",
+        "tags",
+        "template_code"
+      ],
+      "options": {
+        "status_code": 200,
+        "allow": "GET, POST, PUT, PATCH, DELETE, HEAD, OPTIONS",
+        "body": {
+          "name": "Config Template List",
+          "description": "",
+          "renders": [
+            "application/json",
+            "text/html"
+          ],
+          "parses": [
+            "application/json",
+            "multipart/form-data"
+          ],
+          "actions": {
+            "PUT": {
+              "id": {
+                "type": "integer",
+                "required": false,
+                "read_only": true,
+                "label": "ID"
+              },
+              "url": {
+                "type": "field",
+                "required": false,
+                "read_only": true,
+                "label": "Url"
+              },
+              "display_url": {
+                "type": "field",
+                "required": false,
+                "read_only": true,
+                "label": "Display url"
+              },
+              "display": {
+                "type": "field",
+                "required": false,
+                "read_only": true,
+                "label": "Display"
+              },
+              "name": {
+                "type": "string",
+                "required": true,
+                "read_only": false,
+                "label": "Name",
+                "max_length": 100
+              },
+              "description": {
+                "type": "string",
+                "required": false,
+                "read_only": false,
+                "label": "Description",
+                "max_length": 200
+              },
+              "environment_params": {
+                "type": "field",
+                "required": false,
+                "read_only": false,
+                "label": "Environment parameters",
+                "help_text": "Any <a href=\"https://jinja.palletsprojects.com/en/stable/api/#jinja2.Environment\">additional parameters</a> to pass when constructing the Jinja environment"
+              },
+              "template_code": {
+                "type": "string",
+                "required": true,
+                "read_only": false,
+                "label": "Template code",
+                "help_text": "Jinja template code."
+              },
+              "mime_type": {
+                "type": "string",
+                "required": false,
+                "read_only": false,
+                "label": "MIME type",
+                "help_text": "Defaults to <code>text/plain; charset=utf-8</code>",
+                "max_length": 50
+              },
+              "file_name": {
+                "type": "string",
+                "required": false,
+                "read_only": false,
+                "label": "File name",
+                "help_text": "Filename to give to the rendered export file",
+                "max_length": 200
+              },
+              "file_extension": {
+                "type": "string",
+                "required": false,
+                "read_only": false,
+                "label": "File extension",
+                "help_text": "Extension to append to the rendered filename",
+                "max_length": 15
+              },
+              "as_attachment": {
+                "type": "boolean",
+                "required": false,
+                "read_only": false,
+                "label": "As attachment",
+                "help_text": "Download file as attachment"
+              },
+              "debug": {
+                "type": "boolean",
+                "required": false,
+                "read_only": false,
+                "label": "Debug",
+                "help_text": "Enable verbose error output when rendering this template. Not recommended for production use."
+              },
+              "data_source": {
+                "type": "nested object",
+                "required": false,
+                "read_only": false,
+                "label": "Data source",
+                "children": {
+                  "id": {
+                    "type": "integer",
+                    "required": false,
+                    "read_only": true,
+                    "label": "ID"
+                  },
+                  "url": {
+                    "type": "field",
+                    "required": false,
+                    "read_only": true,
+                    "label": "Url"
+                  },
+                  "display": {
+                    "type": "field",
+                    "required": false,
+                    "read_only": true,
+                    "label": "Display"
+                  },
+                  "name": {
+                    "type": "string",
+                    "required": true,
+                    "read_only": false,
+                    "label": "Name",
+                    "max_length": 100
+                  },
+                  "description": {
+                    "type": "string",
+                    "required": false,
+                    "read_only": false,
+                    "label": "Description",
+                    "max_length": 200
+                  }
+                }
+              },
+              "data_path": {
+                "type": "string",
+                "required": false,
+                "read_only": true,
+                "label": "Data path",
+                "help_text": "Path to remote file (relative to data source root)"
+              },
+              "data_file": {
+                "type": "nested object",
+                "required": false,
+                "read_only": false,
+                "label": "Data file",
+                "children": {
+                  "id": {
+                    "type": "integer",
+                    "required": false,
+                    "read_only": true,
+                    "label": "ID"
+                  },
+                  "url": {
+                    "type": "field",
+                    "required": false,
+                    "read_only": true,
+                    "label": "Url"
+                  },
+                  "display": {
+                    "type": "field",
+                    "required": false,
+                    "read_only": true,
+                    "label": "Display"
+                  },
+                  "path": {
+                    "type": "string",
+                    "required": false,
+                    "read_only": true,
+                    "label": "Path",
+                    "help_text": "File path relative to the data source's root"
+                  }
+                }
+              },
+              "auto_sync_enabled": {
+                "type": "boolean",
+                "required": false,
+                "read_only": false,
+                "label": "Auto sync enabled",
+                "help_text": "Enable automatic synchronization of data when the data file is updated"
+              },
+              "data_synced": {
+                "type": "datetime",
+                "required": false,
+                "read_only": true,
+                "label": "Date synced"
+              },
+              "owner": {
+                "type": "nested object",
+                "required": false,
+                "read_only": false,
+                "label": "Owner",
+                "children": {
+                  "id": {
+                    "type": "integer",
+                    "required": false,
+                    "read_only": true,
+                    "label": "ID"
+                  },
+                  "url": {
+                    "type": "field",
+                    "required": false,
+                    "read_only": true,
+                    "label": "Url"
+                  },
+                  "display": {
+                    "type": "field",
+                    "required": false,
+                    "read_only": true,
+                    "label": "Display"
+                  },
+                  "name": {
+                    "type": "string",
+                    "required": true,
+                    "read_only": false,
+                    "label": "Name",
+                    "max_length": 100
+                  },
+                  "description": {
+                    "type": "string",
+                    "required": false,
+                    "read_only": false,
+                    "label": "Description",
+                    "max_length": 200
+                  }
+                }
+              },
+              "tags": {
+                "type": "field",
+                "required": false,
+                "read_only": false,
+                "label": "Tags",
+                "child": {
+                  "type": "nested object",
+                  "required": false,
+                  "read_only": false,
+                  "children": {
+                    "id": {
+                      "type": "integer",
+                      "required": false,
+                      "read_only": true,
+                      "label": "Id"
+                    },
+                    "url": {
+                      "type": "field",
+                      "required": false,
+                      "read_only": true,
+                      "label": "Url"
+                    },
+                    "display_url": {
+                      "type": "field",
+                      "required": false,
+                      "read_only": true,
+                      "label": "Display url"
+                    },
+                    "display": {
+                      "type": "field",
+                      "required": false,
+                      "read_only": true,
+                      "label": "Display"
+                    },
+                    "name": {
+                      "type": "string",
+                      "required": true,
+                      "read_only": false,
+                      "label": "Name",
+                      "max_length": 100
+                    },
+                    "slug": {
+                      "type": "slug",
+                      "required": true,
+                      "read_only": false,
+                      "label": "Slug",
+                      "max_length": 100
+                    },
+                    "color": {
+                      "type": "string",
+                      "required": false,
+                      "read_only": false,
+                      "label": "Color",
+                      "max_length": 6
+                    }
+                  }
+                }
+              },
+              "created": {
+                "type": "datetime",
+                "required": false,
+                "read_only": true,
+                "label": "Created"
+              },
+              "last_updated": {
+                "type": "datetime",
+                "required": false,
+                "read_only": true,
+                "label": "Last updated"
+              }
+            },
+            "POST": {
+              "id": {
+                "type": "integer",
+                "required": false,
+                "read_only": true,
+                "label": "ID"
+              },
+              "url": {
+                "type": "field",
+                "required": false,
+                "read_only": true,
+                "label": "Url"
+              },
+              "display_url": {
+                "type": "field",
+                "required": false,
+                "read_only": true,
+                "label": "Display url"
+              },
+              "display": {
+                "type": "field",
+                "required": false,
+                "read_only": true,
+                "label": "Display"
+              },
+              "name": {
+                "type": "string",
+                "required": true,
+                "read_only": false,
+                "label": "Name",
+                "max_length": 100
+              },
+              "description": {
+                "type": "string",
+                "required": false,
+                "read_only": false,
+                "label": "Description",
+                "max_length": 200
+              },
+              "environment_params": {
+                "type": "field",
+                "required": false,
+                "read_only": false,
+                "label": "Environment parameters",
+                "help_text": "Any <a href=\"https://jinja.palletsprojects.com/en/stable/api/#jinja2.Environment\">additional parameters</a> to pass when constructing the Jinja environment"
+              },
+              "template_code": {
+                "type": "string",
+                "required": true,
+                "read_only": false,
+                "label": "Template code",
+                "help_text": "Jinja template code."
+              },
+              "mime_type": {
+                "type": "string",
+                "required": false,
+                "read_only": false,
+                "label": "MIME type",
+                "help_text": "Defaults to <code>text/plain; charset=utf-8</code>",
+                "max_length": 50
+              },
+              "file_name": {
+                "type": "string",
+                "required": false,
+                "read_only": false,
+                "label": "File name",
+                "help_text": "Filename to give to the rendered export file",
+                "max_length": 200
+              },
+              "file_extension": {
+                "type": "string",
+                "required": false,
+                "read_only": false,
+                "label": "File extension",
+                "help_text": "Extension to append to the rendered filename",
+                "max_length": 15
+              },
+              "as_attachment": {
+                "type": "boolean",
+                "required": false,
+                "read_only": false,
+                "label": "As attachment",
+                "help_text": "Download file as attachment"
+              },
+              "debug": {
+                "type": "boolean",
+                "required": false,
+                "read_only": false,
+                "label": "Debug",
+                "help_text": "Enable verbose error output when rendering this template. Not recommended for production use."
+              },
+              "data_source": {
+                "type": "nested object",
+                "required": false,
+                "read_only": false,
+                "label": "Data source",
+                "children": {
+                  "id": {
+                    "type": "integer",
+                    "required": false,
+                    "read_only": true,
+                    "label": "ID"
+                  },
+                  "url": {
+                    "type": "field",
+                    "required": false,
+                    "read_only": true,
+                    "label": "Url"
+                  },
+                  "display": {
+                    "type": "field",
+                    "required": false,
+                    "read_only": true,
+                    "label": "Display"
+                  },
+                  "name": {
+                    "type": "string",
+                    "required": true,
+                    "read_only": false,
+                    "label": "Name",
+                    "max_length": 100
+                  },
+                  "description": {
+                    "type": "string",
+                    "required": false,
+                    "read_only": false,
+                    "label": "Description",
+                    "max_length": 200
+                  }
+                }
+              },
+              "data_path": {
+                "type": "string",
+                "required": false,
+                "read_only": true,
+                "label": "Data path",
+                "help_text": "Path to remote file (relative to data source root)"
+              },
+              "data_file": {
+                "type": "nested object",
+                "required": false,
+                "read_only": false,
+                "label": "Data file",
+                "children": {
+                  "id": {
+                    "type": "integer",
+                    "required": false,
+                    "read_only": true,
+                    "label": "ID"
+                  },
+                  "url": {
+                    "type": "field",
+                    "required": false,
+                    "read_only": true,
+                    "label": "Url"
+                  },
+                  "display": {
+                    "type": "field",
+                    "required": false,
+                    "read_only": true,
+                    "label": "Display"
+                  },
+                  "path": {
+                    "type": "string",
+                    "required": false,
+                    "read_only": true,
+                    "label": "Path",
+                    "help_text": "File path relative to the data source's root"
+                  }
+                }
+              },
+              "auto_sync_enabled": {
+                "type": "boolean",
+                "required": false,
+                "read_only": false,
+                "label": "Auto sync enabled",
+                "help_text": "Enable automatic synchronization of data when the data file is updated"
+              },
+              "data_synced": {
+                "type": "datetime",
+                "required": false,
+                "read_only": true,
+                "label": "Date synced"
+              },
+              "owner": {
+                "type": "nested object",
+                "required": false,
+                "read_only": false,
+                "label": "Owner",
+                "children": {
+                  "id": {
+                    "type": "integer",
+                    "required": false,
+                    "read_only": true,
+                    "label": "ID"
+                  },
+                  "url": {
+                    "type": "field",
+                    "required": false,
+                    "read_only": true,
+                    "label": "Url"
+                  },
+                  "display": {
+                    "type": "field",
+                    "required": false,
+                    "read_only": true,
+                    "label": "Display"
+                  },
+                  "name": {
+                    "type": "string",
+                    "required": true,
+                    "read_only": false,
+                    "label": "Name",
+                    "max_length": 100
+                  },
+                  "description": {
+                    "type": "string",
+                    "required": false,
+                    "read_only": false,
+                    "label": "Description",
+                    "max_length": 200
+                  }
+                }
+              },
+              "tags": {
+                "type": "field",
+                "required": false,
+                "read_only": false,
+                "label": "Tags",
+                "child": {
+                  "type": "nested object",
+                  "required": false,
+                  "read_only": false,
+                  "children": {
+                    "id": {
+                      "type": "integer",
+                      "required": false,
+                      "read_only": true,
+                      "label": "Id"
+                    },
+                    "url": {
+                      "type": "field",
+                      "required": false,
+                      "read_only": true,
+                      "label": "Url"
+                    },
+                    "display_url": {
+                      "type": "field",
+                      "required": false,
+                      "read_only": true,
+                      "label": "Display url"
+                    },
+                    "display": {
+                      "type": "field",
+                      "required": false,
+                      "read_only": true,
+                      "label": "Display"
+                    },
+                    "name": {
+                      "type": "string",
+                      "required": true,
+                      "read_only": false,
+                      "label": "Name",
+                      "max_length": 100
+                    },
+                    "slug": {
+                      "type": "slug",
+                      "required": true,
+                      "read_only": false,
+                      "label": "Slug",
+                      "max_length": 100
+                    },
+                    "color": {
+                      "type": "string",
+                      "required": false,
+                      "read_only": false,
+                      "label": "Color",
+                      "max_length": 6
+                    }
+                  }
+                }
+              },
+              "created": {
+                "type": "datetime",
+                "required": false,
+                "read_only": true,
+                "label": "Created"
+              },
+              "last_updated": {
+                "type": "datetime",
+                "required": false,
+                "read_only": true,
+                "label": "Last updated"
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "brk_b01_devices": [
+    "dub-b01-r03-tor-a",
+    "dub-b01-r03-tor-b",
+    "dub-b01-r04-tor-a",
+    "dub-b01-r04-tor-b",
+    "dub-b01-r05-tor-a",
+    "dub-b01-r05-tor-b",
+    "dub-b01-r06-tor-a",
+    "dub-b01-r06-tor-b",
+    "dub-b01-r07-tor-a",
+    "dub-b01-r07-tor-b",
+    "dub-b01-r08-tor-a",
+    "dub-b01-r08-tor-b",
+    "dub-b01-r09-tor-a",
+    "dub-b01-r09-tor-b",
+    "dub-b01-spine-a",
+    "dub-b01-spine-b"
+  ],
+  "platform_assignments": {
+    "dub-b01-r03-tor-a": null,
+    "dub-b01-r03-tor-b": null,
+    "dub-b01-r04-tor-a": null,
+    "dub-b01-r04-tor-b": null,
+    "dub-b01-r05-tor-a": null,
+    "dub-b01-r05-tor-b": null,
+    "dub-b01-r06-tor-a": null,
+    "dub-b01-r06-tor-b": null,
+    "dub-b01-r07-tor-a": null,
+    "dub-b01-r07-tor-b": null,
+    "dub-b01-r08-tor-a": null,
+    "dub-b01-r08-tor-b": null,
+    "dub-b01-r09-tor-a": null,
+    "dub-b01-r09-tor-b": null,
+    "dub-b01-spine-a": null,
+    "dub-b01-spine-b": null
+  },
+  "device_api_has_config_context": true,
+  "sample_current_config_context": {},
+  "render_config": {
+    "path": "/api/dcim/devices/8/render-config/",
+    "status_code": 200,
+    "allow": "POST, OPTIONS"
+  },
+  "planned_architecture": {
+    "platform": "Cisco NX-OS",
+    "config_context_profile": "DUB Fabric Routing",
+    "config_context": "BRK-B01 Routing Intent",
+    "config_template": "Cisco NX-OS BRK Fabric",
+    "deployment": false
+  }
+}

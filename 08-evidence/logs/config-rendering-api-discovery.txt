@@ -1,0 +1,15 @@
+NETBOX CONFIGURATION RENDERING API DISCOVERY
+==========================================================================================
+
+platforms: count=0
+  required=name, slug
+config_context_profiles: count=0
+  required=name
+config_contexts: count=0
+  required=data, name
+config_templates: count=0
+  required=name, template_code
+
+BRK-B01 devices: 16
+Device API config_context: True
+render-config OPTIONS: 200
