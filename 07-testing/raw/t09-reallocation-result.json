@@ -1,0 +1,362 @@
+{
+  "test_id": "T09",
+  "test_name": "Reallocate released IP",
+  "window": "10.20.30.100-10.20.30.254",
+  "released_addresses": [
+    "10.20.30.160",
+    "10.20.30.161",
+    "10.20.30.162",
+    "10.20.30.163",
+    "10.20.30.164",
+    "10.20.30.165",
+    "10.20.30.166",
+    "10.20.30.167",
+    "10.20.30.168",
+    "10.20.30.169"
+  ],
+  "manual_csv": {
+    "iterations": 10,
+    "lifecycle_correct": 10,
+    "discover": {
+      "n": 10,
+      "mean_ms": 2.08333,
+      "median_ms": 2.0883000000000003,
+      "min_ms": 1.2798,
+      "max_ms": 3.4576,
+      "stdev_ms": 0.6229240511045021
+    },
+    "allocate": {
+      "n": 10,
+      "mean_ms": 1.17812,
+      "median_ms": 1.2081499999999998,
+      "min_ms": 0.7425,
+      "max_ms": 1.4756,
+      "stdev_ms": 0.22105515048411686
+    },
+    "total": {
+      "n": 10,
+      "mean_ms": 3.26145,
+      "median_ms": 3.358,
+      "min_ms": 2.0223,
+      "max_ms": 4.5212,
+      "stdev_ms": 0.7108441277023319
+    }
+  },
+  "netbox_api": {
+    "iterations": 10,
+    "lifecycle_correct": 10,
+    "discover": {
+      "n": 10,
+      "mean_ms": 426.6903,
+      "median_ms": 498.44235000000003,
+      "min_ms": 147.0443,
+      "max_ms": 708.0383,
+      "stdev_ms": 204.85799572631336
+    },
+    "allocate": {
+      "n": 10,
+      "mean_ms": 179.30091,
+      "median_ms": 98.0458,
+      "min_ms": 73.987,
+      "max_ms": 460.3339,
+      "stdev_ms": 150.9813919677628
+    },
+    "total": {
+      "n": 10,
+      "mean_ms": 605.99121,
+      "median_ms": 633.8032499999999,
+      "min_ms": 221.0313,
+      "max_ms": 1053.6333,
+      "stdev_ms": 300.566724417367
+    }
+  },
+  "all_pairs_equal": true,
+  "lifecycle_closure_hash_matches_baseline": true,
+  "baseline_sha256": "c01f9570e4ad805d681322294f5d35b0c0a4df6afbcf3b37b584559db9c1a286",
+  "netbox_utilisation_after_pct": 47.2441,
+  "csv_file_byte_identical_to_pre_t08": false,
+  "netbox_lifecycle_history": {
+    "10.20.30.160": [
+      {
+        "object_id": 140,
+        "action": "create",
+        "time": "2026-11-18T22:56:40.574763Z",
+        "user": "admin",
+        "description": "T02 controlled single-IP allocation benchmark"
+      },
+      {
+        "object_id": 140,
+        "action": "delete",
+        "time": "2026-12-03T20:05:11.066083Z",
+        "user": "admin",
+        "description": "T02 controlled single-IP allocation benchmark"
+      },
+      {
+        "object_id": 200,
+        "action": "create",
+        "time": "2026-12-03T20:05:28.304060Z",
+        "user": "admin",
+        "description": "T09 controlled re-allocation of released IP"
+      }
+    ],
+    "10.20.30.161": [
+      {
+        "object_id": 141,
+        "action": "create",
+        "time": "2026-11-18T22:56:42.023026Z",
+        "user": "admin",
+        "description": "T02 controlled single-IP allocation benchmark"
+      },
+      {
+        "object_id": 141,
+        "action": "delete",
+        "time": "2026-12-03T20:05:11.905822Z",
+        "user": "admin",
+        "description": "T02 controlled single-IP allocation benchmark"
+      },
+      {
+        "object_id": 201,
+        "action": "create",
+        "time": "2026-12-03T20:05:29.303373Z",
+        "user": "admin",
+        "description": "T09 controlled re-allocation of released IP"
+      }
+    ],
+    "10.20.30.162": [
+      {
+        "object_id": 142,
+        "action": "create",
+        "time": "2026-11-18T22:56:43.129764Z",
+        "user": "admin",
+        "description": "T02 controlled single-IP allocation benchmark"
+      },
+      {
+        "object_id": 142,
+        "action": "delete",
+        "time": "2026-12-03T20:05:12.625219Z",
+        "user": "admin",
+        "description": "T02 controlled single-IP allocation benchmark"
+      },
+      {
+        "object_id": 202,
+        "action": "create",
+        "time": "2026-12-03T20:05:36.694157Z",
+        "user": "admin",
+        "description": "T09 controlled re-allocation of released IP"
+      }
+    ],
+    "10.20.30.163": [
+      {
+        "object_id": 143,
+        "action": "create",
+        "time": "2026-11-18T22:56:43.901230Z",
+        "user": "admin",
+        "description": "T02 controlled single-IP allocation benchmark"
+      },
+      {
+        "object_id": 143,
+        "action": "delete",
+        "time": "2026-12-03T20:05:13.045062Z",
+        "user": "admin",
+        "description": "T02 controlled single-IP allocation benchmark"
+      },
+      {
+        "object_id": 203,
+        "action": "create",
+        "time": "2026-12-03T20:05:38.393642Z",
+        "user": "admin",
+        "description": "T09 controlled re-allocation of released IP"
+      }
+    ],
+    "10.20.30.164": [
+      {
+        "object_id": 144,
+        "action": "create",
+        "time": "2026-11-18T22:56:44.717711Z",
+        "user": "admin",
+        "description": "T02 controlled single-IP allocation benchmark"
+      },
+      {
+        "object_id": 144,
+        "action": "delete",
+        "time": "2026-12-03T20:05:13.469119Z",
+        "user": "admin",
+        "description": "T02 controlled single-IP allocation benchmark"
+      },
+      {
+        "object_id": 204,
+        "action": "create",
+        "time": "2026-12-03T20:05:39.919095Z",
+        "user": "admin",
+        "description": "T09 controlled re-allocation of released IP"
+      }
+    ],
+    "10.20.30.165": [
+      {
+        "object_id": 145,
+        "action": "create",
+        "time": "2026-11-18T22:56:45.776088Z",
+        "user": "admin",
+        "description": "T02 controlled single-IP allocation benchmark"
+      },
+      {
+        "object_id": 145,
+        "action": "delete",
+        "time": "2026-12-03T20:05:13.858212Z",
+        "user": "admin",
+        "description": "T02 controlled single-IP allocation benchmark"
+      },
+      {
+        "object_id": 205,
+        "action": "create",
+        "time": "2026-12-03T20:05:40.527296Z",
+        "user": "admin",
+        "description": "T09 controlled re-allocation of released IP"
+      }
+    ],
+    "10.20.30.166": [
+      {
+        "object_id": 146,
+        "action": "create",
+        "time": "2026-11-18T22:56:46.617431Z",
+        "user": "admin",
+        "description": "T02 controlled single-IP allocation benchmark"
+      },
+      {
+        "object_id": 146,
+        "action": "delete",
+        "time": "2026-12-03T20:05:15.074474Z",
+        "user": "admin",
+        "description": "T02 controlled single-IP allocation benchmark"
+      },
+      {
+        "object_id": 206,
+        "action": "create",
+        "time": "2026-12-03T20:05:41.500689Z",
+        "user": "admin",
+        "description": "T09 controlled re-allocation of released IP"
+      }
+    ],
+    "10.20.30.167": [
+      {
+        "object_id": 147,
+        "action": "create",
+        "time": "2026-11-18T22:56:48.712834Z",
+        "user": "admin",
+        "description": "T02 controlled single-IP allocation benchmark"
+      },
+      {
+        "object_id": 147,
+        "action": "delete",
+        "time": "2026-12-03T20:05:15.508594Z",
+        "user": "admin",
+        "description": "T02 controlled single-IP allocation benchmark"
+      },
+      {
+        "object_id": 207,
+        "action": "create",
+        "time": "2026-12-03T20:05:42.696762Z",
+        "user": "admin",
+        "description": "T09 controlled re-allocation of released IP"
+      }
+    ],
+    "10.20.30.168": [
+      {
+        "object_id": 148,
+        "action": "create",
+        "time": "2026-11-18T22:56:49.529111Z",
+        "user": "admin",
+        "description": "T02 controlled single-IP allocation benchmark"
+      },
+      {
+        "object_id": 148,
+        "action": "delete",
+        "time": "2026-12-03T20:05:15.942419Z",
+        "user": "admin",
+        "description": "T02 controlled single-IP allocation benchmark"
+      },
+      {
+        "object_id": 208,
+        "action": "create",
+        "time": "2026-12-03T20:05:43.151670Z",
+        "user": "admin",
+        "description": "T09 controlled re-allocation of released IP"
+      }
+    ],
+    "10.20.30.169": [
+      {
+        "object_id": 149,
+        "action": "create",
+        "time": "2026-11-18T22:56:50.352250Z",
+        "user": "admin",
+        "description": "T02 controlled single-IP allocation benchmark"
+      },
+      {
+        "object_id": 149,
+        "action": "delete",
+        "time": "2026-12-03T20:05:16.515475Z",
+        "user": "admin",
+        "description": "T02 controlled single-IP allocation benchmark"
+      },
+      {
+        "object_id": 209,
+        "action": "create",
+        "time": "2026-12-03T20:05:43.645962Z",
+        "user": "admin",
+        "description": "T09 controlled re-allocation of released IP"
+      }
+    ]
+  },
+  "netbox_full_history_all_addresses": true,
+  "new_netbox_object_ids": {
+    "10.20.30.160": 200,
+    "10.20.30.161": 201,
+    "10.20.30.162": 202,
+    "10.20.30.163": 203,
+    "10.20.30.164": 204,
+    "10.20.30.165": 205,
+    "10.20.30.166": 206,
+    "10.20.30.167": 207,
+    "10.20.30.168": 208,
+    "10.20.30.169": 209
+  },
+  "old_netbox_object_ids": {
+    "10.20.30.160": 140,
+    "10.20.30.161": 141,
+    "10.20.30.162": 142,
+    "10.20.30.163": 143,
+    "10.20.30.164": 144,
+    "10.20.30.165": 145,
+    "10.20.30.166": 146,
+    "10.20.30.167": 147,
+    "10.20.30.168": 148,
+    "10.20.30.169": 149
+  },
+  "state_before": {
+    "label": "PRE",
+    "csv_rows_in_prefix": 110,
+    "csv_unique": 110,
+    "netbox_objects_in_prefix": 110,
+    "netbox_unique": 110,
+    "csv_sha256": "5f129fad89b1e1207a6394a35164677d876fe1c3007bedf1df4c483f64597a4e",
+    "netbox_sha256": "5f129fad89b1e1207a6394a35164677d876fe1c3007bedf1df4c483f64597a4e",
+    "expected_sha256": "5f129fad89b1e1207a6394a35164677d876fe1c3007bedf1df4c483f64597a4e",
+    "csv_matches_expected": true,
+    "netbox_matches_expected": true,
+    "equivalent": true
+  },
+  "state_after": {
+    "label": "POST",
+    "csv_rows_in_prefix": 120,
+    "csv_unique": 120,
+    "netbox_objects_in_prefix": 120,
+    "netbox_unique": 120,
+    "csv_sha256": "c01f9570e4ad805d681322294f5d35b0c0a4df6afbcf3b37b584559db9c1a286",
+    "netbox_sha256": "c01f9570e4ad805d681322294f5d35b0c0a4df6afbcf3b37b584559db9c1a286",
+    "expected_sha256": "c01f9570e4ad805d681322294f5d35b0c0a4df6afbcf3b37b584559db9c1a286",
+    "csv_matches_expected": true,
+    "netbox_matches_expected": true,
+    "equivalent": true
+  },
+  "result": "PASS"
+}

@@ -1,0 +1,40 @@
+{
+  "test_id": "T07",
+  "expected_utilisation_pct": 47.2441,
+  "manual_csv": {
+    "runs": 20,
+    "correct": 20,
+    "median_ms": 1.94615
+  },
+  "netbox_api": {
+    "runs": 20,
+    "correct": 20,
+    "median_ms": 257.33655
+  },
+  "netbox_api_available": {
+    "runs": 20,
+    "correct": 20,
+    "median_ms": 27.1124
+  },
+  "netbox_native_pct": 47.2441,
+  "flat_file_formula_sensitivity": {
+    "canonical": {
+      "countif_declared_prefix": 47.2441,
+      "rows_with_address_in_prefix": 47.2441,
+      "unique_addresses_in_prefix": 47.2441
+    },
+    "t04_duplicate": {
+      "countif_declared_prefix": 47.6378,
+      "rows_with_address_in_prefix": 47.6378,
+      "unique_addresses_in_prefix": 47.2441
+    },
+    "t05_invalid_subnet": {
+      "countif_declared_prefix": 47.6378,
+      "rows_with_address_in_prefix": 47.2441,
+      "unique_addresses_in_prefix": 47.2441
+    }
+  },
+  "api_pagination_pitfall_pct": 80.315,
+  "result": "PASS",
+  "conclusion": "On the clean controlled dataset every method returned 47.2441 % (120/254); manual_csv had the lowest median latency. Flat-file accuracy depended on the formula and on data hygiene: a spreadsheet-style COUNTIF over the declared prefix column over-counted on both the T04 and T05 dirty copies, whereas NetBox had rejected or never received those records. NetBox's native utilisation matched the ground truth; the available-ips endpoint must be called with limit=0 to avoid a truncated page."
+}

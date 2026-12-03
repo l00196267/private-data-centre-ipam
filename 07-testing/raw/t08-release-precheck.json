@@ -1,0 +1,242 @@
+{
+  "test_id": "T08",
+  "test_name": "Release an IP",
+  "mode": "precheck",
+  "timestamp": "2026-12-03T07:22:55.360523+00:00",
+  "release_targets": [
+    "10.20.30.160",
+    "10.20.30.161",
+    "10.20.30.162",
+    "10.20.30.163",
+    "10.20.30.164",
+    "10.20.30.165",
+    "10.20.30.166",
+    "10.20.30.167",
+    "10.20.30.168",
+    "10.20.30.169"
+  ],
+  "baseline_state": {
+    "label": "PRE",
+    "csv_rows_in_prefix": 120,
+    "csv_unique": 120,
+    "netbox_objects_in_prefix": 120,
+    "netbox_unique": 120,
+    "csv_sha256": "c01f9570e4ad805d681322294f5d35b0c0a4df6afbcf3b37b584559db9c1a286",
+    "netbox_sha256": "c01f9570e4ad805d681322294f5d35b0c0a4df6afbcf3b37b584559db9c1a286",
+    "expected_sha256": "c01f9570e4ad805d681322294f5d35b0c0a4df6afbcf3b37b584559db9c1a286",
+    "csv_matches_expected": true,
+    "netbox_matches_expected": true,
+    "equivalent": true
+  },
+  "production_csv_sha256": "0617cfb988b65571e619da49d12de51018f72f8e402d6b0cf10898c40c35b3af",
+  "netbox_targets": [
+    {
+      "address": "10.20.30.160",
+      "object_id": 140,
+      "netbox_address": "10.20.30.160/24",
+      "status": "active",
+      "description": "T02 controlled single-IP allocation benchmark",
+      "last_updated": "2026-11-18T22:56:40.564190Z",
+      "changelog_records": 1,
+      "changelog_create_time": "2026-11-18T22:56:40.574763Z",
+      "checks": {
+        "global_table": true,
+        "t02_description": true,
+        "no_assigned_interface": true,
+        "no_nat": true,
+        "not_primary_ip": true,
+        "not_oob_ip": true,
+        "changelog_create_record": true
+      },
+      "safe_to_release": true
+    },
+    {
+      "address": "10.20.30.161",
+      "object_id": 141,
+      "netbox_address": "10.20.30.161/24",
+      "status": "active",
+      "description": "T02 controlled single-IP allocation benchmark",
+      "last_updated": "2026-11-18T22:56:42.015374Z",
+      "changelog_records": 1,
+      "changelog_create_time": "2026-11-18T22:56:42.023026Z",
+      "checks": {
+        "global_table": true,
+        "t02_description": true,
+        "no_assigned_interface": true,
+        "no_nat": true,
+        "not_primary_ip": true,
+        "not_oob_ip": true,
+        "changelog_create_record": true
+      },
+      "safe_to_release": true
+    },
+    {
+      "address": "10.20.30.162",
+      "object_id": 142,
+      "netbox_address": "10.20.30.162/24",
+      "status": "active",
+      "description": "T02 controlled single-IP allocation benchmark",
+      "last_updated": "2026-11-18T22:56:43.123421Z",
+      "changelog_records": 1,
+      "changelog_create_time": "2026-11-18T22:56:43.129764Z",
+      "checks": {
+        "global_table": true,
+        "t02_description": true,
+        "no_assigned_interface": true,
+        "no_nat": true,
+        "not_primary_ip": true,
+        "not_oob_ip": true,
+        "changelog_create_record": true
+      },
+      "safe_to_release": true
+    },
+    {
+      "address": "10.20.30.163",
+      "object_id": 143,
+      "netbox_address": "10.20.30.163/24",
+      "status": "active",
+      "description": "T02 controlled single-IP allocation benchmark",
+      "last_updated": "2026-11-18T22:56:43.893811Z",
+      "changelog_records": 1,
+      "changelog_create_time": "2026-11-18T22:56:43.901230Z",
+      "checks": {
+        "global_table": true,
+        "t02_description": true,
+        "no_assigned_interface": true,
+        "no_nat": true,
+        "not_primary_ip": true,
+        "not_oob_ip": true,
+        "changelog_create_record": true
+      },
+      "safe_to_release": true
+    },
+    {
+      "address": "10.20.30.164",
+      "object_id": 144,
+      "netbox_address": "10.20.30.164/24",
+      "status": "active",
+      "description": "T02 controlled single-IP allocation benchmark",
+      "last_updated": "2026-11-18T22:56:44.711193Z",
+      "changelog_records": 1,
+      "changelog_create_time": "2026-11-18T22:56:44.717711Z",
+      "checks": {
+        "global_table": true,
+        "t02_description": true,
+        "no_assigned_interface": true,
+        "no_nat": true,
+        "not_primary_ip": true,
+        "not_oob_ip": true,
+        "changelog_create_record": true
+      },
+      "safe_to_release": true
+    },
+    {
+      "address": "10.20.30.165",
+      "object_id": 145,
+      "netbox_address": "10.20.30.165/24",
+      "status": "active",
+      "description": "T02 controlled single-IP allocation benchmark",
+      "last_updated": "2026-11-18T22:56:45.769181Z",
+      "changelog_records": 1,
+      "changelog_create_time": "2026-11-18T22:56:45.776088Z",
+      "checks": {
+        "global_table": true,
+        "t02_description": true,
+        "no_assigned_interface": true,
+        "no_nat": true,
+        "not_primary_ip": true,
+        "not_oob_ip": true,
+        "changelog_create_record": true
+      },
+      "safe_to_release": true
+    },
+    {
+      "address": "10.20.30.166",
+      "object_id": 146,
+      "netbox_address": "10.20.30.166/24",
+      "status": "active",
+      "description": "T02 controlled single-IP allocation benchmark",
+      "last_updated": "2026-11-18T22:56:46.610736Z",
+      "changelog_records": 1,
+      "changelog_create_time": "2026-11-18T22:56:46.617431Z",
+      "checks": {
+        "global_table": true,
+        "t02_description": true,
+        "no_assigned_interface": true,
+        "no_nat": true,
+        "not_primary_ip": true,
+        "not_oob_ip": true,
+        "changelog_create_record": true
+      },
+      "safe_to_release": true
+    },
+    {
+      "address": "10.20.30.167",
+      "object_id": 147,
+      "netbox_address": "10.20.30.167/24",
+      "status": "active",
+      "description": "T02 controlled single-IP allocation benchmark",
+      "last_updated": "2026-11-18T22:56:48.701392Z",
+      "changelog_records": 1,
+      "changelog_create_time": "2026-11-18T22:56:48.712834Z",
+      "checks": {
+        "global_table": true,
+        "t02_description": true,
+        "no_assigned_interface": true,
+        "no_nat": true,
+        "not_primary_ip": true,
+        "not_oob_ip": true,
+        "changelog_create_record": true
+      },
+      "safe_to_release": true
+    },
+    {
+      "address": "10.20.30.168",
+      "object_id": 148,
+      "netbox_address": "10.20.30.168/24",
+      "status": "active",
+      "description": "T02 controlled single-IP allocation benchmark",
+      "last_updated": "2026-11-18T22:56:49.521402Z",
+      "changelog_records": 1,
+      "changelog_create_time": "2026-11-18T22:56:49.529111Z",
+      "checks": {
+        "global_table": true,
+        "t02_description": true,
+        "no_assigned_interface": true,
+        "no_nat": true,
+        "not_primary_ip": true,
+        "not_oob_ip": true,
+        "changelog_create_record": true
+      },
+      "safe_to_release": true
+    },
+    {
+      "address": "10.20.30.169",
+      "object_id": 149,
+      "netbox_address": "10.20.30.169/24",
+      "status": "active",
+      "description": "T02 controlled single-IP allocation benchmark",
+      "last_updated": "2026-11-18T22:56:50.344422Z",
+      "changelog_records": 1,
+      "changelog_create_time": "2026-11-18T22:56:50.352250Z",
+      "checks": {
+        "global_table": true,
+        "t02_description": true,
+        "no_assigned_interface": true,
+        "no_nat": true,
+        "not_primary_ip": true,
+        "not_oob_ip": true,
+        "changelog_create_record": true
+      },
+      "safe_to_release": true
+    }
+  ],
+  "expected_after": {
+    "allocations": 110,
+    "utilisation_pct": 43.3071,
+    "canonical_sha256": "5f129fad89b1e1207a6394a35164677d876fe1c3007bedf1df4c483f64597a4e",
+    "next_available": "10.20.30.160"
+  },
+  "release_semantics": "NetBox: deleting the IPAddress object returns the address to the available pool; the change log keeps a pre-change snapshot. CSV: the row is removed from the file.",
+  "writes_performed": false
+}

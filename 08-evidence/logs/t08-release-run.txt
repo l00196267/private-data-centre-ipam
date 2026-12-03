@@ -1,0 +1,57 @@
+﻿========================================================================================================
+T08 RELEASE IP - STATEFUL CONTROLLED EXPERIMENT (RUNS ONCE)
+========================================================================================================
+
+[1] PRE-STATE
+[PRE] CSV 120 rows / 120 unique | NetBox 120 objects / 120 unique
+[PRE] CSV SHA256    : c01f9570e4ad805d681322294f5d35b0c0a4df6afbcf3b37b584559db9c1a286
+[PRE] NetBox SHA256 : c01f9570e4ad805d681322294f5d35b0c0a4df6afbcf3b37b584559db9c1a286
+[PRE] PASS: CSV and NetBox equal the expected dataset
+
+[2] BACKUPS
+CSV backup    : t08-pre-release-manual-ipam-backup.csv  0617cfb988b65571e619da49d12de51018f72f8e402d6b0cf10898c40c35b3af
+NetBox backup : t08-pre-release-netbox-objects.json  (10 objects)
+
+[3] PAIRED RELEASES
+run 01 release 10.20.30.160   manual_csv    4.4204 ms | netbox_api  690.4982 ms  equal=True
+run 02 release 10.20.30.161   netbox_api  415.2292 ms | manual_csv    5.6703 ms  equal=True
+run 03 release 10.20.30.162   manual_csv    6.0931 ms | netbox_api  273.6838 ms  equal=True
+run 04 release 10.20.30.163   netbox_api  202.2134 ms | manual_csv    8.9433 ms  equal=True
+run 05 release 10.20.30.164   manual_csv    4.6173 ms | netbox_api  218.7979 ms  equal=True
+run 06 release 10.20.30.165   netbox_api  284.6307 ms | manual_csv     6.563 ms  equal=True
+run 07 release 10.20.30.166   manual_csv     5.267 ms | netbox_api  323.3097 ms  equal=True
+run 08 release 10.20.30.167   netbox_api  215.2146 ms | manual_csv    5.3461 ms  equal=True
+run 09 release 10.20.30.168   manual_csv    3.8149 ms | netbox_api   194.053 ms  equal=True
+run 10 release 10.20.30.169   netbox_api  285.4072 ms | manual_csv    6.0082 ms  equal=True
+
+[4] POST-STATE
+[POST] CSV 110 rows / 110 unique | NetBox 110 objects / 110 unique
+[POST] CSV SHA256    : 5f129fad89b1e1207a6394a35164677d876fe1c3007bedf1df4c483f64597a4e
+[POST] NetBox SHA256 : 5f129fad89b1e1207a6394a35164677d876fe1c3007bedf1df4c483f64597a4e
+[POST] PASS: CSV and NetBox equal the expected dataset
+
+[5] NETBOX AVAILABILITY
+available-ips (limit=0)       : 144
+All 10 released now available : True
+NetBox utilisation            : 43.3071 %
+
+[6] TRACEABILITY (NetBox change log)
+10.20.30.160   id=140   actions=['create', 'delete'] prechange=10.20.30.160/24
+10.20.30.161   id=141   actions=['create', 'delete'] prechange=10.20.30.161/24
+10.20.30.162   id=142   actions=['create', 'delete'] prechange=10.20.30.162/24
+10.20.30.163   id=143   actions=['create', 'delete'] prechange=10.20.30.163/24
+10.20.30.164   id=144   actions=['create', 'delete'] prechange=10.20.30.164/24
+10.20.30.165   id=145   actions=['create', 'delete'] prechange=10.20.30.165/24
+10.20.30.166   id=146   actions=['create', 'delete'] prechange=10.20.30.166/24
+10.20.30.167   id=147   actions=['create', 'delete'] prechange=10.20.30.167/24
+10.20.30.168   id=148   actions=['create', 'delete'] prechange=10.20.30.168/24
+10.20.30.169   id=149   actions=['create', 'delete'] prechange=10.20.30.169/24
+Delete records with snapshot  : 10/10
+CSV retains released rows     : False (history only in backup file)
+
+Raw      : C:\Users\willy\OneDrive\Área de Trabalho\Private-Data-Centre-IPAM\07-testing\raw\t08-release-result.json
+Runs     : C:\Users\willy\OneDrive\Área de Trabalho\Private-Data-Centre-IPAM\07-testing\raw\t08-release-runs.csv
+Summary  : C:\Users\willy\OneDrive\Área de Trabalho\Private-Data-Centre-IPAM\07-testing\processed\t08-release-summary.json
+========================================================================================================
+T08 RELEASE IP EXPERIMENT: PASS
+========================================================================================================

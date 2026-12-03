@@ -1,0 +1,17 @@
+﻿========================================================================================================
+T08 RELEASE IP - PRECHECK
+========================================================================================================
+
+MODE: READ-ONLY (CSV write DISABLED, NetBox POST/PATCH/DELETE DISABLED)
+
+[1] BASELINE
+[PRE] CSV 120 rows / 120 unique | NetBox 120 objects / 120 unique
+[PRE] CSV SHA256    : c01f9570e4ad805d681322294f5d35b0c0a4df6afbcf3b37b584559db9c1a286
+[PRE] NetBox SHA256 : c01f9570e4ad805d681322294f5d35b0c0a4df6afbcf3b37b584559db9c1a286
+[PRE] PASS: CSV and NetBox equal the expected dataset
+PASS: canonical hash equals post-T03 reference c01f9570e4ad...
+
+[2] CSV TARGETS
+PASS: 10 targets present exactly once in CSV (test_id T02)
+
+[3] NETBOX TARGETS

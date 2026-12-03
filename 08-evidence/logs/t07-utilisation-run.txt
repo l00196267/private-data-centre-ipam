@@ -1,0 +1,63 @@
+﻿========================================================================================================
+T07 SUBNET UTILISATION - RUN
+========================================================================================================
+
+MODE: READ-ONLY
+Ground truth: 120 / 254 = 47.2441 %
+
+[A] CONTROLLED CALCULATIONS: 20 runs x 3 methods, 3 warm-up
+run 01 csv 47.2441%    2.9085 ms | nb 47.2441%  294.0899 ms | nb_available 47.2441%   33.7633 ms
+run 02 csv 47.2441%    2.4445 ms | nb 47.2441%  648.6004 ms | nb_available 47.2441%    38.699 ms
+run 03 csv 47.2441%    2.9972 ms | nb 47.2441%  427.0387 ms | nb_available 47.2441%   29.0795 ms
+run 04 csv 47.2441%    3.0125 ms | nb 47.2441%  403.2473 ms | nb_available 47.2441%   34.0946 ms
+run 05 csv 47.2441%    3.2186 ms | nb 47.2441%  372.8344 ms | nb_available 47.2441%   36.0629 ms
+run 06 csv 47.2441%    1.8462 ms | nb 47.2441%  223.1395 ms | nb_available 47.2441%   33.3336 ms
+run 07 csv 47.2441%    2.5583 ms | nb 47.2441%  258.0865 ms | nb_available 47.2441%   24.6969 ms
+run 08 csv 47.2441%    1.5325 ms | nb 47.2441%    206.89 ms | nb_available 47.2441%   19.8413 ms
+run 09 csv 47.2441%    1.5689 ms | nb 47.2441%  210.6275 ms | nb_available 47.2441%   23.7476 ms
+run 10 csv 47.2441%    2.6774 ms | nb 47.2441%  913.9435 ms | nb_available 47.2441%   26.8175 ms
+run 11 csv 47.2441%     1.843 ms | nb 47.2441%  373.8857 ms | nb_available 47.2441%   30.5438 ms
+run 12 csv 47.2441%    1.5483 ms | nb 47.2441%  214.3824 ms | nb_available 47.2441%   25.5142 ms
+run 13 csv 47.2441%    1.4064 ms | nb 47.2441%  235.9416 ms | nb_available 47.2441%   26.6371 ms
+run 14 csv 47.2441%    1.6913 ms | nb 47.2441%  223.5801 ms | nb_available 47.2441%   19.7469 ms
+run 15 csv 47.2441%    2.0461 ms | nb 47.2441%  208.4978 ms | nb_available 47.2441%   27.4073 ms
+run 16 csv 47.2441%    2.2226 ms | nb 47.2441%  237.4616 ms | nb_available 47.2441%   21.1608 ms
+run 17 csv 47.2441%    2.3772 ms | nb 47.2441%  229.2413 ms | nb_available 47.2441%   20.6098 ms
+run 18 csv 47.2441%    1.7662 ms | nb 47.2441%  284.2326 ms | nb_available 47.2441%   54.6856 ms
+run 19 csv 47.2441%    1.8072 ms | nb 47.2441%  506.1278 ms | nb_available 47.2441%   30.1196 ms
+run 20 csv 47.2441%    1.7328 ms | nb 47.2441%  256.5866 ms | nb_available 47.2441%    22.926 ms
+manual_csv             correct 20/20  median 1.9462 ms  mean 2.1603 ms  sd 0.5733
+netbox_api             correct 20/20  median 257.3365 ms  mean 336.4218 ms  sd 179.6229
+netbox_api_available   correct 20/20  median 27.1124 ms  mean 28.9744 ms  sd 8.2211
+
+[B] DATA-QUALITY SENSITIVITY OF FLAT-FILE FORMULAS (untimed, read-only)
+source                rows   COUNTIF prefix col   rows in prefix   unique in prefix
+canonical              120   120 =  47.2441%   120 = 47.2441%   120 =  47.2441%
+t04_duplicate          121   121 =  47.6378%   121 = 47.6378%   120 =  47.2441%
+t05_invalid_subnet     121   121 =  47.6378%   120 = 47.2441%   120 =  47.2441%
+
+[C] API PAGINATION PITFALL: available-ips without limit=0
+Returned available IPs       : 50 (truncated page)
+Naive utilisation            : 204 / 254 = 80.315 %  correct=False
+
+[D] NETBOX NATIVE Prefix.get_utilization() via nbshell (netbox-lab-netbox-1)
+container                   : netbox-lab-netbox-1
+captured                    : True
+prefix                      : 10.20.30.0/24
+child_ips                   : 120
+native_utilisation_pct      : 47.24409448818898
+native_rounded_pct          : 47.2441
+matches_ground_truth        : True
+
+[E] INTEGRITY
+Before : {'production_csv_sha256': '0617cfb988b65571e619da49d12de51018f72f8e402d6b0cf10898c40c35b3af', 'netbox_total_ip_addresses': 199, 'netbox_ip_addresses_in_prefix_all_vrfs': 120}
+After  : {'production_csv_sha256': '0617cfb988b65571e619da49d12de51018f72f8e402d6b0cf10898c40c35b3af', 'netbox_total_ip_addresses': 199, 'netbox_ip_addresses_in_prefix_all_vrfs': 120}
+Unchanged: True
+
+Raw      : C:\Users\willy\OneDrive\Área de Trabalho\Private-Data-Centre-IPAM\07-testing\raw\t07-utilisation-result.json
+Runs     : C:\Users\willy\OneDrive\Área de Trabalho\Private-Data-Centre-IPAM\07-testing\raw\t07-utilisation-runs.csv
+Summary  : C:\Users\willy\OneDrive\Área de Trabalho\Private-Data-Centre-IPAM\07-testing\processed\t07-utilisation-summary.json
+
+========================================================================================================
+T07 UTILISATION EXPERIMENT: PASS
+========================================================================================================

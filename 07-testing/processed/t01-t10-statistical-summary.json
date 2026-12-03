@@ -1,0 +1,991 @@
+{
+  "generated_at": "2026-12-03T21:15:57.607286+00:00",
+  "policy": {
+    "status": "EXPLORATORY BENCHMARKING ANALYSIS of one single-host lab environment; not a universal performance claim",
+    "inferential_min_n_per_method": 10,
+    "primary_test": "two-sided Wilcoxon signed-rank on paired differences d = NetBox - CSV (exact null distribution when |d| has no ties)",
+    "pairing": "each comparison records its pairing_key (raw CSV column)",
+    "assumption_notes": "Wilcoxon assumes independent pairs and differences symmetric about their median; runs were sequential on one host and the NetBox tail is right-skewed, so the exact sign test (no symmetry assumption) is reported as a robustness check.",
+    "multiplicity": "Holm step-down adjustment applied to the primary Wilcoxon p-values only, family = the 7 paired latency comparisons (T01, T02, T06, T07 count, T07 available-ips, T08, T09). The two T07 comparisons share the same CSV sample. Sign-test p-values are not adjusted and not mixed into this family.",
+    "robustness_test": "exact two-sided sign test on the same paired differences",
+    "bootstrap": "percentile bootstrap 95 % CI of the median paired difference (NetBox - CSV): pairs resampled with replacement, 10000 resamples, seed 20261203, 2.5th/97.5th percentiles",
+    "descriptive_only": "T03 (n=5 batches), T04/T05 (n=1), T10 (n=1 per phase)"
+  },
+  "paired_comparisons": [
+    {
+      "comparison": "T01 next-available lookup",
+      "netbox_method": "netbox_api",
+      "pairs": 20,
+      "design": "paired",
+      "pairing_key": "run_number",
+      "difference_definition": "NetBox elapsed_ms - CSV elapsed_ms, per pair",
+      "csv": {
+        "n": 20,
+        "mean_ms": 2.42808,
+        "median_ms": 1.7194,
+        "min_ms": 0.8152,
+        "max_ms": 14.2454,
+        "stdev_ms": 2.865001050169735
+      },
+      "netbox": {
+        "n": 20,
+        "mean_ms": 552.355025,
+        "median_ms": 545.57435,
+        "min_ms": 147.2293,
+        "max_ms": 1168.028,
+        "stdev_ms": 347.4728867774682
+      },
+      "median_of_paired_differences_ms": 544.11795,
+      "bootstrap_95ci_median_difference_ms": [
+        217.1644,
+        819.5781
+      ],
+      "ratio_of_medians_netbox_over_csv": 317.3050773525648,
+      "share_of_pairs_csv_faster": 1.0,
+      "wilcoxon_signed_rank": {
+        "n": 20,
+        "W_plus": 210.0,
+        "p_value": 1.9073486328125e-06,
+        "method": "exact",
+        "p_holm": 1.1444091796875e-05
+      },
+      "sign_test": {
+        "role": "robustness/sensitivity check only - not Holm-adjusted, not a substitute for the primary Wilcoxon test",
+        "n": 20,
+        "positive_differences": 20,
+        "p_value": 1.9073486328125e-06
+      }
+    },
+    {
+      "comparison": "T02 single allocation",
+      "netbox_method": "netbox_api",
+      "pairs": 20,
+      "design": "paired",
+      "pairing_key": "run_number",
+      "difference_definition": "NetBox elapsed_ms - CSV elapsed_ms, per pair",
+      "csv": {
+        "n": 20,
+        "mean_ms": 2.73608,
+        "median_ms": 2.5469,
+        "min_ms": 1.4778,
+        "max_ms": 4.9116,
+        "stdev_ms": 0.7561093687249776
+      },
+      "netbox": {
+        "n": 20,
+        "mean_ms": 103.820935,
+        "median_ms": 95.83019999999999,
+        "min_ms": 67.8723,
+        "max_ms": 152.6047,
+        "stdev_ms": 22.531852008265872
+      },
+      "median_of_paired_differences_ms": 93.46494999999999,
+      "bootstrap_95ci_median_difference_ms": [
+        87.05695,
+        109.59565
+      ],
+      "ratio_of_medians_netbox_over_csv": 37.62621225803918,
+      "share_of_pairs_csv_faster": 1.0,
+      "wilcoxon_signed_rank": {
+        "n": 20,
+        "W_plus": 210.0,
+        "p_value": 1.9073486328125e-06,
+        "method": "exact",
+        "p_holm": 1.1444091796875e-05
+      },
+      "sign_test": {
+        "role": "robustness/sensitivity check only - not Holm-adjusted, not a substitute for the primary Wilcoxon test",
+        "n": 20,
+        "positive_differences": 20,
+        "p_value": 1.9073486328125e-06
+      }
+    },
+    {
+      "comparison": "T06 owner lookup",
+      "netbox_method": "netbox_api",
+      "pairs": 25,
+      "design": "paired",
+      "pairing_key": "target",
+      "difference_definition": "NetBox elapsed_ms - CSV elapsed_ms, per pair",
+      "csv": {
+        "n": 25,
+        "mean_ms": 1.069532,
+        "median_ms": 0.9143,
+        "min_ms": 0.2861,
+        "max_ms": 1.8124,
+        "stdev_ms": 0.44235920049962413
+      },
+      "netbox": {
+        "n": 25,
+        "mean_ms": 202.012492,
+        "median_ms": 177.8991,
+        "min_ms": 86.5006,
+        "max_ms": 430.3655,
+        "stdev_ms": 98.63332419840383
+      },
+      "median_of_paired_differences_ms": 176.2652,
+      "bootstrap_95ci_median_difference_ms": [
+        118.6165,
+        230.9183
+      ],
+      "ratio_of_medians_netbox_over_csv": 194.5741004046812,
+      "share_of_pairs_csv_faster": 1.0,
+      "wilcoxon_signed_rank": {
+        "n": 25,
+        "W_plus": 325.0,
+        "p_value": 5.960464477539063e-08,
+        "method": "exact",
+        "p_holm": 4.172325134277344e-07
+      },
+      "sign_test": {
+        "role": "robustness/sensitivity check only - not Holm-adjusted, not a substitute for the primary Wilcoxon test",
+        "n": 25,
+        "positive_differences": 25,
+        "p_value": 5.960464477539063e-08
+      }
+    },
+    {
+      "comparison": "T07 utilisation (child-IP count)",
+      "netbox_method": "netbox_api",
+      "pairs": 20,
+      "design": "paired",
+      "pairing_key": "run",
+      "difference_definition": "NetBox elapsed_ms - CSV elapsed_ms, per pair",
+      "csv": {
+        "n": 20,
+        "mean_ms": 2.160285,
+        "median_ms": 1.94615,
+        "min_ms": 1.4064,
+        "max_ms": 3.2186,
+        "stdev_ms": 0.5733479216294781
+      },
+      "netbox": {
+        "n": 20,
+        "mean_ms": 336.42176,
+        "median_ms": 257.33655,
+        "min_ms": 206.89,
+        "max_ms": 913.9435,
+        "stdev_ms": 179.6228840277711
+      },
+      "median_of_paired_differences_ms": 255.19099999999997,
+      "bootstrap_95ci_median_difference_ms": [
+        224.37644999999998,
+        370.82925
+      ],
+      "ratio_of_medians_netbox_over_csv": 132.2285281196208,
+      "share_of_pairs_csv_faster": 1.0,
+      "wilcoxon_signed_rank": {
+        "n": 20,
+        "W_plus": 210.0,
+        "p_value": 1.9073486328125e-06,
+        "method": "exact",
+        "p_holm": 1.1444091796875e-05
+      },
+      "sign_test": {
+        "role": "robustness/sensitivity check only - not Holm-adjusted, not a substitute for the primary Wilcoxon test",
+        "n": 20,
+        "positive_differences": 20,
+        "p_value": 1.9073486328125e-06
+      }
+    },
+    {
+      "comparison": "T07 utilisation (available-ips)",
+      "netbox_method": "netbox_api_available",
+      "pairs": 20,
+      "design": "paired",
+      "pairing_key": "run",
+      "difference_definition": "NetBox elapsed_ms - CSV elapsed_ms, per pair",
+      "csv": {
+        "n": 20,
+        "mean_ms": 2.160285,
+        "median_ms": 1.94615,
+        "min_ms": 1.4064,
+        "max_ms": 3.2186,
+        "stdev_ms": 0.5733479216294781
+      },
+      "netbox": {
+        "n": 20,
+        "mean_ms": 28.974365,
+        "median_ms": 27.1124,
+        "min_ms": 19.7469,
+        "max_ms": 54.6856,
+        "stdev_ms": 8.22109410219416
+      },
+      "median_of_paired_differences_ms": 25.295949999999998,
+      "bootstrap_95ci_median_difference_ms": [
+        22.15865,
+        29.7778
+      ],
+      "ratio_of_medians_netbox_over_csv": 13.93130025948668,
+      "share_of_pairs_csv_faster": 1.0,
+      "wilcoxon_signed_rank": {
+        "n": 20,
+        "W_plus": 210.0,
+        "p_value": 1.9073486328125e-06,
+        "method": "exact",
+        "p_holm": 1.1444091796875e-05
+      },
+      "sign_test": {
+        "role": "robustness/sensitivity check only - not Holm-adjusted, not a substitute for the primary Wilcoxon test",
+        "n": 20,
+        "positive_differences": 20,
+        "p_value": 1.9073486328125e-06
+      }
+    },
+    {
+      "comparison": "T08 release",
+      "netbox_method": "netbox_api",
+      "pairs": 10,
+      "design": "paired",
+      "pairing_key": "address",
+      "difference_definition": "NetBox elapsed_ms - CSV elapsed_ms, per pair",
+      "csv": {
+        "n": 10,
+        "mean_ms": 5.67436,
+        "median_ms": 5.5082,
+        "min_ms": 3.8149,
+        "max_ms": 8.9433,
+        "stdev_ms": 1.421405345424028
+      },
+      "netbox": {
+        "n": 10,
+        "mean_ms": 310.30377,
+        "median_ms": 279.15725,
+        "min_ms": 194.053,
+        "max_ms": 690.4982,
+        "stdev_ms": 149.42828704050686
+      },
+      "median_of_paired_differences_ms": 272.8292,
+      "bootstrap_95ci_median_difference_ms": [
+        209.86849999999998,
+        343.8133
+      ],
+      "ratio_of_medians_netbox_over_csv": 50.680303910533375,
+      "share_of_pairs_csv_faster": 1.0,
+      "wilcoxon_signed_rank": {
+        "n": 10,
+        "W_plus": 55.0,
+        "p_value": 0.001953125,
+        "method": "exact",
+        "p_holm": 0.00390625
+      },
+      "sign_test": {
+        "role": "robustness/sensitivity check only - not Holm-adjusted, not a substitute for the primary Wilcoxon test",
+        "n": 10,
+        "positive_differences": 10,
+        "p_value": 0.001953125
+      }
+    },
+    {
+      "comparison": "T09 re-allocation",
+      "netbox_method": "netbox_api",
+      "pairs": 10,
+      "design": "paired",
+      "pairing_key": "expected_address",
+      "difference_definition": "NetBox elapsed_ms - CSV elapsed_ms, per pair",
+      "csv": {
+        "n": 10,
+        "mean_ms": 3.26145,
+        "median_ms": 3.358,
+        "min_ms": 2.0223,
+        "max_ms": 4.5212,
+        "stdev_ms": 0.7108441277023319
+      },
+      "netbox": {
+        "n": 10,
+        "mean_ms": 605.99121,
+        "median_ms": 633.8032499999999,
+        "min_ms": 221.0313,
+        "max_ms": 1053.6333,
+        "stdev_ms": 300.566724417367
+      },
+      "median_of_paired_differences_ms": 629.5349,
+      "bootstrap_95ci_median_difference_ms": [
+        286.1552,
+        877.9277500000001
+      ],
+      "ratio_of_medians_netbox_over_csv": 188.74426742108395,
+      "share_of_pairs_csv_faster": 1.0,
+      "wilcoxon_signed_rank": {
+        "n": 10,
+        "W_plus": 55.0,
+        "p_value": 0.001953125,
+        "method": "exact",
+        "p_holm": 0.00390625
+      },
+      "sign_test": {
+        "role": "robustness/sensitivity check only - not Holm-adjusted, not a substitute for the primary Wilcoxon test",
+        "n": 10,
+        "positive_differences": 10,
+        "p_value": 0.001953125
+      }
+    }
+  ],
+  "descriptive_only": {
+    "T03": {
+      "reason": "5 batches per method - descriptive statistics only",
+      "manual_csv_bulk": {
+        "n": 5,
+        "mean_ms": 1.62142,
+        "median_ms": 1.6179,
+        "min_ms": 1.284,
+        "max_ms": 2.1758,
+        "stdev_ms": 0.3437079603384246
+      },
+      "netbox_bulk_api": {
+        "n": 5,
+        "mean_ms": 674.79186,
+        "median_ms": 601.4585,
+        "min_ms": 479.2079,
+        "max_ms": 952.6957,
+        "stdev_ms": 207.7503317420769
+      }
+    },
+    "T04": {
+      "reason": "one observation per method - no statistics",
+      "manual_csv_ms": {
+        "write": 1.2072,
+        "detection": 0.2934
+      },
+      "netbox_ms": 562.4705
+    },
+    "T05": {
+      "reason": "one observation per method - no statistics",
+      "manual_csv_ms": {
+        "write": 1.4889,
+        "detection": 5.4879
+      },
+      "netbox_workflow_ms": 544.1248
+    },
+    "T10": {
+      "reason": "one observation per phase by design - descriptive values only",
+      "phases": [
+        {
+          "method": "netbox_api",
+          "phase": "cold_build_1",
+          "elapsed_ms": 18739.8027
+        },
+        {
+          "method": "netbox_api",
+          "phase": "reapply",
+          "elapsed_ms": 540.4134
+        },
+        {
+          "method": "netbox_api",
+          "phase": "teardown_1",
+          "elapsed_ms": 26870.7
+        },
+        {
+          "method": "netbox_api",
+          "phase": "cold_build_2",
+          "elapsed_ms": 21766.1058
+        },
+        {
+          "method": "netbox_api",
+          "phase": "teardown_2",
+          "elapsed_ms": 24501.6405
+        },
+        {
+          "method": "manual_csv",
+          "phase": "rebuild_1",
+          "elapsed_ms": 16.3924
+        },
+        {
+          "method": "manual_csv",
+          "phase": "rebuild_2",
+          "elapsed_ms": 17.3299
+        }
+      ],
+      "export": {
+        "prefix_count": 18,
+        "ip_count": 120,
+        "prefix_fingerprint": "6bde8bdba4da0a2b930a12d2b177d68a7464d6cca77ed2b2b92dcca3f13141dd",
+        "ip_fingerprint": "dd0d2019074810050cfb5aaa391c4f2b1f583f09c7b36de21c1c4b26b0d039fe"
+      }
+    }
+  },
+  "consistency_checks": [
+    {
+      "check": "T01 manual_csv_baseline n",
+      "recomputed": 20,
+      "stored": 20,
+      "match": true
+    },
+    {
+      "check": "T01 manual_csv_baseline mean_ms",
+      "recomputed": 2.42808,
+      "stored": 2.42808,
+      "match": true
+    },
+    {
+      "check": "T01 manual_csv_baseline median_ms",
+      "recomputed": 1.7194,
+      "stored": 1.7194,
+      "match": true
+    },
+    {
+      "check": "T01 manual_csv_baseline min_ms",
+      "recomputed": 0.8152,
+      "stored": 0.8152,
+      "match": true
+    },
+    {
+      "check": "T01 manual_csv_baseline max_ms",
+      "recomputed": 14.2454,
+      "stored": 14.2454,
+      "match": true
+    },
+    {
+      "check": "T01 manual_csv_baseline stdev_ms",
+      "recomputed": 2.865001050169735,
+      "stored": 2.865001050169735,
+      "match": true
+    },
+    {
+      "check": "T01 netbox_api n",
+      "recomputed": 20,
+      "stored": 20,
+      "match": true
+    },
+    {
+      "check": "T01 netbox_api mean_ms",
+      "recomputed": 552.355025,
+      "stored": 552.355025,
+      "match": true
+    },
+    {
+      "check": "T01 netbox_api median_ms",
+      "recomputed": 545.57435,
+      "stored": 545.57435,
+      "match": true
+    },
+    {
+      "check": "T01 netbox_api min_ms",
+      "recomputed": 147.2293,
+      "stored": 147.2293,
+      "match": true
+    },
+    {
+      "check": "T01 netbox_api max_ms",
+      "recomputed": 1168.028,
+      "stored": 1168.028,
+      "match": true
+    },
+    {
+      "check": "T01 netbox_api stdev_ms",
+      "recomputed": 347.4728867774682,
+      "stored": 347.4728867774682,
+      "match": true
+    },
+    {
+      "check": "T02 manual_csv_baseline n",
+      "recomputed": 20,
+      "stored": 20,
+      "match": true
+    },
+    {
+      "check": "T02 manual_csv_baseline mean_ms",
+      "recomputed": 2.73608,
+      "stored": 2.73608,
+      "match": true
+    },
+    {
+      "check": "T02 manual_csv_baseline median_ms",
+      "recomputed": 2.5469,
+      "stored": 2.5469,
+      "match": true
+    },
+    {
+      "check": "T02 manual_csv_baseline min_ms",
+      "recomputed": 1.4778,
+      "stored": 1.4778,
+      "match": true
+    },
+    {
+      "check": "T02 manual_csv_baseline max_ms",
+      "recomputed": 4.9116,
+      "stored": 4.9116,
+      "match": true
+    },
+    {
+      "check": "T02 manual_csv_baseline stdev_ms",
+      "recomputed": 0.7561093687249776,
+      "stored": 0.7561093687249776,
+      "match": true
+    },
+    {
+      "check": "T02 netbox_api n",
+      "recomputed": 20,
+      "stored": 20,
+      "match": true
+    },
+    {
+      "check": "T02 netbox_api mean_ms",
+      "recomputed": 103.820935,
+      "stored": 103.820935,
+      "match": true
+    },
+    {
+      "check": "T02 netbox_api median_ms",
+      "recomputed": 95.83019999999999,
+      "stored": 95.83019999999999,
+      "match": true
+    },
+    {
+      "check": "T02 netbox_api min_ms",
+      "recomputed": 67.8723,
+      "stored": 67.8723,
+      "match": true
+    },
+    {
+      "check": "T02 netbox_api max_ms",
+      "recomputed": 152.6047,
+      "stored": 152.6047,
+      "match": true
+    },
+    {
+      "check": "T02 netbox_api stdev_ms",
+      "recomputed": 22.531852008265872,
+      "stored": 22.531852008265872,
+      "match": true
+    },
+    {
+      "check": "T03 manual_csv_bulk n",
+      "recomputed": 5,
+      "stored": 5,
+      "match": true
+    },
+    {
+      "check": "T03 manual_csv_bulk mean_ms",
+      "recomputed": 1.62142,
+      "stored": 1.62142,
+      "match": true
+    },
+    {
+      "check": "T03 manual_csv_bulk median_ms",
+      "recomputed": 1.6179,
+      "stored": 1.6179,
+      "match": true
+    },
+    {
+      "check": "T03 manual_csv_bulk min_ms",
+      "recomputed": 1.284,
+      "stored": 1.284,
+      "match": true
+    },
+    {
+      "check": "T03 manual_csv_bulk max_ms",
+      "recomputed": 2.1758,
+      "stored": 2.1758,
+      "match": true
+    },
+    {
+      "check": "T03 manual_csv_bulk stdev_ms",
+      "recomputed": 0.3437079603384246,
+      "stored": 0.3437079603384246,
+      "match": true
+    },
+    {
+      "check": "T03 netbox_bulk_api n",
+      "recomputed": 5,
+      "stored": 5,
+      "match": true
+    },
+    {
+      "check": "T03 netbox_bulk_api mean_ms",
+      "recomputed": 674.79186,
+      "stored": 674.79186,
+      "match": true
+    },
+    {
+      "check": "T03 netbox_bulk_api median_ms",
+      "recomputed": 601.4585,
+      "stored": 601.4585,
+      "match": true
+    },
+    {
+      "check": "T03 netbox_bulk_api min_ms",
+      "recomputed": 479.2079,
+      "stored": 479.2079,
+      "match": true
+    },
+    {
+      "check": "T03 netbox_bulk_api max_ms",
+      "recomputed": 952.6957,
+      "stored": 952.6957,
+      "match": true
+    },
+    {
+      "check": "T03 netbox_bulk_api stdev_ms",
+      "recomputed": 207.7503317420769,
+      "stored": 207.7503317420769,
+      "match": true
+    },
+    {
+      "check": "T06 manual_csv n",
+      "recomputed": 25,
+      "stored": 25,
+      "match": true
+    },
+    {
+      "check": "T06 manual_csv mean_ms",
+      "recomputed": 1.069532,
+      "stored": 1.069532,
+      "match": true
+    },
+    {
+      "check": "T06 manual_csv median_ms",
+      "recomputed": 0.9143,
+      "stored": 0.9143,
+      "match": true
+    },
+    {
+      "check": "T06 manual_csv min_ms",
+      "recomputed": 0.2861,
+      "stored": 0.2861,
+      "match": true
+    },
+    {
+      "check": "T06 manual_csv max_ms",
+      "recomputed": 1.8124,
+      "stored": 1.8124,
+      "match": true
+    },
+    {
+      "check": "T06 manual_csv stdev_ms",
+      "recomputed": 0.44235920049962413,
+      "stored": 0.44235920049962413,
+      "match": true
+    },
+    {
+      "check": "T06 netbox_api n",
+      "recomputed": 25,
+      "stored": 25,
+      "match": true
+    },
+    {
+      "check": "T06 netbox_api mean_ms",
+      "recomputed": 202.012492,
+      "stored": 202.012492,
+      "match": true
+    },
+    {
+      "check": "T06 netbox_api median_ms",
+      "recomputed": 177.8991,
+      "stored": 177.8991,
+      "match": true
+    },
+    {
+      "check": "T06 netbox_api min_ms",
+      "recomputed": 86.5006,
+      "stored": 86.5006,
+      "match": true
+    },
+    {
+      "check": "T06 netbox_api max_ms",
+      "recomputed": 430.3655,
+      "stored": 430.3655,
+      "match": true
+    },
+    {
+      "check": "T06 netbox_api stdev_ms",
+      "recomputed": 98.63332419840383,
+      "stored": 98.63332419840383,
+      "match": true
+    },
+    {
+      "check": "T07 manual_csv n",
+      "recomputed": 20,
+      "stored": 20,
+      "match": true
+    },
+    {
+      "check": "T07 manual_csv mean_ms",
+      "recomputed": 2.160285,
+      "stored": 2.160285,
+      "match": true
+    },
+    {
+      "check": "T07 manual_csv median_ms",
+      "recomputed": 1.94615,
+      "stored": 1.94615,
+      "match": true
+    },
+    {
+      "check": "T07 manual_csv min_ms",
+      "recomputed": 1.4064,
+      "stored": 1.4064,
+      "match": true
+    },
+    {
+      "check": "T07 manual_csv max_ms",
+      "recomputed": 3.2186,
+      "stored": 3.2186,
+      "match": true
+    },
+    {
+      "check": "T07 manual_csv stdev_ms",
+      "recomputed": 0.5733479216294781,
+      "stored": 0.5733479216294781,
+      "match": true
+    },
+    {
+      "check": "T07 netbox_api n",
+      "recomputed": 20,
+      "stored": 20,
+      "match": true
+    },
+    {
+      "check": "T07 netbox_api mean_ms",
+      "recomputed": 336.42176,
+      "stored": 336.42176,
+      "match": true
+    },
+    {
+      "check": "T07 netbox_api median_ms",
+      "recomputed": 257.33655,
+      "stored": 257.33655,
+      "match": true
+    },
+    {
+      "check": "T07 netbox_api min_ms",
+      "recomputed": 206.89,
+      "stored": 206.89,
+      "match": true
+    },
+    {
+      "check": "T07 netbox_api max_ms",
+      "recomputed": 913.9435,
+      "stored": 913.9435,
+      "match": true
+    },
+    {
+      "check": "T07 netbox_api stdev_ms",
+      "recomputed": 179.6228840277711,
+      "stored": 179.6228840277711,
+      "match": true
+    },
+    {
+      "check": "T07 netbox_api_available n",
+      "recomputed": 20,
+      "stored": 20,
+      "match": true
+    },
+    {
+      "check": "T07 netbox_api_available mean_ms",
+      "recomputed": 28.974365,
+      "stored": 28.974365,
+      "match": true
+    },
+    {
+      "check": "T07 netbox_api_available median_ms",
+      "recomputed": 27.1124,
+      "stored": 27.1124,
+      "match": true
+    },
+    {
+      "check": "T07 netbox_api_available min_ms",
+      "recomputed": 19.7469,
+      "stored": 19.7469,
+      "match": true
+    },
+    {
+      "check": "T07 netbox_api_available max_ms",
+      "recomputed": 54.6856,
+      "stored": 54.6856,
+      "match": true
+    },
+    {
+      "check": "T07 netbox_api_available stdev_ms",
+      "recomputed": 8.22109410219416,
+      "stored": 8.22109410219416,
+      "match": true
+    },
+    {
+      "check": "T08 manual_csv n",
+      "recomputed": 10,
+      "stored": 10,
+      "match": true
+    },
+    {
+      "check": "T08 manual_csv mean_ms",
+      "recomputed": 5.67436,
+      "stored": 5.67436,
+      "match": true
+    },
+    {
+      "check": "T08 manual_csv median_ms",
+      "recomputed": 5.5082,
+      "stored": 5.5082,
+      "match": true
+    },
+    {
+      "check": "T08 manual_csv min_ms",
+      "recomputed": 3.8149,
+      "stored": 3.8149,
+      "match": true
+    },
+    {
+      "check": "T08 manual_csv max_ms",
+      "recomputed": 8.9433,
+      "stored": 8.9433,
+      "match": true
+    },
+    {
+      "check": "T08 manual_csv stdev_ms",
+      "recomputed": 1.421405345424028,
+      "stored": 1.421405345424028,
+      "match": true
+    },
+    {
+      "check": "T08 netbox_api n",
+      "recomputed": 10,
+      "stored": 10,
+      "match": true
+    },
+    {
+      "check": "T08 netbox_api mean_ms",
+      "recomputed": 310.30377,
+      "stored": 310.30377,
+      "match": true
+    },
+    {
+      "check": "T08 netbox_api median_ms",
+      "recomputed": 279.15725,
+      "stored": 279.15725,
+      "match": true
+    },
+    {
+      "check": "T08 netbox_api min_ms",
+      "recomputed": 194.053,
+      "stored": 194.053,
+      "match": true
+    },
+    {
+      "check": "T08 netbox_api max_ms",
+      "recomputed": 690.4982,
+      "stored": 690.4982,
+      "match": true
+    },
+    {
+      "check": "T08 netbox_api stdev_ms",
+      "recomputed": 149.42828704050686,
+      "stored": 149.42828704050686,
+      "match": true
+    },
+    {
+      "check": "T09 manual_csv n",
+      "recomputed": 10,
+      "stored": 10,
+      "match": true
+    },
+    {
+      "check": "T09 manual_csv mean_ms",
+      "recomputed": 3.26145,
+      "stored": 3.26145,
+      "match": true
+    },
+    {
+      "check": "T09 manual_csv median_ms",
+      "recomputed": 3.358,
+      "stored": 3.358,
+      "match": true
+    },
+    {
+      "check": "T09 manual_csv min_ms",
+      "recomputed": 2.0223,
+      "stored": 2.0223,
+      "match": true
+    },
+    {
+      "check": "T09 manual_csv max_ms",
+      "recomputed": 4.5212,
+      "stored": 4.5212,
+      "match": true
+    },
+    {
+      "check": "T09 manual_csv stdev_ms",
+      "recomputed": 0.7108441277023319,
+      "stored": 0.7108441277023319,
+      "match": true
+    },
+    {
+      "check": "T09 netbox_api n",
+      "recomputed": 10,
+      "stored": 10,
+      "match": true
+    },
+    {
+      "check": "T09 netbox_api mean_ms",
+      "recomputed": 605.99121,
+      "stored": 605.99121,
+      "match": true
+    },
+    {
+      "check": "T09 netbox_api median_ms",
+      "recomputed": 633.8032499999999,
+      "stored": 633.8032499999999,
+      "match": true
+    },
+    {
+      "check": "T09 netbox_api min_ms",
+      "recomputed": 221.0313,
+      "stored": 221.0313,
+      "match": true
+    },
+    {
+      "check": "T09 netbox_api max_ms",
+      "recomputed": 1053.6333,
+      "stored": 1053.6333,
+      "match": true
+    },
+    {
+      "check": "T09 netbox_api stdev_ms",
+      "recomputed": 300.566724417367,
+      "stored": 300.566724417367,
+      "match": true
+    }
+  ],
+  "inconsistencies": [
+    "T04 manual detection start/end wall-clock timestamps are identical while detection_elapsed_ms=0.2934 (perf_counter resolution vs wall-clock resolution; elapsed value is the authoritative one)"
+  ],
+  "files_read": [
+    "07-testing/processed/t01-next-available-ip-summary.json",
+    "07-testing/processed/t02-single-ip-allocation-summary.json",
+    "07-testing/processed/t03-bulk-allocation-summary.json",
+    "07-testing/processed/t04-duplicate-detection-summary.json",
+    "07-testing/processed/t05-invalid-subnet-summary.json",
+    "07-testing/processed/t06-owner-lookup-summary.json",
+    "07-testing/processed/t07-utilisation-summary.json",
+    "07-testing/processed/t08-release-summary.json",
+    "07-testing/processed/t09-reallocation-summary.json",
+    "07-testing/processed/t10-rebuild-summary.json",
+    "07-testing/raw/t01-next-available-ip-runs.csv",
+    "07-testing/raw/t02-single-ip-allocation-runs.csv",
+    "07-testing/raw/t03-bulk-allocation-runs.csv",
+    "07-testing/raw/t04-duplicate-detection-result.json",
+    "07-testing/raw/t05-invalid-subnet-result.json",
+    "07-testing/raw/t06-owner-lookup-result.json",
+    "07-testing/raw/t06-owner-lookup-runs.csv",
+    "07-testing/raw/t07-utilisation-result.json",
+    "07-testing/raw/t07-utilisation-runs.csv",
+    "07-testing/raw/t08-release-result.json",
+    "07-testing/raw/t08-release-runs.csv",
+    "07-testing/raw/t09-reallocation-result.json",
+    "07-testing/raw/t09-reallocation-runs.csv",
+    "07-testing/raw/t10-rebuild-result.json",
+    "07-testing/raw/t10-rebuild-runs.csv",
+    "07-testing/raw/t10-source-of-truth-export.json"
+  ],
+  "charts": [
+    "08-evidence/charts/data/fig1-latency.csv",
+    "08-evidence/charts/fig1-latency-csv-vs-netbox.png",
+    "08-evidence/charts/fig1-latency-csv-vs-netbox.pdf",
+    "08-evidence/charts/data/fig2-t07-sensitivity.csv",
+    "08-evidence/charts/fig2-t07-utilisation-sensitivity.png",
+    "08-evidence/charts/fig2-t07-utilisation-sensitivity.pdf",
+    "08-evidence/charts/data/fig3-t10-phases.csv",
+    "08-evidence/charts/fig3-t10-rebuild-phases.png",
+    "08-evidence/charts/fig3-t10-rebuild-phases.pdf"
+  ]
+}

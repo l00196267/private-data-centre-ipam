@@ -1,0 +1,818 @@
+"""
+Stage 18A - Professional Source-of-Truth audit of the LIVE NetBox instance.
+
+READ-ONLY:
+  * every NetBox API call goes through a session guard that refuses any
+    method other than GET / HEAD / OPTIONS;
+  * prefix utilisation is read with the native ORM method
+    Prefix.get_utilization() through `manage.py nbshell` (read-only query);
+  * config rendering is NOT re-executed (render-config is a POST); the
+    rendering capability is evidenced by the frozen 16F/17A artefacts;
+  * the core change-log count is captured before and after the audit and
+    must be identical.
+
+Outputs (derived, overwritable):
+  07-testing/processed/professional-ipam-audit.json
+  03-architecture/professional-ipam-gap-analysis.md
+"""
+
+import collections
+import ipaddress
+import json
+import os
+import re
+import subprocess
+import sys
+from datetime import datetime, timezone
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import ipam_experiment_common as common  # noqa: E402
+
+PROJECT = Path(__file__).resolve().parent.parent
+OUT_JSON = PROJECT / "07-testing/processed/professional-ipam-audit.json"
+OUT_MD = PROJECT / "03-architecture/professional-ipam-gap-analysis.md"
+CONTAINER = os.getenv("NETBOX_CONTAINER", "netbox-lab-netbox-1").strip()
+C = collections.Counter
+
+# ----------------------------------------------------------------- read-only API
+nb = common.NetBox()
+_request = nb.session.request
+
+
+def _guarded(method, url, *args, **kwargs):
+    if method.upper() not in ("GET", "HEAD", "OPTIONS"):
+        raise RuntimeError(f"READ-ONLY GUARD: refused {method} {url}")
+    kwargs.setdefault("timeout", 180)
+    return _request(method, url, *args, **kwargs)
+
+
+nb.session.request = _guarded
+GETS = {"calls": 0}
+
+
+def get(path, **params):
+    GETS["calls"] += 1
+    r = nb.session.get(nb.api(path), params=params)
+    r.raise_for_status()
+    return r.json()
+
+
+def all_(path, **params):
+    params.setdefault("limit", 200)
+    j = get(path, **params)
+    out = list(j["results"])
+    while j.get("next"):
+        GETS["calls"] += 1
+        r = nb.session.get(j["next"])
+        r.raise_for_status()
+        j = r.json()
+        out += j["results"]
+    return out
+
+
+def count(path, **params):
+    return int(get(path, limit=1, **params)["count"])
+
+
+def nm(obj, key):
+    v = obj.get(key)
+    if isinstance(v, dict):
+        return v.get("name") or v.get("slug") or v.get("model") or v.get("display")
+    return v
+
+
+def filled(obj, field):
+    return (obj.get("custom_fields") or {}).get(field) not in (None, "", [])
+
+
+# ----------------------------------------------------------------- snapshot
+started = datetime.now(timezone.utc).isoformat()
+changes_before = count("core/object-changes/")
+status = get("status/")
+
+ENDPOINTS = """dcim/regions dcim/site-groups dcim/sites dcim/locations dcim/rack-groups dcim/rack-roles
+dcim/rack-types dcim/racks dcim/rack-reservations dcim/manufacturers dcim/device-types dcim/module-types
+dcim/device-roles dcim/platforms dcim/devices dcim/modules dcim/interfaces dcim/front-ports dcim/rear-ports
+dcim/console-ports dcim/console-server-ports dcim/power-ports dcim/power-outlets dcim/power-panels
+dcim/power-feeds dcim/cables dcim/virtual-chassis dcim/inventory-items dcim/mac-addresses
+tenancy/tenant-groups tenancy/tenants tenancy/contact-groups tenancy/contact-roles tenancy/contacts
+tenancy/contact-assignments ipam/rirs ipam/aggregates ipam/roles ipam/vrfs ipam/route-targets
+ipam/asn-ranges ipam/asns ipam/prefixes ipam/ip-ranges ipam/ip-addresses ipam/vlan-groups ipam/vlans
+ipam/services ipam/fhrp-groups wireless/wireless-lan-groups wireless/wireless-lans wireless/wireless-links
+circuits/providers circuits/circuits virtualization/clusters virtualization/virtual-machines
+vpn/tunnels vpn/l2vpns extras/tags extras/custom-fields extras/custom-field-choice-sets
+extras/config-contexts extras/config-templates extras/journal-entries extras/saved-filters
+extras/export-templates extras/custom-links extras/event-rules extras/webhooks extras/scripts
+core/object-changes core/data-sources core/jobs""".split()
+counts = {ep: count(ep + "/") for ep in ENDPOINTS}
+
+regions, site_groups, sites, locations = (all_(f"dcim/{x}/") for x in ("regions", "site-groups", "sites", "locations"))
+rack_groups, rack_roles, rack_types = (all_(f"dcim/{x}/") for x in ("rack-groups", "rack-roles", "rack-types"))
+racks = all_("dcim/racks/")
+roles = all_("dcim/device-roles/")
+platforms = all_("dcim/platforms/")
+dtypes = all_("dcim/device-types/")
+devices = all_("dcim/devices/")
+interfaces = all_("dcim/interfaces/")
+console_ports = all_("dcim/console-ports/")
+power_ports = all_("dcim/power-ports/")
+cables = all_("dcim/cables/")
+prefixes = all_("ipam/prefixes/")
+ips = all_("ipam/ip-addresses/")
+vrfs = all_("ipam/vrfs/")
+asns = all_("ipam/asns/")
+asn_ranges = all_("ipam/asn-ranges/")
+vlans = all_("ipam/vlans/")
+vlan_groups = all_("ipam/vlan-groups/")
+rirs = all_("ipam/rirs/")
+custom_fields = all_("extras/custom-fields/")
+tags = all_("extras/tags/")
+config_contexts = all_("extras/config-contexts/")
+config_templates = all_("extras/config-templates/")
+
+# ----------------------------------------------------------------- organisation
+site = sites[0] if sites else {}
+org = {
+    "regions": [r["name"] for r in regions], "site_groups": [s["name"] for s in site_groups],
+    "sites": [s["name"] for s in sites], "locations": [l["name"] for l in locations],
+    "site_facility_set": bool(site.get("facility")), "site_physical_address_set": bool(site.get("physical_address")),
+    "site_time_zone": site.get("time_zone"), "site_asns_linked": len(site.get("asns") or []),
+    "tenants": counts["tenancy/tenants"], "contacts": counts["tenancy/contacts"],
+    "contact_assignments": counts["tenancy/contact-assignments"],
+}
+
+# ----------------------------------------------------------------- racks
+dtype_u = {d["id"]: float(d.get("u_height") or 0) for d in dtypes}
+rack_dev = C(d["rack"]["id"] for d in devices if d.get("rack"))
+u_used = sum(dtype_u.get(d["device_type"]["id"], 0) for d in devices if d.get("rack") and d.get("position"))
+b01_racks = [r for r in racks if r["name"].startswith("DUB-B01-")]
+racks_f = {
+    "total": len(racks), "status": dict(C(r["status"]["value"] for r in racks)),
+    "by_role": dict(C(nm(r, "role") for r in racks)), "by_location": dict(C(nm(r, "location") for r in racks)),
+    "rack_groups": len(rack_groups), "rack_types": [t.get("model") for t in rack_types],
+    "u_height": dict(C(r["u_height"] for r in racks)), "total_u": sum(r["u_height"] for r in racks),
+    "racks_with_devices": len(rack_dev), "u_used": u_used,
+    "u_occupancy_pct": round(100 * u_used / max(1, sum(r["u_height"] for r in racks)), 3),
+    "racks_with_any_custom_field": sum(1 for r in racks if any(v not in (None, "", []) for v in (r.get("custom_fields") or {}).values())),
+    "b01_racks": len(b01_racks), "b01_racks_with_brick_id": sum(1 for r in b01_racks if filled(r, "brick_id")),
+    "racks_with_tenant": sum(1 for r in racks if r.get("tenant")),
+    "racks_with_facility_id": sum(1 for r in racks if r.get("facility_id")),
+    "rack_reservations": counts["dcim/rack-reservations"],
+}
+
+# ----------------------------------------------------------------- devices
+dev_cf = [f["name"] for f in custom_fields if "dcim.device" in f["object_types"]]
+brk = [d for d in devices if (d.get("custom_fields") or {}).get("brick_id") == "BRK-B01"]
+brown = [d for d in devices if d not in brk]
+spines = [d for d in brk if nm(d, "role") == "Spine Switch"]
+tors = [d for d in brk if nm(d, "role") == "ToR Switch"]
+positions = [(nm(d, "rack"), d.get("position"), (d.get("face") or {}).get("value")) for d in devices if d.get("position")]
+devices_f = {
+    "total": len(devices), "by_role": dict(C(nm(d, "role") for d in devices)),
+    "by_status": dict(C(d["status"]["value"] for d in devices)),
+    "manufacturers": counts["dcim/manufacturers"], "device_types": [d["model"] for d in dtypes],
+    "device_roles": len(roles), "roles_without_devices": [r["name"] for r in roles if not r.get("device_count")],
+    "platforms": [p["name"] for p in platforms], "devices_with_platform": sum(1 for d in devices if d.get("platform")),
+    "devices_with_primary_ip4": sum(1 for d in devices if d.get("primary_ip4")),
+    "devices_with_tenant": sum(1 for d in devices if d.get("tenant")),
+    "devices_with_serial": sum(1 for d in devices if d.get("serial")),
+    "devices_with_asset_tag": sum(1 for d in devices if d.get("asset_tag")),
+    "devices_without_rack": [d["name"] for d in devices if not d.get("rack")],
+    "duplicate_rack_positions": [p for p, n in C(positions).items() if n > 1],
+    "custom_field_fill_rate": {f: f"{sum(filled(d, f) for d in devices)}/{len(devices)}" for f in dev_cf},
+    "brownfield_devices_without_any_custom_field": [d["name"] for d in brown if not any(filled(d, f) for f in dev_cf)],
+}
+brk_f = {
+    "devices": len(brk), "spines": len(spines), "tors": len(tors),
+    "fabric_split": dict(C((d["custom_fields"].get("fabric_domain") or {}).get("value") for d in brk)),
+    "platform_set": sum(1 for d in brk if d.get("platform")),
+    "primary_ip4_set": sum(1 for d in brk if d.get("primary_ip4")),
+    "racks_used": sorted({nm(d, "rack") for d in brk}),
+    "placement": [{"device": d["name"], "rack": nm(d, "rack"), "u": d.get("position"),
+                   "fabric": (d["custom_fields"].get("fabric_domain") or {}).get("value"),
+                   "lifecycle": (d["custom_fields"].get("lifecycle_state") or {}).get("value"),
+                   "owner": (d["custom_fields"].get("operational_owner") or {}).get("value"),
+                   "tags": [t["slug"] for t in d["tags"]]} for d in sorted(brk, key=lambda x: x["name"])],
+    "metadata_complete": sum(1 for d in brk if all(filled(d, f) or isinstance((d.get("custom_fields") or {}).get(f), bool)
+                                                   for f in ("brick_id", "fabric_domain", "lifecycle_state", "operational_owner",
+                                                             "commissioning_state", "automation_owner", "desired_state"))),
+    "tickets_populated": {f: sum(filled(d, f) for d in brk) for f in ("incident_ticket", "replacement_ticket", "change_ticket")},
+    "replacement_authorized_true": sum(1 for d in brk if (d.get("custom_fields") or {}).get("replacement_authorized") is True),
+}
+
+# ----------------------------------------------------------------- interfaces / physical
+if_by_id = {i["id"]: i for i in interfaces}
+ip_by_if = collections.defaultdict(list)
+for ip in ips:
+    if ip.get("assigned_object_type") == "dcim.interface" and ip.get("assigned_object_id"):
+        ip_by_if[ip["assigned_object_id"]].append(ip["address"])
+cable_ip_consistent, cable_checked = 0, 0
+for cab in cables:
+    a, b = cab["a_terminations"], cab["b_terminations"]
+    if len(a) == 1 and len(b) == 1 and a[0]["object_type"] == b[0]["object_type"] == "dcim.interface":
+        cable_checked += 1
+        ia, ib = ip_by_if.get(a[0]["object_id"], []), ip_by_if.get(b[0]["object_id"], [])
+        nets_a = {ipaddress.ip_interface(x).network for x in ia if x.endswith("/31")}
+        nets_b = {ipaddress.ip_interface(x).network for x in ib if x.endswith("/31")}
+        if nets_a and nets_a & nets_b:
+            cable_ip_consistent += 1
+trace = {}
+cabled_if = next((i for i in interfaces if i.get("cable")), None)
+if cabled_if:
+    t = get(f"dcim/interfaces/{cabled_if['id']}/trace/")
+    trace = {"interface": f"{cabled_if['device']['name']}:{cabled_if['name']}", "segments": len(t),
+             "far_end": (t[-1][2][0].get("device", {}).get("name") + ":" + t[-1][2][0].get("name")) if t and t[-1][2] else None}
+loopbacks = [i for i in interfaces if i["name"] == "Loopback0"]
+physical = {
+    "interfaces": len(interfaces), "interfaces_by_type": dict(C(i["type"]["value"] for i in interfaces)),
+    "interfaces_cabled": sum(1 for i in interfaces if i.get("cable")),
+    "interfaces_with_ip": sum(1 for i in interfaces if i.get("count_ipaddresses")),
+    "interfaces_with_vlan_mode": sum(1 for i in interfaces if i.get("mode")),
+    "wireless_interfaces": sum(1 for i in interfaces if i["type"]["value"].startswith("ieee802.11") or i["type"]["value"] == "other-wireless"),
+    "loopback0_interfaces": len(loopbacks),
+    "loopback0_with_slash32": sum(1 for i in loopbacks if any(x.endswith("/32") for x in ip_by_if.get(i["id"], []))),
+    "cables": len(cables), "cable_status": dict(C(c_["status"]["value"] for c_ in cables)),
+    "cable_types": dict(C(c_.get("type") for c_ in cables)), "cables_labelled": sum(1 for c_ in cables if c_.get("label")),
+    "cable_termination_pairs": dict(C(f"{c_['a_terminations'][0]['object_type']}<->{c_['b_terminations'][0]['object_type']}"
+                                      for c_ in cables if c_["a_terminations"] and c_["b_terminations"])),
+    "interface_cables_checked_against_ipam": cable_checked, "interface_cables_with_matching_31": cable_ip_consistent,
+    "sample_trace": trace,
+    "console_ports": len(console_ports), "console_ports_cabled": sum(1 for p in console_ports if p.get("cable")),
+    "console_server_ports": counts["dcim/console-server-ports"],
+    "console_server_devices": sum(1 for d in devices if nm(d, "role") == "Console Server"),
+    "devices_console_required_true": sum(1 for d in devices if (d.get("custom_fields") or {}).get("console_required") is True),
+    "power_ports": len(power_ports), "power_ports_cabled": sum(1 for p in power_ports if p.get("cable")),
+    "power_port_names": dict(C(p["name"] for p in power_ports)),
+    "power_outlets": counts["dcim/power-outlets"], "power_panels": counts["dcim/power-panels"],
+    "power_feeds": counts["dcim/power-feeds"],
+    "power_redundancy_class_filled": sum(filled(d, "power_redundancy_class") for d in devices),
+    "front_ports": counts["dcim/front-ports"], "rear_ports": counts["dcim/rear-ports"],
+}
+
+# ----------------------------------------------------------------- IPAM
+vrf_name = {v["id"]: v["name"] for v in vrfs}
+pfx_by_vrf = collections.defaultdict(list)
+for p in prefixes:
+    pfx_by_vrf[nm(p, "vrf") or "global"].append(ipaddress.ip_network(p["prefix"]))
+cross_vrf_overlaps = []
+for v, nets in pfx_by_vrf.items():
+    if v == "global":
+        continue
+    for n in nets:
+        cov = [g for g in pfx_by_vrf["global"] if n.subnet_of(g)]
+        if cov and n.prefixlen == 16:
+            cross_vrf_overlaps.append(f"{v}:{n} inside global {min(cov, key=lambda x: x.prefixlen)}")
+dup_ips = [k for k, n in C((nm(i, "vrf"), i["address"].split("/")[0]) for i in ips).items() if n > 1]
+containers_marked_active = [p["prefix"] for p in prefixes if p["status"]["value"] == "active" and (p.get("children") or 0) > 0]
+pfx_cf = [f["name"] for f in custom_fields if "ipam.prefix" in f["object_types"]]
+ip_cf = [f["name"] for f in custom_fields if "ipam.ipaddress" in f["object_types"]]
+
+util = {"captured": False}
+code = ("import json; from ipam.models import Prefix; "
+        "print('UTIL_JSON=' + json.dumps({(str(p.vrf) if p.vrf else 'global') + '|' + str(p.prefix): "
+        "[p.status, round(p.get_utilization(), 4)] for p in Prefix.objects.all()}))")
+try:
+    proc = subprocess.run(["docker", "exec", CONTAINER, "/opt/netbox/venv/bin/python",
+                           "/opt/netbox/netbox/manage.py", "nbshell", "--command", code],
+                          capture_output=True, text=True, timeout=180)
+    m = re.search(r"^UTIL_JSON=(.+)$", proc.stdout, re.M)
+    if proc.returncode == 0 and m:
+        util = {"captured": True, "method": "native Prefix.get_utilization() via nbshell (read-only)",
+                "per_prefix": json.loads(m.group(1))}
+    else:
+        util["reason"] = f"returncode={proc.returncode}"
+except (OSError, subprocess.TimeoutExpired) as exc:
+    util["reason"] = type(exc).__name__
+
+leaf24 = [p for p in prefixes if p["prefix"].endswith("/24") and not nm(p, "vrf")]
+available_leaf = {p["prefix"]: len(get(f"ipam/prefixes/{p['id']}/available-ips/", limit=0)) for p in leaf24}
+available_pfx = {p["prefix"]: len(get(f"ipam/prefixes/{p['id']}/available-prefixes/"))
+                 for p in prefixes if p["status"]["value"] == "container"}
+
+ipam = {
+    "rirs": [r["name"] for r in rirs], "aggregates": counts["ipam/aggregates"], "prefix_roles": counts["ipam/roles"],
+    "vrfs": [{"name": v["name"], "rd": v.get("rd"), "enforce_unique": v.get("enforce_unique")} for v in vrfs],
+    "route_targets": counts["ipam/route-targets"],
+    "prefixes": len(prefixes), "prefix_status": dict(C(p["status"]["value"] for p in prefixes)),
+    "prefix_by_vrf": dict(C(nm(p, "vrf") or "global" for p in prefixes)),
+    "prefix_by_length": dict(C(p["prefix"].split("/")[1] for p in prefixes)),
+    "prefixes_with_role": sum(1 for p in prefixes if p.get("role")),
+    "prefixes_with_vlan": sum(1 for p in prefixes if p.get("vlan")),
+    "prefixes_with_tenant": sum(1 for p in prefixes if p.get("tenant")),
+    "prefixes_with_scope": sum(1 for p in prefixes if p.get("scope_type")),
+    "prefixes_with_tags": sum(1 for p in prefixes if p.get("tags")),
+    "prefixes_with_description": sum(1 for p in prefixes if p.get("description")),
+    "prefixes_is_pool": sum(1 for p in prefixes if p.get("is_pool")),
+    "prefix_custom_field_fill": {f: f"{sum(filled(p, f) for p in prefixes)}/{len(prefixes)}" for f in pfx_cf},
+    "reserved_prefixes": [p["prefix"] for p in prefixes if p["status"]["value"] == "reserved"],
+    "containers_marked_active": containers_marked_active,
+    "cross_vrf_overlaps": cross_vrf_overlaps,
+    "ip_ranges": counts["ipam/ip-ranges"],
+    "ip_addresses": len(ips), "ip_status": dict(C(i["status"]["value"] for i in ips)),
+    "ip_roles": dict(C((i.get("role") or {}).get("value") for i in ips)),
+    "ip_by_vrf": dict(C(nm(i, "vrf") or "global" for i in ips)),
+    "ip_by_mask": dict(C(i["address"].split("/")[1] for i in ips)),
+    "ips_assigned_to_interface": sum(1 for i in ips if i.get("assigned_object_id")),
+    "ips_with_dns_name": sum(1 for i in ips if i.get("dns_name")),
+    "ips_with_tenant": sum(1 for i in ips if i.get("tenant")),
+    "ip_custom_field_fill": {f: f"{sum(filled(i, f) for i in ips)}/{len(ips)}" for f in ip_cf},
+    "duplicate_ips_same_vrf": dup_ips,
+    "enforce_global_unique_evidence": "08-evidence/logs/t04-global-unique-setting.txt (ENFORCE_GLOBAL_UNIQUE=True); T04 HTTP 400",
+    "available_ips_per_global_leaf_24": available_leaf,
+    "available_child_prefixes_per_container": available_pfx,
+    "utilisation": util,
+    "vlan_groups": [g["name"] for g in vlan_groups], "vlans": len(vlans),
+    "vlans_detail": [{"vid": v["vid"], "name": v["name"], "status": v["status"]["value"],
+                      "role": nm(v, "role"), "tenant": nm(v, "tenant")} for v in vlans],
+    "vlans_with_role": sum(1 for v in vlans if v.get("role")),
+}
+
+# ----------------------------------------------------------------- routing
+cc = config_contexts[0] if config_contexts else {}
+assign_keys = [k for k, v in cc.items() if isinstance(v, list) and v and isinstance(v[0], dict)]
+br = (cc.get("data") or {}).get("brk_routing", {})
+cc_asns = set()
+for dev, spec in (br.get("devices") or {}).items():
+    cc_asns.add(spec.get("local_asn"))
+    for n in spec.get("neighbors", []):
+        cc_asns.add(n.get("remote_asn"))
+cc_asns.discard(None)
+asn_values = sorted(a["asn"] for a in asns)
+tor_local = [spec.get("local_asn") for d, spec in (br.get("devices") or {}).items() if spec.get("role") == "tor"]
+routing = {
+    "asn_ranges": [{"name": r["name"], "start": r["start"], "end": r["end"]} for r in asn_ranges],
+    "asns": asn_values, "asn_duplicates": [a for a, n in C(asn_values).items() if n > 1],
+    "asns_linked_to_sites": sum(1 for a in asns if a.get("site_count")),
+    "asn_descriptions_nonuniform": [a["asn"] for a in asns if a["asn"] >= 65111 and "ASN - " not in (a.get("description") or "")],
+    "config_context_asns": sorted(cc_asns), "config_context_asns_equal_asn_objects": sorted(cc_asns) == asn_values,
+    "tor_local_asns_unique": len(tor_local) == len(set(tor_local)), "tor_count_in_context": len(tor_local),
+    "underlay_vrf": br.get("vrf"), "protocol": br.get("protocol"), "bfd": br.get("bfd"),
+    "loopback_pool": next((p["prefix"] for p in prefixes if "loopback" in (p.get("description") or "").lower()), None),
+    "loopbacks_slash32": ipam["ip_by_mask"].get("32", 0),
+    "routed_link_slash31_prefixes": sum(1 for p in prefixes if p["prefix"].endswith("/31")),
+    "routed_link_slash31_ips": ipam["ip_by_mask"].get("31", 0),
+    "asn_to_device_binding": "config-context JSON only (no relational ASN<->device link in NetBox)",
+}
+
+# ----------------------------------------------------------------- configuration
+rendered_dir = PROJECT / "08-evidence/rendered-configs/brk-b01-full"
+push_libs = sorted({p.name for p in (PROJECT / "05-automation").glob("*.py")
+                    if re.search(r"^\s*(import|from)\s+(netmiko|napalm|scrapli|paramiko|ncclient)\b",
+                                 p.read_text(encoding="utf-8", errors="ignore"), re.M)})
+config = {
+    "config_templates": [{"name": t["name"], "chars": len(t.get("template_code") or ""), "data_source": t.get("data_source")} for t in config_templates],
+    "template_assigned_via_platform": [p["name"] for p in platforms if p.get("config_template")],
+    "template_assigned_via_role": [r["name"] for r in roles if r.get("config_template")],
+    "config_contexts": [{"name": c_["name"], "weight": c_["weight"], "active": c_["is_active"]} for c_ in config_contexts],
+    "config_context_assignment_criteria": assign_keys,
+    "config_context_scope": "GLOBAL (no assignment criteria: applies to every device)" if not assign_keys else "scoped",
+    "rendered_config_files": sorted(p.name for p in rendered_dir.glob("*.cfg")),
+    "render_validation_evidence": "08-evidence/rendered-configs/brk-b01-full/brick-b01-full-render-validation.json",
+    "render_reexecuted_in_18a": False,
+    "device_push_modules_in_repo": push_libs,
+}
+
+# ----------------------------------------------------------------- governance
+oc = all_("core/object-changes/")
+governance = {
+    "object_changes": len(oc), "change_actions": dict(C(o["action"]["value"] for o in oc)),
+    "change_users": len({o.get("user_name") for o in oc}), "change_requests": len({o["request_id"] for o in oc}),
+    "ipaddress_deletes_logged": sum(1 for o in oc if o["changed_object_type"] == "ipam.ipaddress" and o["action"]["value"] == "delete"),
+    "journal_entries": counts["extras/journal-entries"],
+    "tags": {t["slug"]: t.get("tagged_items") for t in tags},
+    "custom_fields": len(custom_fields), "custom_fields_required": sum(1 for f in custom_fields if f["required"]),
+    "custom_field_object_types": {f["name"]: f["object_types"] for f in custom_fields},
+    "choice_sets": counts["extras/custom-field-choice-sets"],
+    "event_rules": counts["extras/event-rules"], "webhooks": counts["extras/webhooks"],
+    "scripts": counts["extras/scripts"], "saved_filters": counts["extras/saved-filters"],
+    "export_templates": counts["extras/export-templates"], "data_sources": counts["core/data-sources"],
+}
+wireless = {k: counts[f"wireless/{k}"] for k in ("wireless-lan-groups", "wireless-lans", "wireless-links")}
+wireless["wireless_interfaces"] = physical["wireless_interfaces"]
+
+# ----------------------------------------------------------------- repository search
+SKIP = {".venv", ".git", "__pycache__"}
+# This audit's own script and outputs are excluded so they cannot count themselves.
+SELF = {Path(__file__).resolve(), OUT_JSON.resolve(), OUT_MD.resolve(),
+        (PROJECT / "08-evidence/logs/stage18a-professional-sot-audit-run.txt").resolve()}
+BINARY = {".png", ".pdf", ".pyc", ".jpg", ".jpeg", ".gif", ".zip", ".xlsx", ".docx"}
+
+
+def repo_hits(pattern, flags=re.I):
+    rx, hits = re.compile(pattern, flags), []
+    for p in PROJECT.rglob("*"):
+        if (not p.is_file() or SKIP & set(p.relative_to(PROJECT).parts) or p.stat().st_size > 5_000_000
+                or p.resolve() in SELF or p.suffix.lower() in BINARY):
+            continue
+        raw = p.read_bytes()
+        text = raw.decode("utf-16", errors="ignore") if raw[:2] in (b"\xff\xfe", b"\xfe\xff") else raw.decode("utf-8", errors="ignore")
+        for n, line in enumerate(text.splitlines(), 1):
+            if rx.search(line):
+                hits.append(f"{p.relative_to(PROJECT).as_posix()}:{n}")
+    return hits
+
+
+TERMS = {"BFC": r"\bBFC\b", "J5": r"\bJ5\b", "Morpheus": r"morpheus", "break-fix": r"break[- ]?fix",
+         "readiness gate": r"readiness", "return-to-service": r"return[- ]to[- ]service",
+         "DIMM": r"\bDIMM\b", "trouble ticket": r"trouble[- ]ticket"}
+repo = {k: repo_hits(v, 0 if k in ("BFC", "J5", "DIMM") else re.I) for k, v in TERMS.items()}
+bfc_git = subprocess.run(["git", "-C", str(PROJECT), "log", "--all", "--oneline", "-G", r"\bBFC\b"],
+                         capture_output=True, text=True).stdout.strip().splitlines()
+
+changes_after = count("core/object-changes/")
+facts = {"org": org, "racks": racks_f, "devices": devices_f, "brk_b01": brk_f, "physical": physical,
+         "ipam": ipam, "routing": routing, "configuration": config, "governance": governance,
+         "wireless": wireless, "repository_search": repo, "bfc_git_history_commits": bfc_git}
+
+# ======================================================================= ASSESSMENT
+D, P_, I_, R_, G_, W_ = devices_f, physical, ipam, routing, governance, wireless
+ut = util.get("per_prefix", {})
+gaps = []
+
+
+def gap(component, area, expected, current, status_, evidence, risk, action, priority):
+    gaps.append({"component": component, "area": area, "expected": expected, "current": current,
+                 "status": status_, "evidence": evidence, "risk": risk, "action": action, "priority": priority})
+
+
+# --- IPAM (P0)
+gap("Address-space root (RIR / aggregates)", "IPAM", "RFC 1918 aggregate(s) under an RIR so all space is accounted from a root",
+    f"RIRs: {I_['rirs']}; aggregates: {I_['aggregates']}; root is a 10.0.0.0/8 container prefix",
+    "PARTIAL", "ipam/aggregates count=0; ipam/rirs", "Space outside 10/8 or across VRFs is not accountable from one root",
+    "Create RFC1918 RIR + 10.0.0.0/8 aggregate; keep 10.0.0.0/8 container", "P0")
+gap("Prefix hierarchy & status semantics", "IPAM", "containers=container, leaves=active, future=reserved, hierarchy consistent per VRF",
+    f"status {I_['prefix_status']}; containers marked active: {I_['containers_marked_active']}",
+    "PARTIAL", "ipam/prefixes status/children", "Active /16 and /27 containers count as allocations and distort utilisation/available space",
+    "Set 10.60.0.0/16, 10.70.0.0/16, 10.60.1.64/27, 10.70.1.64/27, 10.60.254.0/23 to container (or mark pool) after canary", "P0")
+gap("Underlay space vs corporate root", "IPAM", "Every block accounted once; cross-VRF reuse explicit",
+    f"cross-VRF overlaps: {I_['cross_vrf_overlaps']}", "PARTIAL", "prefix tree per VRF",
+    "10.60/16 and 10.70/16 exist only in DUB-FABRIC-UNDERLAY; the global 10.0.0.0/8 container does not show them as consumed -> could be re-allocated globally",
+    "Add global 'reserved' placeholders (or aggregate-level accounting) for 10.60.0.0/16 and 10.70.0.0/16", "P0")
+gap("Prefix role / purpose", "IPAM", "Every prefix has a role (mgmt, compute, storage, underlay-p2p, loopback, ...)",
+    f"prefix roles defined: {I_['prefix_roles']}; prefixes with role: {I_['prefixes_with_role']}/{I_['prefixes']}",
+    "MISSING", "ipam/roles count=0", "Purpose only in free-text description; not queryable or enforceable",
+    "Create IPAM roles and assign to all 51 prefixes", "P0")
+gap("Prefix ownership / tenant / environment", "IPAM", "Owner (tenant/contact) and environment per prefix",
+    f"tenants: {org['tenants']}; prefixes with tenant: {I_['prefixes_with_tenant']}; prefix custom fields: {I_['prefix_custom_field_fill']}",
+    "MISSING", "tenancy/tenants=0; prefix custom_fields all empty", "Cannot answer 'who owns this subnet' or 'which environment'",
+    "Create tenants (Network, Compute, Storage, Platform) and environment field; populate prefixes", "P0")
+gap("Prefix scope (site / location)", "IPAM", "Prefixes scoped to site/location", f"prefixes with scope: {I_['prefixes_with_scope']}/{I_['prefixes']}",
+    "MISSING", "prefix.scope_type null on all", "Site/location association of address space not answerable", "Scope prefixes to Dublin site", "P0")
+gap("Prefix <-> VLAN", "IPAM", "Each L2 subnet bound to its VLAN", f"prefixes with VLAN: {I_['prefixes_with_vlan']} (all 10 global /24 leaves)",
+    "IMPLEMENTED", "prefix.vlan populated on 10/10 /24 leaves", "-", "Add VLAN roles (none defined)", "P2")
+gap("Prefix <-> VRF", "IPAM", "Routed domains in VRFs with uniqueness enforced", f"VRFs: {I_['vrfs']}; route-targets: {I_['route_targets']}",
+    "IMPLEMENTED", "ipam/vrfs enforce_unique=True; 33 underlay prefixes in VRF", "No RD (acceptable for a single underlay VRF)",
+    "Optional RD / route targets when overlay VRFs are added", "P2")
+gap("Brick / Fabric tagging of address space", "IPAM", "brick_id / fabric_domain on underlay prefixes",
+    f"brick_id {I_['prefix_custom_field_fill'].get('brick_id')}, fabric_domain {I_['prefix_custom_field_fill'].get('fabric_domain')}",
+    "PARTIAL", "fields exist for ipam.prefix but unpopulated; fabric only inferable from description/VRF", "BRK/fabric of a prefix not queryable",
+    "Populate brick_id and fabric_domain on the 33 underlay prefixes", "P0")
+gap("Utilisation", "IPAM", "Native, correct utilisation per prefix",
+    f"native utilisation captured: {util.get('captured')}; e.g. 10.20.30.0/24 = {ut.get('global|10.20.30.0/24')}",
+    "IMPLEMENTED", "Prefix.get_utilization() via nbshell; T07 validated 47.2441 %", "Container status errors distort parent figures",
+    "Fix container status (above)", "P0")
+gap("Available-address answer", "IPAM", "available-ips / available-prefixes endpoints", f"available IPs per global /24: {I_['available_ips_per_global_leaf_24']}",
+    "IMPLEMENTED", "GET available-ips limit=0 (T07 pagination pitfall documented)", "Default page of 50 misleads clients", "Always use limit=0 in automation", "P0")
+gap("Reservation semantics", "IPAM", "Reserved prefixes AND reserved IP ranges / IPs (gateways, VIPs, DHCP)",
+    f"reserved prefixes: {I_['reserved_prefixes']}; IP ranges: {I_['ip_ranges']}; IP status: {I_['ip_status']}",
+    "PARTIAL", "ipam/ip-ranges=0; no IP with status reserved", "Gateway/infra addresses can be handed out by next-available",
+    "Create reserved IP ranges (.1-.9 gateway/infra) on each /24; mark gateways", "P0")
+gap("Duplicate / conflict prevention", "IPAM", "Duplicates rejected at write time", f"duplicates in same VRF now: {len(I_['duplicate_ips_same_vrf'])}",
+    "IMPLEMENTED", "ENFORCE_GLOBAL_UNIQUE=True; VRF enforce_unique; T04 HTTP 400", "-", "-", "P0")
+gap("IP address ownership / DNS", "IPAM", "IP has owner/tenant and DNS name", f"IPs with tenant {I_['ips_with_tenant']}/{I_['ip_addresses']}, with dns_name {I_['ips_with_dns_name']}",
+    "MISSING", "ip.tenant / dns_name empty", "Owner of an individual address only via device assignment", "Populate dns_name for infrastructure IPs; tenant where unassigned", "P1")
+gap("Allocation / release / reuse history", "IPAM", "Every allocation and release traceable", f"object changes {G_['object_changes']}; IP deletes logged {G_['ipaddress_deletes_logged']}",
+    "IMPLEMENTED", "core/object-changes; T08/T09 10/10 traced", "Single API user -> no per-person attribution; no change ticket on IPAM objects",
+    "Per-person tokens; change_ticket field on prefix/IP", "P1")
+gap("Declared-state reproducibility", "IPAM", "SoT export rebuildable deterministically", "T10: two cold rebuilds identical, re-apply created 0",
+    "IMPLEMENTED", "07-testing/raw/t10-rebuild-result.json", "Scope: controlled IPAM subset only", "Extend export to DCIM/routing objects", "P2")
+
+# --- DCIM
+gap("Organisation hierarchy", "DCIM", "Region / site group / site / locations", f"{org['regions']} / {org['site_groups']} / {org['sites']} / {org['locations']}",
+    "IMPLEMENTED", "dcim/regions,site-groups,sites,locations", "Site facility/physical address empty", "Fill site facility and address", "P2")
+gap("Contacts / ownership", "DCIM", "Contacts and contact assignments to sites, racks, devices, prefixes",
+    f"contacts {org['contacts']}, assignments {org['contact_assignments']}", "MISSING", "tenancy/contacts=0",
+    "No escalation path; ownership is only a select value on 16 devices", "Create contact roles/contacts (Network, DCO, DCEO) and assign", "P1")
+gap("Racks", "DCIM", "All racks modelled with role, group, location, type", f"{racks_f['total']} racks; roles {racks_f['by_role']}; {racks_f['rack_groups']} groups",
+    "IMPLEMENTED", "dcim/racks", "-", "-", "P2")
+gap("Rack metadata", "DCIM", "brick_id / owner / commissioning on racks", f"racks with any custom field {racks_f['racks_with_any_custom_field']}/{racks_f['total']}; B01 racks with brick_id {racks_f['b01_racks_with_brick_id']}/{racks_f['b01_racks']}",
+    "MISSING", "rack custom_fields empty", "Rack-level Brick/ownership not queryable", "Populate brick_id/operational_owner/commissioning_state on DUB-B01 racks", "P1")
+gap("Rack occupancy", "DCIM", "Device placement with U positions", f"{racks_f['racks_with_devices']} racks used; {racks_f['u_used']:.0f}/{racks_f['total_u']} U ({racks_f['u_occupancy_pct']} %); duplicate positions {D['duplicate_rack_positions']}",
+    "IMPLEMENTED", "device.rack/position", "-", "-", "P2")
+gap("Brownfield device metadata", "DCIM", "Every device has lifecycle/owner/criticality", f"devices without any custom field: {D['brownfield_devices_without_any_custom_field']}",
+    "PARTIAL", "device custom_fields fill: " + ", ".join(f"{k}={v}" for k, v in list(D['custom_field_fill_rate'].items())[:4]),
+    "7 of 23 devices cannot answer owner / lifecycle / criticality", "Populate the 7 brownfield devices (no overwrite of existing values)", "P1")
+gap("Asset identity", "DCIM", "Serial / asset tag for replacement workflows", f"serial {D['devices_with_serial']}/{D['total']}, asset tag {D['devices_with_asset_tag']}/{D['total']}",
+    "MISSING", "device.serial empty", "RMA / replacement cannot be correlated to a physical unit", "Add simulated serial/asset tags", "P1")
+gap("BRK-B01 build", "DCIM", "2 spines + 14 ToRs, Fabric A/B, platform, metadata", f"spines {brk_f['spines']}, ToRs {brk_f['tors']}, fabric {brk_f['fabric_split']}, platform {brk_f['platform_set']}/16, metadata complete {brk_f['metadata_complete']}/16",
+    "IMPLEMENTED", "dcim/devices brick_id=BRK-B01", "Primary IP not set", "Set Loopback0 as primary_ip4 on 16 BRK devices", "P1")
+
+# --- Routing
+gap("Loopbacks", "Routing", "One /32 Loopback0 per fabric device from a pool", f"Loopback0 {P_['loopback0_interfaces']}, with /32 {P_['loopback0_with_slash32']}; pool {R_['loopback_pool']}",
+    "IMPLEMENTED", "dcim/interfaces Loopback0 + ipam role=loopback", "-", "-", "P2")
+gap("Routed /31 links", "Routing", "/31 per fabric link, both ends assigned, consistent with cabling", f"{R_['routed_link_slash31_prefixes']} /31 prefixes, {R_['routed_link_slash31_ips']} IPs; cables with matching /31 {P_['interface_cables_with_matching_31']}/{P_['interface_cables_checked_against_ipam']}",
+    "IMPLEMENTED", "cable <-> IPAM cross-check", "-", "-", "P2")
+gap("ASN model", "Routing", "ASN range, unique ASNs, relational binding to devices", f"range {R_['asn_ranges']}; {len(R_['asns'])} ASNs; context==objects {R_['config_context_asns_equal_asn_objects']}; ToR unique {R_['tor_local_asns_unique']}; linked to sites {R_['asns_linked_to_sites']}",
+    "PARTIAL", "ipam/asns + config-context brk_routing", "ASN<->device binding only in JSON; ASN 65111 description non-uniform; no site link",
+    "Add device 'bgp_asn' (object custom field -> ipam.asn) and link ASNs to site; align 65111 description", "P1")
+gap("Underlay VRF", "Routing", "Underlay in dedicated VRF", f"{R_['underlay_vrf']} enforce_unique", "IMPLEMENTED", "ipam/vrfs", "-", "-", "P2")
+
+# --- Configuration
+gap("Config template", "Configuration", "Template bound to platform", f"{config['config_templates']} via platform {config['template_assigned_via_platform']}",
+    "IMPLEMENTED", "extras/config-templates; platform.config_template", "Template stored inline (no data source / Git)", "Move template to a Git data source", "P2")
+gap("Config context scope", "Configuration", "Context scoped to the devices it describes", f"'{config['config_contexts'][0]['name'] if config['config_contexts'] else '-'}': {config['config_context_scope']}",
+    "PARTIAL", "config context has no assignment criteria", "BRK-B01 routing intent is inherited by brownfield hypervisors/storage/core",
+    "Scope context to tag 'brick' or platform Cisco NX-OS (canary first)", "P1")
+gap("Config rendering", "Configuration", "Render candidate configs from SoT", f"{len(config['rendered_config_files'])} rendered configs frozen; validation evidence present",
+    "IMPLEMENTED", config["render_validation_evidence"], "Not re-run in 18A (POST)", "-", "P2")
+gap("Config deployment", "Configuration", "No push in this project (by design)", f"push modules in repo: {config['device_push_modules_in_repo']}",
+    "NOT REQUIRED", "no netmiko/napalm/scrapli import", "-", "Keep render-only", "P3")
+
+# --- Physical connectivity
+gap("Interface cabling", "Physical", "All fabric links cabled and traceable", f"{P_['cables']} cables {P_['cable_types']}; labelled {P_['cables_labelled']}; trace {P_['sample_trace']}",
+    "IMPLEMENTED", "dcim/cables + interfaces/{id}/trace", "Only spine<->ToR links; no server/core cabling", "Cable brownfield core/hypervisor/storage NICs", "P2")
+gap("Console server & console cabling", "Physical", "Console server device, console server ports, console cables", f"console ports {P_['console_ports']} (cabled {P_['console_ports_cabled']}); console server ports {P_['console_server_ports']}; console server devices {P_['console_server_devices']}; console_required=True on {P_['devices_console_required_true']}",
+    "MISSING", "dcim/console-server-ports=0", "Out-of-band access path for a failed switch cannot be answered", "Add console server per Brick + 16 console cables (canary)", "P1")
+gap("Power A/B", "Physical", "Power panels, feeds A/B, PDU outlets, PSU1->A / PSU2->B", f"power ports {P_['power_ports']} (cabled {P_['power_ports_cabled']}); outlets {P_['power_outlets']}; panels {P_['power_panels']}; feeds {P_['power_feeds']}; power_redundancy_class filled {P_['power_redundancy_class_filled']}",
+    "MISSING", "dcim/power-feeds=0", "Power redundancy of a device cannot be proven", "Model panels A/B, feeds, rack PDUs, cable PSU1/PSU2 (canary)", "P1")
+gap("Patch panels", "Physical", "Front/rear ports for structured cabling", f"front {P_['front_ports']}, rear {P_['rear_ports']}", "FUTURE", "dcim/front-ports=0", "Low for a lab", "-", "P3")
+
+# --- Wireless
+gap("Operational wireless (Ops WLAN)", "Wireless",
+    "Operational wireless domain separate from the wired production fabric: WLAN group, Operations SSID, dedicated VLAN + prefix, "
+    "AP device(s), site/location, owner. Never attached to the Spine/ToR fabric.",
+    f"{W_}", "FUTURE", "wireless/* = 0; no wireless interfaces",
+    "No staff/operations connectivity modelled (low risk to IPAM integrity)",
+    "Optional demonstrator: WLAN group 'DUB-OPS', SSID 'DUB-OPS', VLAN + /24 in the management domain, AP in Data Hall A, owner DCO", "P2")
+gap("Cooling / environmental", "Physical", "Cooling zones / environmental capacity associated with racks and power",
+    "No native NetBox cooling object; no cooling custom fields; nothing modelled", "MISSING",
+    "no cooling-related objects or fields in live schema", "Thermal capacity of a rack/row cannot be answered",
+    "Model cooling zone per row/location as custom fields (NetBox has no native cooling model)", "P2")
+
+# --- Governance
+gap("Change log", "Governance", "Immutable change history with actor", f"{G_['object_changes']} changes, {G_['change_users']} user(s), {G_['change_requests']} requests",
+    "PARTIAL", "core/object-changes", "One shared API identity: who changed what is not attributable to a person", "Per-operator tokens / service accounts", "P1")
+gap("Journal", "Governance", "Operational notes on objects (incidents, maintenance)", f"journal entries {G_['journal_entries']}", "MISSING",
+    "extras/journal-entries=0", "No operational narrative attached to assets", "Write journal entries from workflows", "P1")
+gap("Custom-field schema", "Governance", "Governance fields defined and enforced", f"{G_['custom_fields']} fields, required {G_['custom_fields_required']}, {G_['choice_sets']} choice sets",
+    "PARTIAL", "extras/custom-fields", "All optional -> incomplete records accepted", "Make core fields required after backfill; add validation", "P1")
+gap("Tags", "Governance", "Tags used consistently", f"{G_['tags']}", "PARTIAL", "extras/tags", "managed-terraform/ansible, oob, brownfield unused", "Use or retire unused tags", "P2")
+gap("Event-driven automation", "Governance", "Webhooks / event rules / scripts", f"event rules {G_['event_rules']}, webhooks {G_['webhooks']}, scripts {G_['scripts']}",
+    "MISSING", "extras/event-rules=0", "SoT changes trigger nothing", "Event rule -> webhook for ticket/monitoring sync", "P2")
+gap("Cloud sync fields", "Cloud", "aws_sync_state / terraform_managed reflect reality", f"aws_sync_state {I_['prefix_custom_field_fill'].get('aws_sync_state')}; terraform_managed on devices {D['custom_field_fill_rate'].get('terraform_managed')}",
+    "FUTURE", "terraform/ not validated", "-", "Stage 10 Terraform/AWS", "P3")
+
+# --- Operations (implementation requires executable logic + evidence)
+OPS = [
+    ("Operational health state", "MISSING", "No health/status source; alerting_enabled/telemetry_enabled are booleans only"),
+    ("Console Server", "MISSING", "Role exists, 0 devices"),
+    ("Console Server Ports", "MISSING", "0 objects"),
+    ("Console cabling", "MISSING", "16 console ports, 0 cabled"),
+    ("Redundant Power A/B", "MISSING", "32 PSU ports, 0 cabled, 0 feeds/panels"),
+    ("Break-Fix TT", "MISSING", "incident_ticket field exists; populated on 0 devices; no workflow code"),
+    ("J5-style priority TT", "MISSING", "0 repository occurrences; no code/evidence"),
+    ("BFC", "UNDEFINED", "0 occurrences in working tree, _local and git history; no project definition"),
+    ("Morpheus-style readiness gate", "MISSING", "0 repository occurrences; commissioning_state field only"),
+    ("DIMM failure workflow", "MISSING", "Only 'PENDING' steps in local tracker"),
+    ("Media failure workflow", "MISSING", "No code/evidence"),
+    ("Network failure workflow", "MISSING", "No code/evidence"),
+    ("Replacement lifecycle", "PARTIAL", "replacement_ticket/replacement_authorized fields + tag replacement-controlled on 16; no state-transition logic"),
+    ("Service ownership", "PARTIAL", "operational_owner/service_tier/criticality on 16 BRK devices; 0 contacts; no services"),
+    ("Monitoring integration", "MISSING", "monitoring_profile field only; no monitoring system"),
+    ("Return-to-service validation", "MISSING", "No code/evidence"),
+]
+for name, st, why in OPS:
+    gap(name, "Operations", "Executable workflow with evidence of state transitions", why, st, "live API + repository search",
+        "Operational claims cannot be demonstrated" if st != "UNDEFINED" else "Cannot implement an undefined term",
+        "Define term with stakeholder before any work" if st == "UNDEFINED" else "Implement as Stage 18C+ workflow (after physical model)",
+        "P1" if st != "UNDEFINED" else "P1 (blocked)")
+
+# ----------------------------------------------------------------- implementation stage per gap
+STAGE_BY_COMPONENT = {
+    "Asset identity": "18D", "Event-driven automation": "18D", "Patch panels": "18C",
+    "Interface cabling": "18C", "Cooling / environmental": "18C", "Operational wireless (Ops WLAN)": "18C (optional)",
+    "Console Server": "18C", "Console Server Ports": "18C", "Console cabling": "18C", "Redundant Power A/B": "18C",
+    "Console server & console cabling": "18C", "Power A/B": "18C",
+    "Operational health state": "18D", "Monitoring integration": "18D", "J5-style priority TT": "18D",
+    "Break-Fix TT": "18D", "Morpheus-style readiness gate": "18E", "DIMM failure workflow": "18E",
+    "Media failure workflow": "18E", "Network failure workflow": "18E", "Replacement lifecycle": "18E",
+    "Return-to-service validation": "18E", "Service ownership": "18B", "BFC": "BLOCKED (undefined)",
+    "Cloud sync fields": "Cloud (Terraform -> AWS VPC IPAM)", "Config deployment": "-",
+}
+for g in gaps:
+    if g["status"] in ("IMPLEMENTED",):
+        g["stage"] = "done"
+    else:
+        g["stage"] = STAGE_BY_COMPONENT.get(g["component"], "18B" if g["area"] in ("IPAM", "DCIM", "Routing", "Configuration", "Governance") else "18B")
+
+# ----------------------------------------------------------------- 20 SoT questions
+Q = [
+    ("What address space exists?", "YES", f"{I_['prefixes']} prefixes, hierarchy under 10.0.0.0/8 + underlay VRF; no aggregate"),
+    ("What is allocated?", "YES", f"{I_['ip_addresses']} IPs; status {I_['ip_status']}"),
+    ("What is available?", "YES", "available-ips / available-prefixes (limit=0)"),
+    ("What is reserved?", "PARTIAL", f"2 reserved /16 prefixes; 0 IP ranges; 0 reserved IPs"),
+    ("What is utilisation?", "YES (distorted parents)", "native get_utilization(); containers marked active"),
+    ("Who owns it?", "PARTIAL", "operational_owner on 16/23 devices; 0 tenants, 0 contacts, prefixes none"),
+    ("What service/environment uses it?", "PARTIAL", "VLAN names / descriptions only; no roles, tenants or services"),
+    ("Which site/location/rack/device?", "PARTIAL", "devices: yes; prefixes: no scope"),
+    ("Which VLAN?", "YES", "10/10 global leaves"),
+    ("Which VRF?", "YES", "DUB-FABRIC-UNDERLAY / global"),
+    ("Which Brick?", "PARTIAL", "devices yes (brick_id); racks and prefixes no"),
+    ("Which Fabric?", "PARTIAL", "devices yes (fabric_domain + tags); prefixes only by description"),
+    ("Which ASN?", "PARTIAL", "ASN objects exist; device binding only in config-context JSON"),
+    ("Which lifecycle state?", "PARTIAL", "16/23 devices; not on prefixes/IPs (status only)"),
+    ("Which operational owner?", "PARTIAL", "16/23 devices; 0 racks"),
+    ("Which automation mechanism?", "PARTIAL", "automation_owner on 16 devices; prefixes empty"),
+    ("Can conflicts be prevented?", "YES", "ENFORCE_GLOBAL_UNIQUE + VRF enforce_unique (T04)"),
+    ("Can allocation history be traced?", "YES (no per-person actor)", f"{G_['object_changes']} changes, 1 user"),
+    ("Can release/reallocation be traced?", "YES", "T08/T09 change-log evidence"),
+    ("Can declared state be reproduced?", "YES (IPAM subset)", "T10 identical cold rebuilds"),
+]
+
+# ----------------------------------------------------------------- scorecard
+SCORE = [
+    ("IPAM", 3, "Controlled: hierarchy, VRF, VLAN binding, uniqueness enforced at write, available/utilisation APIs, history and reproducibility proven (T01-T10).",
+     "Not 4: no roles, owners, tenants, scope, reserved ranges; containers mis-statused; underlay space not accounted in global root; fields unpopulated on prefixes.",
+     "Roles + tenants + scope + reserved ranges + container fix + populated brick/fabric fields, then automated allocation through them."),
+    ("DCIM", 2, "Structured: region/site/locations, 200 racks with roles/groups/type, 23 placed devices, no duplicate positions.",
+     "Not 3: 7/23 devices without metadata, racks without metadata, no contacts, no serial/asset identity, custom fields not enforced.",
+     "Backfill metadata, contacts and asset identity; make core fields required."),
+    ("Routing Source of Truth", 3, "Controlled for BRK-B01: 16 /32 loopbacks, 28 /31 links consistent with 28 cables, unique ASNs from a range, underlay VRF, rendered configs validated.",
+     "Not 4: ASN<->device binding only in JSON, context unscoped, single Brick only.",
+     "Relational ASN binding and scoped context; generate context from SoT objects."),
+    ("Physical Connectivity", 2, "Structured: 28 traceable labelled spine<->ToR cables.",
+     "Not 3: 0 console cabling, 0 console server ports, 0 power cabling/feeds/panels; brownfield not cabled.",
+     "Console server + power A/B model with traces (canary then full Brick)."),
+    ("Wireless", 0, "Absent (0 objects). Classified FUTURE / P2: not required for IPAM integrity.",
+     "No wireless domain modelled.", "Operational WLAN demonstrator (WLAN group, SSID, VLAN, prefix, AP, location, owner)."),
+    ("Operations", 1, "Basic inventory: lifecycle/commissioning/replacement fields and tags on 16 devices.",
+     "Not 2: no executable workflow, 0 tickets, 0 journal entries, no health state, BFC undefined.",
+     "Structured failure->ticket->replacement->validation workflow with evidence."),
+    ("Automation", 3, "Controlled: idempotent Python precheck/apply/validate scripts, canaries, read-only guards, rendered configs; NetBox as API-driven SoT.",
+     "Not 4: no event rules/webhooks/scripts in NetBox, nothing triggered by SoT changes, no CI.",
+     "Event rules/webhooks or scheduled reconciliation; CI checks."),
+    ("Governance", 2, "Structured: 2509 change records, 25 custom fields with 14 choice sets, tags.",
+     "Not 3: single API identity, 0 journal, all custom fields optional, no change ticket on IPAM objects.",
+     "Per-operator identity, required fields, journal usage, change references."),
+    ("Cloud Integration", 1, "Basic: aws_sync_state/terraform_managed fields defined; terraform/ draft and read-only reconcile script exist (not validated).",
+     "Not 2: no populated sync state, no validated Terraform plan/apply.", "Stage 10 Terraform/AWS with validated plan."),
+    ("Monitoring/Observability", 0, "Absent: monitoring_profile/telemetry flags only; no monitoring system or health data.",
+     "Fields alone are not capability.", "Integrate a monitoring source and map health to SoT objects."),
+]
+
+BFC = {
+    "status": "UNDEFINED",
+    "repository_definition": "No authoritative project definition exists.",
+    "occurrences_working_tree": repo["BFC"], "occurrences_git_history": bfc_git,
+    "origin_of_term": "Introduced in the project owner's Stage 18A operations checklist; not defined there.",
+    "terminology_review": ("Per the project owner's review (2026-12-03), 'BFC' is not treated as an AWS IPAM/DCIM or "
+                           "operational ticketing capability. Known unrelated meanings noted by the project owner: "
+                           "Backpressure Flow Control (data-centre congestion-control research); brownfield connectivity "
+                           "(industrial/OT integration concept). Neither is adopted."),
+    "decision": "Do not implement until the project defines a specific operational meaning.",
+}
+STAGE_PLAN = [
+    ("18B", "IPAM / ownership governance", "Ownership/contacts, prefix roles, IP/VLAN roles, lifecycle, allocation status, "
+     "reservation model, service ownership, change references, journaling, governance (required fields, per-operator identity), "
+     "scoped config context, ASN relational binding"),
+    ("18C", "Physical model", "Console servers, console server ports, console cables, power panels, power feeds A/B, PDUs, "
+     "PSU cabling, cooling zones, remaining physical connectivity; optional operational WLAN (P2)"),
+    ("18D", "Operational detection & ticketing", "Operational health state, monitoring signal, asset correlation, "
+     "J5-style priority TT, break-fix ticket, asset identity (serial/asset tag), event rules"),
+    ("18E", "Remediation & return to service", "DIMM/media/network failure scenarios, replacement authorisation, "
+     "Morpheus-style readiness gate, validation, return to service, ticket closure"),
+    ("Cloud-1", "Terraform", "Validated Terraform project (plan only first)"),
+    ("Cloud-2", "AWS VPC IPAM", "Pool sourced from the 10.100.0.0/16 hybrid reservation held in NetBox"),
+    ("Cloud-3", "Hybrid reconciliation", "NetBox <-> AWS VPC IPAM read-only reconciliation (script 45)"),
+    ("Cloud-4", "AWS hybrid connectivity", "VPC / Transit Gateway with Site-to-Site VPN and Direct Connect to the private DC"),
+]
+OPS_FLOW = ["Event / failure", "Asset correlation", "NetBox Source of Truth",
+            "Device / rack / IP / owner / criticality", "J5-style priority TT", "Break-fix workflow",
+            "Replacement / remediation", "Validation", "Return to service", "Ticket closed"]
+
+finished = datetime.now(timezone.utc).isoformat()
+result = {
+    "stage": "18A", "title": "Professional Source-of-Truth audit (read-only)", "started_utc": started, "finished_utc": finished,
+    "netbox_version": status.get("netbox-version"), "plugins": status.get("plugins"),
+    "read_only_proof": {"method_guard": "GET/HEAD/OPTIONS only", "api_get_calls": GETS["calls"],
+                        "object_changes_before": changes_before, "object_changes_after": changes_after,
+                        "unchanged": changes_before == changes_after,
+                        "render_config_reexecuted": False, "orm_access": "nbshell Prefix.get_utilization() (read)"},
+    "endpoint_counts": counts, "facts": facts,
+    "sot_questions": [{"question": q, "answerable": a, "evidence": e} for q, a, e in Q],
+    "gap_analysis": gaps,
+    "status_summary": dict(C(g["status"] for g in gaps)),
+    "maturity_scorecard": [{"domain": d, "level": l, "why": w, "why_not_higher": n, "next_level_requires": x} for d, l, w, n, x in SCORE],
+    "bfc": BFC,
+    "wireless_classification": "FUTURE / P2 (optional 18C demonstrator): operational wireless domain, never in the Spine/ToR fabric",
+    "stage_plan": STAGE_PLAN, "operational_flow": OPS_FLOW,
+}
+common.write_json(OUT_JSON, result)
+
+# ======================================================================= MARKDOWN
+def esc(s):
+    return str(s).replace("|", "\\|").replace("\n", " ")
+
+
+order = {"P0": 0, "P1": 1, "P1 (blocked)": 1, "P2": 2, "P3": 3}
+L = [
+    "# Professional IPAM / DCIM Source-of-Truth Gap Analysis (Stage 18A)", "",
+    "AWS-inspired private data centre operations and network deployment prototype.",
+    f"Audit of the **live** NetBox {status.get('netbox-version')} API, read-only "
+    f"({GETS['calls']} GET calls; change log {changes_before} → {changes_after}, unchanged = {changes_before == changes_after}).",
+    f"Generated by `05-automation/52-professional-sot-audit.py` at {finished}. Machine-readable twin: "
+    "`07-testing/processed/professional-ipam-audit.json`.", "",
+    "Status: IMPLEMENTED · PARTIAL · MISSING · NOT REQUIRED · FUTURE · UNDEFINED. "
+    "Priority: P0 authoritative IPAM integrity · P1 operational DCO/GND · P2 professional enhancement · P3 cloud/future.", "",
+    "IMPLEMENTED for an operational workflow requires executable logic and/or evidence of a state transition; "
+    "a custom field alone is never counted as implementation.", "",
+    "## 1. Live object counts", "",
+    "| Area | Objects (count) |", "|---|---|",
+]
+groups = collections.defaultdict(list)
+for ep, n in counts.items():
+    groups[ep.split("/")[0]].append(f"{ep.split('/')[1]} {n}")
+for g, items in groups.items():
+    L.append(f"| {g} | {esc(', '.join(items))} |")
+L += ["", "## 2. Can the Source of Truth answer it?", "", "| # | Question | Answerable | Evidence |", "|---|---|---|---|"]
+for n, (q, a, e) in enumerate(Q, 1):
+    L.append(f"| {n} | {q} | {a} | {esc(e)} |")
+L += ["", "## 3. Gap analysis", "",
+      "| Component | Expected professional capability | Current NetBox state | Status | Evidence | Risk | Recommended action | Priority | Stage |",
+      "|---|---|---|---|---|---|---|---|---|"]
+for g in sorted(gaps, key=lambda x: (order[x["priority"]], x["area"])):
+    L.append(f"| **{esc(g['component'])}** ({g['area']}) | {esc(g['expected'])} | {esc(g['current'])} | {g['status']} | "
+             f"{esc(g['evidence'])} | {esc(g['risk'])} | {esc(g['action'])} | {g['priority']} | {g['stage']} |")
+L += ["", f"Status totals: {dict(C(g['status'] for g in gaps))}", "",
+      "## 4. Maturity scorecard (0 absent · 1 basic inventory · 2 structured · 3 controlled · 4 automated · 5 operationally mature)", "",
+      "| Domain | Level | Why | Why not higher | Required for next level |", "|---|---|---|---|---|"]
+for d, l, w, n, x in SCORE:
+    L.append(f"| {d} | **{l}** | {esc(w)} | {esc(n)} | {esc(x)} |")
+L += ["", "## 5. BFC", "",
+      "**Status: UNDEFINED**", "",
+      f"- Repository definition: {BFC['repository_definition']} Literal `BFC` occurrences — working tree (incl. `_local/`, "
+      f"UTF-16 logs): {len(repo['BFC'])}; git history commits: {len(bfc_git)}.",
+      f"- Origin: {BFC['origin_of_term']}",
+      f"- AWS/public terminology review: {BFC['terminology_review']}",
+      f"- Decision: **{BFC['decision']}**", "",
+      "## 6. Wireless", "",
+      f"Live: {W_}. Classification: **FUTURE, P2** (optional demonstrator in 18C). Wireless is never part of the "
+      "production Spine/ToR fabric. If demonstrated, it is a separate operational domain:", "",
+      "```text",
+      "Dublin Private Data Centre",
+      "  |-- Wired Production Network",
+      "  |     `-- Spine / ToR (BRK-B01)",
+      "  `-- Operational Wireless",
+      "        |-- WLAN Group",
+      "        |-- Operations SSID",
+      "        |-- VLAN (management domain)",
+      "        |-- Prefix",
+      "        |-- AP device",
+      "        |-- Site / Location",
+      "        `-- Owner (DCO)",
+      "```", "",
+      "Nothing was created in 18A.", "",
+      "## 7. Ordered gap backlog", ""]
+for pr in ("P0", "P1", "P2", "P3"):
+    L.append(f"### {pr}")
+    for g in [g for g in gaps if g["priority"].startswith(pr) and g["status"] not in ("IMPLEMENTED", "NOT REQUIRED")]:
+        L.append(f"- [{g['status']}] **{g['component']}** ({g['stage']}) — {g['action']}")
+    L.append("")
+L += ["## 8. Implementation sequence", "",
+      "Every stage follows DISCOVER → PLAN → PRECHECK → DRY-RUN → CANARY → APPLY → VALIDATE → IDEMPOTENCY → EVIDENCE → GIT CHECKPOINT. "
+      "The frozen T01–T10 controlled range 10.20.30.100–219 and its canonical hash must remain unchanged.", "",
+      "| Stage | Theme | Scope |", "|---|---|---|"]
+for st, theme, scope in STAGE_PLAN:
+    L.append(f"| {st} | {theme} | {esc(scope)} |")
+L += ["", "Gaps assigned per stage: " + ", ".join(f"{k} {v}" for k, v in sorted(C(g['stage'] for g in gaps if g['stage'] != 'done').items())), "",
+      "### Stage 18B — first implementation (no further analysis)", "",
+      "1. Ownership: tenants + contact roles/contacts (Network, DCO, DCEO, Platform) assigned to site, BRK-B01 racks, devices and prefixes.",
+      "2. Prefix roles for all 51 prefixes; VLAN roles for the 10 VLANs; IP roles for gateway/infrastructure addresses.",
+      "3. Allocation status: container status for `10.60.0.0/16`, `10.70.0.0/16`, `10.60.1.64/27`, `10.70.1.64/27`; pool semantics for `10.60.254.0/23`.",
+      "4. Reservation model: RFC 1918 RIR + `10.0.0.0/8` aggregate; global reserved placeholders for the underlay /16s; "
+      "reserved IP ranges (.1–.9) on each global /24 (the hybrid reservation 10.100.0.0/16 is kept for AWS VPC IPAM).",
+      "5. Lifecycle + service ownership: lifecycle/owner/criticality on the 7 brownfield devices and DUB-B01 racks (no overwrite of existing values); "
+      "environment/service fields on prefixes; `brick_id`/`fabric_domain`/`automation_owner` on the 33 underlay prefixes.",
+      "6. Change references + journaling: change_ticket on prefix/IP objects; journal entry written by each 18B apply.",
+      "7. Governance: scope the BRK-B01 config context; relational ASN binding; required custom fields after backfill.",
+      "8. Validation: re-run this audit — 18B rows move to IMPLEMENTED; T01–T10 canonical hash unchanged.", "",
+      "### Operational flow targeted by 18D/18E", "",
+      "```text", "\n    ↓\n".join(OPS_FLOW), "```", "",
+      "### Cloud sequence (after 18E)", "",
+      "```text",
+      "Private DC / NetBox (private addressing, routing intent, owners/prefixes, 10.100.0.0/16 hybrid reservation)",
+      "    ↓", "Terraform", "    ↓", "AWS VPC IPAM", "    ↓", "Hybrid reconciliation (NetBox <-> AWS)", "    ↓",
+      "AWS VPC / Transit Gateway  --  Site-to-Site VPN + Direct Connect  --  Private DC",
+      "```"]
+OUT_MD.write_text("\n".join(L) + "\n", encoding="utf-8")
+
+print(f"NetBox {status.get('netbox-version')} | GET calls {GETS['calls']} | change log {changes_before} -> {changes_after} "
+      f"| unchanged={changes_before == changes_after}")
+print("Status summary:", dict(C(g['status'] for g in gaps)))
+print("Scores:", {d: l for d, l, *_ in SCORE})
+print("Utilisation captured:", util.get("captured"))
+print("Wrote", OUT_JSON.relative_to(PROJECT).as_posix())
+print("Wrote", OUT_MD.relative_to(PROJECT).as_posix())
+if changes_before != changes_after:
+    sys.exit("READ-ONLY VIOLATION: change log count changed")

@@ -1,0 +1,35 @@
+{
+  "test_id": "T07",
+  "test_name": "Determine subnet utilisation",
+  "mode": "precheck",
+  "timestamp": "2026-12-03T07:15:20.200301+00:00",
+  "prefix": "10.20.30.0/24",
+  "netbox_prefix_id": 14,
+  "usable_hosts": 254,
+  "expected_allocated": 120,
+  "expected_utilisation_pct": 47.2441,
+  "canonical_dataset_sha256": "c01f9570e4ad805d681322294f5d35b0c0a4df6afbcf3b37b584559db9c1a286",
+  "production_csv_sha256": "0617cfb988b65571e619da49d12de51018f72f8e402d6b0cf10898c40c35b3af",
+  "datasets_equivalent": true,
+  "netbox_prefix_conditions": {
+    "prefix": "10.20.30.0/24",
+    "status": "active",
+    "vrf": null,
+    "is_pool": false,
+    "mark_utilized": false,
+    "prefixes_with_same_cidr": 1,
+    "child_prefixes": 0,
+    "ip_ranges_in_prefix": 0
+  },
+  "dirty_working_copies": {
+    "t04_duplicate": {
+      "file": "t04-manual-duplicate-working-copy.csv",
+      "sha256": "80d3b6a29c6ee8a5bf3464747bdff458817fb89e58fc39137eaf1ec583177aad"
+    },
+    "t05_invalid_subnet": {
+      "file": "t05-manual-invalid-subnet-working-copy.csv",
+      "sha256": "8e9b56c683d6b63a9fada40f8dedeea60c12e430931ab5f6f418652c4096e625"
+    }
+  },
+  "writes_performed": false
+}

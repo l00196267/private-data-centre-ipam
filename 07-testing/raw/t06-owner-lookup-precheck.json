@@ -1,0 +1,119 @@
+{
+  "test_id": "T06",
+  "test_name": "IP owner / asset lookup",
+  "mode": "precheck",
+  "prefix": "10.20.30.0/24",
+  "baseline_count": 120,
+  "datasets_equivalent": true,
+  "description_agreement": "120/120",
+  "seed": 20261203,
+  "targets": [
+    {
+      "address": "10.20.30.69",
+      "expected_found": false
+    },
+    {
+      "address": "10.20.30.214",
+      "expected_found": true
+    },
+    {
+      "address": "10.20.30.194",
+      "expected_found": true
+    },
+    {
+      "address": "10.20.30.139",
+      "expected_found": true
+    },
+    {
+      "address": "10.20.30.111",
+      "expected_found": true
+    },
+    {
+      "address": "10.20.30.208",
+      "expected_found": true
+    },
+    {
+      "address": "10.20.30.134",
+      "expected_found": true
+    },
+    {
+      "address": "10.20.30.169",
+      "expected_found": true
+    },
+    {
+      "address": "10.20.30.229",
+      "expected_found": false
+    },
+    {
+      "address": "10.20.30.105",
+      "expected_found": true
+    },
+    {
+      "address": "10.20.30.168",
+      "expected_found": true
+    },
+    {
+      "address": "10.20.30.146",
+      "expected_found": true
+    },
+    {
+      "address": "10.20.30.216",
+      "expected_found": true
+    },
+    {
+      "address": "10.20.30.110",
+      "expected_found": true
+    },
+    {
+      "address": "10.20.30.212",
+      "expected_found": true
+    },
+    {
+      "address": "10.20.30.45",
+      "expected_found": false
+    },
+    {
+      "address": "10.20.30.79",
+      "expected_found": false
+    },
+    {
+      "address": "10.20.30.187",
+      "expected_found": true
+    },
+    {
+      "address": "10.20.30.116",
+      "expected_found": true
+    },
+    {
+      "address": "10.20.30.181",
+      "expected_found": true
+    },
+    {
+      "address": "10.20.30.39",
+      "expected_found": false
+    },
+    {
+      "address": "10.20.30.122",
+      "expected_found": true
+    },
+    {
+      "address": "10.20.30.156",
+      "expected_found": true
+    },
+    {
+      "address": "10.20.30.154",
+      "expected_found": true
+    },
+    {
+      "address": "10.20.30.188",
+      "expected_found": true
+    }
+  ],
+  "brownfield_probe": {
+    "address": "10.10.30.10",
+    "netbox_found": true,
+    "assigned_to_interface": true,
+    "present_in_csv": false
+  },
+  "writes_performed": false
+}

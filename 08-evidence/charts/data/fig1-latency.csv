@@ -1,0 +1,261 @@
+operation,method,elapsed_ms
+T01 lookup,csv,1.7512
+T01 lookup,csv,2.2618
+T01 lookup,csv,1.6898
+T01 lookup,csv,3.8464
+T01 lookup,csv,2.5848
+T01 lookup,csv,1.8655
+T01 lookup,csv,2.5858
+T01 lookup,csv,14.2454
+T01 lookup,csv,1.8184
+T01 lookup,csv,1.0944
+T01 lookup,csv,0.9118
+T01 lookup,csv,1.5095
+T01 lookup,csv,1.749
+T01 lookup,csv,1.6249
+T01 lookup,csv,1.4798
+T01 lookup,csv,1.4893
+T01 lookup,csv,2.4305
+T01 lookup,csv,1.5044
+T01 lookup,csv,0.8152
+T01 lookup,csv,1.3037
+T01 lookup,netbox,827.196
+T01 lookup,netbox,718.1671
+T01 lookup,netbox,815.4012
+T01 lookup,netbox,942.5727
+T01 lookup,netbox,764.2115
+T01 lookup,netbox,1168.028
+T01 lookup,netbox,1072.2888
+T01 lookup,netbox,840.2031
+T01 lookup,netbox,648.3552
+T01 lookup,netbox,442.7935
+T01 lookup,netbox,180.4378
+T01 lookup,netbox,270.6403
+T01 lookup,netbox,178.074
+T01 lookup,netbox,213.1362
+T01 lookup,netbox,217.4898
+T01 lookup,netbox,274.8933
+T01 lookup,netbox,210.6573
+T01 lookup,netbox,219.8232
+T01 lookup,netbox,895.5022
+T01 lookup,netbox,147.2293
+T02 allocate 1,csv,1.6805
+T02 allocate 1,csv,2.4751
+T02 allocate 1,csv,1.4778
+T02 allocate 1,csv,2.4792
+T02 allocate 1,csv,2.2111
+T02 allocate 1,csv,3.3181
+T02 allocate 1,csv,1.8003
+T02 allocate 1,csv,3.1426
+T02 allocate 1,csv,2.4176
+T02 allocate 1,csv,2.5485
+T02 allocate 1,csv,3.2752
+T02 allocate 1,csv,3.0021
+T02 allocate 1,csv,2.5194
+T02 allocate 1,csv,3.3172
+T02 allocate 1,csv,2.8078
+T02 allocate 1,csv,4.9116
+T02 allocate 1,csv,2.5453
+T02 allocate 1,csv,3.0755
+T02 allocate 1,csv,2.323
+T02 allocate 1,csv,3.3937
+T02 allocate 1,netbox,102.1027
+T02 allocate 1,netbox,112.5008
+T02 allocate 1,netbox,67.8723
+T02 allocate 1,netbox,78.7569
+T02 allocate 1,netbox,98.8881
+T02 allocate 1,netbox,152.6047
+T02 allocate 1,netbox,87.8104
+T02 allocate 1,netbox,116.9013
+T02 allocate 1,netbox,92.6209
+T02 allocate 1,netbox,92.4115
+T02 allocate 1,netbox,142.9113
+T02 allocate 1,netbox,91.1059
+T02 allocate 1,netbox,92.7723
+T02 allocate 1,netbox,109.5778
+T02 allocate 1,netbox,87.0975
+T02 allocate 1,netbox,88.9573
+T02 allocate 1,netbox,84.3984
+T02 allocate 1,netbox,139.7662
+T02 allocate 1,netbox,111.4886
+T02 allocate 1,netbox,125.8738
+T03 batch of 10,csv,1.6342
+T03 batch of 10,csv,1.6179
+T03 batch of 10,csv,1.284
+T03 batch of 10,csv,1.3952
+T03 batch of 10,csv,2.1758
+T03 batch of 10,netbox,601.4585
+T03 batch of 10,netbox,831.1386
+T03 batch of 10,netbox,509.4586
+T03 batch of 10,netbox,479.2079
+T03 batch of 10,netbox,952.6957
+T06 owner,csv,1.8124
+T06 owner,csv,1.715
+T06 owner,csv,1.7366
+T06 owner,csv,0.8274
+T06 owner,csv,0.6528
+T06 owner,csv,1.4192
+T06 owner,csv,0.6947
+T06 owner,csv,1.069
+T06 owner,csv,1.3957
+T06 owner,csv,0.6506
+T06 owner,csv,0.9143
+T06 owner,csv,0.5371
+T06 owner,csv,1.0423
+T06 owner,csv,0.5698
+T06 owner,csv,1.6339
+T06 owner,csv,1.474
+T06 owner,csv,1.397
+T06 owner,csv,0.7216
+T06 owner,csv,0.2861
+T06 owner,csv,1.6615
+T06 owner,csv,1.2315
+T06 owner,csv,0.7961
+T06 owner,csv,0.7989
+T06 owner,csv,0.8115
+T06 owner,csv,0.8893
+T06 owner,netbox,301.5814
+T06 owner,netbox,297.1117
+T06 owner,netbox,232.6549
+T06 owner,netbox,388.7431
+T06 owner,netbox,430.3655
+T06 owner,netbox,350.2547
+T06 owner,netbox,250.3467
+T06 owner,netbox,213.6938
+T06 owner,netbox,152.8759
+T06 owner,netbox,220.7485
+T06 owner,netbox,314.7861
+T06 owner,netbox,156.2734
+T06 owner,netbox,156.574
+T06 owner,netbox,230.5757
+T06 owner,netbox,177.8991
+T06 owner,netbox,109.0815
+T06 owner,netbox,203.4105
+T06 owner,netbox,117.688
+T06 owner,netbox,112.1802
+T06 owner,netbox,126.9965
+T06 owner,netbox,119.848
+T06 owner,netbox,91.0716
+T06 owner,netbox,86.5006
+T06 owner,netbox,115.3307
+T06 owner,netbox,93.7202
+T07 util. count,csv,2.9085
+T07 util. count,csv,2.4445
+T07 util. count,csv,2.9972
+T07 util. count,csv,3.0125
+T07 util. count,csv,3.2186
+T07 util. count,csv,1.8462
+T07 util. count,csv,2.5583
+T07 util. count,csv,1.5325
+T07 util. count,csv,1.5689
+T07 util. count,csv,2.6774
+T07 util. count,csv,1.843
+T07 util. count,csv,1.5483
+T07 util. count,csv,1.4064
+T07 util. count,csv,1.6913
+T07 util. count,csv,2.0461
+T07 util. count,csv,2.2226
+T07 util. count,csv,2.3772
+T07 util. count,csv,1.7662
+T07 util. count,csv,1.8072
+T07 util. count,csv,1.7328
+T07 util. count,netbox,294.0899
+T07 util. count,netbox,648.6004
+T07 util. count,netbox,427.0387
+T07 util. count,netbox,403.2473
+T07 util. count,netbox,372.8344
+T07 util. count,netbox,223.1395
+T07 util. count,netbox,258.0865
+T07 util. count,netbox,206.89
+T07 util. count,netbox,210.6275
+T07 util. count,netbox,913.9435
+T07 util. count,netbox,373.8857
+T07 util. count,netbox,214.3824
+T07 util. count,netbox,235.9416
+T07 util. count,netbox,223.5801
+T07 util. count,netbox,208.4978
+T07 util. count,netbox,237.4616
+T07 util. count,netbox,229.2413
+T07 util. count,netbox,284.2326
+T07 util. count,netbox,506.1278
+T07 util. count,netbox,256.5866
+T07 util. avail-ips,csv,2.9085
+T07 util. avail-ips,csv,2.4445
+T07 util. avail-ips,csv,2.9972
+T07 util. avail-ips,csv,3.0125
+T07 util. avail-ips,csv,3.2186
+T07 util. avail-ips,csv,1.8462
+T07 util. avail-ips,csv,2.5583
+T07 util. avail-ips,csv,1.5325
+T07 util. avail-ips,csv,1.5689
+T07 util. avail-ips,csv,2.6774
+T07 util. avail-ips,csv,1.843
+T07 util. avail-ips,csv,1.5483
+T07 util. avail-ips,csv,1.4064
+T07 util. avail-ips,csv,1.6913
+T07 util. avail-ips,csv,2.0461
+T07 util. avail-ips,csv,2.2226
+T07 util. avail-ips,csv,2.3772
+T07 util. avail-ips,csv,1.7662
+T07 util. avail-ips,csv,1.8072
+T07 util. avail-ips,csv,1.7328
+T07 util. avail-ips,netbox,33.7633
+T07 util. avail-ips,netbox,38.699
+T07 util. avail-ips,netbox,29.0795
+T07 util. avail-ips,netbox,34.0946
+T07 util. avail-ips,netbox,36.0629
+T07 util. avail-ips,netbox,33.3336
+T07 util. avail-ips,netbox,24.6969
+T07 util. avail-ips,netbox,19.8413
+T07 util. avail-ips,netbox,23.7476
+T07 util. avail-ips,netbox,26.8175
+T07 util. avail-ips,netbox,30.5438
+T07 util. avail-ips,netbox,25.5142
+T07 util. avail-ips,netbox,26.6371
+T07 util. avail-ips,netbox,19.7469
+T07 util. avail-ips,netbox,27.4073
+T07 util. avail-ips,netbox,21.1608
+T07 util. avail-ips,netbox,20.6098
+T07 util. avail-ips,netbox,54.6856
+T07 util. avail-ips,netbox,30.1196
+T07 util. avail-ips,netbox,22.926
+T08 release,csv,4.4204
+T08 release,csv,5.6703
+T08 release,csv,6.0931
+T08 release,csv,8.9433
+T08 release,csv,4.6173
+T08 release,csv,6.563
+T08 release,csv,5.267
+T08 release,csv,5.3461
+T08 release,csv,3.8149
+T08 release,csv,6.0082
+T08 release,netbox,690.4982
+T08 release,netbox,415.2292
+T08 release,netbox,273.6838
+T08 release,netbox,202.2134
+T08 release,netbox,218.7979
+T08 release,netbox,284.6307
+T08 release,netbox,323.3097
+T08 release,netbox,215.2146
+T08 release,netbox,194.053
+T08 release,netbox,285.4072
+T09 re-allocate,csv,2.0223
+T09 re-allocate,csv,2.6602
+T09 re-allocate,csv,4.0155
+T09 re-allocate,csv,3.5367
+T09 re-allocate,csv,3.3245
+T09 re-allocate,csv,3.4163
+T09 re-allocate,csv,4.5212
+T09 re-allocate,csv,3.0323
+T09 re-allocate,csv,2.694
+T09 re-allocate,csv,3.3915
+T09 re-allocate,netbox,969.3293
+T09 re-allocate,netbox,794.2577
+T09 re-allocate,netbox,684.4211
+T09 re-allocate,netbox,1053.6333
+T09 re-allocate,netbox,408.8655
+T09 re-allocate,netbox,221.0313
+T09 re-allocate,netbox,583.1854
+T09 re-allocate,netbox,791.5808
+T09 re-allocate,netbox,264.061
+T09 re-allocate,netbox,289.5467

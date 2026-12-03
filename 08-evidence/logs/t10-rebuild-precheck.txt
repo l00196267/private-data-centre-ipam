@@ -1,0 +1,39 @@
+﻿========================================================================================================
+T10 REBUILD / REPRODUCIBILITY - PRECHECK
+========================================================================================================
+
+MODE: READ-ONLY (CSV write DISABLED, NetBox POST/PATCH/DELETE DISABLED)
+
+[1] T09 GATE
+PASS: T09 result PASS
+
+[2] BASELINE
+[PRE] CSV 120 rows / 120 unique | NetBox 120 objects / 120 unique
+[PRE] CSV SHA256    : c01f9570e4ad805d681322294f5d35b0c0a4df6afbcf3b37b584559db9c1a286
+[PRE] NetBox SHA256 : c01f9570e4ad805d681322294f5d35b0c0a4df6afbcf3b37b584559db9c1a286
+[PRE] PASS: CSV and NetBox equal the expected dataset
+
+[3] ISOLATED TARGET IS EMPTY
+VRF T10-REBUILD exists           : False
+Tag t10-rebuild exists           : False
+Objects tagged t10-rebuild       : 0
+PASS: rebuild target is empty
+
+[4] GLOBAL SOURCE OF TRUTH TO EXPORT
+Global prefixes                 : 18  {'container': 6, 'active': 10, 'reserved': 2}
+All prefixes (any VRF)          : 51
+Duplicate global CIDRs          : none
+Controlled IPs to export        : 120
+Global IP total (not exported)  : 127
+
+[5] IMPACT WHILE THE REBUILD VRF EXISTS
+Container 10.0.0.0/8       (id 1) would aggregate the rebuilt IPs/prefixes
+Container 10.20.0.0/16     (id 3) would aggregate the rebuilt IPs/prefixes
+Objects the run will create     : 1 VRF, <=1 tag, 18 prefixes, 120 IPs (per cold build)
+Unfiltered queries on 10.20.30.0/24 (scripts 31-36) would see 240 IPs while the VRF is populated.
+
+Evidence : C:\Users\willy\OneDrive\Área de Trabalho\Private-Data-Centre-IPAM\07-testing\raw\t10-rebuild-precheck.json
+========================================================================================================
+T10 REBUILD PRECHECK: PASS
+No CSV or NetBox object was modified.
+========================================================================================================

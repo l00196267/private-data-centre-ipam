@@ -1,0 +1,63 @@
+﻿========================================================================================================
+44 - FREEZE AND PROCESS T01-T10 RESULTS (read-only: no NetBox, no canonical CSV writes)
+========================================================================================================
+
+Files read (26):
+  07-testing/processed/t01-next-available-ip-summary.json
+  07-testing/processed/t02-single-ip-allocation-summary.json
+  07-testing/processed/t03-bulk-allocation-summary.json
+  07-testing/processed/t04-duplicate-detection-summary.json
+  07-testing/processed/t05-invalid-subnet-summary.json
+  07-testing/processed/t06-owner-lookup-summary.json
+  07-testing/processed/t07-utilisation-summary.json
+  07-testing/processed/t08-release-summary.json
+  07-testing/processed/t09-reallocation-summary.json
+  07-testing/processed/t10-rebuild-summary.json
+  07-testing/raw/t01-next-available-ip-runs.csv
+  07-testing/raw/t02-single-ip-allocation-runs.csv
+  07-testing/raw/t03-bulk-allocation-runs.csv
+  07-testing/raw/t04-duplicate-detection-result.json
+  07-testing/raw/t05-invalid-subnet-result.json
+  07-testing/raw/t06-owner-lookup-result.json
+  07-testing/raw/t06-owner-lookup-runs.csv
+  07-testing/raw/t07-utilisation-result.json
+  07-testing/raw/t07-utilisation-runs.csv
+  07-testing/raw/t08-release-result.json
+  07-testing/raw/t08-release-runs.csv
+  07-testing/raw/t09-reallocation-result.json
+  07-testing/raw/t09-reallocation-runs.csv
+  07-testing/raw/t10-rebuild-result.json
+  07-testing/raw/t10-rebuild-runs.csv
+  07-testing/raw/t10-source-of-truth-export.json
+
+Master rows: 44
+
+Paired comparisons (n >= 10):
+  T01 next-available lookup          pairs=20  CSV med 1.719 ms | NetBox med 545.574 ms | ratio 317.3x | CSV faster 100% | 95% CI diff [217.16, 819.58] | key=run_number | Wilcoxon p=1.91e-06 (exact) p_holm=1.14e-05 | sign-test p=1.91e-06 (robustness)
+  T02 single allocation              pairs=20  CSV med 2.547 ms | NetBox med 95.830 ms | ratio 37.6x | CSV faster 100% | 95% CI diff [87.06, 109.60] | key=run_number | Wilcoxon p=1.91e-06 (exact) p_holm=1.14e-05 | sign-test p=1.91e-06 (robustness)
+  T06 owner lookup                   pairs=25  CSV med 0.914 ms | NetBox med 177.899 ms | ratio 194.6x | CSV faster 100% | 95% CI diff [118.62, 230.92] | key=target | Wilcoxon p=5.96e-08 (exact) p_holm=4.17e-07 | sign-test p=5.96e-08 (robustness)
+  T07 utilisation (child-IP count)   pairs=20  CSV med 1.946 ms | NetBox med 257.337 ms | ratio 132.2x | CSV faster 100% | 95% CI diff [224.38, 370.83] | key=run | Wilcoxon p=1.91e-06 (exact) p_holm=1.14e-05 | sign-test p=1.91e-06 (robustness)
+  T07 utilisation (available-ips)    pairs=20  CSV med 1.946 ms | NetBox med 27.112 ms | ratio 13.9x | CSV faster 100% | 95% CI diff [22.16, 29.78] | key=run | Wilcoxon p=1.91e-06 (exact) p_holm=1.14e-05 | sign-test p=1.91e-06 (robustness)
+  T08 release                        pairs=10  CSV med 5.508 ms | NetBox med 279.157 ms | ratio 50.7x | CSV faster 100% | 95% CI diff [209.87, 343.81] | key=address | Wilcoxon p=1.95e-03 (exact) p_holm=3.91e-03 | sign-test p=1.95e-03 (robustness)
+  T09 re-allocation                  pairs=10  CSV med 3.358 ms | NetBox med 633.803 ms | ratio 188.7x | CSV faster 100% | 95% CI diff [286.16, 877.93] | key=expected_address | Wilcoxon p=1.95e-03 (exact) p_holm=3.91e-03 | sign-test p=1.95e-03 (robustness)
+
+Consistency checks (recomputed vs stored): 90/90 match
+Inconsistencies: 1
+  - T04 manual detection start/end wall-clock timestamps are identical while detection_elapsed_ms=0.2934 (perf_counter resolution vs wall-clock resolution; elapsed value is the authoritative one)
+
+Charts: 9
+  08-evidence/charts/data/fig1-latency.csv
+  08-evidence/charts/fig1-latency-csv-vs-netbox.png
+  08-evidence/charts/fig1-latency-csv-vs-netbox.pdf
+  08-evidence/charts/data/fig2-t07-sensitivity.csv
+  08-evidence/charts/fig2-t07-utilisation-sensitivity.png
+  08-evidence/charts/fig2-t07-utilisation-sensitivity.pdf
+  08-evidence/charts/data/fig3-t10-phases.csv
+  08-evidence/charts/fig3-t10-rebuild-phases.png
+  08-evidence/charts/fig3-t10-rebuild-phases.pdf
+Wrote 07-testing/processed/t01-t10-master-results.csv
+Wrote 07-testing/processed/t01-t10-master-results.json
+Wrote 07-testing/processed/t01-t10-statistical-summary.json
+Wrote 07-testing/evidence-freeze-manifest.json
+Wrote 07-testing/EVIDENCE-INDEX.md
+========================================================================================================

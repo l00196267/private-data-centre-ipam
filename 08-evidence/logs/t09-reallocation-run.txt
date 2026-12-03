@@ -1,0 +1,50 @@
+﻿========================================================================================================
+T09 RE-ALLOCATE RELEASED IP - STATEFUL CONTROLLED EXPERIMENT (RUNS ONCE)
+========================================================================================================
+
+[1] PRE-STATE
+[PRE] CSV 110 rows / 110 unique | NetBox 110 objects / 110 unique
+[PRE] CSV SHA256    : 5f129fad89b1e1207a6394a35164677d876fe1c3007bedf1df4c483f64597a4e
+[PRE] NetBox SHA256 : 5f129fad89b1e1207a6394a35164677d876fe1c3007bedf1df4c483f64597a4e
+[PRE] PASS: CSV and NetBox equal the expected dataset
+
+[2] PAIRED RE-ALLOCATIONS
+run 01 expect 10.20.30.160   manual_csv -> 10.20.30.160    2.0223 ms | netbox_api -> 10.20.30.160  969.3293 ms | equal=True
+run 02 expect 10.20.30.161   netbox_api -> 10.20.30.161  794.2577 ms | manual_csv -> 10.20.30.161    2.6602 ms | equal=True
+run 03 expect 10.20.30.162   manual_csv -> 10.20.30.162    4.0155 ms | netbox_api -> 10.20.30.162  684.4211 ms | equal=True
+run 04 expect 10.20.30.163   netbox_api -> 10.20.30.163 1053.6333 ms | manual_csv -> 10.20.30.163    3.5367 ms | equal=True
+run 05 expect 10.20.30.164   manual_csv -> 10.20.30.164    3.3245 ms | netbox_api -> 10.20.30.164  408.8655 ms | equal=True
+run 06 expect 10.20.30.165   netbox_api -> 10.20.30.165  221.0313 ms | manual_csv -> 10.20.30.165    3.4163 ms | equal=True
+run 07 expect 10.20.30.166   manual_csv -> 10.20.30.166    4.5212 ms | netbox_api -> 10.20.30.166  583.1854 ms | equal=True
+run 08 expect 10.20.30.167   netbox_api -> 10.20.30.167  791.5808 ms | manual_csv -> 10.20.30.167    3.0323 ms | equal=True
+run 09 expect 10.20.30.168   manual_csv -> 10.20.30.168     2.694 ms | netbox_api -> 10.20.30.168   264.061 ms | equal=True
+run 10 expect 10.20.30.169   netbox_api -> 10.20.30.169  289.5467 ms | manual_csv -> 10.20.30.169    3.3915 ms | equal=True
+
+[3] CLOSURE
+[POST] CSV 120 rows / 120 unique | NetBox 120 objects / 120 unique
+[POST] CSV SHA256    : c01f9570e4ad805d681322294f5d35b0c0a4df6afbcf3b37b584559db9c1a286
+[POST] NetBox SHA256 : c01f9570e4ad805d681322294f5d35b0c0a4df6afbcf3b37b584559db9c1a286
+[POST] PASS: CSV and NetBox equal the expected dataset
+Address-set hash == baseline   : True
+NetBox utilisation             : 47.2441 % (47.2441 expected)
+CSV file byte-identical to pre-T08 backup: False (row order / descriptions differ after re-allocation)
+
+[4] LIFECYCLE TRACEABILITY (NetBox change log)
+10.20.30.160   create#140 -> delete#140 -> create#200
+10.20.30.161   create#141 -> delete#141 -> create#201
+10.20.30.162   create#142 -> delete#142 -> create#202
+10.20.30.163   create#143 -> delete#143 -> create#203
+10.20.30.164   create#144 -> delete#144 -> create#204
+10.20.30.165   create#145 -> delete#145 -> create#205
+10.20.30.166   create#146 -> delete#146 -> create#206
+10.20.30.167   create#147 -> delete#147 -> create#207
+10.20.30.168   create#148 -> delete#148 -> create#208
+10.20.30.169   create#149 -> delete#149 -> create#209
+Full create->delete->create history for all 10: True
+
+Raw      : C:\Users\willy\OneDrive\Área de Trabalho\Private-Data-Centre-IPAM\07-testing\raw\t09-reallocation-result.json
+Runs     : C:\Users\willy\OneDrive\Área de Trabalho\Private-Data-Centre-IPAM\07-testing\raw\t09-reallocation-runs.csv
+Summary  : C:\Users\willy\OneDrive\Área de Trabalho\Private-Data-Centre-IPAM\07-testing\processed\t09-reallocation-summary.json
+========================================================================================================
+T09 RE-ALLOCATION EXPERIMENT: PASS
+========================================================================================================

@@ -1,0 +1,51 @@
+{
+  "test_id": "T09",
+  "test_name": "Reallocate released IP",
+  "mode": "precheck",
+  "timestamp": "2026-12-03T20:05:23.711051+00:00",
+  "t08_result": "PASS",
+  "start_state": {
+    "label": "PRE",
+    "csv_rows_in_prefix": 110,
+    "csv_unique": 110,
+    "netbox_objects_in_prefix": 110,
+    "netbox_unique": 110,
+    "csv_sha256": "5f129fad89b1e1207a6394a35164677d876fe1c3007bedf1df4c483f64597a4e",
+    "netbox_sha256": "5f129fad89b1e1207a6394a35164677d876fe1c3007bedf1df4c483f64597a4e",
+    "expected_sha256": "5f129fad89b1e1207a6394a35164677d876fe1c3007bedf1df4c483f64597a4e",
+    "csv_matches_expected": true,
+    "netbox_matches_expected": true,
+    "equivalent": true
+  },
+  "production_csv_sha256": "ff4aa5110e052b9d6f3e66df79f8c518ce643906573131c508906531ac3bb321",
+  "released_addresses": [
+    "10.20.30.160",
+    "10.20.30.161",
+    "10.20.30.162",
+    "10.20.30.163",
+    "10.20.30.164",
+    "10.20.30.165",
+    "10.20.30.166",
+    "10.20.30.167",
+    "10.20.30.168",
+    "10.20.30.169"
+  ],
+  "leftover_objects": {
+    "10.20.30.160": 0,
+    "10.20.30.161": 0,
+    "10.20.30.162": 0,
+    "10.20.30.163": 0,
+    "10.20.30.164": 0,
+    "10.20.30.165": 0,
+    "10.20.30.166": 0,
+    "10.20.30.167": 0,
+    "10.20.30.168": 0,
+    "10.20.30.169": 0
+  },
+  "window": "10.20.30.100-10.20.30.254",
+  "csv_next_available": "10.20.30.160",
+  "netbox_next_available": "10.20.30.160",
+  "netbox_native_first_free": "10.20.30.1/24",
+  "closure_target_sha256": "c01f9570e4ad805d681322294f5d35b0c0a4df6afbcf3b37b584559db9c1a286",
+  "writes_performed": false
+}

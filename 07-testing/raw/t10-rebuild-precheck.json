@@ -1,0 +1,51 @@
+{
+  "test_id": "T10",
+  "test_name": "Rebuild environment / reproducibility",
+  "mode": "precheck",
+  "timestamp": "2026-12-03T20:10:15.872060+00:00",
+  "t09_result": "PASS",
+  "baseline_state": {
+    "label": "PRE",
+    "csv_rows_in_prefix": 120,
+    "csv_unique": 120,
+    "netbox_objects_in_prefix": 120,
+    "netbox_unique": 120,
+    "csv_sha256": "c01f9570e4ad805d681322294f5d35b0c0a4df6afbcf3b37b584559db9c1a286",
+    "netbox_sha256": "c01f9570e4ad805d681322294f5d35b0c0a4df6afbcf3b37b584559db9c1a286",
+    "expected_sha256": "c01f9570e4ad805d681322294f5d35b0c0a4df6afbcf3b37b584559db9c1a286",
+    "csv_matches_expected": true,
+    "netbox_matches_expected": true,
+    "equivalent": true
+  },
+  "production_csv_sha256": "57a0df73089b1942b3555a84a4c56b146f2940c658e52787fa510701782000e1",
+  "rebuild_target": {
+    "vrf": "T10-REBUILD",
+    "vrf_exists": false,
+    "tag": "t10-rebuild",
+    "tag_exists": false,
+    "tagged_objects": {}
+  },
+  "global_source": {
+    "prefixes": 18,
+    "prefix_status_counts": {
+      "container": 6,
+      "active": 10,
+      "reserved": 2
+    },
+    "duplicate_cidrs": {},
+    "controlled_ips": 120,
+    "global_ip_total": 127,
+    "all_prefix_total": 51
+  },
+  "impact_containers": [
+    {
+      "id": 1,
+      "prefix": "10.0.0.0/8"
+    },
+    {
+      "id": 3,
+      "prefix": "10.20.0.0/16"
+    }
+  ],
+  "writes_performed": false
+}

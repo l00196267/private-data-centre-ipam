@@ -1,0 +1,19 @@
+{
+  "test_id": "T09",
+  "manual_csv": {
+    "lifecycle_correct": "10/10",
+    "median_ms": 3.358,
+    "history_retained": false
+  },
+  "netbox_api": {
+    "lifecycle_correct": "10/10",
+    "median_ms": 633.8032499999999,
+    "history_retained": true
+  },
+  "all_pairs_equal": true,
+  "lifecycle_closure_hash_matches_baseline": true,
+  "netbox_utilisation_after_pct": 47.2441,
+  "csv_file_byte_identical_to_pre_t08": false,
+  "result": "PASS",
+  "conclusion": "Both methods re-used the released addresses in order (.160-.169) and returned to the 120-address baseline (hash match). NetBox retained the complete create -> delete -> create history of every address; the flat CSV holds only the current rows."
+}

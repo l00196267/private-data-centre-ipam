@@ -1,0 +1,332 @@
+[
+  {
+    "id": 140,
+    "url": "http://localhost:8000/api/ipam/ip-addresses/140/",
+    "display_url": "http://localhost:8000/ipam/ip-addresses/140/",
+    "display": "10.20.30.160/24",
+    "family": {
+      "value": 4,
+      "label": "IPv4"
+    },
+    "address": "10.20.30.160/24",
+    "vrf": null,
+    "tenant": null,
+    "status": {
+      "value": "active",
+      "label": "Active"
+    },
+    "role": null,
+    "assigned_object_type": null,
+    "assigned_object_id": null,
+    "assigned_object": null,
+    "nat_inside": null,
+    "nat_outside": [],
+    "dns_name": "",
+    "description": "T02 controlled single-IP allocation benchmark",
+    "owner": null,
+    "comments": "",
+    "tags": [],
+    "custom_fields": {
+      "research_dataset": null
+    },
+    "created": "2026-11-18T22:56:40.564144Z",
+    "last_updated": "2026-11-18T22:56:40.564190Z"
+  },
+  {
+    "id": 141,
+    "url": "http://localhost:8000/api/ipam/ip-addresses/141/",
+    "display_url": "http://localhost:8000/ipam/ip-addresses/141/",
+    "display": "10.20.30.161/24",
+    "family": {
+      "value": 4,
+      "label": "IPv4"
+    },
+    "address": "10.20.30.161/24",
+    "vrf": null,
+    "tenant": null,
+    "status": {
+      "value": "active",
+      "label": "Active"
+    },
+    "role": null,
+    "assigned_object_type": null,
+    "assigned_object_id": null,
+    "assigned_object": null,
+    "nat_inside": null,
+    "nat_outside": [],
+    "dns_name": "",
+    "description": "T02 controlled single-IP allocation benchmark",
+    "owner": null,
+    "comments": "",
+    "tags": [],
+    "custom_fields": {
+      "research_dataset": null
+    },
+    "created": "2026-11-18T22:56:42.015354Z",
+    "last_updated": "2026-11-18T22:56:42.015374Z"
+  },
+  {
+    "id": 142,
+    "url": "http://localhost:8000/api/ipam/ip-addresses/142/",
+    "display_url": "http://localhost:8000/ipam/ip-addresses/142/",
+    "display": "10.20.30.162/24",
+    "family": {
+      "value": 4,
+      "label": "IPv4"
+    },
+    "address": "10.20.30.162/24",
+    "vrf": null,
+    "tenant": null,
+    "status": {
+      "value": "active",
+      "label": "Active"
+    },
+    "role": null,
+    "assigned_object_type": null,
+    "assigned_object_id": null,
+    "assigned_object": null,
+    "nat_inside": null,
+    "nat_outside": [],
+    "dns_name": "",
+    "description": "T02 controlled single-IP allocation benchmark",
+    "owner": null,
+    "comments": "",
+    "tags": [],
+    "custom_fields": {
+      "research_dataset": null
+    },
+    "created": "2026-11-18T22:56:43.123397Z",
+    "last_updated": "2026-11-18T22:56:43.123421Z"
+  },
+  {
+    "id": 143,
+    "url": "http://localhost:8000/api/ipam/ip-addresses/143/",
+    "display_url": "http://localhost:8000/ipam/ip-addresses/143/",
+    "display": "10.20.30.163/24",
+    "family": {
+      "value": 4,
+      "label": "IPv4"
+    },
+    "address": "10.20.30.163/24",
+    "vrf": null,
+    "tenant": null,
+    "status": {
+      "value": "active",
+      "label": "Active"
+    },
+    "role": null,
+    "assigned_object_type": null,
+    "assigned_object_id": null,
+    "assigned_object": null,
+    "nat_inside": null,
+    "nat_outside": [],
+    "dns_name": "",
+    "description": "T02 controlled single-IP allocation benchmark",
+    "owner": null,
+    "comments": "",
+    "tags": [],
+    "custom_fields": {
+      "research_dataset": null
+    },
+    "created": "2026-11-18T22:56:43.893781Z",
+    "last_updated": "2026-11-18T22:56:43.893811Z"
+  },
+  {
+    "id": 144,
+    "url": "http://localhost:8000/api/ipam/ip-addresses/144/",
+    "display_url": "http://localhost:8000/ipam/ip-addresses/144/",
+    "display": "10.20.30.164/24",
+    "family": {
+      "value": 4,
+      "label": "IPv4"
+    },
+    "address": "10.20.30.164/24",
+    "vrf": null,
+    "tenant": null,
+    "status": {
+      "value": "active",
+      "label": "Active"
+    },
+    "role": null,
+    "assigned_object_type": null,
+    "assigned_object_id": null,
+    "assigned_object": null,
+    "nat_inside": null,
+    "nat_outside": [],
+    "dns_name": "",
+    "description": "T02 controlled single-IP allocation benchmark",
+    "owner": null,
+    "comments": "",
+    "tags": [],
+    "custom_fields": {
+      "research_dataset": null
+    },
+    "created": "2026-11-18T22:56:44.711173Z",
+    "last_updated": "2026-11-18T22:56:44.711193Z"
+  },
+  {
+    "id": 145,
+    "url": "http://localhost:8000/api/ipam/ip-addresses/145/",
+    "display_url": "http://localhost:8000/ipam/ip-addresses/145/",
+    "display": "10.20.30.165/24",
+    "family": {
+      "value": 4,
+      "label": "IPv4"
+    },
+    "address": "10.20.30.165/24",
+    "vrf": null,
+    "tenant": null,
+    "status": {
+      "value": "active",
+      "label": "Active"
+    },
+    "role": null,
+    "assigned_object_type": null,
+    "assigned_object_id": null,
+    "assigned_object": null,
+    "nat_inside": null,
+    "nat_outside": [],
+    "dns_name": "",
+    "description": "T02 controlled single-IP allocation benchmark",
+    "owner": null,
+    "comments": "",
+    "tags": [],
+    "custom_fields": {
+      "research_dataset": null
+    },
+    "created": "2026-11-18T22:56:45.769159Z",
+    "last_updated": "2026-11-18T22:56:45.769181Z"
+  },
+  {
+    "id": 146,
+    "url": "http://localhost:8000/api/ipam/ip-addresses/146/",
+    "display_url": "http://localhost:8000/ipam/ip-addresses/146/",
+    "display": "10.20.30.166/24",
+    "family": {
+      "value": 4,
+      "label": "IPv4"
+    },
+    "address": "10.20.30.166/24",
+    "vrf": null,
+    "tenant": null,
+    "status": {
+      "value": "active",
+      "label": "Active"
+    },
+    "role": null,
+    "assigned_object_type": null,
+    "assigned_object_id": null,
+    "assigned_object": null,
+    "nat_inside": null,
+    "nat_outside": [],
+    "dns_name": "",
+    "description": "T02 controlled single-IP allocation benchmark",
+    "owner": null,
+    "comments": "",
+    "tags": [],
+    "custom_fields": {
+      "research_dataset": null
+    },
+    "created": "2026-11-18T22:56:46.610715Z",
+    "last_updated": "2026-11-18T22:56:46.610736Z"
+  },
+  {
+    "id": 147,
+    "url": "http://localhost:8000/api/ipam/ip-addresses/147/",
+    "display_url": "http://localhost:8000/ipam/ip-addresses/147/",
+    "display": "10.20.30.167/24",
+    "family": {
+      "value": 4,
+      "label": "IPv4"
+    },
+    "address": "10.20.30.167/24",
+    "vrf": null,
+    "tenant": null,
+    "status": {
+      "value": "active",
+      "label": "Active"
+    },
+    "role": null,
+    "assigned_object_type": null,
+    "assigned_object_id": null,
+    "assigned_object": null,
+    "nat_inside": null,
+    "nat_outside": [],
+    "dns_name": "",
+    "description": "T02 controlled single-IP allocation benchmark",
+    "owner": null,
+    "comments": "",
+    "tags": [],
+    "custom_fields": {
+      "research_dataset": null
+    },
+    "created": "2026-11-18T22:56:48.701316Z",
+    "last_updated": "2026-11-18T22:56:48.701392Z"
+  },
+  {
+    "id": 148,
+    "url": "http://localhost:8000/api/ipam/ip-addresses/148/",
+    "display_url": "http://localhost:8000/ipam/ip-addresses/148/",
+    "display": "10.20.30.168/24",
+    "family": {
+      "value": 4,
+      "label": "IPv4"
+    },
+    "address": "10.20.30.168/24",
+    "vrf": null,
+    "tenant": null,
+    "status": {
+      "value": "active",
+      "label": "Active"
+    },
+    "role": null,
+    "assigned_object_type": null,
+    "assigned_object_id": null,
+    "assigned_object": null,
+    "nat_inside": null,
+    "nat_outside": [],
+    "dns_name": "",
+    "description": "T02 controlled single-IP allocation benchmark",
+    "owner": null,
+    "comments": "",
+    "tags": [],
+    "custom_fields": {
+      "research_dataset": null
+    },
+    "created": "2026-11-18T22:56:49.521369Z",
+    "last_updated": "2026-11-18T22:56:49.521402Z"
+  },
+  {
+    "id": 149,
+    "url": "http://localhost:8000/api/ipam/ip-addresses/149/",
+    "display_url": "http://localhost:8000/ipam/ip-addresses/149/",
+    "display": "10.20.30.169/24",
+    "family": {
+      "value": 4,
+      "label": "IPv4"
+    },
+    "address": "10.20.30.169/24",
+    "vrf": null,
+    "tenant": null,
+    "status": {
+      "value": "active",
+      "label": "Active"
+    },
+    "role": null,
+    "assigned_object_type": null,
+    "assigned_object_id": null,
+    "assigned_object": null,
+    "nat_inside": null,
+    "nat_outside": [],
+    "dns_name": "",
+    "description": "T02 controlled single-IP allocation benchmark",
+    "owner": null,
+    "comments": "",
+    "tags": [],
+    "custom_fields": {
+      "research_dataset": null
+    },
+    "created": "2026-11-18T22:56:50.344391Z",
+    "last_updated": "2026-11-18T22:56:50.344422Z"
+  }
+]

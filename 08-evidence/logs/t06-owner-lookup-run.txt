@@ -1,0 +1,61 @@
+﻿========================================================================================================
+T06 IP OWNER / ASSET LOOKUP - RUN
+========================================================================================================
+
+MODE: READ-ONLY
+
+[A] CONTROLLED LOOKUPS: 25 targets, 3 warm-up
+run 01 10.20.30.69    expected=False csv=False    1.8124 ms | netbox=False  301.5814 ms
+run 02 10.20.30.214   expected=True  csv=True      1.715 ms | netbox=True   297.1117 ms
+run 03 10.20.30.194   expected=True  csv=True     1.7366 ms | netbox=True   232.6549 ms
+run 04 10.20.30.139   expected=True  csv=True     0.8274 ms | netbox=True   388.7431 ms
+run 05 10.20.30.111   expected=True  csv=True     0.6528 ms | netbox=True   430.3655 ms
+run 06 10.20.30.208   expected=True  csv=True     1.4192 ms | netbox=True   350.2547 ms
+run 07 10.20.30.134   expected=True  csv=True     0.6947 ms | netbox=True   250.3467 ms
+run 08 10.20.30.169   expected=True  csv=True      1.069 ms | netbox=True   213.6938 ms
+run 09 10.20.30.229   expected=False csv=False    1.3957 ms | netbox=False  152.8759 ms
+run 10 10.20.30.105   expected=True  csv=True     0.6506 ms | netbox=True   220.7485 ms
+run 11 10.20.30.168   expected=True  csv=True     0.9143 ms | netbox=True   314.7861 ms
+run 12 10.20.30.146   expected=True  csv=True     0.5371 ms | netbox=True   156.2734 ms
+run 13 10.20.30.216   expected=True  csv=True     1.0423 ms | netbox=True    156.574 ms
+run 14 10.20.30.110   expected=True  csv=True     0.5698 ms | netbox=True   230.5757 ms
+run 15 10.20.30.212   expected=True  csv=True     1.6339 ms | netbox=True   177.8991 ms
+run 16 10.20.30.45    expected=False csv=False     1.474 ms | netbox=False  109.0815 ms
+run 17 10.20.30.79    expected=False csv=False     1.397 ms | netbox=False  203.4105 ms
+run 18 10.20.30.187   expected=True  csv=True     0.7216 ms | netbox=True    117.688 ms
+run 19 10.20.30.116   expected=True  csv=True     0.2861 ms | netbox=True   112.1802 ms
+run 20 10.20.30.181   expected=True  csv=True     1.6615 ms | netbox=True   126.9965 ms
+run 21 10.20.30.39    expected=False csv=False    1.2315 ms | netbox=False   119.848 ms
+run 22 10.20.30.122   expected=True  csv=True     0.7961 ms | netbox=True    91.0716 ms
+run 23 10.20.30.156   expected=True  csv=True     0.7989 ms | netbox=True    86.5006 ms
+run 24 10.20.30.154   expected=True  csv=True     0.8115 ms | netbox=True   115.3307 ms
+run 25 10.20.30.188   expected=True  csv=True     0.8893 ms | netbox=True    93.7202 ms
+
+[B] BROWNFIELD ASSET CONTEXT PROBE: 10.10.30.10
+address               : 10.10.30.10/24
+status                : active
+vrf                   : Global
+assigned_object_type  : dcim.interface
+interface             : mgmt0
+device                : dc-core-01
+site                  : Dublin Private Data Centre
+location              : Data Hall A
+rack                  : DUB-A01-R01
+position_u            : 42.0
+role                  : Core Switch
+device_type           : Nexus 93180YC-FX3
+tags                  : []
+operational_fields    : {'operational_owner': None, 'criticality': None, 'failure_domain': None, 'lifecycle_state': None, 'monitoring_profile': None}
+present_in_csv        : False
+
+CSV correct    : 25/25  median 0.9143 ms
+NetBox correct : 25/25  median 177.8991 ms
+Description agreement on hits: 20/20
+
+Raw      : C:\Users\willy\OneDrive\Área de Trabalho\Private-Data-Centre-IPAM\07-testing\raw\t06-owner-lookup-result.json
+Runs     : C:\Users\willy\OneDrive\Área de Trabalho\Private-Data-Centre-IPAM\07-testing\raw\t06-owner-lookup-runs.csv
+Summary  : C:\Users\willy\OneDrive\Área de Trabalho\Private-Data-Centre-IPAM\07-testing\processed\t06-owner-lookup-summary.json
+
+========================================================================================================
+T06 OWNER LOOKUP EXPERIMENT: PASS
+========================================================================================================

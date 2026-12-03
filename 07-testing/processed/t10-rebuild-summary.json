@@ -1,0 +1,24 @@
+{
+  "test_id": "T10",
+  "netbox_api": {
+    "cold_build_1_ms": 18739.8027,
+    "cold_build_2_ms": 21766.1058,
+    "reapply_ms": 540.4134,
+    "idempotent_reapply": true,
+    "reproducible_cold_builds": true,
+    "prefix_hierarchy_rebuilt": true
+  },
+  "manual_csv": {
+    "run_ms": [
+      16.3924,
+      17.3299
+    ],
+    "matches_export": true,
+    "byte_identical_between_runs": true,
+    "prefix_hierarchy_rebuilt": false
+  },
+  "global_table_unchanged": true,
+  "final_state": "teardown",
+  "result": "PASS",
+  "conclusion": "Two independent cold builds from the exported source of truth produced identical prefix and IP fingerprints, and re-applying the intent created nothing; the flat file was also rebuilt identically but holds only address rows, not the prefix hierarchy."
+}

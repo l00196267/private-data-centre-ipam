@@ -1,0 +1,11 @@
+﻿T05 POST-RUN INDEPENDENT VERIFICATION (read-only) - 2026-12-03T07:06:08.0578167Z
+Production CSV SHA256: 0617cfb988b65571e619da49d12de51018f72f8e402d6b0cf10898c40c35b3af
+netbox-version: 4.7.1
+prefix14: 10.20.30.0/24 active vrf= None
+parent 10.20.30.0/24 count: 120 first: 10.20.30.100 last: 10.20.30.219
+vrf values: {None}
+10.20.31.10 objects: 0
+10.20.31.0/24 objects: 0
+total ip-addresses: 199
+total prefixes: 51
+CSV==NetBox sets: True csv n= 120

@@ -1,0 +1,4 @@
+﻿T10 POST-RUN INDEPENDENT VERIFICATION (read-only) - 2026-12-03T20:31:28.4103052Z
+VRF T10-REBUILD: 0 | tag t10-rebuild: 0
+all prefixes: 51 | all IPs: 199 | IPs parent 10.20.30.0/24 (all VRFs): 120
+change records today by type/action: Counter({('ipam.ipaddress', 'delete'): 250, ('ipam.ipaddress', 'create'): 250, ('ipam.prefix', 'delete'): 36, ('ipam.prefix', 'create'): 36, ('ipam.vrf', 'delete'): 2, ('ipam.vrf', 'create'): 2, ('extras.tag', 'delete'): 1, ('extras.tag', 'create'): 1})

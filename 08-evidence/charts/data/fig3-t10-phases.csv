@@ -1,0 +1,8 @@
+method,phase,elapsed_ms
+netbox_api,cold_build_1,18739.8027
+netbox_api,reapply,540.4134
+netbox_api,teardown_1,26870.7
+netbox_api,cold_build_2,21766.1058
+netbox_api,teardown_2,24501.6405
+manual_csv,rebuild_1,16.3924
+manual_csv,rebuild_2,17.3299

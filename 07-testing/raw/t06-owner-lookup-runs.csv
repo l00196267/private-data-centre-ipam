@@ -1,0 +1,51 @@
+test_id,run,method,target,expected_found,start_timestamp,elapsed_ms,found,description,test_id_metadata,correct,http_status
+T06,1,manual_csv,10.20.30.69,False,2026-12-03T07:06:51.923238+00:00,1.8124,False,,,True,
+T06,1,netbox_api,10.20.30.69,False,2026-12-03T07:06:51.925256+00:00,301.5814,False,,,True,200
+T06,2,netbox_api,10.20.30.214,True,2026-12-03T07:06:52.227310+00:00,297.1117,True,T03 controlled bulk allocation - CSV vs NetBox bulk API,,True,200
+T06,2,manual_csv,10.20.30.214,True,2026-12-03T07:06:52.524294+00:00,1.715,True,T03 controlled bulk allocation - CSV vs NetBox bulk API,T03,True,
+T06,3,manual_csv,10.20.30.194,True,2026-12-03T07:06:52.526807+00:00,1.7366,True,T03 controlled bulk allocation - CSV vs NetBox bulk API,T03,True,
+T06,3,netbox_api,10.20.30.194,True,2026-12-03T07:06:52.528802+00:00,232.6549,True,T03 controlled bulk allocation - CSV vs NetBox bulk API,,True,200
+T06,4,netbox_api,10.20.30.139,True,2026-12-03T07:06:52.761410+00:00,388.7431,True,T01 controlled fixture - manual CSV vs NetBox/API,,True,200
+T06,4,manual_csv,10.20.30.139,True,2026-12-03T07:06:53.150133+00:00,0.8274,True,T01 controlled fixture - manual CSV vs NetBox/API,T01,True,
+T06,5,manual_csv,10.20.30.111,True,2026-12-03T07:06:53.150852+00:00,0.6528,True,T01 controlled fixture - manual CSV vs NetBox/API,T01,True,
+T06,5,netbox_api,10.20.30.111,True,2026-12-03T07:06:53.151866+00:00,430.3655,True,T01 controlled fixture - manual CSV vs NetBox/API,,True,200
+T06,6,netbox_api,10.20.30.208,True,2026-12-03T07:06:53.582098+00:00,350.2547,True,T03 controlled bulk allocation - CSV vs NetBox bulk API,,True,200
+T06,6,manual_csv,10.20.30.208,True,2026-12-03T07:06:53.932533+00:00,1.4192,True,T03 controlled bulk allocation - CSV vs NetBox bulk API,T03,True,
+T06,7,manual_csv,10.20.30.134,True,2026-12-03T07:06:53.933713+00:00,0.6947,True,T01 controlled fixture - manual CSV vs NetBox/API,T01,True,
+T06,7,netbox_api,10.20.30.134,True,2026-12-03T07:06:53.935052+00:00,250.3467,True,T01 controlled fixture - manual CSV vs NetBox/API,,True,200
+T06,8,netbox_api,10.20.30.169,True,2026-12-03T07:06:54.185235+00:00,213.6938,True,T02 controlled single-IP allocation benchmark,,True,200
+T06,8,manual_csv,10.20.30.169,True,2026-12-03T07:06:54.399343+00:00,1.069,True,T02 controlled single-IP allocation benchmark,T02,True,
+T06,9,manual_csv,10.20.30.229,False,2026-12-03T07:06:54.400362+00:00,1.3957,False,,,True,
+T06,9,netbox_api,10.20.30.229,False,2026-12-03T07:06:54.402362+00:00,152.8759,False,,,True,200
+T06,10,netbox_api,10.20.30.105,True,2026-12-03T07:06:54.554758+00:00,220.7485,True,T01 controlled fixture - manual CSV vs NetBox/API,,True,200
+T06,10,manual_csv,10.20.30.105,True,2026-12-03T07:06:54.776274+00:00,0.6506,True,T01 controlled fixture - manual CSV vs NetBox/API,T01,True,
+T06,11,manual_csv,10.20.30.168,True,2026-12-03T07:06:54.776955+00:00,0.9143,True,T02 controlled single-IP allocation benchmark,T02,True,
+T06,11,netbox_api,10.20.30.168,True,2026-12-03T07:06:54.777978+00:00,314.7861,True,T02 controlled single-IP allocation benchmark,,True,200
+T06,12,netbox_api,10.20.30.146,True,2026-12-03T07:06:55.092679+00:00,156.2734,True,T01 controlled fixture - manual CSV vs NetBox/API,,True,200
+T06,12,manual_csv,10.20.30.146,True,2026-12-03T07:06:55.248903+00:00,0.5371,True,T01 controlled fixture - manual CSV vs NetBox/API,T01,True,
+T06,13,manual_csv,10.20.30.216,True,2026-12-03T07:06:55.249904+00:00,1.0423,True,T03 controlled bulk allocation - CSV vs NetBox bulk API,T03,True,
+T06,13,netbox_api,10.20.30.216,True,2026-12-03T07:06:55.250902+00:00,156.574,True,T03 controlled bulk allocation - CSV vs NetBox bulk API,,True,200
+T06,14,netbox_api,10.20.30.110,True,2026-12-03T07:06:55.407470+00:00,230.5757,True,T01 controlled fixture - manual CSV vs NetBox/API,,True,200
+T06,14,manual_csv,10.20.30.110,True,2026-12-03T07:06:55.638073+00:00,0.5698,True,T01 controlled fixture - manual CSV vs NetBox/API,T01,True,
+T06,15,manual_csv,10.20.30.212,True,2026-12-03T07:06:55.639089+00:00,1.6339,True,T03 controlled bulk allocation - CSV vs NetBox bulk API,T03,True,
+T06,15,netbox_api,10.20.30.212,True,2026-12-03T07:06:55.640626+00:00,177.8991,True,T03 controlled bulk allocation - CSV vs NetBox bulk API,,True,200
+T06,16,netbox_api,10.20.30.45,False,2026-12-03T07:06:55.818592+00:00,109.0815,False,,,True,200
+T06,16,manual_csv,10.20.30.45,False,2026-12-03T07:06:55.927710+00:00,1.474,False,,,True,
+T06,17,manual_csv,10.20.30.79,False,2026-12-03T07:06:55.929725+00:00,1.397,False,,,True,
+T06,17,netbox_api,10.20.30.79,False,2026-12-03T07:06:55.931093+00:00,203.4105,False,,,True,200
+T06,18,netbox_api,10.20.30.187,True,2026-12-03T07:06:56.134401+00:00,117.688,True,T03 controlled bulk allocation - CSV vs NetBox bulk API,,True,200
+T06,18,manual_csv,10.20.30.187,True,2026-12-03T07:06:56.252729+00:00,0.7216,True,T03 controlled bulk allocation - CSV vs NetBox bulk API,T03,True,
+T06,19,manual_csv,10.20.30.116,True,2026-12-03T07:06:56.252729+00:00,0.2861,True,T01 controlled fixture - manual CSV vs NetBox/API,T01,True,
+T06,19,netbox_api,10.20.30.116,True,2026-12-03T07:06:56.253727+00:00,112.1802,True,T01 controlled fixture - manual CSV vs NetBox/API,,True,200
+T06,20,netbox_api,10.20.30.181,True,2026-12-03T07:06:56.366012+00:00,126.9965,True,T03 controlled bulk allocation - CSV vs NetBox bulk API,,True,200
+T06,20,manual_csv,10.20.30.181,True,2026-12-03T07:06:56.493317+00:00,1.6615,True,T03 controlled bulk allocation - CSV vs NetBox bulk API,T03,True,
+T06,21,manual_csv,10.20.30.39,False,2026-12-03T07:06:56.494333+00:00,1.2315,False,,,True,
+T06,21,netbox_api,10.20.30.39,False,2026-12-03T07:06:56.496332+00:00,119.848,False,,,True,200
+T06,22,netbox_api,10.20.30.122,True,2026-12-03T07:06:56.616141+00:00,91.0716,True,T01 controlled fixture - manual CSV vs NetBox/API,,True,200
+T06,22,manual_csv,10.20.30.122,True,2026-12-03T07:06:56.707657+00:00,0.7961,True,T01 controlled fixture - manual CSV vs NetBox/API,T01,True,
+T06,23,manual_csv,10.20.30.156,True,2026-12-03T07:06:56.707657+00:00,0.7989,True,T02 controlled single-IP allocation benchmark,T02,True,
+T06,23,netbox_api,10.20.30.156,True,2026-12-03T07:06:56.708657+00:00,86.5006,True,T02 controlled single-IP allocation benchmark,,True,200
+T06,24,netbox_api,10.20.30.154,True,2026-12-03T07:06:56.796048+00:00,115.3307,True,T02 controlled single-IP allocation benchmark,,True,200
+T06,24,manual_csv,10.20.30.154,True,2026-12-03T07:06:56.911395+00:00,0.8115,True,T02 controlled single-IP allocation benchmark,T02,True,
+T06,25,manual_csv,10.20.30.188,True,2026-12-03T07:06:56.911395+00:00,0.8893,True,T03 controlled bulk allocation - CSV vs NetBox bulk API,T03,True,
+T06,25,netbox_api,10.20.30.188,True,2026-12-03T07:06:56.912833+00:00,93.7202,True,T03 controlled bulk allocation - CSV vs NetBox bulk API,,True,200

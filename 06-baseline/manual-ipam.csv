@@ -59,16 +59,6 @@ ip_address,prefix,status,description,test_id,method
 10.20.30.157,10.20.30.0/24,allocated,T02 controlled single-IP allocation benchmark,T02,manual-csv
 10.20.30.158,10.20.30.0/24,allocated,T02 controlled single-IP allocation benchmark,T02,manual-csv
 10.20.30.159,10.20.30.0/24,allocated,T02 controlled single-IP allocation benchmark,T02,manual-csv
-10.20.30.160,10.20.30.0/24,allocated,T02 controlled single-IP allocation benchmark,T02,manual-csv
-10.20.30.161,10.20.30.0/24,allocated,T02 controlled single-IP allocation benchmark,T02,manual-csv
-10.20.30.162,10.20.30.0/24,allocated,T02 controlled single-IP allocation benchmark,T02,manual-csv
-10.20.30.163,10.20.30.0/24,allocated,T02 controlled single-IP allocation benchmark,T02,manual-csv
-10.20.30.164,10.20.30.0/24,allocated,T02 controlled single-IP allocation benchmark,T02,manual-csv
-10.20.30.165,10.20.30.0/24,allocated,T02 controlled single-IP allocation benchmark,T02,manual-csv
-10.20.30.166,10.20.30.0/24,allocated,T02 controlled single-IP allocation benchmark,T02,manual-csv
-10.20.30.167,10.20.30.0/24,allocated,T02 controlled single-IP allocation benchmark,T02,manual-csv
-10.20.30.168,10.20.30.0/24,allocated,T02 controlled single-IP allocation benchmark,T02,manual-csv
-10.20.30.169,10.20.30.0/24,allocated,T02 controlled single-IP allocation benchmark,T02,manual-csv
 10.20.30.170,10.20.30.0/24,allocated,T03 controlled bulk allocation - CSV vs NetBox bulk API,T03,manual-csv
 10.20.30.171,10.20.30.0/24,allocated,T03 controlled bulk allocation - CSV vs NetBox bulk API,T03,manual-csv
 10.20.30.172,10.20.30.0/24,allocated,T03 controlled bulk allocation - CSV vs NetBox bulk API,T03,manual-csv
@@ -119,3 +109,13 @@ ip_address,prefix,status,description,test_id,method
 10.20.30.217,10.20.30.0/24,allocated,T03 controlled bulk allocation - CSV vs NetBox bulk API,T03,manual-csv
 10.20.30.218,10.20.30.0/24,allocated,T03 controlled bulk allocation - CSV vs NetBox bulk API,T03,manual-csv
 10.20.30.219,10.20.30.0/24,allocated,T03 controlled bulk allocation - CSV vs NetBox bulk API,T03,manual-csv
+10.20.30.160,10.20.30.0/24,allocated,T09 controlled re-allocation of released IP,T09,manual-csv
+10.20.30.161,10.20.30.0/24,allocated,T09 controlled re-allocation of released IP,T09,manual-csv
+10.20.30.162,10.20.30.0/24,allocated,T09 controlled re-allocation of released IP,T09,manual-csv
+10.20.30.163,10.20.30.0/24,allocated,T09 controlled re-allocation of released IP,T09,manual-csv
+10.20.30.164,10.20.30.0/24,allocated,T09 controlled re-allocation of released IP,T09,manual-csv
+10.20.30.165,10.20.30.0/24,allocated,T09 controlled re-allocation of released IP,T09,manual-csv
+10.20.30.166,10.20.30.0/24,allocated,T09 controlled re-allocation of released IP,T09,manual-csv
+10.20.30.167,10.20.30.0/24,allocated,T09 controlled re-allocation of released IP,T09,manual-csv
+10.20.30.168,10.20.30.0/24,allocated,T09 controlled re-allocation of released IP,T09,manual-csv
+10.20.30.169,10.20.30.0/24,allocated,T09 controlled re-allocation of released IP,T09,manual-csv

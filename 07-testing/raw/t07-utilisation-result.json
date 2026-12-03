@@ -1,0 +1,149 @@
+{
+  "test_id": "T07",
+  "test_name": "Determine subnet utilisation",
+  "prefix": "10.20.30.0/24",
+  "netbox_prefix_id": 14,
+  "usable_hosts": 254,
+  "expected_allocated": 120,
+  "expected_utilisation_pct": 47.2441,
+  "part_a_controlled": {
+    "runs": 20,
+    "warmup": 3,
+    "order": "all 6 permutations of the 3 methods, cycled",
+    "manual_csv": {
+      "runs": 20,
+      "correct": 20,
+      "reported_pct": [
+        47.2441
+      ],
+      "timing": {
+        "n": 20,
+        "mean_ms": 2.160285,
+        "median_ms": 1.94615,
+        "min_ms": 1.4064,
+        "max_ms": 3.2186,
+        "stdev_ms": 0.5733479216294781
+      }
+    },
+    "netbox_api": {
+      "runs": 20,
+      "correct": 20,
+      "reported_pct": [
+        47.2441
+      ],
+      "timing": {
+        "n": 20,
+        "mean_ms": 336.42176,
+        "median_ms": 257.33655,
+        "min_ms": 206.89,
+        "max_ms": 913.9435,
+        "stdev_ms": 179.6228840277711
+      }
+    },
+    "netbox_api_available": {
+      "runs": 20,
+      "correct": 20,
+      "reported_pct": [
+        47.2441
+      ],
+      "timing": {
+        "n": 20,
+        "mean_ms": 28.974365,
+        "median_ms": 27.1124,
+        "min_ms": 19.7469,
+        "max_ms": 54.6856,
+        "stdev_ms": 8.22109410219416
+      }
+    }
+  },
+  "part_b_data_quality_sensitivity": {
+    "canonical": {
+      "file": "manual-ipam.csv",
+      "rows": 120,
+      "countif_declared_prefix": {
+        "allocated": 120,
+        "utilisation_pct": 47.2441,
+        "correct": true
+      },
+      "rows_with_address_in_prefix": {
+        "allocated": 120,
+        "utilisation_pct": 47.2441,
+        "correct": true
+      },
+      "unique_addresses_in_prefix": {
+        "allocated": 120,
+        "utilisation_pct": 47.2441,
+        "correct": true
+      }
+    },
+    "t04_duplicate": {
+      "file": "t04-manual-duplicate-working-copy.csv",
+      "rows": 121,
+      "countif_declared_prefix": {
+        "allocated": 121,
+        "utilisation_pct": 47.6378,
+        "correct": false
+      },
+      "rows_with_address_in_prefix": {
+        "allocated": 121,
+        "utilisation_pct": 47.6378,
+        "correct": false
+      },
+      "unique_addresses_in_prefix": {
+        "allocated": 120,
+        "utilisation_pct": 47.2441,
+        "correct": true
+      }
+    },
+    "t05_invalid_subnet": {
+      "file": "t05-manual-invalid-subnet-working-copy.csv",
+      "rows": 121,
+      "countif_declared_prefix": {
+        "allocated": 121,
+        "utilisation_pct": 47.6378,
+        "correct": false
+      },
+      "rows_with_address_in_prefix": {
+        "allocated": 120,
+        "utilisation_pct": 47.2441,
+        "correct": true
+      },
+      "unique_addresses_in_prefix": {
+        "allocated": 120,
+        "utilisation_pct": 47.2441,
+        "correct": true
+      }
+    }
+  },
+  "part_c_api_pagination_pitfall": {
+    "http_status": 200,
+    "returned_available": 50,
+    "naive_allocated": 204,
+    "naive_utilisation_pct": 80.315,
+    "naive_correct": false
+  },
+  "part_d_netbox_native": {
+    "container": "netbox-lab-netbox-1",
+    "captured": true,
+    "prefix": "10.20.30.0/24",
+    "child_ips": 120,
+    "native_utilisation_pct": 47.24409448818898,
+    "native_rounded_pct": 47.2441,
+    "matches_ground_truth": true
+  },
+  "integrity": {
+    "before": {
+      "production_csv_sha256": "0617cfb988b65571e619da49d12de51018f72f8e402d6b0cf10898c40c35b3af",
+      "netbox_total_ip_addresses": 199,
+      "netbox_ip_addresses_in_prefix_all_vrfs": 120
+    },
+    "after": {
+      "production_csv_sha256": "0617cfb988b65571e619da49d12de51018f72f8e402d6b0cf10898c40c35b3af",
+      "netbox_total_ip_addresses": 199,
+      "netbox_ip_addresses_in_prefix_all_vrfs": 120
+    },
+    "unchanged": true
+  },
+  "writes_performed": false,
+  "result": "PASS"
+}

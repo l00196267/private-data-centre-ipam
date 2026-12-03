@@ -1,0 +1,739 @@
+{
+  "exported_at": "2026-12-03T20:29:04.531851+00:00",
+  "source": "NetBox global table",
+  "prefix_count": 18,
+  "ip_count": 120,
+  "prefix_fingerprint": "6bde8bdba4da0a2b930a12d2b177d68a7464d6cca77ed2b2b92dcca3f13141dd",
+  "ip_fingerprint": "dd0d2019074810050cfb5aaa391c4f2b1f583f09c7b36de21c1c4b26b0d039fe",
+  "ip_address_sha256": "c01f9570e4ad805d681322294f5d35b0c0a4df6afbcf3b37b584559db9c1a286",
+  "prefixes": [
+    {
+      "prefix": "10.0.0.0/8",
+      "status": "container",
+      "description": "Corporate private IPv4 address space",
+      "is_pool": false,
+      "mark_utilized": false
+    },
+    {
+      "prefix": "10.10.0.0/16",
+      "status": "container",
+      "description": "Management address space",
+      "is_pool": false,
+      "mark_utilized": false
+    },
+    {
+      "prefix": "10.10.10.0/24",
+      "status": "active",
+      "description": "Out-of-band management network",
+      "is_pool": false,
+      "mark_utilized": false
+    },
+    {
+      "prefix": "10.10.20.0/24",
+      "status": "active",
+      "description": "Hypervisor management network",
+      "is_pool": false,
+      "mark_utilized": false
+    },
+    {
+      "prefix": "10.10.30.0/24",
+      "status": "active",
+      "description": "Network infrastructure management network",
+      "is_pool": false,
+      "mark_utilized": false
+    },
+    {
+      "prefix": "10.20.0.0/16",
+      "status": "container",
+      "description": "Compute address space",
+      "is_pool": false,
+      "mark_utilized": false
+    },
+    {
+      "prefix": "10.20.10.0/24",
+      "status": "active",
+      "description": "Production compute network",
+      "is_pool": false,
+      "mark_utilized": false
+    },
+    {
+      "prefix": "10.20.20.0/24",
+      "status": "active",
+      "description": "Development compute network",
+      "is_pool": false,
+      "mark_utilized": false
+    },
+    {
+      "prefix": "10.20.30.0/24",
+      "status": "active",
+      "description": "Testing compute network",
+      "is_pool": false,
+      "mark_utilized": false
+    },
+    {
+      "prefix": "10.30.0.0/16",
+      "status": "container",
+      "description": "Storage address space",
+      "is_pool": false,
+      "mark_utilized": false
+    },
+    {
+      "prefix": "10.30.10.0/24",
+      "status": "active",
+      "description": "SAN network",
+      "is_pool": false,
+      "mark_utilized": false
+    },
+    {
+      "prefix": "10.30.20.0/24",
+      "status": "active",
+      "description": "Storage replication network",
+      "is_pool": false,
+      "mark_utilized": false
+    },
+    {
+      "prefix": "10.40.0.0/16",
+      "status": "container",
+      "description": "Backup address space",
+      "is_pool": false,
+      "mark_utilized": false
+    },
+    {
+      "prefix": "10.40.10.0/24",
+      "status": "active",
+      "description": "Backup services network",
+      "is_pool": false,
+      "mark_utilized": false
+    },
+    {
+      "prefix": "10.50.0.0/16",
+      "status": "container",
+      "description": "DMZ address space",
+      "is_pool": false,
+      "mark_utilized": false
+    },
+    {
+      "prefix": "10.50.10.0/24",
+      "status": "active",
+      "description": "Public-facing services network",
+      "is_pool": false,
+      "mark_utilized": false
+    },
+    {
+      "prefix": "10.100.0.0/16",
+      "status": "reserved",
+      "description": "Reserved for future hybrid-cloud integration",
+      "is_pool": false,
+      "mark_utilized": false
+    },
+    {
+      "prefix": "10.110.0.0/16",
+      "status": "reserved",
+      "description": "Reserved for future remote-site integration",
+      "is_pool": false,
+      "mark_utilized": false
+    }
+  ],
+  "ips": [
+    {
+      "address": "10.20.30.100/24",
+      "status": "active",
+      "description": "T01 controlled fixture - manual CSV vs NetBox/API"
+    },
+    {
+      "address": "10.20.30.101/24",
+      "status": "active",
+      "description": "T01 controlled fixture - manual CSV vs NetBox/API"
+    },
+    {
+      "address": "10.20.30.102/24",
+      "status": "active",
+      "description": "T01 controlled fixture - manual CSV vs NetBox/API"
+    },
+    {
+      "address": "10.20.30.103/24",
+      "status": "active",
+      "description": "T01 controlled fixture - manual CSV vs NetBox/API"
+    },
+    {
+      "address": "10.20.30.104/24",
+      "status": "active",
+      "description": "T01 controlled fixture - manual CSV vs NetBox/API"
+    },
+    {
+      "address": "10.20.30.105/24",
+      "status": "active",
+      "description": "T01 controlled fixture - manual CSV vs NetBox/API"
+    },
+    {
+      "address": "10.20.30.106/24",
+      "status": "active",
+      "description": "T01 controlled fixture - manual CSV vs NetBox/API"
+    },
+    {
+      "address": "10.20.30.107/24",
+      "status": "active",
+      "description": "T01 controlled fixture - manual CSV vs NetBox/API"
+    },
+    {
+      "address": "10.20.30.108/24",
+      "status": "active",
+      "description": "T01 controlled fixture - manual CSV vs NetBox/API"
+    },
+    {
+      "address": "10.20.30.109/24",
+      "status": "active",
+      "description": "T01 controlled fixture - manual CSV vs NetBox/API"
+    },
+    {
+      "address": "10.20.30.110/24",
+      "status": "active",
+      "description": "T01 controlled fixture - manual CSV vs NetBox/API"
+    },
+    {
+      "address": "10.20.30.111/24",
+      "status": "active",
+      "description": "T01 controlled fixture - manual CSV vs NetBox/API"
+    },
+    {
+      "address": "10.20.30.112/24",
+      "status": "active",
+      "description": "T01 controlled fixture - manual CSV vs NetBox/API"
+    },
+    {
+      "address": "10.20.30.113/24",
+      "status": "active",
+      "description": "T01 controlled fixture - manual CSV vs NetBox/API"
+    },
+    {
+      "address": "10.20.30.114/24",
+      "status": "active",
+      "description": "T01 controlled fixture - manual CSV vs NetBox/API"
+    },
+    {
+      "address": "10.20.30.115/24",
+      "status": "active",
+      "description": "T01 controlled fixture - manual CSV vs NetBox/API"
+    },
+    {
+      "address": "10.20.30.116/24",
+      "status": "active",
+      "description": "T01 controlled fixture - manual CSV vs NetBox/API"
+    },
+    {
+      "address": "10.20.30.117/24",
+      "status": "active",
+      "description": "T01 controlled fixture - manual CSV vs NetBox/API"
+    },
+    {
+      "address": "10.20.30.118/24",
+      "status": "active",
+      "description": "T01 controlled fixture - manual CSV vs NetBox/API"
+    },
+    {
+      "address": "10.20.30.119/24",
+      "status": "active",
+      "description": "T01 controlled fixture - manual CSV vs NetBox/API"
+    },
+    {
+      "address": "10.20.30.120/24",
+      "status": "active",
+      "description": "T01 controlled fixture - manual CSV vs NetBox/API"
+    },
+    {
+      "address": "10.20.30.121/24",
+      "status": "active",
+      "description": "T01 controlled fixture - manual CSV vs NetBox/API"
+    },
+    {
+      "address": "10.20.30.122/24",
+      "status": "active",
+      "description": "T01 controlled fixture - manual CSV vs NetBox/API"
+    },
+    {
+      "address": "10.20.30.123/24",
+      "status": "active",
+      "description": "T01 controlled fixture - manual CSV vs NetBox/API"
+    },
+    {
+      "address": "10.20.30.124/24",
+      "status": "active",
+      "description": "T01 controlled fixture - manual CSV vs NetBox/API"
+    },
+    {
+      "address": "10.20.30.125/24",
+      "status": "active",
+      "description": "T01 controlled fixture - manual CSV vs NetBox/API"
+    },
+    {
+      "address": "10.20.30.126/24",
+      "status": "active",
+      "description": "T01 controlled fixture - manual CSV vs NetBox/API"
+    },
+    {
+      "address": "10.20.30.127/24",
+      "status": "active",
+      "description": "T01 controlled fixture - manual CSV vs NetBox/API"
+    },
+    {
+      "address": "10.20.30.128/24",
+      "status": "active",
+      "description": "T01 controlled fixture - manual CSV vs NetBox/API"
+    },
+    {
+      "address": "10.20.30.129/24",
+      "status": "active",
+      "description": "T01 controlled fixture - manual CSV vs NetBox/API"
+    },
+    {
+      "address": "10.20.30.130/24",
+      "status": "active",
+      "description": "T01 controlled fixture - manual CSV vs NetBox/API"
+    },
+    {
+      "address": "10.20.30.131/24",
+      "status": "active",
+      "description": "T01 controlled fixture - manual CSV vs NetBox/API"
+    },
+    {
+      "address": "10.20.30.132/24",
+      "status": "active",
+      "description": "T01 controlled fixture - manual CSV vs NetBox/API"
+    },
+    {
+      "address": "10.20.30.133/24",
+      "status": "active",
+      "description": "T01 controlled fixture - manual CSV vs NetBox/API"
+    },
+    {
+      "address": "10.20.30.134/24",
+      "status": "active",
+      "description": "T01 controlled fixture - manual CSV vs NetBox/API"
+    },
+    {
+      "address": "10.20.30.135/24",
+      "status": "active",
+      "description": "T01 controlled fixture - manual CSV vs NetBox/API"
+    },
+    {
+      "address": "10.20.30.136/24",
+      "status": "active",
+      "description": "T01 controlled fixture - manual CSV vs NetBox/API"
+    },
+    {
+      "address": "10.20.30.137/24",
+      "status": "active",
+      "description": "T01 controlled fixture - manual CSV vs NetBox/API"
+    },
+    {
+      "address": "10.20.30.138/24",
+      "status": "active",
+      "description": "T01 controlled fixture - manual CSV vs NetBox/API"
+    },
+    {
+      "address": "10.20.30.139/24",
+      "status": "active",
+      "description": "T01 controlled fixture - manual CSV vs NetBox/API"
+    },
+    {
+      "address": "10.20.30.140/24",
+      "status": "active",
+      "description": "T01 controlled fixture - manual CSV vs NetBox/API"
+    },
+    {
+      "address": "10.20.30.141/24",
+      "status": "active",
+      "description": "T01 controlled fixture - manual CSV vs NetBox/API"
+    },
+    {
+      "address": "10.20.30.142/24",
+      "status": "active",
+      "description": "T01 controlled fixture - manual CSV vs NetBox/API"
+    },
+    {
+      "address": "10.20.30.143/24",
+      "status": "active",
+      "description": "T01 controlled fixture - manual CSV vs NetBox/API"
+    },
+    {
+      "address": "10.20.30.144/24",
+      "status": "active",
+      "description": "T01 controlled fixture - manual CSV vs NetBox/API"
+    },
+    {
+      "address": "10.20.30.145/24",
+      "status": "active",
+      "description": "T01 controlled fixture - manual CSV vs NetBox/API"
+    },
+    {
+      "address": "10.20.30.146/24",
+      "status": "active",
+      "description": "T01 controlled fixture - manual CSV vs NetBox/API"
+    },
+    {
+      "address": "10.20.30.147/24",
+      "status": "active",
+      "description": "T01 controlled fixture - manual CSV vs NetBox/API"
+    },
+    {
+      "address": "10.20.30.148/24",
+      "status": "active",
+      "description": "T01 controlled fixture - manual CSV vs NetBox/API"
+    },
+    {
+      "address": "10.20.30.149/24",
+      "status": "active",
+      "description": "T01 controlled fixture - manual CSV vs NetBox/API"
+    },
+    {
+      "address": "10.20.30.150/24",
+      "status": "active",
+      "description": "T02 controlled single-IP allocation benchmark"
+    },
+    {
+      "address": "10.20.30.151/24",
+      "status": "active",
+      "description": "T02 controlled single-IP allocation benchmark"
+    },
+    {
+      "address": "10.20.30.152/24",
+      "status": "active",
+      "description": "T02 controlled single-IP allocation benchmark"
+    },
+    {
+      "address": "10.20.30.153/24",
+      "status": "active",
+      "description": "T02 controlled single-IP allocation benchmark"
+    },
+    {
+      "address": "10.20.30.154/24",
+      "status": "active",
+      "description": "T02 controlled single-IP allocation benchmark"
+    },
+    {
+      "address": "10.20.30.155/24",
+      "status": "active",
+      "description": "T02 controlled single-IP allocation benchmark"
+    },
+    {
+      "address": "10.20.30.156/24",
+      "status": "active",
+      "description": "T02 controlled single-IP allocation benchmark"
+    },
+    {
+      "address": "10.20.30.157/24",
+      "status": "active",
+      "description": "T02 controlled single-IP allocation benchmark"
+    },
+    {
+      "address": "10.20.30.158/24",
+      "status": "active",
+      "description": "T02 controlled single-IP allocation benchmark"
+    },
+    {
+      "address": "10.20.30.159/24",
+      "status": "active",
+      "description": "T02 controlled single-IP allocation benchmark"
+    },
+    {
+      "address": "10.20.30.160/24",
+      "status": "active",
+      "description": "T09 controlled re-allocation of released IP"
+    },
+    {
+      "address": "10.20.30.161/24",
+      "status": "active",
+      "description": "T09 controlled re-allocation of released IP"
+    },
+    {
+      "address": "10.20.30.162/24",
+      "status": "active",
+      "description": "T09 controlled re-allocation of released IP"
+    },
+    {
+      "address": "10.20.30.163/24",
+      "status": "active",
+      "description": "T09 controlled re-allocation of released IP"
+    },
+    {
+      "address": "10.20.30.164/24",
+      "status": "active",
+      "description": "T09 controlled re-allocation of released IP"
+    },
+    {
+      "address": "10.20.30.165/24",
+      "status": "active",
+      "description": "T09 controlled re-allocation of released IP"
+    },
+    {
+      "address": "10.20.30.166/24",
+      "status": "active",
+      "description": "T09 controlled re-allocation of released IP"
+    },
+    {
+      "address": "10.20.30.167/24",
+      "status": "active",
+      "description": "T09 controlled re-allocation of released IP"
+    },
+    {
+      "address": "10.20.30.168/24",
+      "status": "active",
+      "description": "T09 controlled re-allocation of released IP"
+    },
+    {
+      "address": "10.20.30.169/24",
+      "status": "active",
+      "description": "T09 controlled re-allocation of released IP"
+    },
+    {
+      "address": "10.20.30.170/24",
+      "status": "active",
+      "description": "T03 controlled bulk allocation - CSV vs NetBox bulk API"
+    },
+    {
+      "address": "10.20.30.171/24",
+      "status": "active",
+      "description": "T03 controlled bulk allocation - CSV vs NetBox bulk API"
+    },
+    {
+      "address": "10.20.30.172/24",
+      "status": "active",
+      "description": "T03 controlled bulk allocation - CSV vs NetBox bulk API"
+    },
+    {
+      "address": "10.20.30.173/24",
+      "status": "active",
+      "description": "T03 controlled bulk allocation - CSV vs NetBox bulk API"
+    },
+    {
+      "address": "10.20.30.174/24",
+      "status": "active",
+      "description": "T03 controlled bulk allocation - CSV vs NetBox bulk API"
+    },
+    {
+      "address": "10.20.30.175/24",
+      "status": "active",
+      "description": "T03 controlled bulk allocation - CSV vs NetBox bulk API"
+    },
+    {
+      "address": "10.20.30.176/24",
+      "status": "active",
+      "description": "T03 controlled bulk allocation - CSV vs NetBox bulk API"
+    },
+    {
+      "address": "10.20.30.177/24",
+      "status": "active",
+      "description": "T03 controlled bulk allocation - CSV vs NetBox bulk API"
+    },
+    {
+      "address": "10.20.30.178/24",
+      "status": "active",
+      "description": "T03 controlled bulk allocation - CSV vs NetBox bulk API"
+    },
+    {
+      "address": "10.20.30.179/24",
+      "status": "active",
+      "description": "T03 controlled bulk allocation - CSV vs NetBox bulk API"
+    },
+    {
+      "address": "10.20.30.180/24",
+      "status": "active",
+      "description": "T03 controlled bulk allocation - CSV vs NetBox bulk API"
+    },
+    {
+      "address": "10.20.30.181/24",
+      "status": "active",
+      "description": "T03 controlled bulk allocation - CSV vs NetBox bulk API"
+    },
+    {
+      "address": "10.20.30.182/24",
+      "status": "active",
+      "description": "T03 controlled bulk allocation - CSV vs NetBox bulk API"
+    },
+    {
+      "address": "10.20.30.183/24",
+      "status": "active",
+      "description": "T03 controlled bulk allocation - CSV vs NetBox bulk API"
+    },
+    {
+      "address": "10.20.30.184/24",
+      "status": "active",
+      "description": "T03 controlled bulk allocation - CSV vs NetBox bulk API"
+    },
+    {
+      "address": "10.20.30.185/24",
+      "status": "active",
+      "description": "T03 controlled bulk allocation - CSV vs NetBox bulk API"
+    },
+    {
+      "address": "10.20.30.186/24",
+      "status": "active",
+      "description": "T03 controlled bulk allocation - CSV vs NetBox bulk API"
+    },
+    {
+      "address": "10.20.30.187/24",
+      "status": "active",
+      "description": "T03 controlled bulk allocation - CSV vs NetBox bulk API"
+    },
+    {
+      "address": "10.20.30.188/24",
+      "status": "active",
+      "description": "T03 controlled bulk allocation - CSV vs NetBox bulk API"
+    },
+    {
+      "address": "10.20.30.189/24",
+      "status": "active",
+      "description": "T03 controlled bulk allocation - CSV vs NetBox bulk API"
+    },
+    {
+      "address": "10.20.30.190/24",
+      "status": "active",
+      "description": "T03 controlled bulk allocation - CSV vs NetBox bulk API"
+    },
+    {
+      "address": "10.20.30.191/24",
+      "status": "active",
+      "description": "T03 controlled bulk allocation - CSV vs NetBox bulk API"
+    },
+    {
+      "address": "10.20.30.192/24",
+      "status": "active",
+      "description": "T03 controlled bulk allocation - CSV vs NetBox bulk API"
+    },
+    {
+      "address": "10.20.30.193/24",
+      "status": "active",
+      "description": "T03 controlled bulk allocation - CSV vs NetBox bulk API"
+    },
+    {
+      "address": "10.20.30.194/24",
+      "status": "active",
+      "description": "T03 controlled bulk allocation - CSV vs NetBox bulk API"
+    },
+    {
+      "address": "10.20.30.195/24",
+      "status": "active",
+      "description": "T03 controlled bulk allocation - CSV vs NetBox bulk API"
+    },
+    {
+      "address": "10.20.30.196/24",
+      "status": "active",
+      "description": "T03 controlled bulk allocation - CSV vs NetBox bulk API"
+    },
+    {
+      "address": "10.20.30.197/24",
+      "status": "active",
+      "description": "T03 controlled bulk allocation - CSV vs NetBox bulk API"
+    },
+    {
+      "address": "10.20.30.198/24",
+      "status": "active",
+      "description": "T03 controlled bulk allocation - CSV vs NetBox bulk API"
+    },
+    {
+      "address": "10.20.30.199/24",
+      "status": "active",
+      "description": "T03 controlled bulk allocation - CSV vs NetBox bulk API"
+    },
+    {
+      "address": "10.20.30.200/24",
+      "status": "active",
+      "description": "T03 controlled bulk allocation - CSV vs NetBox bulk API"
+    },
+    {
+      "address": "10.20.30.201/24",
+      "status": "active",
+      "description": "T03 controlled bulk allocation - CSV vs NetBox bulk API"
+    },
+    {
+      "address": "10.20.30.202/24",
+      "status": "active",
+      "description": "T03 controlled bulk allocation - CSV vs NetBox bulk API"
+    },
+    {
+      "address": "10.20.30.203/24",
+      "status": "active",
+      "description": "T03 controlled bulk allocation - CSV vs NetBox bulk API"
+    },
+    {
+      "address": "10.20.30.204/24",
+      "status": "active",
+      "description": "T03 controlled bulk allocation - CSV vs NetBox bulk API"
+    },
+    {
+      "address": "10.20.30.205/24",
+      "status": "active",
+      "description": "T03 controlled bulk allocation - CSV vs NetBox bulk API"
+    },
+    {
+      "address": "10.20.30.206/24",
+      "status": "active",
+      "description": "T03 controlled bulk allocation - CSV vs NetBox bulk API"
+    },
+    {
+      "address": "10.20.30.207/24",
+      "status": "active",
+      "description": "T03 controlled bulk allocation - CSV vs NetBox bulk API"
+    },
+    {
+      "address": "10.20.30.208/24",
+      "status": "active",
+      "description": "T03 controlled bulk allocation - CSV vs NetBox bulk API"
+    },
+    {
+      "address": "10.20.30.209/24",
+      "status": "active",
+      "description": "T03 controlled bulk allocation - CSV vs NetBox bulk API"
+    },
+    {
+      "address": "10.20.30.210/24",
+      "status": "active",
+      "description": "T03 controlled bulk allocation - CSV vs NetBox bulk API"
+    },
+    {
+      "address": "10.20.30.211/24",
+      "status": "active",
+      "description": "T03 controlled bulk allocation - CSV vs NetBox bulk API"
+    },
+    {
+      "address": "10.20.30.212/24",
+      "status": "active",
+      "description": "T03 controlled bulk allocation - CSV vs NetBox bulk API"
+    },
+    {
+      "address": "10.20.30.213/24",
+      "status": "active",
+      "description": "T03 controlled bulk allocation - CSV vs NetBox bulk API"
+    },
+    {
+      "address": "10.20.30.214/24",
+      "status": "active",
+      "description": "T03 controlled bulk allocation - CSV vs NetBox bulk API"
+    },
+    {
+      "address": "10.20.30.215/24",
+      "status": "active",
+      "description": "T03 controlled bulk allocation - CSV vs NetBox bulk API"
+    },
+    {
+      "address": "10.20.30.216/24",
+      "status": "active",
+      "description": "T03 controlled bulk allocation - CSV vs NetBox bulk API"
+    },
+    {
+      "address": "10.20.30.217/24",
+      "status": "active",
+      "description": "T03 controlled bulk allocation - CSV vs NetBox bulk API"
+    },
+    {
+      "address": "10.20.30.218/24",
+      "status": "active",
+      "description": "T03 controlled bulk allocation - CSV vs NetBox bulk API"
+    },
+    {
+      "address": "10.20.30.219/24",
+      "status": "active",
+      "description": "T03 controlled bulk allocation - CSV vs NetBox bulk API"
+    }
+  ]
+}

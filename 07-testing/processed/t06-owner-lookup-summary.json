@@ -1,0 +1,15 @@
+{
+  "test_id": "T06",
+  "manual_csv": {
+    "correct": "25/25",
+    "median_ms": 0.9143,
+    "asset_context_available": false
+  },
+  "netbox": {
+    "correct": "25/25",
+    "median_ms": 177.8991,
+    "asset_context_available": true
+  },
+  "result": "PASS",
+  "conclusion": "Both methods returned correct found/not-found results for the controlled dataset; the flat CSV had the lower median latency. Only NetBox resolved the brownfield address to its interface, device, rack and site context."
+}

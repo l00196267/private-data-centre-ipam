@@ -1,0 +1,10 @@
+file,formula,allocated,utilisation_pct
+canonical,countif_declared_prefix,120,47.2441
+canonical,rows_with_address_in_prefix,120,47.2441
+canonical,unique_addresses_in_prefix,120,47.2441
+t04_duplicate,countif_declared_prefix,121,47.6378
+t04_duplicate,rows_with_address_in_prefix,121,47.6378
+t04_duplicate,unique_addresses_in_prefix,120,47.2441
+t05_invalid_subnet,countif_declared_prefix,121,47.6378
+t05_invalid_subnet,rows_with_address_in_prefix,120,47.2441
+t05_invalid_subnet,unique_addresses_in_prefix,120,47.2441

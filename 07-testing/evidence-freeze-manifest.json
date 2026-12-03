@@ -1,0 +1,529 @@
+{
+  "generated_at": "2026-12-03T21:15:57.607286+00:00",
+  "purpose": "Freeze of T01-T10 experiment evidence (SHA256 per file)",
+  "tests": {
+    "T01": {
+      "scripts": [
+        "05-automation/31-t01-preflight.py",
+        "05-automation/32-create-t01-controlled-fixture.py",
+        "05-automation/33-measure-t01-next-available.py"
+      ],
+      "files": [
+        {
+          "path": "07-testing/processed/t01-next-available-ip-summary.json",
+          "bytes": 1131,
+          "sha256": "eb99b69aae35e9df876f79d583108be8aa8170ddeea5e70cd29f1c012ab907df"
+        },
+        {
+          "path": "07-testing/raw/t01-controlled-fixture.json",
+          "bytes": 783,
+          "sha256": "9d6eeb52dbb240f1eb048855eabe2b424ce5960e60685a524ff2b43fe0a26e13"
+        },
+        {
+          "path": "07-testing/raw/t01-next-available-ip-runs.csv",
+          "bytes": 7519,
+          "sha256": "7aebbe1bc77eb209b5dbecf8d7bffa45479495cd45c32af39630a3b8cee0369e"
+        },
+        {
+          "path": "07-testing/raw/t01-preflight.json",
+          "bytes": 881,
+          "sha256": "4637b1a560883763e7fb7e1c3c3a4b5a1d1112e184f91de68f19c7c75e494790"
+        },
+        {
+          "path": "08-evidence/logs/t01-fixture-apply.txt",
+          "bytes": 6914,
+          "sha256": "7cfade348bf41408ec7e7c90024db674b43c1e6f2c5092c70095bfe7a3472097",
+          "encoding": "UTF-16"
+        },
+        {
+          "path": "08-evidence/logs/t01-fixture-idempotency.txt",
+          "bytes": 6910,
+          "sha256": "9552fa9202d3a5775ad1069ab3877de7573f8daa7ef3e51ae1199f2d0a1c31d0",
+          "encoding": "UTF-16"
+        },
+        {
+          "path": "08-evidence/logs/t01-fixture-precheck.txt",
+          "bytes": 3132,
+          "sha256": "8f5e1d95418f29d2169144912506e6e506c63b351693c419e745342ad4a23cac",
+          "encoding": "UTF-16"
+        },
+        {
+          "path": "08-evidence/logs/t01-next-available-benchmark-run.txt",
+          "bytes": 6304,
+          "sha256": "c024ccc26d07a5dd394e2a610a7705b6fd2c850472b442f86d4d119e68ca5fed",
+          "encoding": "UTF-16"
+        },
+        {
+          "path": "08-evidence/logs/t01-preflight-after-fixture.txt",
+          "bytes": 6432,
+          "sha256": "c0c9848d75ee67d9b04cfde6350b78258fa842bd9c150eefa474bb87aaaa6d28",
+          "encoding": "UTF-16"
+        },
+        {
+          "path": "08-evidence/logs/t01-preflight-run.txt",
+          "bytes": 3024,
+          "sha256": "184efd5857c975b08938420bb644673cf9ac85684c36dfa20afec348920f4270",
+          "encoding": "UTF-16"
+        }
+      ]
+    },
+    "T02": {
+      "scripts": [
+        "05-automation/34-measure-t02-single-ip-allocation.py"
+      ],
+      "files": [
+        {
+          "path": "07-testing/processed/t02-single-ip-allocation-summary.json",
+          "bytes": 1017,
+          "sha256": "115747096c11e83a298582a7446a75c92c757c020efc8900b132246f0f7f9a05"
+        },
+        {
+          "path": "07-testing/raw/t02-single-ip-allocation-runs.csv",
+          "bytes": 7392,
+          "sha256": "226ca1596f4d82aa6fcc17f9d4c794726dc5638309d36863f8ee000c29688194"
+        },
+        {
+          "path": "08-evidence/logs/t02-allocation-precheck.txt",
+          "bytes": 2608,
+          "sha256": "fa47c95f7d9e6489e486d9f3245ede895c6a7a8979e0197cc643ce52aa357ff3",
+          "encoding": "UTF-16"
+        },
+        {
+          "path": "08-evidence/logs/t02-single-ip-allocation-run.txt",
+          "bytes": 7470,
+          "sha256": "afdad14ddc01936852eaf6d9421a1509915af67f74bd8ddd6c3d4f7123471f9b",
+          "encoding": "UTF-16"
+        }
+      ]
+    },
+    "T03": {
+      "scripts": [
+        "05-automation/35-measure-t03-bulk-allocation.py"
+      ],
+      "files": [
+        {
+          "path": "07-testing/processed/t03-bulk-allocation-summary.json",
+          "bytes": 1251,
+          "sha256": "06eb7206de7bcaac15a882439a52cea9a1d775c85dd8620bd656b648898709e2"
+        },
+        {
+          "path": "07-testing/raw/t03-bulk-allocation-runs.csv",
+          "bytes": 2053,
+          "sha256": "81f9e8fa168276b9e77596b7864206d546d24b1c504d8706e5d7e8446f63d655"
+        },
+        {
+          "path": "08-evidence/logs/t03-bulk-allocation-precheck.txt",
+          "bytes": 2852,
+          "sha256": "3c9661bd90b0fcb3adbf6d90574f72f6b7b02ed1f041f52c528eb2c89c797b57",
+          "encoding": "UTF-16"
+        },
+        {
+          "path": "08-evidence/logs/t03-bulk-allocation-run.txt",
+          "bytes": 6028,
+          "sha256": "247966e8228d777c8d74b4474b26ca9f99732c7fac95273b1b3fb4f0db9c7720",
+          "encoding": "UTF-16"
+        }
+      ]
+    },
+    "T04": {
+      "scripts": [
+        "05-automation/36-t04-duplicate-detection-precheck.py",
+        "05-automation/37-run-t04-duplicate-detection.py"
+      ],
+      "files": [
+        {
+          "path": "07-testing/processed/t04-duplicate-detection-summary.json",
+          "bytes": 423,
+          "sha256": "0a0e6d04f42de5e0c45762c94c7b8e85ce2b4916377f50e59b2c4f8cd5bd3ac8"
+        },
+        {
+          "path": "07-testing/raw/t04-duplicate-detection-precheck.json",
+          "bytes": 725,
+          "sha256": "a1dddd9ed7ac314e125db7a494600394c029d2cff9510f164c81ed9ca05ab61a"
+        },
+        {
+          "path": "07-testing/raw/t04-duplicate-detection-result.json",
+          "bytes": 1699,
+          "sha256": "a3a0783fd182bf22281676ecc5d32f65712078b294079580db865d78e32dff4a"
+        },
+        {
+          "path": "07-testing/raw/t04-manual-duplicate-working-copy.csv",
+          "bytes": 12761,
+          "sha256": "80d3b6a29c6ee8a5bf3464747bdff458817fb89e58fc39137eaf1ec583177aad"
+        },
+        {
+          "path": "08-evidence/logs/t04-duplicate-detection-precheck.txt",
+          "bytes": 4090,
+          "sha256": "728a01fccc51261b471c1931e41e2c3bfa7b2c97aeb11e8658c3218e52b44dd6",
+          "encoding": "UTF-16"
+        },
+        {
+          "path": "08-evidence/logs/t04-duplicate-detection-run.txt",
+          "bytes": 4784,
+          "sha256": "88497214bce8b31ad692aa9580bf01db2d670e35eea53b0d29fe327a803ae8d1",
+          "encoding": "UTF-16"
+        },
+        {
+          "path": "08-evidence/logs/t04-global-unique-setting.txt",
+          "bytes": 31,
+          "sha256": "6afc45923dad7e7db7dd5a2e338a813bdec91e88371a40dfc36b1bbd62ca33fe",
+          "encoding": "UTF-8 BOM"
+        }
+      ]
+    },
+    "T05": {
+      "scripts": [
+        "05-automation/38-t05-invalid-subnet-precheck.py",
+        "05-automation/39-run-t05-invalid-subnet.py"
+      ],
+      "files": [
+        {
+          "path": "07-testing/processed/t05-invalid-subnet-summary.json",
+          "bytes": 582,
+          "sha256": "eab6a07ce990ab3386176f92cfa88b84ab89a371bfbe90c4d29f47a62535f786"
+        },
+        {
+          "path": "07-testing/raw/t05-invalid-subnet-precheck.json",
+          "bytes": 602,
+          "sha256": "37aa051295d040c91a0bcfff719f0e03bcd13670c38d56764c83fa1d74552916"
+        },
+        {
+          "path": "07-testing/raw/t05-invalid-subnet-result.json",
+          "bytes": 2157,
+          "sha256": "b7e12bee9b25d65558471f5725809ee6b06b3ff6abe59f093473cb01ea457733"
+        },
+        {
+          "path": "07-testing/raw/t05-manual-invalid-subnet-working-copy.csv",
+          "bytes": 12730,
+          "sha256": "8e9b56c683d6b63a9fada40f8dedeea60c12e430931ab5f6f418652c4096e625"
+        },
+        {
+          "path": "08-evidence/logs/t05-invalid-subnet-precheck.txt",
+          "bytes": 3740,
+          "sha256": "b5d2d657a46a01ac3fc3abf726173e635506b1067037c9cfd43ebca376a37064",
+          "encoding": "UTF-16"
+        },
+        {
+          "path": "08-evidence/logs/t05-invalid-subnet-run.txt",
+          "bytes": 4070,
+          "sha256": "4d2898bc3556e95ad455779682539a1bbd10cd51952e7fa9a9953e7a9e0a7fa3",
+          "encoding": "UTF-16"
+        },
+        {
+          "path": "08-evidence/logs/t05-post-run-verification.txt",
+          "bytes": 461,
+          "sha256": "adfdf46c09282db0eeb2f71902922759baeb848eb9bd9d528be4d9ec9b83f495",
+          "encoding": "UTF-8 BOM"
+        }
+      ]
+    },
+    "T06": {
+      "scripts": [
+        "05-automation/40-t06-owner-lookup-precheck.py",
+        "05-automation/41-run-t06-owner-lookup.py"
+      ],
+      "files": [
+        {
+          "path": "07-testing/processed/t06-owner-lookup-summary.json",
+          "bytes": 508,
+          "sha256": "727a174fd6f03ed2f9a46aa530766a99f797d4f8c1d7b7a7b88c9e8e3cb11ed7"
+        },
+        {
+          "path": "07-testing/raw/t06-owner-lookup-precheck.json",
+          "bytes": 2419,
+          "sha256": "6953967b26913961561b43b332fa4da4818fc8246da481beaf1dd9bdbe52e882"
+        },
+        {
+          "path": "07-testing/raw/t06-owner-lookup-result.json",
+          "bytes": 1717,
+          "sha256": "5df9ae91ba64c57ebb0f5de55dddc7e7dfe60b30247fe636ed6d8c9d46e2a1b2"
+        },
+        {
+          "path": "07-testing/raw/t06-owner-lookup-runs.csv",
+          "bytes": 6817,
+          "sha256": "9c3a84b2dfaad60b7cd62d132ace3f64a89ac04508884640a1a66c58a43bbcf5"
+        },
+        {
+          "path": "08-evidence/logs/t06-owner-lookup-precheck.txt",
+          "bytes": 1132,
+          "sha256": "4a7d2e1f2e9179eaebe61132881db5277f1006300bb531540453429984079a58",
+          "encoding": "UTF-8 BOM"
+        },
+        {
+          "path": "08-evidence/logs/t06-owner-lookup-run.txt",
+          "bytes": 4001,
+          "sha256": "eb68f99d729c763fbbc617be0d3c0b9284909d13c5dde23612a435205fc3dd50",
+          "encoding": "UTF-8 BOM"
+        }
+      ]
+    },
+    "T07": {
+      "scripts": [
+        "05-automation/42-t07-utilisation-precheck.py",
+        "05-automation/43-run-t07-utilisation.py"
+      ],
+      "files": [
+        {
+          "path": "07-testing/processed/t07-utilisation-summary.json",
+          "bytes": 1489,
+          "sha256": "14689f034c4204d3399105dc3045c6b5fc7938aaa9d9286fa18a6eda9b3375e2"
+        },
+        {
+          "path": "07-testing/raw/t07-utilisation-precheck.json",
+          "bytes": 1200,
+          "sha256": "a797a292c721fc6ab91840cc3fbedfc8d51ba3f903dd5e80faa63637a3ec4ef5"
+        },
+        {
+          "path": "07-testing/raw/t07-utilisation-result.json",
+          "bytes": 3927,
+          "sha256": "797626635215903688823e6a5edaa9eec1006046730d8d7c846cc69ee84aeb61"
+        },
+        {
+          "path": "07-testing/raw/t07-utilisation-runs.csv",
+          "bytes": 5523,
+          "sha256": "f9146d272d6520d3de10fe8365c6956ef8ae3842349860df50a2cbe38f7b4c10"
+        },
+        {
+          "path": "08-evidence/logs/t07-utilisation-precheck.txt",
+          "bytes": 1776,
+          "sha256": "f99baab6357211481b0d63dc3c363e6b22249c6004f97c2d05f0c9dc50c1a037",
+          "encoding": "UTF-8 BOM"
+        },
+        {
+          "path": "08-evidence/logs/t07-utilisation-run.txt",
+          "bytes": 4560,
+          "sha256": "752b80710ef7589a26abbb031106b61dbe53eeea74613f3559f799fc1429b15a",
+          "encoding": "UTF-8 BOM"
+        }
+      ]
+    },
+    "T08": {
+      "scripts": [
+        "05-automation/46-t08-release-precheck.py",
+        "05-automation/47-run-t08-release-ip.py"
+      ],
+      "files": [
+        {
+          "path": "07-testing/processed/t08-release-summary.json",
+          "bytes": 690,
+          "sha256": "e78a1956d93116923f72ae3e7aa7ff22755c14e9b879f66ca50fd5e6153d4955"
+        },
+        {
+          "path": "07-testing/raw/t08-pre-release-manual-ipam-backup.csv",
+          "bytes": 12633,
+          "sha256": "0617cfb988b65571e619da49d12de51018f72f8e402d6b0cf10898c40c35b3af"
+        },
+        {
+          "path": "07-testing/raw/t08-pre-release-netbox-objects.json",
+          "bytes": 8873,
+          "sha256": "bb052d717af803cabd68fe8babcfd222c41c4ec5e8b41341aee524534d119006"
+        },
+        {
+          "path": "07-testing/raw/t08-release-precheck.json",
+          "bytes": 8041,
+          "sha256": "e82194e83922dc5dd1124cb28cfb146009fbfe922dc660b2218be1e6a68f44dc"
+        },
+        {
+          "path": "07-testing/raw/t08-release-result.json",
+          "bytes": 7965,
+          "sha256": "f3989a08347b74b142249e3fab0adc0ab989750978c3119a66a03e3eed5347f0"
+        },
+        {
+          "path": "07-testing/raw/t08-release-runs.csv",
+          "bytes": 2241,
+          "sha256": "004f421615f03417ff72acdf9a3043a0fc7b3944f4c8a3bffc6e8b15578ec1c9"
+        },
+        {
+          "path": "08-evidence/logs/t08-release-precheck-attempt1-format-error.txt",
+          "bytes": 796,
+          "sha256": "004c97f1f73c22de77ec54526ff4e98ecfe48d3997a9b1cf3156f66812ccede5",
+          "encoding": "UTF-8 BOM"
+        },
+        {
+          "path": "08-evidence/logs/t08-release-precheck.txt",
+          "bytes": 1997,
+          "sha256": "d7b54098619e3badbaff7d5064c31bf781a633b79e46a9feb4305ca9695ff4b4",
+          "encoding": "UTF-8 BOM"
+        },
+        {
+          "path": "08-evidence/logs/t08-release-run.txt",
+          "bytes": 3766,
+          "sha256": "6753420473b72586888828c857cfd808310ed0a0bb2897502a5c53f100ce285c",
+          "encoding": "UTF-8 BOM"
+        }
+      ]
+    },
+    "T09": {
+      "scripts": [
+        "05-automation/48-t09-reallocate-precheck.py",
+        "05-automation/49-run-t09-reallocate-ip.py"
+      ],
+      "files": [
+        {
+          "path": "07-testing/processed/t09-reallocation-summary.json",
+          "bytes": 724,
+          "sha256": "d2041c0fd758e371ba537121573abfcc15bea4799a396e5ed1dad6c796e35f4e"
+        },
+        {
+          "path": "07-testing/raw/t09-reallocation-precheck.json",
+          "bytes": 1609,
+          "sha256": "83710ceae5919ea9b453f99bb931a09f41a7d4efd04d9a85d854888dbae4192b"
+        },
+        {
+          "path": "07-testing/raw/t09-reallocation-result.json",
+          "bytes": 10612,
+          "sha256": "67dba269c964f32e56e17aa3e8b541ae7679a94f1c6586c3f1448fd5d1e27fd6"
+        },
+        {
+          "path": "07-testing/raw/t09-reallocation-runs.csv",
+          "bytes": 2505,
+          "sha256": "c9f2aae9e885ffc20e5d5d47e04c123ef46e8601cfffa93a850ff6df0145fad9"
+        },
+        {
+          "path": "08-evidence/logs/t09-reallocation-precheck.txt",
+          "bytes": 1528,
+          "sha256": "99a9fa94f6593a1ab2f4a2acbdb604c48d707e2608790d94d3df2b50502d7552",
+          "encoding": "UTF-8 BOM"
+        },
+        {
+          "path": "08-evidence/logs/t09-reallocation-run.txt",
+          "bytes": 3683,
+          "sha256": "0db592f1b61d4434ba1bb9ea854c7fd2c5d1569c1151efe2181e85430f3b5c39",
+          "encoding": "UTF-8 BOM"
+        }
+      ]
+    },
+    "T10": {
+      "scripts": [
+        "05-automation/50-t10-rebuild-precheck.py",
+        "05-automation/51-run-t10-rebuild-reproducibility.py"
+      ],
+      "files": [
+        {
+          "path": "07-testing/processed/t10-rebuild-summary.json",
+          "bytes": 808,
+          "sha256": "ed425daf44f0297cde3656f625ae5f9980512e209f40317f9c429556cee71116"
+        },
+        {
+          "path": "07-testing/raw/t10-rebuild-precheck.json",
+          "bytes": 1426,
+          "sha256": "3eb9da8ca12e34f614b75d38c5d08d3f00be24b540914664b7002bfe930e066b"
+        },
+        {
+          "path": "07-testing/raw/t10-rebuild-result.json",
+          "bytes": 3189,
+          "sha256": "918ce4db62cb621938b4e9ea4d954a8d9823cb0c88a2ad7195e65a719f78f1c7"
+        },
+        {
+          "path": "07-testing/raw/t10-rebuild-runs.csv",
+          "bytes": 1854,
+          "sha256": "3c98b4cf50ed3eb20651a5fd4840d57f018ec3ada2bf24545b8ad62963d6c15b"
+        },
+        {
+          "path": "07-testing/raw/t10-rebuilt-manual-ipam-run1.csv",
+          "bytes": 13573,
+          "sha256": "5673daa6bd1c43618d1b7f0f403a9a76c3efb6f88308bb219f9a6aa57c397bc2"
+        },
+        {
+          "path": "07-testing/raw/t10-rebuilt-manual-ipam-run2.csv",
+          "bytes": 13573,
+          "sha256": "5673daa6bd1c43618d1b7f0f403a9a76c3efb6f88308bb219f9a6aa57c397bc2"
+        },
+        {
+          "path": "07-testing/raw/t10-source-of-truth-export.json",
+          "bytes": 22342,
+          "sha256": "9e33d244ce20a5401d644b0b009e177801f9148fa584d0204c0cc9e79405dd12"
+        },
+        {
+          "path": "08-evidence/logs/t10-post-run-verification.txt",
+          "bytes": 494,
+          "sha256": "cb7f04a79348789c427a2ca4ee0745ef10cc32206fa62d3f93ee73677f549334",
+          "encoding": "UTF-8 BOM"
+        },
+        {
+          "path": "08-evidence/logs/t10-rebuild-precheck.txt",
+          "bytes": 1935,
+          "sha256": "dcc4c01b4f585d6fce3b7bf02cff9aeb9f49605d469177745e5558d2e903c3b6",
+          "encoding": "UTF-8 BOM"
+        },
+        {
+          "path": "08-evidence/logs/t10-rebuild-run.txt",
+          "bytes": 3425,
+          "sha256": "a7073c3973194b9a005c4244ef57d79960536527efe246ce4716674b3698e2f3",
+          "encoding": "UTF-8 BOM"
+        }
+      ]
+    }
+  },
+  "derived_outputs": [
+    {
+      "path": "07-testing/processed/t01-t10-master-results.csv",
+      "bytes": 18563,
+      "sha256": "dba60b7aac413efc2c0fcf9bec7ae78c9c49190ff5538279caf6ad64194d5ed0"
+    },
+    {
+      "path": "07-testing/processed/t01-t10-master-results.json",
+      "bytes": 44857,
+      "sha256": "eeb791e3946c9d3de3d142488cc0295c7300dc301c28ce5c254d25e024f48596"
+    },
+    {
+      "path": "07-testing/processed/t01-t10-statistical-summary.json",
+      "bytes": 27910,
+      "sha256": "5f067023fa3bf312a03583bba79b0ed1a56159c39339a670b4665319231253ba"
+    },
+    {
+      "path": "07-testing/EVIDENCE-INDEX.md",
+      "bytes": 4305,
+      "sha256": "037e2ab3fa218b0d5ab0e35b2776f3ac1c98eb033a3feb99d8b5a5e22eb199aa"
+    },
+    {
+      "path": "08-evidence/charts/data/fig1-latency.csv",
+      "bytes": 7445,
+      "sha256": "86655908604c5c43199453fd9b97993dafa21d92ab99f71125eba875960fce79"
+    },
+    {
+      "path": "08-evidence/charts/fig1-latency-csv-vs-netbox.png",
+      "bytes": 130349,
+      "sha256": "ab4941763ed4d621e9dca48c0a4b094b965a33da562b4bdebfe903d3ed6a419d"
+    },
+    {
+      "path": "08-evidence/charts/fig1-latency-csv-vs-netbox.pdf",
+      "bytes": 32183,
+      "sha256": "05e2767991b954921b1a9f996a6416fac5f32a378926c4084fb7465c2180c3da"
+    },
+    {
+      "path": "08-evidence/charts/data/fig2-t07-sensitivity.csv",
+      "bytes": 523,
+      "sha256": "057a6066ac8bcde7921cc2803286fdc046f5706470a19f6d7d0cd3816ddbf555"
+    },
+    {
+      "path": "08-evidence/charts/fig2-t07-utilisation-sensitivity.png",
+      "bytes": 90523,
+      "sha256": "2f208b90b9b87d0812af20e0575aa26d3884a942585a5d577a340933a6db3ba8"
+    },
+    {
+      "path": "08-evidence/charts/fig2-t07-utilisation-sensitivity.pdf",
+      "bytes": 20364,
+      "sha256": "84df77a7f3394655a115a650fa83ce6ac60c3801109c52a5d833f0b0ae6bc29e"
+    },
+    {
+      "path": "08-evidence/charts/data/fig3-t10-phases.csv",
+      "bytes": 251,
+      "sha256": "aa63e0e1a711d5c1d6b9a2ed94da1646bfdbc7cc965055da8fc1242fd442df4b"
+    },
+    {
+      "path": "08-evidence/charts/fig3-t10-rebuild-phases.png",
+      "bytes": 69224,
+      "sha256": "19d79123d7ff3225c8ef64bc304aa948679fc53f6cb5de5da0b98173d65ac7dc"
+    },
+    {
+      "path": "08-evidence/charts/fig3-t10-rebuild-phases.pdf",
+      "bytes": 17528,
+      "sha256": "6139ff59b390e61cb3e52b6f9020f7ae81af0cc58cc22f2851a169d073f6a994"
+    }
+  ],
+  "not_hashed": [
+    "07-testing/evidence-freeze-manifest.json (this file)",
+    "08-evidence/logs/t01-t10-processing-run.txt (console log of this run, written after the script exits)"
+  ]
+}

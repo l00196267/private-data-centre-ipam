@@ -1,0 +1,30 @@
+﻿========================================================================================================
+T09 RE-ALLOCATE RELEASED IP - PRECHECK
+========================================================================================================
+
+MODE: READ-ONLY (CSV write DISABLED, NetBox POST/PATCH/DELETE DISABLED)
+
+[1] T08 GATE
+PASS: T08 result PASS
+
+[2] POST-T08 STATE
+[PRE] CSV 110 rows / 110 unique | NetBox 110 objects / 110 unique
+[PRE] CSV SHA256    : 5f129fad89b1e1207a6394a35164677d876fe1c3007bedf1df4c483f64597a4e
+[PRE] NetBox SHA256 : 5f129fad89b1e1207a6394a35164677d876fe1c3007bedf1df4c483f64597a4e
+[PRE] PASS: CSV and NetBox equal the expected dataset
+PASS: 110-address state equals T08 expectation 5f129fad89b1...
+
+[3] RELEASED ADDRESSES ABSENT IN ALL VRFS
+PASS: 0 NetBox objects for 10.20.30.160-169 (any VRF)
+
+[4] LIFECYCLE EXPECTATION
+CSV next available (window)    : 10.20.30.160
+NetBox next available (window) : 10.20.30.160
+NetBox native first free       : 10.20.30.1/24 (whole prefix, no window)
+PASS: both sources will re-use the lowest released address first
+
+Evidence : C:\Users\willy\OneDrive\Área de Trabalho\Private-Data-Centre-IPAM\07-testing\raw\t09-reallocation-precheck.json
+========================================================================================================
+T09 RE-ALLOCATION PRECHECK: PASS
+No CSV or NetBox object was modified.
+========================================================================================================

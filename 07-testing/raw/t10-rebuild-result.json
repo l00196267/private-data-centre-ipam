@@ -1,0 +1,77 @@
+{
+  "test_id": "T10",
+  "test_name": "Rebuild environment / reproducibility",
+  "strategy": "Export source of truth; cold build into isolated tagged VRF; idempotent re-apply; teardown; second cold build; compare fingerprints. Global table never modified.",
+  "final_state": "teardown",
+  "final_vrf_id": null,
+  "export": {
+    "prefix_count": 18,
+    "ip_count": 120,
+    "prefix_fingerprint": "6bde8bdba4da0a2b930a12d2b177d68a7464d6cca77ed2b2b92dcca3f13141dd",
+    "ip_fingerprint": "dd0d2019074810050cfb5aaa391c4f2b1f583f09c7b36de21c1c4b26b0d039fe",
+    "ip_address_sha256": "c01f9570e4ad805d681322294f5d35b0c0a4df6afbcf3b37b584559db9c1a286"
+  },
+  "netbox_api": {
+    "cold_build_1_ms": 18739.8027,
+    "cold_build_2_ms": 21766.1058,
+    "reapply_ms": 540.4134,
+    "build_1_matches_export": true,
+    "idempotent_reapply": true,
+    "build_2_identical_to_build_1": true,
+    "prefix_hierarchy_rebuilt": true
+  },
+  "manual_csv": {
+    "run_ms": [
+      16.3924,
+      17.3299
+    ],
+    "matches_export": true,
+    "byte_identical_between_runs": true,
+    "prefix_hierarchy_rebuilt": false
+  },
+  "global_before": {
+    "global_prefixes": 18,
+    "global_prefix_fingerprint": "6bde8bdba4da0a2b930a12d2b177d68a7464d6cca77ed2b2b92dcca3f13141dd",
+    "global_ips": 127,
+    "all_prefixes": 51,
+    "all_ips": 199,
+    "production_csv_sha256": "57a0df73089b1942b3555a84a4c56b146f2940c658e52787fa510701782000e1"
+  },
+  "global_after": {
+    "global_prefixes": 18,
+    "global_prefix_fingerprint": "6bde8bdba4da0a2b930a12d2b177d68a7464d6cca77ed2b2b92dcca3f13141dd",
+    "global_ips": 127,
+    "all_prefixes": 51,
+    "all_ips": 199,
+    "production_csv_sha256": "57a0df73089b1942b3555a84a4c56b146f2940c658e52787fa510701782000e1"
+  },
+  "global_table_unchanged": true,
+  "state_before": {
+    "label": "PRE",
+    "csv_rows_in_prefix": 120,
+    "csv_unique": 120,
+    "netbox_objects_in_prefix": 120,
+    "netbox_unique": 120,
+    "csv_sha256": "c01f9570e4ad805d681322294f5d35b0c0a4df6afbcf3b37b584559db9c1a286",
+    "netbox_sha256": "c01f9570e4ad805d681322294f5d35b0c0a4df6afbcf3b37b584559db9c1a286",
+    "expected_sha256": "c01f9570e4ad805d681322294f5d35b0c0a4df6afbcf3b37b584559db9c1a286",
+    "csv_matches_expected": true,
+    "netbox_matches_expected": true,
+    "equivalent": true
+  },
+  "state_after": {
+    "label": "POST",
+    "csv_rows_in_prefix": 120,
+    "csv_unique": 120,
+    "netbox_objects_in_prefix": 120,
+    "netbox_unique": 120,
+    "csv_sha256": "c01f9570e4ad805d681322294f5d35b0c0a4df6afbcf3b37b584559db9c1a286",
+    "netbox_sha256": "c01f9570e4ad805d681322294f5d35b0c0a4df6afbcf3b37b584559db9c1a286",
+    "expected_sha256": "c01f9570e4ad805d681322294f5d35b0c0a4df6afbcf3b37b584559db9c1a286",
+    "csv_matches_expected": true,
+    "netbox_matches_expected": true,
+    "equivalent": true
+  },
+  "limitations": "Rebuilds IPAM prefixes and the controlled IP objects with their status/description/flags. Prefix scope, VLAN and role relations and the DCIM model are not part of this test; their reproducibility is evidenced by the idempotency logs of deployment scripts 06-30.",
+  "result": "PASS"
+}

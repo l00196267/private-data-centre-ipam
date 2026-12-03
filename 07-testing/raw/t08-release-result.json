@@ -1,0 +1,253 @@
+{
+  "test_id": "T08",
+  "test_name": "Release an IP",
+  "released": [
+    "10.20.30.160",
+    "10.20.30.161",
+    "10.20.30.162",
+    "10.20.30.163",
+    "10.20.30.164",
+    "10.20.30.165",
+    "10.20.30.166",
+    "10.20.30.167",
+    "10.20.30.168",
+    "10.20.30.169"
+  ],
+  "starting_allocations": 120,
+  "final_allocations": 110,
+  "manual_csv": {
+    "successes": 10,
+    "timing": {
+      "n": 10,
+      "mean_ms": 5.67436,
+      "median_ms": 5.5082,
+      "min_ms": 3.8149,
+      "max_ms": 8.9433,
+      "stdev_ms": 1.421405345424028
+    },
+    "write_only": {
+      "n": 10,
+      "mean_ms": 4.34496,
+      "median_ms": 4.207,
+      "min_ms": 2.9512,
+      "max_ms": 6.9864,
+      "stdev_ms": 1.083771493135584
+    }
+  },
+  "netbox_api": {
+    "successes": 10,
+    "timing": {
+      "n": 10,
+      "mean_ms": 310.30377,
+      "median_ms": 279.15725,
+      "min_ms": 194.053,
+      "max_ms": 690.4982,
+      "stdev_ms": 149.42828704050686
+    },
+    "delete_only": {
+      "n": 10,
+      "mean_ms": 218.78908,
+      "median_ms": 163.19595,
+      "min_ms": 125.017,
+      "max_ms": 622.4321,
+      "stdev_ms": 149.15918956114416
+    },
+    "deleted_object_ids": [
+      140,
+      141,
+      142,
+      143,
+      144,
+      145,
+      146,
+      147,
+      148,
+      149
+    ]
+  },
+  "all_pairs_equal": true,
+  "netbox_availability": {
+    "available_ips": 144,
+    "released_all_available": true,
+    "utilisation_pct": 43.3071
+  },
+  "traceability": {
+    "netbox_change_log": [
+      {
+        "address": "10.20.30.160",
+        "object_id": 140,
+        "lifecycle_actions": [
+          "create",
+          "delete"
+        ],
+        "delete_recorded": true,
+        "delete_time": "2026-12-03T20:05:11.066083Z",
+        "delete_user": "admin",
+        "delete_request_id": "2fd43219-458e-40c7-ad1e-49c3bbfc0690",
+        "prechange_address": "10.20.30.160/24",
+        "prechange_description": "T02 controlled single-IP allocation benchmark"
+      },
+      {
+        "address": "10.20.30.161",
+        "object_id": 141,
+        "lifecycle_actions": [
+          "create",
+          "delete"
+        ],
+        "delete_recorded": true,
+        "delete_time": "2026-12-03T20:05:11.905822Z",
+        "delete_user": "admin",
+        "delete_request_id": "e7e14e08-a24b-4ffe-b585-7cf929c59236",
+        "prechange_address": "10.20.30.161/24",
+        "prechange_description": "T02 controlled single-IP allocation benchmark"
+      },
+      {
+        "address": "10.20.30.162",
+        "object_id": 142,
+        "lifecycle_actions": [
+          "create",
+          "delete"
+        ],
+        "delete_recorded": true,
+        "delete_time": "2026-12-03T20:05:12.625219Z",
+        "delete_user": "admin",
+        "delete_request_id": "bbeb4824-931e-4be4-96c7-b3ec2e17c5c1",
+        "prechange_address": "10.20.30.162/24",
+        "prechange_description": "T02 controlled single-IP allocation benchmark"
+      },
+      {
+        "address": "10.20.30.163",
+        "object_id": 143,
+        "lifecycle_actions": [
+          "create",
+          "delete"
+        ],
+        "delete_recorded": true,
+        "delete_time": "2026-12-03T20:05:13.045062Z",
+        "delete_user": "admin",
+        "delete_request_id": "8cac244e-dea0-40e3-8c37-55a438198114",
+        "prechange_address": "10.20.30.163/24",
+        "prechange_description": "T02 controlled single-IP allocation benchmark"
+      },
+      {
+        "address": "10.20.30.164",
+        "object_id": 144,
+        "lifecycle_actions": [
+          "create",
+          "delete"
+        ],
+        "delete_recorded": true,
+        "delete_time": "2026-12-03T20:05:13.469119Z",
+        "delete_user": "admin",
+        "delete_request_id": "55f74d57-da61-4d73-bbed-9161b8025253",
+        "prechange_address": "10.20.30.164/24",
+        "prechange_description": "T02 controlled single-IP allocation benchmark"
+      },
+      {
+        "address": "10.20.30.165",
+        "object_id": 145,
+        "lifecycle_actions": [
+          "create",
+          "delete"
+        ],
+        "delete_recorded": true,
+        "delete_time": "2026-12-03T20:05:13.858212Z",
+        "delete_user": "admin",
+        "delete_request_id": "2f2846d7-3afa-48b8-9b22-ce6b212828fc",
+        "prechange_address": "10.20.30.165/24",
+        "prechange_description": "T02 controlled single-IP allocation benchmark"
+      },
+      {
+        "address": "10.20.30.166",
+        "object_id": 146,
+        "lifecycle_actions": [
+          "create",
+          "delete"
+        ],
+        "delete_recorded": true,
+        "delete_time": "2026-12-03T20:05:15.074474Z",
+        "delete_user": "admin",
+        "delete_request_id": "a514a421-ef20-4d52-b53a-f8ad8304346a",
+        "prechange_address": "10.20.30.166/24",
+        "prechange_description": "T02 controlled single-IP allocation benchmark"
+      },
+      {
+        "address": "10.20.30.167",
+        "object_id": 147,
+        "lifecycle_actions": [
+          "create",
+          "delete"
+        ],
+        "delete_recorded": true,
+        "delete_time": "2026-12-03T20:05:15.508594Z",
+        "delete_user": "admin",
+        "delete_request_id": "097a1684-fa47-410e-b2a1-532b63bada79",
+        "prechange_address": "10.20.30.167/24",
+        "prechange_description": "T02 controlled single-IP allocation benchmark"
+      },
+      {
+        "address": "10.20.30.168",
+        "object_id": 148,
+        "lifecycle_actions": [
+          "create",
+          "delete"
+        ],
+        "delete_recorded": true,
+        "delete_time": "2026-12-03T20:05:15.942419Z",
+        "delete_user": "admin",
+        "delete_request_id": "22014ce9-aa0b-465c-9189-6fe8b059dd14",
+        "prechange_address": "10.20.30.168/24",
+        "prechange_description": "T02 controlled single-IP allocation benchmark"
+      },
+      {
+        "address": "10.20.30.169",
+        "object_id": 149,
+        "lifecycle_actions": [
+          "create",
+          "delete"
+        ],
+        "delete_recorded": true,
+        "delete_time": "2026-12-03T20:05:16.515475Z",
+        "delete_user": "admin",
+        "delete_request_id": "a15e771e-7035-49a0-9758-cd597cf6bdef",
+        "prechange_address": "10.20.30.169/24",
+        "prechange_description": "T02 controlled single-IP allocation benchmark"
+      }
+    ],
+    "netbox_delete_records_with_snapshot": 10,
+    "csv_retains_history": false
+  },
+  "backups": {
+    "csv": "t08-pre-release-manual-ipam-backup.csv",
+    "csv_sha256": "0617cfb988b65571e619da49d12de51018f72f8e402d6b0cf10898c40c35b3af",
+    "netbox": "t08-pre-release-netbox-objects.json"
+  },
+  "state_before": {
+    "label": "PRE",
+    "csv_rows_in_prefix": 120,
+    "csv_unique": 120,
+    "netbox_objects_in_prefix": 120,
+    "netbox_unique": 120,
+    "csv_sha256": "c01f9570e4ad805d681322294f5d35b0c0a4df6afbcf3b37b584559db9c1a286",
+    "netbox_sha256": "c01f9570e4ad805d681322294f5d35b0c0a4df6afbcf3b37b584559db9c1a286",
+    "expected_sha256": "c01f9570e4ad805d681322294f5d35b0c0a4df6afbcf3b37b584559db9c1a286",
+    "csv_matches_expected": true,
+    "netbox_matches_expected": true,
+    "equivalent": true
+  },
+  "state_after": {
+    "label": "POST",
+    "csv_rows_in_prefix": 110,
+    "csv_unique": 110,
+    "netbox_objects_in_prefix": 110,
+    "netbox_unique": 110,
+    "csv_sha256": "5f129fad89b1e1207a6394a35164677d876fe1c3007bedf1df4c483f64597a4e",
+    "netbox_sha256": "5f129fad89b1e1207a6394a35164677d876fe1c3007bedf1df4c483f64597a4e",
+    "expected_sha256": "5f129fad89b1e1207a6394a35164677d876fe1c3007bedf1df4c483f64597a4e",
+    "csv_matches_expected": true,
+    "netbox_matches_expected": true,
+    "equivalent": true
+  },
+  "post_t08_canonical_sha256": "5f129fad89b1e1207a6394a35164677d876fe1c3007bedf1df4c483f64597a4e",
+  "result": "PASS"
+}

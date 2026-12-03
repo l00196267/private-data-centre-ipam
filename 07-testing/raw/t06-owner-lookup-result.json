@@ -1,0 +1,62 @@
+{
+  "test_id": "T06",
+  "test_name": "IP owner / asset lookup",
+  "part_a_controlled": {
+    "targets": 25,
+    "warmup": 3,
+    "seed": 20261203,
+    "manual_csv": {
+      "correct": 25,
+      "timing": {
+        "n": 25,
+        "mean_ms": 1.069532,
+        "median_ms": 0.9143,
+        "min_ms": 0.2861,
+        "max_ms": 1.8124,
+        "stdev_ms": 0.44235920049962413
+      }
+    },
+    "netbox_api": {
+      "correct": 25,
+      "timing": {
+        "n": 25,
+        "mean_ms": 202.012492,
+        "median_ms": 177.8991,
+        "min_ms": 86.5006,
+        "max_ms": 430.3655,
+        "stdev_ms": 98.63332419840383
+      }
+    },
+    "description_agreement_on_hits": "20/20"
+  },
+  "part_b_brownfield_probe": {
+    "address": "10.10.30.10",
+    "manual_csv_found": false,
+    "netbox_context": {
+      "address": "10.10.30.10/24",
+      "status": "active",
+      "vrf": "Global",
+      "assigned_object_type": "dcim.interface",
+      "interface": "mgmt0",
+      "device": "dc-core-01",
+      "site": "Dublin Private Data Centre",
+      "location": "Data Hall A",
+      "rack": "DUB-A01-R01",
+      "position_u": 42.0,
+      "role": "Core Switch",
+      "device_type": "Nexus 93180YC-FX3",
+      "tags": [],
+      "operational_fields": {
+        "operational_owner": null,
+        "criticality": null,
+        "failure_domain": null,
+        "lifecycle_state": null,
+        "monitoring_profile": null
+      }
+    },
+    "netbox_context_fields_resolved": 6,
+    "note": "Untimed capability probe. The CSV baseline only covers the controlled test prefix and holds no device, rack or ownership data."
+  },
+  "writes_performed": false,
+  "result": "PASS"
+}

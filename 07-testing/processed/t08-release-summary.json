@@ -1,0 +1,19 @@
+{
+  "test_id": "T08",
+  "released": 10,
+  "final_allocations": 110,
+  "all_pairs_equal": true,
+  "manual_csv": {
+    "successes": 10,
+    "median_ms": 5.5082,
+    "history_retained": false
+  },
+  "netbox_api": {
+    "successes": 10,
+    "median_ms": 279.15725,
+    "released_visible_as_available": true,
+    "change_log_delete_records": 10
+  },
+  "result": "PASS",
+  "conclusion": "Both methods released the same 10 addresses with equivalent state after every pair. NetBox immediately exposed them as available and kept an auditable delete record with a pre-change snapshot for each object; the flat CSV retained no record of the removed rows outside the manual backup."
+}

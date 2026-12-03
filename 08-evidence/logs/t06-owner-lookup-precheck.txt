@@ -1,0 +1,24 @@
+﻿========================================================================================================
+T06 IP OWNER / ASSET LOOKUP - PRECHECK
+========================================================================================================
+
+MODE: READ-ONLY (CSV write DISABLED, NetBox POST/PATCH/DELETE DISABLED)
+
+[1] CSV allocations in prefix : 120
+[2] NetBox allocations       : 120
+PASS: CSV and NetBox datasets are equivalent
+
+[3] Description agreement     : 120/120
+[4] Lookup targets           : 25 (20 allocated, 5 unallocated, seed 20261203)
+
+[5] Brownfield probe 10.10.30.10
+NetBox objects               : 1
+Assigned to interface        : True
+Present in CSV baseline      : False
+
+Evidence : C:\Users\willy\OneDrive\Área de Trabalho\Private-Data-Centre-IPAM\07-testing\raw\t06-owner-lookup-precheck.json
+
+========================================================================================================
+T06 OWNER LOOKUP PRECHECK: PASS
+No CSV or NetBox object was modified.
+========================================================================================================

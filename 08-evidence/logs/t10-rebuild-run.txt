@@ -1,0 +1,52 @@
+﻿========================================================================================================
+T10 REBUILD / REPRODUCIBILITY - STATEFUL (final=teardown)
+========================================================================================================
+
+[1] PRE-STATE
+[PRE] CSV 120 rows / 120 unique | NetBox 120 objects / 120 unique
+[PRE] CSV SHA256    : c01f9570e4ad805d681322294f5d35b0c0a4df6afbcf3b37b584559db9c1a286
+[PRE] NetBox SHA256 : c01f9570e4ad805d681322294f5d35b0c0a4df6afbcf3b37b584559db9c1a286
+[PRE] PASS: CSV and NetBox equal the expected dataset
+Global snapshot: {'global_prefixes': 18, 'global_prefix_fingerprint': '6bde8bdba4da0a2b930a12d2b177d68a7464d6cca77ed2b2b92dcca3f13141dd', 'global_ips': 127, 'all_prefixes': 51, 'all_ips': 199, 'production_csv_sha256': '57a0df73089b1942b3555a84a4c56b146f2940c658e52787fa510701782000e1'}
+
+[2] EXPORT SOURCE OF TRUTH
+Exported 18 prefixes / 120 IPs -> t10-source-of-truth-export.json
+Prefix fingerprint : 6bde8bdba4da0a2b930a12d2b177d68a7464d6cca77ed2b2b92dcca3f13141dd
+IP fingerprint     : dd0d2019074810050cfb5aaa391c4f2b1f583f09c7b36de21c1c4b26b0d039fe
+
+[3] NETBOX: COLD BUILD #1
+cold_build_1   18739.8027 ms  prefixes_created=18  ips_created=120  prefixes_total=18  ips_total=120  matches_export=True
+
+[4] NETBOX: RE-APPLY (idempotency)
+reapply          540.4134 ms  prefixes_created=0  ips_created=0  prefixes_total=18  ips_total=120  matches_export=True
+
+[5] NETBOX: TEARDOWN #1 (tagged objects in T10 VRF only)
+teardown_1        26870.7 ms  prefixes_deleted=18  ips_deleted=120
+
+[6] NETBOX: COLD BUILD #2 (from the same export)
+cold_build_2   21766.1058 ms  prefixes_created=18  ips_created=120  prefixes_total=18  ips_total=120  matches_export=True
+Build #1 == build #2 == export : True
+
+[7] NETBOX: FINAL TEARDOWN
+teardown_2     24501.6405 ms  prefixes_deleted=18  ips_deleted=120
+Tag t10-rebuild removed: HTTP 204
+
+[8] MANUAL CSV: REBUILD TWICE FROM THE SAME EXPORT
+rebuild_1           16.3924 ms  matches_export=True
+rebuild_2           17.3299 ms  matches_export=True
+CSV runs byte-identical        : True
+
+[9] GLOBAL TABLE INTEGRITY
+[POST] CSV 120 rows / 120 unique | NetBox 120 objects / 120 unique
+[POST] CSV SHA256    : c01f9570e4ad805d681322294f5d35b0c0a4df6afbcf3b37b584559db9c1a286
+[POST] NetBox SHA256 : c01f9570e4ad805d681322294f5d35b0c0a4df6afbcf3b37b584559db9c1a286
+[POST] PASS: CSV and NetBox equal the expected dataset
+Global snapshot after          : {'global_prefixes': 18, 'global_prefix_fingerprint': '6bde8bdba4da0a2b930a12d2b177d68a7464d6cca77ed2b2b92dcca3f13141dd', 'global_ips': 127, 'all_prefixes': 51, 'all_ips': 199, 'production_csv_sha256': '57a0df73089b1942b3555a84a4c56b146f2940c658e52787fa510701782000e1'}
+Global table unchanged         : True
+
+Raw      : C:\Users\willy\OneDrive\Área de Trabalho\Private-Data-Centre-IPAM\07-testing\raw\t10-rebuild-result.json
+Runs     : C:\Users\willy\OneDrive\Área de Trabalho\Private-Data-Centre-IPAM\07-testing\raw\t10-rebuild-runs.csv
+Summary  : C:\Users\willy\OneDrive\Área de Trabalho\Private-Data-Centre-IPAM\07-testing\processed\t10-rebuild-summary.json
+========================================================================================================
+T10 REBUILD / REPRODUCIBILITY EXPERIMENT: PASS
+========================================================================================================
