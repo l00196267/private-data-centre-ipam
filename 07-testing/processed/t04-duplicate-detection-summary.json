@@ -1,0 +1,15 @@
+{
+  "test_id": "T04",
+  "manual_csv": {
+    "prevention": false,
+    "detection": true,
+    "stage": "post-write"
+  },
+  "netbox": {
+    "prevention": true,
+    "detection": true,
+    "stage": "pre-commit",
+    "http_status": 400
+  },
+  "conclusion": "The flat CSV accepted the conflicting allocation and required post-write validation, whereas centralized NetBox IPAM rejected the duplicate before commit."
+}

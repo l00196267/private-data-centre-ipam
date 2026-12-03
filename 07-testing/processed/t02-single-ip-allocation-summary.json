@@ -1,0 +1,36 @@
+{
+  "test_id": "T02",
+  "test_name": "Allocate one IP",
+  "prefix": "10.20.30.0/24",
+  "starting_allocations": 50,
+  "paired_runs": 20,
+  "allocation_range": {
+    "start": "10.20.30.150",
+    "end": "10.20.30.169"
+  },
+  "final_allocations": 70,
+  "final_state_equal": true,
+  "csv_baseline": {
+    "n": 20,
+    "mean_ms": 2.73608,
+    "median_ms": 2.5469,
+    "min_ms": 1.4778,
+    "max_ms": 4.9116,
+    "stdev_ms": 0.7561093687249776
+  },
+  "netbox_api": {
+    "n": 20,
+    "mean_ms": 103.820935,
+    "median_ms": 95.83019999999999,
+    "min_ms": 67.8723,
+    "max_ms": 152.6047,
+    "stdev_ms": 22.531852008265872
+  },
+  "methodology": {
+    "manual_baseline": "Flat-file CSV allocation with duplicate precheck and append operation.",
+    "centralized_ipam": "NetBox REST API IPAddress POST.",
+    "execution_order": "Alternated across paired runs to reduce systematic order bias.",
+    "rollback_between_runs": false,
+    "state_equivalence_checked_after_each_pair": true
+  }
+}

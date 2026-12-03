@@ -1,0 +1,16 @@
+BRK-B01 CANARY CONFIGURATION RENDER VALIDATION
+========================================================================
+
+dub-b01-spine-a
+Status: PASS
+ASN: AS65001
+Loopback: 10.60.254.1/32
+Neighbors: 14
+SHA256: 3f98925ee3ea9861b422e81a2bd27fcae0735edee3583ffcbfd33fbbadf37c55
+
+dub-b01-r03-tor-a
+Status: PASS
+ASN: AS65111
+Loopback: 10.60.254.11/32
+Neighbors: 2
+SHA256: 79b21ca4da226e4be0da442ab1d82ba3d678dd0e9c2bddb3581122f36cb220ec

@@ -1,0 +1,33 @@
+{
+  "test": "T01-preflight",
+  "target_prefix": "10.20.30.0/24",
+  "experimental_window": {
+    "start": "10.20.30.100",
+    "end": "10.20.30.199",
+    "capacity": 100
+  },
+  "manual_csv": {
+    "file": "C:\\Users\\willy\\OneDrive\\\u00c1rea de Trabalho\\Private-Data-Centre-IPAM\\06-baseline\\manual-ipam.csv",
+    "rows": 50,
+    "headers": [
+      "ip_address",
+      "prefix",
+      "status",
+      "description",
+      "test_id",
+      "method"
+    ],
+    "detected_ip_column": "ip_address",
+    "detected_prefix_column": "prefix",
+    "target_prefix_ip_count": 50,
+    "window_ip_count": 50,
+    "invalid_ip_rows": []
+  },
+  "netbox": {
+    "prefix_id": 14,
+    "target_prefix_ip_count": 50,
+    "window_ip_count": 50
+  },
+  "status": "BLOCKED",
+  "decision": "Experimental window contains existing allocations. Do not populate the fixture."
+}

@@ -1,0 +1,37 @@
+{
+  "test_id": "T01",
+  "test_name": "Find next available IP",
+  "target_prefix": "10.20.30.0/24",
+  "experimental_window": {
+    "start": "10.20.30.100",
+    "end": "10.20.30.199"
+  },
+  "fixture_allocations": 50,
+  "expected_answer": "10.20.30.150",
+  "warmup_runs": 3,
+  "measured_runs_per_method": 20,
+  "methodology": {
+    "csv": "Local flat-file baseline: open CSV, parse allocations, scan controlled window.",
+    "netbox": "Centralized NetBox REST API: retrieve IP addresses filtered by parent prefix, then scan the same controlled window.",
+    "execution_order": "Alternated on each run to reduce order/cache bias.",
+    "human_manual_timing": false
+  },
+  "csv_baseline": {
+    "n": 20,
+    "mean_ms": 2.42808,
+    "median_ms": 1.7194,
+    "min_ms": 0.8152,
+    "max_ms": 14.2454,
+    "stdev_ms": 2.865001050169735
+  },
+  "netbox_api": {
+    "n": 20,
+    "mean_ms": 552.355025,
+    "median_ms": 545.57435,
+    "min_ms": 147.2293,
+    "max_ms": 1168.028,
+    "stdev_ms": 347.4728867774682
+  },
+  "median_difference_ms": 543.85495,
+  "median_ratio_netbox_over_csv": 317.3050773525648
+}

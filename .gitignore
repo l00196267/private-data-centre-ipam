@@ -32,3 +32,7 @@ api-token*
 
 .env
 .venv/
+
+# Local-only
+_local/
+START-PROJECT.ps1

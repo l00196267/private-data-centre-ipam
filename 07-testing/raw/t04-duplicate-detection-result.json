@@ -1,0 +1,45 @@
+{
+  "test_id": "T04",
+  "test_name": "Duplicate IP detection",
+  "prefix": "10.20.30.0/24",
+  "duplicate_candidate": "10.20.30.150",
+  "baseline_count": 120,
+  "global_uniqueness": true,
+  "manual_csv": {
+    "working_copy": "C:\\Users\\willy\\OneDrive\\\u00c1rea de Trabalho\\Private-Data-Centre-IPAM\\07-testing\\raw\\t04-manual-duplicate-working-copy.csv",
+    "duplicate_write_accepted": true,
+    "duplicate_count_after_write": 2,
+    "prevented": false,
+    "detected": true,
+    "detection_stage": "post-write",
+    "write_start_timestamp": "2026-12-03T06:27:39.245132+00:00",
+    "write_end_timestamp": "2026-12-03T06:27:39.246151+00:00",
+    "write_elapsed_ms": 1.2072,
+    "detection_start_timestamp": "2026-12-03T06:27:39.250591+00:00",
+    "detection_end_timestamp": "2026-12-03T06:27:39.250591+00:00",
+    "detection_elapsed_ms": 0.2934
+  },
+  "netbox": {
+    "duplicate_post_rejected": true,
+    "http_status": 400,
+    "prevented": true,
+    "detected": true,
+    "detection_stage": "pre-commit",
+    "start_timestamp": "2026-12-03T06:27:39.250591+00:00",
+    "end_timestamp": "2026-12-03T06:27:39.813140+00:00",
+    "elapsed_ms": 562.4705,
+    "error_response": {
+      "address": [
+        "Duplicate IP address found in global table: 10.20.30.150/24"
+      ]
+    },
+    "allocation_count_before": 120,
+    "allocation_count_after": 120
+  },
+  "integrity": {
+    "production_csv_sha256_before": "0617cfb988b65571e619da49d12de51018f72f8e402d6b0cf10898c40c35b3af",
+    "production_csv_sha256_after": "0617cfb988b65571e619da49d12de51018f72f8e402d6b0cf10898c40c35b3af",
+    "production_csv_unchanged": true,
+    "netbox_unchanged": true
+  }
+}

@@ -1,0 +1,122 @@
+ip_address,prefix,status,description,test_id,method
+10.20.30.100,10.20.30.0/24,allocated,T01 controlled fixture - manual CSV vs NetBox/API,T01,manual-csv
+10.20.30.101,10.20.30.0/24,allocated,T01 controlled fixture - manual CSV vs NetBox/API,T01,manual-csv
+10.20.30.102,10.20.30.0/24,allocated,T01 controlled fixture - manual CSV vs NetBox/API,T01,manual-csv
+10.20.30.103,10.20.30.0/24,allocated,T01 controlled fixture - manual CSV vs NetBox/API,T01,manual-csv
+10.20.30.104,10.20.30.0/24,allocated,T01 controlled fixture - manual CSV vs NetBox/API,T01,manual-csv
+10.20.30.105,10.20.30.0/24,allocated,T01 controlled fixture - manual CSV vs NetBox/API,T01,manual-csv
+10.20.30.106,10.20.30.0/24,allocated,T01 controlled fixture - manual CSV vs NetBox/API,T01,manual-csv
+10.20.30.107,10.20.30.0/24,allocated,T01 controlled fixture - manual CSV vs NetBox/API,T01,manual-csv
+10.20.30.108,10.20.30.0/24,allocated,T01 controlled fixture - manual CSV vs NetBox/API,T01,manual-csv
+10.20.30.109,10.20.30.0/24,allocated,T01 controlled fixture - manual CSV vs NetBox/API,T01,manual-csv
+10.20.30.110,10.20.30.0/24,allocated,T01 controlled fixture - manual CSV vs NetBox/API,T01,manual-csv
+10.20.30.111,10.20.30.0/24,allocated,T01 controlled fixture - manual CSV vs NetBox/API,T01,manual-csv
+10.20.30.112,10.20.30.0/24,allocated,T01 controlled fixture - manual CSV vs NetBox/API,T01,manual-csv
+10.20.30.113,10.20.30.0/24,allocated,T01 controlled fixture - manual CSV vs NetBox/API,T01,manual-csv
+10.20.30.114,10.20.30.0/24,allocated,T01 controlled fixture - manual CSV vs NetBox/API,T01,manual-csv
+10.20.30.115,10.20.30.0/24,allocated,T01 controlled fixture - manual CSV vs NetBox/API,T01,manual-csv
+10.20.30.116,10.20.30.0/24,allocated,T01 controlled fixture - manual CSV vs NetBox/API,T01,manual-csv
+10.20.30.117,10.20.30.0/24,allocated,T01 controlled fixture - manual CSV vs NetBox/API,T01,manual-csv
+10.20.30.118,10.20.30.0/24,allocated,T01 controlled fixture - manual CSV vs NetBox/API,T01,manual-csv
+10.20.30.119,10.20.30.0/24,allocated,T01 controlled fixture - manual CSV vs NetBox/API,T01,manual-csv
+10.20.30.120,10.20.30.0/24,allocated,T01 controlled fixture - manual CSV vs NetBox/API,T01,manual-csv
+10.20.30.121,10.20.30.0/24,allocated,T01 controlled fixture - manual CSV vs NetBox/API,T01,manual-csv
+10.20.30.122,10.20.30.0/24,allocated,T01 controlled fixture - manual CSV vs NetBox/API,T01,manual-csv
+10.20.30.123,10.20.30.0/24,allocated,T01 controlled fixture - manual CSV vs NetBox/API,T01,manual-csv
+10.20.30.124,10.20.30.0/24,allocated,T01 controlled fixture - manual CSV vs NetBox/API,T01,manual-csv
+10.20.30.125,10.20.30.0/24,allocated,T01 controlled fixture - manual CSV vs NetBox/API,T01,manual-csv
+10.20.30.126,10.20.30.0/24,allocated,T01 controlled fixture - manual CSV vs NetBox/API,T01,manual-csv
+10.20.30.127,10.20.30.0/24,allocated,T01 controlled fixture - manual CSV vs NetBox/API,T01,manual-csv
+10.20.30.128,10.20.30.0/24,allocated,T01 controlled fixture - manual CSV vs NetBox/API,T01,manual-csv
+10.20.30.129,10.20.30.0/24,allocated,T01 controlled fixture - manual CSV vs NetBox/API,T01,manual-csv
+10.20.30.130,10.20.30.0/24,allocated,T01 controlled fixture - manual CSV vs NetBox/API,T01,manual-csv
+10.20.30.131,10.20.30.0/24,allocated,T01 controlled fixture - manual CSV vs NetBox/API,T01,manual-csv
+10.20.30.132,10.20.30.0/24,allocated,T01 controlled fixture - manual CSV vs NetBox/API,T01,manual-csv
+10.20.30.133,10.20.30.0/24,allocated,T01 controlled fixture - manual CSV vs NetBox/API,T01,manual-csv
+10.20.30.134,10.20.30.0/24,allocated,T01 controlled fixture - manual CSV vs NetBox/API,T01,manual-csv
+10.20.30.135,10.20.30.0/24,allocated,T01 controlled fixture - manual CSV vs NetBox/API,T01,manual-csv
+10.20.30.136,10.20.30.0/24,allocated,T01 controlled fixture - manual CSV vs NetBox/API,T01,manual-csv
+10.20.30.137,10.20.30.0/24,allocated,T01 controlled fixture - manual CSV vs NetBox/API,T01,manual-csv
+10.20.30.138,10.20.30.0/24,allocated,T01 controlled fixture - manual CSV vs NetBox/API,T01,manual-csv
+10.20.30.139,10.20.30.0/24,allocated,T01 controlled fixture - manual CSV vs NetBox/API,T01,manual-csv
+10.20.30.140,10.20.30.0/24,allocated,T01 controlled fixture - manual CSV vs NetBox/API,T01,manual-csv
+10.20.30.141,10.20.30.0/24,allocated,T01 controlled fixture - manual CSV vs NetBox/API,T01,manual-csv
+10.20.30.142,10.20.30.0/24,allocated,T01 controlled fixture - manual CSV vs NetBox/API,T01,manual-csv
+10.20.30.143,10.20.30.0/24,allocated,T01 controlled fixture - manual CSV vs NetBox/API,T01,manual-csv
+10.20.30.144,10.20.30.0/24,allocated,T01 controlled fixture - manual CSV vs NetBox/API,T01,manual-csv
+10.20.30.145,10.20.30.0/24,allocated,T01 controlled fixture - manual CSV vs NetBox/API,T01,manual-csv
+10.20.30.146,10.20.30.0/24,allocated,T01 controlled fixture - manual CSV vs NetBox/API,T01,manual-csv
+10.20.30.147,10.20.30.0/24,allocated,T01 controlled fixture - manual CSV vs NetBox/API,T01,manual-csv
+10.20.30.148,10.20.30.0/24,allocated,T01 controlled fixture - manual CSV vs NetBox/API,T01,manual-csv
+10.20.30.149,10.20.30.0/24,allocated,T01 controlled fixture - manual CSV vs NetBox/API,T01,manual-csv
+10.20.30.150,10.20.30.0/24,allocated,T02 controlled single-IP allocation benchmark,T02,manual-csv
+10.20.30.151,10.20.30.0/24,allocated,T02 controlled single-IP allocation benchmark,T02,manual-csv
+10.20.30.152,10.20.30.0/24,allocated,T02 controlled single-IP allocation benchmark,T02,manual-csv
+10.20.30.153,10.20.30.0/24,allocated,T02 controlled single-IP allocation benchmark,T02,manual-csv
+10.20.30.154,10.20.30.0/24,allocated,T02 controlled single-IP allocation benchmark,T02,manual-csv
+10.20.30.155,10.20.30.0/24,allocated,T02 controlled single-IP allocation benchmark,T02,manual-csv
+10.20.30.156,10.20.30.0/24,allocated,T02 controlled single-IP allocation benchmark,T02,manual-csv
+10.20.30.157,10.20.30.0/24,allocated,T02 controlled single-IP allocation benchmark,T02,manual-csv
+10.20.30.158,10.20.30.0/24,allocated,T02 controlled single-IP allocation benchmark,T02,manual-csv
+10.20.30.159,10.20.30.0/24,allocated,T02 controlled single-IP allocation benchmark,T02,manual-csv
+10.20.30.160,10.20.30.0/24,allocated,T02 controlled single-IP allocation benchmark,T02,manual-csv
+10.20.30.161,10.20.30.0/24,allocated,T02 controlled single-IP allocation benchmark,T02,manual-csv
+10.20.30.162,10.20.30.0/24,allocated,T02 controlled single-IP allocation benchmark,T02,manual-csv
+10.20.30.163,10.20.30.0/24,allocated,T02 controlled single-IP allocation benchmark,T02,manual-csv
+10.20.30.164,10.20.30.0/24,allocated,T02 controlled single-IP allocation benchmark,T02,manual-csv
+10.20.30.165,10.20.30.0/24,allocated,T02 controlled single-IP allocation benchmark,T02,manual-csv
+10.20.30.166,10.20.30.0/24,allocated,T02 controlled single-IP allocation benchmark,T02,manual-csv
+10.20.30.167,10.20.30.0/24,allocated,T02 controlled single-IP allocation benchmark,T02,manual-csv
+10.20.30.168,10.20.30.0/24,allocated,T02 controlled single-IP allocation benchmark,T02,manual-csv
+10.20.30.169,10.20.30.0/24,allocated,T02 controlled single-IP allocation benchmark,T02,manual-csv
+10.20.30.170,10.20.30.0/24,allocated,T03 controlled bulk allocation - CSV vs NetBox bulk API,T03,manual-csv
+10.20.30.171,10.20.30.0/24,allocated,T03 controlled bulk allocation - CSV vs NetBox bulk API,T03,manual-csv
+10.20.30.172,10.20.30.0/24,allocated,T03 controlled bulk allocation - CSV vs NetBox bulk API,T03,manual-csv
+10.20.30.173,10.20.30.0/24,allocated,T03 controlled bulk allocation - CSV vs NetBox bulk API,T03,manual-csv
+10.20.30.174,10.20.30.0/24,allocated,T03 controlled bulk allocation - CSV vs NetBox bulk API,T03,manual-csv
+10.20.30.175,10.20.30.0/24,allocated,T03 controlled bulk allocation - CSV vs NetBox bulk API,T03,manual-csv
+10.20.30.176,10.20.30.0/24,allocated,T03 controlled bulk allocation - CSV vs NetBox bulk API,T03,manual-csv
+10.20.30.177,10.20.30.0/24,allocated,T03 controlled bulk allocation - CSV vs NetBox bulk API,T03,manual-csv
+10.20.30.178,10.20.30.0/24,allocated,T03 controlled bulk allocation - CSV vs NetBox bulk API,T03,manual-csv
+10.20.30.179,10.20.30.0/24,allocated,T03 controlled bulk allocation - CSV vs NetBox bulk API,T03,manual-csv
+10.20.30.180,10.20.30.0/24,allocated,T03 controlled bulk allocation - CSV vs NetBox bulk API,T03,manual-csv
+10.20.30.181,10.20.30.0/24,allocated,T03 controlled bulk allocation - CSV vs NetBox bulk API,T03,manual-csv
+10.20.30.182,10.20.30.0/24,allocated,T03 controlled bulk allocation - CSV vs NetBox bulk API,T03,manual-csv
+10.20.30.183,10.20.30.0/24,allocated,T03 controlled bulk allocation - CSV vs NetBox bulk API,T03,manual-csv
+10.20.30.184,10.20.30.0/24,allocated,T03 controlled bulk allocation - CSV vs NetBox bulk API,T03,manual-csv
+10.20.30.185,10.20.30.0/24,allocated,T03 controlled bulk allocation - CSV vs NetBox bulk API,T03,manual-csv
+10.20.30.186,10.20.30.0/24,allocated,T03 controlled bulk allocation - CSV vs NetBox bulk API,T03,manual-csv
+10.20.30.187,10.20.30.0/24,allocated,T03 controlled bulk allocation - CSV vs NetBox bulk API,T03,manual-csv
+10.20.30.188,10.20.30.0/24,allocated,T03 controlled bulk allocation - CSV vs NetBox bulk API,T03,manual-csv
+10.20.30.189,10.20.30.0/24,allocated,T03 controlled bulk allocation - CSV vs NetBox bulk API,T03,manual-csv
+10.20.30.190,10.20.30.0/24,allocated,T03 controlled bulk allocation - CSV vs NetBox bulk API,T03,manual-csv
+10.20.30.191,10.20.30.0/24,allocated,T03 controlled bulk allocation - CSV vs NetBox bulk API,T03,manual-csv
+10.20.30.192,10.20.30.0/24,allocated,T03 controlled bulk allocation - CSV vs NetBox bulk API,T03,manual-csv
+10.20.30.193,10.20.30.0/24,allocated,T03 controlled bulk allocation - CSV vs NetBox bulk API,T03,manual-csv
+10.20.30.194,10.20.30.0/24,allocated,T03 controlled bulk allocation - CSV vs NetBox bulk API,T03,manual-csv
+10.20.30.195,10.20.30.0/24,allocated,T03 controlled bulk allocation - CSV vs NetBox bulk API,T03,manual-csv
+10.20.30.196,10.20.30.0/24,allocated,T03 controlled bulk allocation - CSV vs NetBox bulk API,T03,manual-csv
+10.20.30.197,10.20.30.0/24,allocated,T03 controlled bulk allocation - CSV vs NetBox bulk API,T03,manual-csv
+10.20.30.198,10.20.30.0/24,allocated,T03 controlled bulk allocation - CSV vs NetBox bulk API,T03,manual-csv
+10.20.30.199,10.20.30.0/24,allocated,T03 controlled bulk allocation - CSV vs NetBox bulk API,T03,manual-csv
+10.20.30.200,10.20.30.0/24,allocated,T03 controlled bulk allocation - CSV vs NetBox bulk API,T03,manual-csv
+10.20.30.201,10.20.30.0/24,allocated,T03 controlled bulk allocation - CSV vs NetBox bulk API,T03,manual-csv
+10.20.30.202,10.20.30.0/24,allocated,T03 controlled bulk allocation - CSV vs NetBox bulk API,T03,manual-csv
+10.20.30.203,10.20.30.0/24,allocated,T03 controlled bulk allocation - CSV vs NetBox bulk API,T03,manual-csv
+10.20.30.204,10.20.30.0/24,allocated,T03 controlled bulk allocation - CSV vs NetBox bulk API,T03,manual-csv
+10.20.30.205,10.20.30.0/24,allocated,T03 controlled bulk allocation - CSV vs NetBox bulk API,T03,manual-csv
+10.20.30.206,10.20.30.0/24,allocated,T03 controlled bulk allocation - CSV vs NetBox bulk API,T03,manual-csv
+10.20.30.207,10.20.30.0/24,allocated,T03 controlled bulk allocation - CSV vs NetBox bulk API,T03,manual-csv
+10.20.30.208,10.20.30.0/24,allocated,T03 controlled bulk allocation - CSV vs NetBox bulk API,T03,manual-csv
+10.20.30.209,10.20.30.0/24,allocated,T03 controlled bulk allocation - CSV vs NetBox bulk API,T03,manual-csv
+10.20.30.210,10.20.30.0/24,allocated,T03 controlled bulk allocation - CSV vs NetBox bulk API,T03,manual-csv
+10.20.30.211,10.20.30.0/24,allocated,T03 controlled bulk allocation - CSV vs NetBox bulk API,T03,manual-csv
+10.20.30.212,10.20.30.0/24,allocated,T03 controlled bulk allocation - CSV vs NetBox bulk API,T03,manual-csv
+10.20.30.213,10.20.30.0/24,allocated,T03 controlled bulk allocation - CSV vs NetBox bulk API,T03,manual-csv
+10.20.30.214,10.20.30.0/24,allocated,T03 controlled bulk allocation - CSV vs NetBox bulk API,T03,manual-csv
+10.20.30.215,10.20.30.0/24,allocated,T03 controlled bulk allocation - CSV vs NetBox bulk API,T03,manual-csv
+10.20.30.216,10.20.30.0/24,allocated,T03 controlled bulk allocation - CSV vs NetBox bulk API,T03,manual-csv
+10.20.30.217,10.20.30.0/24,allocated,T03 controlled bulk allocation - CSV vs NetBox bulk API,T03,manual-csv
+10.20.30.218,10.20.30.0/24,allocated,T03 controlled bulk allocation - CSV vs NetBox bulk API,T03,manual-csv
+10.20.30.219,10.20.30.0/24,allocated,T03 controlled bulk allocation - CSV vs NetBox bulk API,T03,manual-csv
+10.20.31.10,10.20.30.0/24,allocated,T05 invalid-subnet injection (isolated copy),T05,manual-csv

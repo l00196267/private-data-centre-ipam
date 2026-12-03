@@ -1,0 +1,29 @@
+{
+  "test": "T01",
+  "purpose": "Controlled equivalent dataset for manual CSV vs NetBox/API comparison",
+  "prefix": "10.20.30.0/24",
+  "window": {
+    "start": "10.20.30.100",
+    "end": "10.20.30.199",
+    "capacity": 100
+  },
+  "fixture": {
+    "start": "10.20.30.100",
+    "end": "10.20.30.149",
+    "records": 50,
+    "expected_next_available": "10.20.30.150"
+  },
+  "apply": {
+    "netbox_created": 0,
+    "netbox_reused": 50,
+    "csv_records": 50
+  },
+  "equivalence": {
+    "csv_count": 50,
+    "netbox_count": 50,
+    "csv_sha256": "211f972dad6bb66858bb4c2c21c994c5466098f4dbb57aa18f2a2426154c4af6",
+    "netbox_sha256": "211f972dad6bb66858bb4c2c21c994c5466098f4dbb57aa18f2a2426154c4af6",
+    "equal": true
+  },
+  "measurement_included": false
+}

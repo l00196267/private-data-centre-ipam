@@ -1,0 +1,19 @@
+{
+  "test_id": "T05",
+  "test_name": "Invalid subnet allocation",
+  "mode": "precheck",
+  "authoritative_prefix": "10.20.30.0/24",
+  "netbox_prefix_id": 14,
+  "invalid_candidate": "10.20.31.10",
+  "candidate_inside_prefix": false,
+  "baseline": {
+    "csv_allocations": 120,
+    "netbox_allocations": 120,
+    "equivalent": true
+  },
+  "methodology": {
+    "manual_csv": "Inject candidate into isolated CSV copy using incorrect declared subnet.",
+    "centralized_ipam": "Validate candidate against authoritative NetBox prefix before any API write."
+  },
+  "writes_performed": false
+}

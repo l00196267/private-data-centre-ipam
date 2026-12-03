@@ -1,0 +1,54 @@
+{
+  "test_id": "T05",
+  "test_name": "Invalid subnet allocation",
+  "authoritative_prefix": "10.20.30.0/24",
+  "netbox_prefix_id": 14,
+  "invalid_candidate": "10.20.31.10",
+  "baseline_count": 120,
+  "manual_csv": {
+    "working_copy": "t05-manual-invalid-subnet-working-copy.csv",
+    "invalid_write_accepted": true,
+    "prevented": false,
+    "detected": true,
+    "detection_stage": "post-write",
+    "mismatches_found": [
+      {
+        "line": 122,
+        "ip_address": "10.20.31.10",
+        "declared_prefix": "10.20.30.0/24",
+        "reason": "address outside declared prefix"
+      }
+    ],
+    "write_start_timestamp": "2026-12-03T06:53:54.786401+00:00",
+    "write_end_timestamp": "2026-12-03T06:53:54.786912+00:00",
+    "write_elapsed_ms": 1.4889,
+    "detection_start_timestamp": "2026-12-03T06:53:54.790529+00:00",
+    "detection_end_timestamp": "2026-12-03T06:53:54.796209+00:00",
+    "detection_elapsed_ms": 5.4879
+  },
+  "centralised_workflow": {
+    "authoritative_prefix_retrieved": "10.20.30.0/24",
+    "prefix_status": "active",
+    "prefix_vrf": null,
+    "candidate_is_member": false,
+    "prevented": true,
+    "detected": true,
+    "detection_stage": "pre-POST validation",
+    "netbox_post_attempted": false,
+    "start_timestamp": "2026-12-03T06:53:54.796738+00:00",
+    "end_timestamp": "2026-12-03T06:53:55.340883+00:00",
+    "prefix_lookup_elapsed_ms": 543.992,
+    "lookup_and_validation_elapsed_ms": 544.1248,
+    "scope_note": "Blocking is enforced by the centralised workflow using NetBox as the authoritative source. This test does not claim that NetBox itself rejects standalone IP objects outside a managed prefix."
+  },
+  "integrity": {
+    "production_csv_sha256_before": "0617cfb988b65571e619da49d12de51018f72f8e402d6b0cf10898c40c35b3af",
+    "production_csv_sha256_after": "0617cfb988b65571e619da49d12de51018f72f8e402d6b0cf10898c40c35b3af",
+    "production_csv_unchanged": true,
+    "netbox_allocation_count_before": 120,
+    "netbox_allocation_count_after": 120,
+    "netbox_candidate_objects_after": 0,
+    "netbox_unchanged": true
+  },
+  "result": "PASS"
+}

@@ -3,8 +3,8 @@ NETBOX FULL DATA CENTRE COVERAGE AUDIT
 
 Checks             : 93
 Baseline failures  : 0
-Core gaps          : 9
-Extension gaps     : 54
+Core gaps          : 4
+Extension gaps     : 51
 
 Organisation     COMPLETE           1 Regions
 Organisation     COMPLETE           1 Site Groups
@@ -22,15 +22,15 @@ Organisation     PLANNED            0 Contact Assignments
 Devices          COMPLETE           2 Manufacturers
 Devices          COMPLETE           4 Device Types
 Devices          COMPLETE          10 Device Roles
-Devices          CORE_GAP           0 Platforms
+Devices          STARTED            1 Platforms
 Devices          COMPLETE          23 Devices
-Devices          COMPLETE         911 Interfaces
+Devices          COMPLETE         927 Interfaces
 Devices          CORE_GAP           0 MAC Addresses
 Devices          PLANNED            0 Inventory Item Roles
 Devices          PLANNED            0 Inventory Items
 Devices          PLANNED            0 Module Types
 Devices          PLANNED            0 Modules
-Connections      CORE_GAP           0 Cables
+Connections      STARTED           28 Cables
 Connections      PLANNED            0 Cable Bundles
 Connections      STARTED           16 Console Ports
 Connections      CORE_GAP           0 Console Server Ports
@@ -40,15 +40,15 @@ Connections      PLANNED            0 Front Ports
 Connections      PLANNED            0 Rear Ports
 Devices          OPTIONAL           0 Virtual Chassis
 Devices          OPTIONAL           0 Virtual Device Contexts
-IPAM             CORE_GAP           0 VRFs
+IPAM             STARTED            1 VRFs
 IPAM             CORE_GAP           0 Route Targets
-IPAM             OPTIONAL           0 RIRs
+IPAM             USED               1 RIRs
 IPAM             OPTIONAL           0 Aggregates
-IPAM             CORE_GAP           0 ASNs
-IPAM             CORE_GAP           0 ASN Ranges
-IPAM             COMPLETE          18 Prefixes
+IPAM             STARTED           16 ASNs
+IPAM             STARTED            1 ASN Ranges
+IPAM             COMPLETE          51 Prefixes
 IPAM             CORE_GAP           0 IP Ranges
-IPAM             COMPLETE           7 IP Addresses
+IPAM             COMPLETE          79 IP Addresses
 IPAM             PLANNED            0 FHRP Groups
 IPAM             PLANNED            0 FHRP Assignments
 IPAM             COMPLETE           1 VLAN Groups
@@ -89,9 +89,9 @@ Cooling          PLANNED            0 Cooling Sources
 Cooling          PLANNED            0 Cooling Feeds
 Cooling          PLANNED            0 Cooling Intakes
 Cooling          PLANNED            0 Cooling Outflows
-Provisioning     PLANNED            0 Config Context Profiles
-Provisioning     PLANNED            0 Config Contexts
-Provisioning     PLANNED            0 Config Templates
+Provisioning     STARTED            1 Config Context Profiles
+Provisioning     STARTED            1 Config Contexts
+Provisioning     STARTED            1 Config Templates
 Operations       COMPLETE          14 Custom Field Choice Sets
 Operations       COMPLETE          25 Custom Fields
 Operations       COMPLETE          12 Tags

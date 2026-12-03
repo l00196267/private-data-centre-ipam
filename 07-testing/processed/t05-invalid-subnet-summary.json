@@ -1,0 +1,16 @@
+{
+  "test_id": "T05",
+  "manual_csv": {
+    "prevention": false,
+    "detection": true,
+    "stage": "post-write"
+  },
+  "netbox": {
+    "prevention": true,
+    "detection": true,
+    "stage": "pre-POST validation against authoritative prefix",
+    "post_attempted": false
+  },
+  "result": "PASS",
+  "conclusion": "The flat CSV accepted an address outside its declared subnet and the error was only found by post-write validation, whereas the centralised workflow validated the candidate against the authoritative NetBox prefix and blocked it before any API write."
+}

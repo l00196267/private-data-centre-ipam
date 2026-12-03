@@ -1,0 +1,105 @@
+BRK-B01 FULL FABRIC RENDER VALIDATION
+============================================================================
+Devices: 16
+Spines: 2
+ToRs: 14
+eBGP sessions: 28
+Neighbor sides: 56
+BFD statements: 56
+Unique hashes: 16
+
+dub-b01-r03-tor-a
+Status: PASS
+ASN: AS65111
+Neighbors: 2
+SHA256: 79b21ca4da226e4be0da442ab1d82ba3d678dd0e9c2bddb3581122f36cb220ec
+
+dub-b01-r03-tor-b
+Status: PASS
+ASN: AS65112
+Neighbors: 2
+SHA256: 5e22c8335a9ebb5fed7125ee79617d1617b2a85568a855b71186d3c2fa079ea4
+
+dub-b01-r04-tor-a
+Status: PASS
+ASN: AS65113
+Neighbors: 2
+SHA256: 5171f7314e2a0c7b0ba9a25d34198322f5ee67a8464356241fca382d7bef2477
+
+dub-b01-r04-tor-b
+Status: PASS
+ASN: AS65114
+Neighbors: 2
+SHA256: d5b810f6151d16346186c8528d4a17d02c44bd2a7153fe73f91e581289b9b371
+
+dub-b01-r05-tor-a
+Status: PASS
+ASN: AS65115
+Neighbors: 2
+SHA256: a58afeacf73bebe0f45069916b7ac0614602e2ebf52607fd0516e62d36a07355
+
+dub-b01-r05-tor-b
+Status: PASS
+ASN: AS65116
+Neighbors: 2
+SHA256: 425bc897591c56f77b06a7f51e40731d29511e1b27d2ff60e5b8fc6e27aeaa84
+
+dub-b01-r06-tor-a
+Status: PASS
+ASN: AS65117
+Neighbors: 2
+SHA256: 3d0b54aaf621d0c0e73b34b71a9badb9defea68c505e4c64f6a851f1aa6bee5b
+
+dub-b01-r06-tor-b
+Status: PASS
+ASN: AS65118
+Neighbors: 2
+SHA256: b909512fef1b2b2e2473e4d9726bee1c740c7d39eb7130dae548e82aabc7796a
+
+dub-b01-r07-tor-a
+Status: PASS
+ASN: AS65119
+Neighbors: 2
+SHA256: ac1e1f7162ec7a2dc011b34e83aafeb4837571568280fbc15326d3581d613e4f
+
+dub-b01-r07-tor-b
+Status: PASS
+ASN: AS65120
+Neighbors: 2
+SHA256: 9fe09af906fdf48248ba650ae2faf8eba4f0f19f87de547417514da6e7b4dc0f
+
+dub-b01-r08-tor-a
+Status: PASS
+ASN: AS65121
+Neighbors: 2
+SHA256: 57d6f759ebf02b6f926819d434b751ac6c8426b0a03f096babb2dc3d363e6797
+
+dub-b01-r08-tor-b
+Status: PASS
+ASN: AS65122
+Neighbors: 2
+SHA256: bd240b326fe66bf4b460f494db3dd4aad892bdf43bfede68b00d5c909561c68c
+
+dub-b01-r09-tor-a
+Status: PASS
+ASN: AS65123
+Neighbors: 2
+SHA256: 72009950dbc975c185f466db05196aecf4e70848ee054b01e692ac3db0c651bb
+
+dub-b01-r09-tor-b
+Status: PASS
+ASN: AS65124
+Neighbors: 2
+SHA256: 8ecbc19ce5ba438845481bc54cfa84e063a4a1e8eaaa746b931bec237e8d5133
+
+dub-b01-spine-a
+Status: PASS
+ASN: AS65001
+Neighbors: 14
+SHA256: 3f98925ee3ea9861b422e81a2bd27fcae0735edee3583ffcbfd33fbbadf37c55
+
+dub-b01-spine-b
+Status: PASS
+ASN: AS65002
+Neighbors: 14
+SHA256: b6460f2dda935fccd8887856c17ee034918c91a99745e69cf57923a491c8302d

@@ -1,0 +1,272 @@
+{
+  "mode": "render-only",
+  "brick": "BRK-B01",
+  "rendered_devices": 16,
+  "spines": 2,
+  "tors": 14,
+  "ebgp_sessions": 28,
+  "neighbor_sides": 56,
+  "bfd_statements": 56,
+  "update_source_statements": 56,
+  "unique_config_hashes": 16,
+  "netbox_object_writes": false,
+  "network_device_writes": false,
+  "results": {
+    "dub-b01-r03-tor-a": {
+      "status": "PASS",
+      "role": "tor",
+      "asn": 65111,
+      "loopback": "10.60.254.11/32",
+      "expected_neighbors": 2,
+      "neighbor_count": 2,
+      "bfd_count": 2,
+      "update_source_count": 2,
+      "bgp_networks": [
+        "10.60.254.11/32"
+      ],
+      "bytes": 1131,
+      "sha256": "79b21ca4da226e4be0da442ab1d82ba3d678dd0e9c2bddb3581122f36cb220ec",
+      "failures": []
+    },
+    "dub-b01-r03-tor-b": {
+      "status": "PASS",
+      "role": "tor",
+      "asn": 65112,
+      "loopback": "10.60.254.12/32",
+      "expected_neighbors": 2,
+      "neighbor_count": 2,
+      "bfd_count": 2,
+      "update_source_count": 2,
+      "bgp_networks": [
+        "10.60.254.12/32"
+      ],
+      "bytes": 1131,
+      "sha256": "5e22c8335a9ebb5fed7125ee79617d1617b2a85568a855b71186d3c2fa079ea4",
+      "failures": []
+    },
+    "dub-b01-r04-tor-a": {
+      "status": "PASS",
+      "role": "tor",
+      "asn": 65113,
+      "loopback": "10.60.254.13/32",
+      "expected_neighbors": 2,
+      "neighbor_count": 2,
+      "bfd_count": 2,
+      "update_source_count": 2,
+      "bgp_networks": [
+        "10.60.254.13/32"
+      ],
+      "bytes": 1131,
+      "sha256": "5171f7314e2a0c7b0ba9a25d34198322f5ee67a8464356241fca382d7bef2477",
+      "failures": []
+    },
+    "dub-b01-r04-tor-b": {
+      "status": "PASS",
+      "role": "tor",
+      "asn": 65114,
+      "loopback": "10.60.254.14/32",
+      "expected_neighbors": 2,
+      "neighbor_count": 2,
+      "bfd_count": 2,
+      "update_source_count": 2,
+      "bgp_networks": [
+        "10.60.254.14/32"
+      ],
+      "bytes": 1131,
+      "sha256": "d5b810f6151d16346186c8528d4a17d02c44bd2a7153fe73f91e581289b9b371",
+      "failures": []
+    },
+    "dub-b01-r05-tor-a": {
+      "status": "PASS",
+      "role": "tor",
+      "asn": 65115,
+      "loopback": "10.60.254.15/32",
+      "expected_neighbors": 2,
+      "neighbor_count": 2,
+      "bfd_count": 2,
+      "update_source_count": 2,
+      "bgp_networks": [
+        "10.60.254.15/32"
+      ],
+      "bytes": 1131,
+      "sha256": "a58afeacf73bebe0f45069916b7ac0614602e2ebf52607fd0516e62d36a07355",
+      "failures": []
+    },
+    "dub-b01-r05-tor-b": {
+      "status": "PASS",
+      "role": "tor",
+      "asn": 65116,
+      "loopback": "10.60.254.16/32",
+      "expected_neighbors": 2,
+      "neighbor_count": 2,
+      "bfd_count": 2,
+      "update_source_count": 2,
+      "bgp_networks": [
+        "10.60.254.16/32"
+      ],
+      "bytes": 1131,
+      "sha256": "425bc897591c56f77b06a7f51e40731d29511e1b27d2ff60e5b8fc6e27aeaa84",
+      "failures": []
+    },
+    "dub-b01-r06-tor-a": {
+      "status": "PASS",
+      "role": "tor",
+      "asn": 65117,
+      "loopback": "10.60.254.17/32",
+      "expected_neighbors": 2,
+      "neighbor_count": 2,
+      "bfd_count": 2,
+      "update_source_count": 2,
+      "bgp_networks": [
+        "10.60.254.17/32"
+      ],
+      "bytes": 1131,
+      "sha256": "3d0b54aaf621d0c0e73b34b71a9badb9defea68c505e4c64f6a851f1aa6bee5b",
+      "failures": []
+    },
+    "dub-b01-r06-tor-b": {
+      "status": "PASS",
+      "role": "tor",
+      "asn": 65118,
+      "loopback": "10.60.254.18/32",
+      "expected_neighbors": 2,
+      "neighbor_count": 2,
+      "bfd_count": 2,
+      "update_source_count": 2,
+      "bgp_networks": [
+        "10.60.254.18/32"
+      ],
+      "bytes": 1131,
+      "sha256": "b909512fef1b2b2e2473e4d9726bee1c740c7d39eb7130dae548e82aabc7796a",
+      "failures": []
+    },
+    "dub-b01-r07-tor-a": {
+      "status": "PASS",
+      "role": "tor",
+      "asn": 65119,
+      "loopback": "10.60.254.19/32",
+      "expected_neighbors": 2,
+      "neighbor_count": 2,
+      "bfd_count": 2,
+      "update_source_count": 2,
+      "bgp_networks": [
+        "10.60.254.19/32"
+      ],
+      "bytes": 1131,
+      "sha256": "ac1e1f7162ec7a2dc011b34e83aafeb4837571568280fbc15326d3581d613e4f",
+      "failures": []
+    },
+    "dub-b01-r07-tor-b": {
+      "status": "PASS",
+      "role": "tor",
+      "asn": 65120,
+      "loopback": "10.60.254.20/32",
+      "expected_neighbors": 2,
+      "neighbor_count": 2,
+      "bfd_count": 2,
+      "update_source_count": 2,
+      "bgp_networks": [
+        "10.60.254.20/32"
+      ],
+      "bytes": 1131,
+      "sha256": "9fe09af906fdf48248ba650ae2faf8eba4f0f19f87de547417514da6e7b4dc0f",
+      "failures": []
+    },
+    "dub-b01-r08-tor-a": {
+      "status": "PASS",
+      "role": "tor",
+      "asn": 65121,
+      "loopback": "10.60.254.21/32",
+      "expected_neighbors": 2,
+      "neighbor_count": 2,
+      "bfd_count": 2,
+      "update_source_count": 2,
+      "bgp_networks": [
+        "10.60.254.21/32"
+      ],
+      "bytes": 1131,
+      "sha256": "57d6f759ebf02b6f926819d434b751ac6c8426b0a03f096babb2dc3d363e6797",
+      "failures": []
+    },
+    "dub-b01-r08-tor-b": {
+      "status": "PASS",
+      "role": "tor",
+      "asn": 65122,
+      "loopback": "10.60.254.22/32",
+      "expected_neighbors": 2,
+      "neighbor_count": 2,
+      "bfd_count": 2,
+      "update_source_count": 2,
+      "bgp_networks": [
+        "10.60.254.22/32"
+      ],
+      "bytes": 1131,
+      "sha256": "bd240b326fe66bf4b460f494db3dd4aad892bdf43bfede68b00d5c909561c68c",
+      "failures": []
+    },
+    "dub-b01-r09-tor-a": {
+      "status": "PASS",
+      "role": "tor",
+      "asn": 65123,
+      "loopback": "10.60.254.23/32",
+      "expected_neighbors": 2,
+      "neighbor_count": 2,
+      "bfd_count": 2,
+      "update_source_count": 2,
+      "bgp_networks": [
+        "10.60.254.23/32"
+      ],
+      "bytes": 1131,
+      "sha256": "72009950dbc975c185f466db05196aecf4e70848ee054b01e692ac3db0c651bb",
+      "failures": []
+    },
+    "dub-b01-r09-tor-b": {
+      "status": "PASS",
+      "role": "tor",
+      "asn": 65124,
+      "loopback": "10.60.254.24/32",
+      "expected_neighbors": 2,
+      "neighbor_count": 2,
+      "bfd_count": 2,
+      "update_source_count": 2,
+      "bgp_networks": [
+        "10.60.254.24/32"
+      ],
+      "bytes": 1131,
+      "sha256": "8ecbc19ce5ba438845481bc54cfa84e063a4a1e8eaaa746b931bec237e8d5133",
+      "failures": []
+    },
+    "dub-b01-spine-a": {
+      "status": "PASS",
+      "role": "spine",
+      "asn": 65001,
+      "loopback": "10.60.254.1/32",
+      "expected_neighbors": 14,
+      "neighbor_count": 14,
+      "bfd_count": 14,
+      "update_source_count": 14,
+      "bgp_networks": [
+        "10.60.254.1/32"
+      ],
+      "bytes": 5400,
+      "sha256": "3f98925ee3ea9861b422e81a2bd27fcae0735edee3583ffcbfd33fbbadf37c55",
+      "failures": []
+    },
+    "dub-b01-spine-b": {
+      "status": "PASS",
+      "role": "spine",
+      "asn": 65002,
+      "loopback": "10.60.254.2/32",
+      "expected_neighbors": 14,
+      "neighbor_count": 14,
+      "bfd_count": 14,
+      "update_source_count": 14,
+      "bgp_networks": [
+        "10.60.254.2/32"
+      ],
+      "bytes": 5400,
+      "sha256": "b6460f2dda935fccd8887856c17ee034918c91a99745e69cf57923a491c8302d",
+      "failures": []
+    }
+  }
+}

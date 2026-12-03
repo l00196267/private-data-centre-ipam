@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-10-30T05:54:00.252205+00:00",
+  "generated_at_utc": "2026-11-14T11:04:58.366137+00:00",
   "netbox": {
     "url": "http://localhost:8000",
     "version": "4.7.1",
@@ -46,7 +46,7 @@
     "racks": 200,
     "manufacturers": 2,
     "device_types": 3,
-    "device_roles": 3,
+    "device_roles": 10,
     "devices": 7,
     "interfaces": 7,
     "cables": 0,

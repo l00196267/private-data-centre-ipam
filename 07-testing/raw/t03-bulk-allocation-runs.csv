@@ -1,0 +1,11 @@
+test_id,batch_number,method,batch_start,batch_end,records_per_batch,start_timestamp,end_timestamp,elapsed_ms,success,error_detected,records_processed,http_status,notes
+T03,1,manual_csv_bulk,10.20.30.170,10.20.30.179,10,2026-11-18T23:01:16.821448+00:00,2026-11-18T23:01:16.823646+00:00,1.6342,True,False,10,,Controlled paired 10-address bulk allocation.
+T03,1,netbox_bulk_api,10.20.30.170,10.20.30.179,10,2026-11-18T23:01:16.823646+00:00,2026-11-18T23:01:17.425636+00:00,601.4585,True,False,10,201,Controlled paired 10-address bulk allocation.
+T03,2,netbox_bulk_api,10.20.30.180,10.20.30.189,10,2026-11-18T23:01:17.857750+00:00,2026-11-18T23:01:18.688373+00:00,831.1386,True,False,10,201,Controlled paired 10-address bulk allocation.
+T03,2,manual_csv_bulk,10.20.30.180,10.20.30.189,10,2026-11-18T23:01:18.688373+00:00,2026-11-18T23:01:18.691487+00:00,1.6179,True,False,10,,Controlled paired 10-address bulk allocation.
+T03,3,manual_csv_bulk,10.20.30.190,10.20.30.199,10,2026-11-18T23:01:19.514990+00:00,2026-11-18T23:01:19.516988+00:00,1.284,True,False,10,,Controlled paired 10-address bulk allocation.
+T03,3,netbox_bulk_api,10.20.30.190,10.20.30.199,10,2026-11-18T23:01:19.516988+00:00,2026-11-18T23:01:20.026671+00:00,509.4586,True,False,10,201,Controlled paired 10-address bulk allocation.
+T03,4,netbox_bulk_api,10.20.30.200,10.20.30.209,10,2026-11-18T23:01:20.549597+00:00,2026-11-18T23:01:21.028743+00:00,479.2079,True,False,10,201,Controlled paired 10-address bulk allocation.
+T03,4,manual_csv_bulk,10.20.30.200,10.20.30.209,10,2026-11-18T23:01:21.028743+00:00,2026-11-18T23:01:21.029755+00:00,1.3952,True,False,10,,Controlled paired 10-address bulk allocation.
+T03,5,manual_csv_bulk,10.20.30.210,10.20.30.219,10,2026-11-18T23:01:21.822453+00:00,2026-11-18T23:01:21.824571+00:00,2.1758,True,False,10,,Controlled paired 10-address bulk allocation.
+T03,5,netbox_bulk_api,10.20.30.210,10.20.30.219,10,2026-11-18T23:01:21.824571+00:00,2026-11-18T23:01:22.777510+00:00,952.6957,True,False,10,201,Controlled paired 10-address bulk allocation.

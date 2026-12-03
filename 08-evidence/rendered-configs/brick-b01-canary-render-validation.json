@@ -1,0 +1,29 @@
+{
+  "mode": "render-only",
+  "netbox_object_writes": false,
+  "network_device_writes": false,
+  "targets": {
+    "dub-b01-spine-a": {
+      "status": "PASS",
+      "expected_local_asn": 65001,
+      "expected_loopback": "10.60.254.1/32",
+      "expected_neighbors": 14,
+      "rendered_neighbor_stanzas": 14,
+      "rendered_bfd_statements": 14,
+      "rendered_network_statements": 1,
+      "sha256": "3f98925ee3ea9861b422e81a2bd27fcae0735edee3583ffcbfd33fbbadf37c55",
+      "failures": []
+    },
+    "dub-b01-r03-tor-a": {
+      "status": "PASS",
+      "expected_local_asn": 65111,
+      "expected_loopback": "10.60.254.11/32",
+      "expected_neighbors": 2,
+      "rendered_neighbor_stanzas": 2,
+      "rendered_bfd_statements": 2,
+      "rendered_network_statements": 1,
+      "sha256": "79b21ca4da226e4be0da442ab1d82ba3d678dd0e9c2bddb3581122f36cb220ec",
+      "failures": []
+    }
+  }
+}

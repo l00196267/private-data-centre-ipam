@@ -1,0 +1,41 @@
+{
+  "test_id": "T03",
+  "test_name": "Bulk allocation of 50 IP addresses",
+  "prefix": "10.20.30.0/24",
+  "starting_allocations": 70,
+  "total_allocated": 50,
+  "batch_size": 10,
+  "paired_batches": 5,
+  "final_allocations": 120,
+  "final_state_equal": true,
+  "csv_bulk": {
+    "n_batches": 5,
+    "records_per_batch": 10,
+    "total_records": 50,
+    "mean_batch_ms": 1.62142,
+    "median_batch_ms": 1.6179,
+    "min_batch_ms": 1.284,
+    "max_batch_ms": 2.1758,
+    "stdev_batch_ms": 0.3437079603384246,
+    "mean_ms_per_record": 0.162142
+  },
+  "netbox_bulk_api": {
+    "n_batches": 5,
+    "records_per_batch": 10,
+    "total_records": 50,
+    "mean_batch_ms": 674.79186,
+    "median_batch_ms": 601.4585,
+    "min_batch_ms": 479.2079,
+    "max_batch_ms": 952.6957,
+    "stdev_batch_ms": 207.7503317420769,
+    "mean_ms_per_record": 67.479186
+  },
+  "methodology": {
+    "csv": "Flat-file baseline using one CSV append session per 10-address batch.",
+    "netbox": "NetBox REST API bulk POST with a JSON list of 10 IPAddress objects.",
+    "execution_order": "Alternated by batch.",
+    "rollback_between_batches": false,
+    "state_equivalence_after_each_batch": true,
+    "human_manual_timing": false
+  }
+}

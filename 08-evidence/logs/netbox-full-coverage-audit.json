@@ -2,8 +2,8 @@
   "mode": "READ-ONLY",
   "checks": 93,
   "baseline_failures": 0,
-  "core_gaps": 9,
-  "extension_gaps": 54,
+  "core_gaps": 4,
+  "extension_gaps": 51,
   "results": [
     {
       "domain": "Organisation",
@@ -205,8 +205,8 @@
       "endpoint": "/api/dcim/platforms/",
       "priority": "CORE",
       "minimum_target": 1,
-      "current_count": 0,
-      "status": "CORE_GAP",
+      "current_count": 1,
+      "status": "STARTED",
       "error": null
     },
     {
@@ -229,7 +229,7 @@
       "endpoint": "/api/dcim/interfaces/",
       "priority": "BASELINE",
       "minimum_target": 911,
-      "current_count": 911,
+      "current_count": 927,
       "status": "COMPLETE",
       "error": null
     },
@@ -301,8 +301,8 @@
       "endpoint": "/api/dcim/cables/",
       "priority": "CORE",
       "minimum_target": 1,
-      "current_count": 0,
-      "status": "CORE_GAP",
+      "current_count": 28,
+      "status": "STARTED",
       "error": null
     },
     {
@@ -421,8 +421,8 @@
       "endpoint": "/api/ipam/vrfs/",
       "priority": "CORE",
       "minimum_target": 1,
-      "current_count": 0,
-      "status": "CORE_GAP",
+      "current_count": 1,
+      "status": "STARTED",
       "error": null
     },
     {
@@ -445,8 +445,8 @@
       "endpoint": "/api/ipam/rirs/",
       "priority": "OPTIONAL",
       "minimum_target": 1,
-      "current_count": 0,
-      "status": "OPTIONAL",
+      "current_count": 1,
+      "status": "USED",
       "error": null
     },
     {
@@ -469,8 +469,8 @@
       "endpoint": "/api/ipam/asns/",
       "priority": "CORE",
       "minimum_target": 1,
-      "current_count": 0,
-      "status": "CORE_GAP",
+      "current_count": 16,
+      "status": "STARTED",
       "error": null
     },
     {
@@ -481,8 +481,8 @@
       "endpoint": "/api/ipam/asn-ranges/",
       "priority": "CORE",
       "minimum_target": 1,
-      "current_count": 0,
-      "status": "CORE_GAP",
+      "current_count": 1,
+      "status": "STARTED",
       "error": null
     },
     {
@@ -493,7 +493,7 @@
       "endpoint": "/api/ipam/prefixes/",
       "priority": "BASELINE",
       "minimum_target": 18,
-      "current_count": 18,
+      "current_count": 51,
       "status": "COMPLETE",
       "error": null
     },
@@ -517,7 +517,7 @@
       "endpoint": "/api/ipam/ip-addresses/",
       "priority": "BASELINE",
       "minimum_target": 7,
-      "current_count": 7,
+      "current_count": 79,
       "status": "COMPLETE",
       "error": null
     },
@@ -1009,8 +1009,8 @@
       "endpoint": "/api/extras/config-context-profiles/",
       "priority": "EXTENSION",
       "minimum_target": 1,
-      "current_count": 0,
-      "status": "PLANNED",
+      "current_count": 1,
+      "status": "STARTED",
       "error": null
     },
     {
@@ -1021,8 +1021,8 @@
       "endpoint": "/api/extras/config-contexts/",
       "priority": "EXTENSION",
       "minimum_target": 1,
-      "current_count": 0,
-      "status": "PLANNED",
+      "current_count": 1,
+      "status": "STARTED",
       "error": null
     },
     {
@@ -1033,8 +1033,8 @@
       "endpoint": "/api/extras/config-templates/",
       "priority": "EXTENSION",
       "minimum_target": 1,
-      "current_count": 0,
-      "status": "PLANNED",
+      "current_count": 1,
+      "status": "STARTED",
       "error": null
     },
     {
