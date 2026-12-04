@@ -1,0 +1,1351 @@
+{
+  "stage": "18C-3",
+  "substage": "C3",
+  "mode": "canary",
+  "change_reference": "CHG-18C-3-3-PDUS",
+  "timestamp_utc": "20261204T201313Z",
+  "result": "PASS",
+  "plan": {
+    "operations": [
+      {
+        "kind": "create",
+        "endpoint": "dcim/devices/",
+        "target": "DUB-B01-R01|pdu-a",
+        "payload": {
+          "name": "dub-b01-r01-pdu-a",
+          "device_type": 7,
+          "role": 11,
+          "site": 1,
+          "location": 2,
+          "rack": 101,
+          "status": "active",
+          "owner": 3,
+          "tags": [
+            5,
+            10
+          ],
+          "custom_fields": {
+            "brick_id": "BRK-B01",
+            "fabric_domain": "not_applicable",
+            "operational_owner": "dco",
+            "lifecycle_state": "active",
+            "commissioning_state": "deployment",
+            "automation_owner": "python",
+            "desired_state": "present",
+            "management_method": "none",
+            "failure_domain": "a",
+            "change_ticket": "CHG-18C-3-3-PDUS"
+          },
+          "description": "SIMULATED 0U rack PDU - power domain A - DUB-B01-R01"
+        },
+        "reason": "0U PDU domain A in DUB-B01-R01",
+        "definitional": false
+      },
+      {
+        "kind": "create",
+        "endpoint": "tenancy/contact-assignments/",
+        "target": "DUB-B01-R01|pdu-a|contact:operational-owner",
+        "payload": {
+          "object_type": "dcim.device",
+          "object_id": "(new) device:dub-b01-r01-pdu-a",
+          "contact": 3,
+          "role": 1,
+          "priority": "primary"
+        },
+        "reason": "functional contact DCO Operations Desk as operational-owner",
+        "definitional": false
+      },
+      {
+        "kind": "create",
+        "endpoint": "tenancy/contact-assignments/",
+        "target": "DUB-B01-R01|pdu-a|contact:deployment-owner",
+        "payload": {
+          "object_type": "dcim.device",
+          "object_id": "(new) device:dub-b01-r01-pdu-a",
+          "contact": 2,
+          "role": 2,
+          "priority": "secondary"
+        },
+        "reason": "functional contact Network Deployment (GND) Desk as deployment-owner",
+        "definitional": false
+      },
+      {
+        "kind": "create",
+        "endpoint": "tenancy/contact-assignments/",
+        "target": "DUB-B01-R01|pdu-a|contact:escalation",
+        "payload": {
+          "object_type": "dcim.device",
+          "object_id": "(new) device:dub-b01-r01-pdu-a",
+          "contact": 1,
+          "role": 3,
+          "priority": "tertiary"
+        },
+        "reason": "functional contact Network Engineering Desk as escalation",
+        "definitional": false
+      },
+      {
+        "kind": "create",
+        "endpoint": "dcim/devices/",
+        "target": "DUB-B01-R01|pdu-b",
+        "payload": {
+          "name": "dub-b01-r01-pdu-b",
+          "device_type": 7,
+          "role": 11,
+          "site": 1,
+          "location": 2,
+          "rack": 101,
+          "status": "active",
+          "owner": 3,
+          "tags": [
+            5,
+            10
+          ],
+          "custom_fields": {
+            "brick_id": "BRK-B01",
+            "fabric_domain": "not_applicable",
+            "operational_owner": "dco",
+            "lifecycle_state": "active",
+            "commissioning_state": "deployment",
+            "automation_owner": "python",
+            "desired_state": "present",
+            "management_method": "none",
+            "failure_domain": "b",
+            "change_ticket": "CHG-18C-3-3-PDUS"
+          },
+          "description": "SIMULATED 0U rack PDU - power domain B - DUB-B01-R01"
+        },
+        "reason": "0U PDU domain B in DUB-B01-R01",
+        "definitional": false
+      },
+      {
+        "kind": "create",
+        "endpoint": "tenancy/contact-assignments/",
+        "target": "DUB-B01-R01|pdu-b|contact:operational-owner",
+        "payload": {
+          "object_type": "dcim.device",
+          "object_id": "(new) device:dub-b01-r01-pdu-b",
+          "contact": 3,
+          "role": 1,
+          "priority": "primary"
+        },
+        "reason": "functional contact DCO Operations Desk as operational-owner",
+        "definitional": false
+      },
+      {
+        "kind": "create",
+        "endpoint": "tenancy/contact-assignments/",
+        "target": "DUB-B01-R01|pdu-b|contact:deployment-owner",
+        "payload": {
+          "object_type": "dcim.device",
+          "object_id": "(new) device:dub-b01-r01-pdu-b",
+          "contact": 2,
+          "role": 2,
+          "priority": "secondary"
+        },
+        "reason": "functional contact Network Deployment (GND) Desk as deployment-owner",
+        "definitional": false
+      },
+      {
+        "kind": "create",
+        "endpoint": "tenancy/contact-assignments/",
+        "target": "DUB-B01-R01|pdu-b|contact:escalation",
+        "payload": {
+          "object_type": "dcim.device",
+          "object_id": "(new) device:dub-b01-r01-pdu-b",
+          "contact": 1,
+          "role": 3,
+          "priority": "tertiary"
+        },
+        "reason": "functional contact Network Engineering Desk as escalation",
+        "definitional": false
+      },
+      {
+        "kind": "create",
+        "endpoint": "dcim/devices/",
+        "target": "DUB-B01-R02|pdu-a",
+        "payload": {
+          "name": "dub-b01-r02-pdu-a",
+          "device_type": 7,
+          "role": 11,
+          "site": 1,
+          "location": 2,
+          "rack": 102,
+          "status": "active",
+          "owner": 3,
+          "tags": [
+            5,
+            10
+          ],
+          "custom_fields": {
+            "brick_id": "BRK-B01",
+            "fabric_domain": "not_applicable",
+            "operational_owner": "dco",
+            "lifecycle_state": "active",
+            "commissioning_state": "deployment",
+            "automation_owner": "python",
+            "desired_state": "present",
+            "management_method": "none",
+            "failure_domain": "a",
+            "change_ticket": "CHG-18C-3-3-PDUS"
+          },
+          "description": "SIMULATED 0U rack PDU - power domain A - DUB-B01-R02"
+        },
+        "reason": "0U PDU domain A in DUB-B01-R02",
+        "definitional": false
+      },
+      {
+        "kind": "create",
+        "endpoint": "tenancy/contact-assignments/",
+        "target": "DUB-B01-R02|pdu-a|contact:operational-owner",
+        "payload": {
+          "object_type": "dcim.device",
+          "object_id": "(new) device:dub-b01-r02-pdu-a",
+          "contact": 3,
+          "role": 1,
+          "priority": "primary"
+        },
+        "reason": "functional contact DCO Operations Desk as operational-owner",
+        "definitional": false
+      },
+      {
+        "kind": "create",
+        "endpoint": "tenancy/contact-assignments/",
+        "target": "DUB-B01-R02|pdu-a|contact:deployment-owner",
+        "payload": {
+          "object_type": "dcim.device",
+          "object_id": "(new) device:dub-b01-r02-pdu-a",
+          "contact": 2,
+          "role": 2,
+          "priority": "secondary"
+        },
+        "reason": "functional contact Network Deployment (GND) Desk as deployment-owner",
+        "definitional": false
+      },
+      {
+        "kind": "create",
+        "endpoint": "tenancy/contact-assignments/",
+        "target": "DUB-B01-R02|pdu-a|contact:escalation",
+        "payload": {
+          "object_type": "dcim.device",
+          "object_id": "(new) device:dub-b01-r02-pdu-a",
+          "contact": 1,
+          "role": 3,
+          "priority": "tertiary"
+        },
+        "reason": "functional contact Network Engineering Desk as escalation",
+        "definitional": false
+      },
+      {
+        "kind": "create",
+        "endpoint": "dcim/devices/",
+        "target": "DUB-B01-R02|pdu-b",
+        "payload": {
+          "name": "dub-b01-r02-pdu-b",
+          "device_type": 7,
+          "role": 11,
+          "site": 1,
+          "location": 2,
+          "rack": 102,
+          "status": "active",
+          "owner": 3,
+          "tags": [
+            5,
+            10
+          ],
+          "custom_fields": {
+            "brick_id": "BRK-B01",
+            "fabric_domain": "not_applicable",
+            "operational_owner": "dco",
+            "lifecycle_state": "active",
+            "commissioning_state": "deployment",
+            "automation_owner": "python",
+            "desired_state": "present",
+            "management_method": "none",
+            "failure_domain": "b",
+            "change_ticket": "CHG-18C-3-3-PDUS"
+          },
+          "description": "SIMULATED 0U rack PDU - power domain B - DUB-B01-R02"
+        },
+        "reason": "0U PDU domain B in DUB-B01-R02",
+        "definitional": false
+      },
+      {
+        "kind": "create",
+        "endpoint": "tenancy/contact-assignments/",
+        "target": "DUB-B01-R02|pdu-b|contact:operational-owner",
+        "payload": {
+          "object_type": "dcim.device",
+          "object_id": "(new) device:dub-b01-r02-pdu-b",
+          "contact": 3,
+          "role": 1,
+          "priority": "primary"
+        },
+        "reason": "functional contact DCO Operations Desk as operational-owner",
+        "definitional": false
+      },
+      {
+        "kind": "create",
+        "endpoint": "tenancy/contact-assignments/",
+        "target": "DUB-B01-R02|pdu-b|contact:deployment-owner",
+        "payload": {
+          "object_type": "dcim.device",
+          "object_id": "(new) device:dub-b01-r02-pdu-b",
+          "contact": 2,
+          "role": 2,
+          "priority": "secondary"
+        },
+        "reason": "functional contact Network Deployment (GND) Desk as deployment-owner",
+        "definitional": false
+      },
+      {
+        "kind": "create",
+        "endpoint": "tenancy/contact-assignments/",
+        "target": "DUB-B01-R02|pdu-b|contact:escalation",
+        "payload": {
+          "object_type": "dcim.device",
+          "object_id": "(new) device:dub-b01-r02-pdu-b",
+          "contact": 1,
+          "role": 3,
+          "priority": "tertiary"
+        },
+        "reason": "functional contact Network Engineering Desk as escalation",
+        "definitional": false
+      },
+      {
+        "kind": "create",
+        "endpoint": "dcim/devices/",
+        "target": "DUB-B01-R04|pdu-a",
+        "payload": {
+          "name": "dub-b01-r04-pdu-a",
+          "device_type": 7,
+          "role": 11,
+          "site": 1,
+          "location": 2,
+          "rack": 104,
+          "status": "active",
+          "owner": 3,
+          "tags": [
+            5,
+            10
+          ],
+          "custom_fields": {
+            "brick_id": "BRK-B01",
+            "fabric_domain": "not_applicable",
+            "operational_owner": "dco",
+            "lifecycle_state": "active",
+            "commissioning_state": "deployment",
+            "automation_owner": "python",
+            "desired_state": "present",
+            "management_method": "none",
+            "failure_domain": "a",
+            "change_ticket": "CHG-18C-3-3-PDUS"
+          },
+          "description": "SIMULATED 0U rack PDU - power domain A - DUB-B01-R04"
+        },
+        "reason": "0U PDU domain A in DUB-B01-R04",
+        "definitional": false
+      },
+      {
+        "kind": "create",
+        "endpoint": "tenancy/contact-assignments/",
+        "target": "DUB-B01-R04|pdu-a|contact:operational-owner",
+        "payload": {
+          "object_type": "dcim.device",
+          "object_id": "(new) device:dub-b01-r04-pdu-a",
+          "contact": 3,
+          "role": 1,
+          "priority": "primary"
+        },
+        "reason": "functional contact DCO Operations Desk as operational-owner",
+        "definitional": false
+      },
+      {
+        "kind": "create",
+        "endpoint": "tenancy/contact-assignments/",
+        "target": "DUB-B01-R04|pdu-a|contact:deployment-owner",
+        "payload": {
+          "object_type": "dcim.device",
+          "object_id": "(new) device:dub-b01-r04-pdu-a",
+          "contact": 2,
+          "role": 2,
+          "priority": "secondary"
+        },
+        "reason": "functional contact Network Deployment (GND) Desk as deployment-owner",
+        "definitional": false
+      },
+      {
+        "kind": "create",
+        "endpoint": "tenancy/contact-assignments/",
+        "target": "DUB-B01-R04|pdu-a|contact:escalation",
+        "payload": {
+          "object_type": "dcim.device",
+          "object_id": "(new) device:dub-b01-r04-pdu-a",
+          "contact": 1,
+          "role": 3,
+          "priority": "tertiary"
+        },
+        "reason": "functional contact Network Engineering Desk as escalation",
+        "definitional": false
+      },
+      {
+        "kind": "create",
+        "endpoint": "dcim/devices/",
+        "target": "DUB-B01-R04|pdu-b",
+        "payload": {
+          "name": "dub-b01-r04-pdu-b",
+          "device_type": 7,
+          "role": 11,
+          "site": 1,
+          "location": 2,
+          "rack": 104,
+          "status": "active",
+          "owner": 3,
+          "tags": [
+            5,
+            10
+          ],
+          "custom_fields": {
+            "brick_id": "BRK-B01",
+            "fabric_domain": "not_applicable",
+            "operational_owner": "dco",
+            "lifecycle_state": "active",
+            "commissioning_state": "deployment",
+            "automation_owner": "python",
+            "desired_state": "present",
+            "management_method": "none",
+            "failure_domain": "b",
+            "change_ticket": "CHG-18C-3-3-PDUS"
+          },
+          "description": "SIMULATED 0U rack PDU - power domain B - DUB-B01-R04"
+        },
+        "reason": "0U PDU domain B in DUB-B01-R04",
+        "definitional": false
+      },
+      {
+        "kind": "create",
+        "endpoint": "tenancy/contact-assignments/",
+        "target": "DUB-B01-R04|pdu-b|contact:operational-owner",
+        "payload": {
+          "object_type": "dcim.device",
+          "object_id": "(new) device:dub-b01-r04-pdu-b",
+          "contact": 3,
+          "role": 1,
+          "priority": "primary"
+        },
+        "reason": "functional contact DCO Operations Desk as operational-owner",
+        "definitional": false
+      },
+      {
+        "kind": "create",
+        "endpoint": "tenancy/contact-assignments/",
+        "target": "DUB-B01-R04|pdu-b|contact:deployment-owner",
+        "payload": {
+          "object_type": "dcim.device",
+          "object_id": "(new) device:dub-b01-r04-pdu-b",
+          "contact": 2,
+          "role": 2,
+          "priority": "secondary"
+        },
+        "reason": "functional contact Network Deployment (GND) Desk as deployment-owner",
+        "definitional": false
+      },
+      {
+        "kind": "create",
+        "endpoint": "tenancy/contact-assignments/",
+        "target": "DUB-B01-R04|pdu-b|contact:escalation",
+        "payload": {
+          "object_type": "dcim.device",
+          "object_id": "(new) device:dub-b01-r04-pdu-b",
+          "contact": 1,
+          "role": 3,
+          "priority": "tertiary"
+        },
+        "reason": "functional contact Network Engineering Desk as escalation",
+        "definitional": false
+      },
+      {
+        "kind": "create",
+        "endpoint": "dcim/devices/",
+        "target": "DUB-B01-R05|pdu-a",
+        "payload": {
+          "name": "dub-b01-r05-pdu-a",
+          "device_type": 7,
+          "role": 11,
+          "site": 1,
+          "location": 2,
+          "rack": 105,
+          "status": "active",
+          "owner": 3,
+          "tags": [
+            5,
+            10
+          ],
+          "custom_fields": {
+            "brick_id": "BRK-B01",
+            "fabric_domain": "not_applicable",
+            "operational_owner": "dco",
+            "lifecycle_state": "active",
+            "commissioning_state": "deployment",
+            "automation_owner": "python",
+            "desired_state": "present",
+            "management_method": "none",
+            "failure_domain": "a",
+            "change_ticket": "CHG-18C-3-3-PDUS"
+          },
+          "description": "SIMULATED 0U rack PDU - power domain A - DUB-B01-R05"
+        },
+        "reason": "0U PDU domain A in DUB-B01-R05",
+        "definitional": false
+      },
+      {
+        "kind": "create",
+        "endpoint": "tenancy/contact-assignments/",
+        "target": "DUB-B01-R05|pdu-a|contact:operational-owner",
+        "payload": {
+          "object_type": "dcim.device",
+          "object_id": "(new) device:dub-b01-r05-pdu-a",
+          "contact": 3,
+          "role": 1,
+          "priority": "primary"
+        },
+        "reason": "functional contact DCO Operations Desk as operational-owner",
+        "definitional": false
+      },
+      {
+        "kind": "create",
+        "endpoint": "tenancy/contact-assignments/",
+        "target": "DUB-B01-R05|pdu-a|contact:deployment-owner",
+        "payload": {
+          "object_type": "dcim.device",
+          "object_id": "(new) device:dub-b01-r05-pdu-a",
+          "contact": 2,
+          "role": 2,
+          "priority": "secondary"
+        },
+        "reason": "functional contact Network Deployment (GND) Desk as deployment-owner",
+        "definitional": false
+      },
+      {
+        "kind": "create",
+        "endpoint": "tenancy/contact-assignments/",
+        "target": "DUB-B01-R05|pdu-a|contact:escalation",
+        "payload": {
+          "object_type": "dcim.device",
+          "object_id": "(new) device:dub-b01-r05-pdu-a",
+          "contact": 1,
+          "role": 3,
+          "priority": "tertiary"
+        },
+        "reason": "functional contact Network Engineering Desk as escalation",
+        "definitional": false
+      },
+      {
+        "kind": "create",
+        "endpoint": "dcim/devices/",
+        "target": "DUB-B01-R05|pdu-b",
+        "payload": {
+          "name": "dub-b01-r05-pdu-b",
+          "device_type": 7,
+          "role": 11,
+          "site": 1,
+          "location": 2,
+          "rack": 105,
+          "status": "active",
+          "owner": 3,
+          "tags": [
+            5,
+            10
+          ],
+          "custom_fields": {
+            "brick_id": "BRK-B01",
+            "fabric_domain": "not_applicable",
+            "operational_owner": "dco",
+            "lifecycle_state": "active",
+            "commissioning_state": "deployment",
+            "automation_owner": "python",
+            "desired_state": "present",
+            "management_method": "none",
+            "failure_domain": "b",
+            "change_ticket": "CHG-18C-3-3-PDUS"
+          },
+          "description": "SIMULATED 0U rack PDU - power domain B - DUB-B01-R05"
+        },
+        "reason": "0U PDU domain B in DUB-B01-R05",
+        "definitional": false
+      },
+      {
+        "kind": "create",
+        "endpoint": "tenancy/contact-assignments/",
+        "target": "DUB-B01-R05|pdu-b|contact:operational-owner",
+        "payload": {
+          "object_type": "dcim.device",
+          "object_id": "(new) device:dub-b01-r05-pdu-b",
+          "contact": 3,
+          "role": 1,
+          "priority": "primary"
+        },
+        "reason": "functional contact DCO Operations Desk as operational-owner",
+        "definitional": false
+      },
+      {
+        "kind": "create",
+        "endpoint": "tenancy/contact-assignments/",
+        "target": "DUB-B01-R05|pdu-b|contact:deployment-owner",
+        "payload": {
+          "object_type": "dcim.device",
+          "object_id": "(new) device:dub-b01-r05-pdu-b",
+          "contact": 2,
+          "role": 2,
+          "priority": "secondary"
+        },
+        "reason": "functional contact Network Deployment (GND) Desk as deployment-owner",
+        "definitional": false
+      },
+      {
+        "kind": "create",
+        "endpoint": "tenancy/contact-assignments/",
+        "target": "DUB-B01-R05|pdu-b|contact:escalation",
+        "payload": {
+          "object_type": "dcim.device",
+          "object_id": "(new) device:dub-b01-r05-pdu-b",
+          "contact": 1,
+          "role": 3,
+          "priority": "tertiary"
+        },
+        "reason": "functional contact Network Engineering Desk as escalation",
+        "definitional": false
+      },
+      {
+        "kind": "create",
+        "endpoint": "dcim/devices/",
+        "target": "DUB-B01-R06|pdu-a",
+        "payload": {
+          "name": "dub-b01-r06-pdu-a",
+          "device_type": 7,
+          "role": 11,
+          "site": 1,
+          "location": 2,
+          "rack": 106,
+          "status": "active",
+          "owner": 3,
+          "tags": [
+            5,
+            10
+          ],
+          "custom_fields": {
+            "brick_id": "BRK-B01",
+            "fabric_domain": "not_applicable",
+            "operational_owner": "dco",
+            "lifecycle_state": "active",
+            "commissioning_state": "deployment",
+            "automation_owner": "python",
+            "desired_state": "present",
+            "management_method": "none",
+            "failure_domain": "a",
+            "change_ticket": "CHG-18C-3-3-PDUS"
+          },
+          "description": "SIMULATED 0U rack PDU - power domain A - DUB-B01-R06"
+        },
+        "reason": "0U PDU domain A in DUB-B01-R06",
+        "definitional": false
+      },
+      {
+        "kind": "create",
+        "endpoint": "tenancy/contact-assignments/",
+        "target": "DUB-B01-R06|pdu-a|contact:operational-owner",
+        "payload": {
+          "object_type": "dcim.device",
+          "object_id": "(new) device:dub-b01-r06-pdu-a",
+          "contact": 3,
+          "role": 1,
+          "priority": "primary"
+        },
+        "reason": "functional contact DCO Operations Desk as operational-owner",
+        "definitional": false
+      },
+      {
+        "kind": "create",
+        "endpoint": "tenancy/contact-assignments/",
+        "target": "DUB-B01-R06|pdu-a|contact:deployment-owner",
+        "payload": {
+          "object_type": "dcim.device",
+          "object_id": "(new) device:dub-b01-r06-pdu-a",
+          "contact": 2,
+          "role": 2,
+          "priority": "secondary"
+        },
+        "reason": "functional contact Network Deployment (GND) Desk as deployment-owner",
+        "definitional": false
+      },
+      {
+        "kind": "create",
+        "endpoint": "tenancy/contact-assignments/",
+        "target": "DUB-B01-R06|pdu-a|contact:escalation",
+        "payload": {
+          "object_type": "dcim.device",
+          "object_id": "(new) device:dub-b01-r06-pdu-a",
+          "contact": 1,
+          "role": 3,
+          "priority": "tertiary"
+        },
+        "reason": "functional contact Network Engineering Desk as escalation",
+        "definitional": false
+      },
+      {
+        "kind": "create",
+        "endpoint": "dcim/devices/",
+        "target": "DUB-B01-R06|pdu-b",
+        "payload": {
+          "name": "dub-b01-r06-pdu-b",
+          "device_type": 7,
+          "role": 11,
+          "site": 1,
+          "location": 2,
+          "rack": 106,
+          "status": "active",
+          "owner": 3,
+          "tags": [
+            5,
+            10
+          ],
+          "custom_fields": {
+            "brick_id": "BRK-B01",
+            "fabric_domain": "not_applicable",
+            "operational_owner": "dco",
+            "lifecycle_state": "active",
+            "commissioning_state": "deployment",
+            "automation_owner": "python",
+            "desired_state": "present",
+            "management_method": "none",
+            "failure_domain": "b",
+            "change_ticket": "CHG-18C-3-3-PDUS"
+          },
+          "description": "SIMULATED 0U rack PDU - power domain B - DUB-B01-R06"
+        },
+        "reason": "0U PDU domain B in DUB-B01-R06",
+        "definitional": false
+      },
+      {
+        "kind": "create",
+        "endpoint": "tenancy/contact-assignments/",
+        "target": "DUB-B01-R06|pdu-b|contact:operational-owner",
+        "payload": {
+          "object_type": "dcim.device",
+          "object_id": "(new) device:dub-b01-r06-pdu-b",
+          "contact": 3,
+          "role": 1,
+          "priority": "primary"
+        },
+        "reason": "functional contact DCO Operations Desk as operational-owner",
+        "definitional": false
+      },
+      {
+        "kind": "create",
+        "endpoint": "tenancy/contact-assignments/",
+        "target": "DUB-B01-R06|pdu-b|contact:deployment-owner",
+        "payload": {
+          "object_type": "dcim.device",
+          "object_id": "(new) device:dub-b01-r06-pdu-b",
+          "contact": 2,
+          "role": 2,
+          "priority": "secondary"
+        },
+        "reason": "functional contact Network Deployment (GND) Desk as deployment-owner",
+        "definitional": false
+      },
+      {
+        "kind": "create",
+        "endpoint": "tenancy/contact-assignments/",
+        "target": "DUB-B01-R06|pdu-b|contact:escalation",
+        "payload": {
+          "object_type": "dcim.device",
+          "object_id": "(new) device:dub-b01-r06-pdu-b",
+          "contact": 1,
+          "role": 3,
+          "priority": "tertiary"
+        },
+        "reason": "functional contact Network Engineering Desk as escalation",
+        "definitional": false
+      },
+      {
+        "kind": "create",
+        "endpoint": "dcim/devices/",
+        "target": "DUB-B01-R07|pdu-a",
+        "payload": {
+          "name": "dub-b01-r07-pdu-a",
+          "device_type": 7,
+          "role": 11,
+          "site": 1,
+          "location": 2,
+          "rack": 107,
+          "status": "active",
+          "owner": 3,
+          "tags": [
+            5,
+            10
+          ],
+          "custom_fields": {
+            "brick_id": "BRK-B01",
+            "fabric_domain": "not_applicable",
+            "operational_owner": "dco",
+            "lifecycle_state": "active",
+            "commissioning_state": "deployment",
+            "automation_owner": "python",
+            "desired_state": "present",
+            "management_method": "none",
+            "failure_domain": "a",
+            "change_ticket": "CHG-18C-3-3-PDUS"
+          },
+          "description": "SIMULATED 0U rack PDU - power domain A - DUB-B01-R07"
+        },
+        "reason": "0U PDU domain A in DUB-B01-R07",
+        "definitional": false
+      },
+      {
+        "kind": "create",
+        "endpoint": "tenancy/contact-assignments/",
+        "target": "DUB-B01-R07|pdu-a|contact:operational-owner",
+        "payload": {
+          "object_type": "dcim.device",
+          "object_id": "(new) device:dub-b01-r07-pdu-a",
+          "contact": 3,
+          "role": 1,
+          "priority": "primary"
+        },
+        "reason": "functional contact DCO Operations Desk as operational-owner",
+        "definitional": false
+      },
+      {
+        "kind": "create",
+        "endpoint": "tenancy/contact-assignments/",
+        "target": "DUB-B01-R07|pdu-a|contact:deployment-owner",
+        "payload": {
+          "object_type": "dcim.device",
+          "object_id": "(new) device:dub-b01-r07-pdu-a",
+          "contact": 2,
+          "role": 2,
+          "priority": "secondary"
+        },
+        "reason": "functional contact Network Deployment (GND) Desk as deployment-owner",
+        "definitional": false
+      },
+      {
+        "kind": "create",
+        "endpoint": "tenancy/contact-assignments/",
+        "target": "DUB-B01-R07|pdu-a|contact:escalation",
+        "payload": {
+          "object_type": "dcim.device",
+          "object_id": "(new) device:dub-b01-r07-pdu-a",
+          "contact": 1,
+          "role": 3,
+          "priority": "tertiary"
+        },
+        "reason": "functional contact Network Engineering Desk as escalation",
+        "definitional": false
+      },
+      {
+        "kind": "create",
+        "endpoint": "dcim/devices/",
+        "target": "DUB-B01-R07|pdu-b",
+        "payload": {
+          "name": "dub-b01-r07-pdu-b",
+          "device_type": 7,
+          "role": 11,
+          "site": 1,
+          "location": 2,
+          "rack": 107,
+          "status": "active",
+          "owner": 3,
+          "tags": [
+            5,
+            10
+          ],
+          "custom_fields": {
+            "brick_id": "BRK-B01",
+            "fabric_domain": "not_applicable",
+            "operational_owner": "dco",
+            "lifecycle_state": "active",
+            "commissioning_state": "deployment",
+            "automation_owner": "python",
+            "desired_state": "present",
+            "management_method": "none",
+            "failure_domain": "b",
+            "change_ticket": "CHG-18C-3-3-PDUS"
+          },
+          "description": "SIMULATED 0U rack PDU - power domain B - DUB-B01-R07"
+        },
+        "reason": "0U PDU domain B in DUB-B01-R07",
+        "definitional": false
+      },
+      {
+        "kind": "create",
+        "endpoint": "tenancy/contact-assignments/",
+        "target": "DUB-B01-R07|pdu-b|contact:operational-owner",
+        "payload": {
+          "object_type": "dcim.device",
+          "object_id": "(new) device:dub-b01-r07-pdu-b",
+          "contact": 3,
+          "role": 1,
+          "priority": "primary"
+        },
+        "reason": "functional contact DCO Operations Desk as operational-owner",
+        "definitional": false
+      },
+      {
+        "kind": "create",
+        "endpoint": "tenancy/contact-assignments/",
+        "target": "DUB-B01-R07|pdu-b|contact:deployment-owner",
+        "payload": {
+          "object_type": "dcim.device",
+          "object_id": "(new) device:dub-b01-r07-pdu-b",
+          "contact": 2,
+          "role": 2,
+          "priority": "secondary"
+        },
+        "reason": "functional contact Network Deployment (GND) Desk as deployment-owner",
+        "definitional": false
+      },
+      {
+        "kind": "create",
+        "endpoint": "tenancy/contact-assignments/",
+        "target": "DUB-B01-R07|pdu-b|contact:escalation",
+        "payload": {
+          "object_type": "dcim.device",
+          "object_id": "(new) device:dub-b01-r07-pdu-b",
+          "contact": 1,
+          "role": 3,
+          "priority": "tertiary"
+        },
+        "reason": "functional contact Network Engineering Desk as escalation",
+        "definitional": false
+      },
+      {
+        "kind": "create",
+        "endpoint": "dcim/devices/",
+        "target": "DUB-B01-R08|pdu-a",
+        "payload": {
+          "name": "dub-b01-r08-pdu-a",
+          "device_type": 7,
+          "role": 11,
+          "site": 1,
+          "location": 2,
+          "rack": 108,
+          "status": "active",
+          "owner": 3,
+          "tags": [
+            5,
+            10
+          ],
+          "custom_fields": {
+            "brick_id": "BRK-B01",
+            "fabric_domain": "not_applicable",
+            "operational_owner": "dco",
+            "lifecycle_state": "active",
+            "commissioning_state": "deployment",
+            "automation_owner": "python",
+            "desired_state": "present",
+            "management_method": "none",
+            "failure_domain": "a",
+            "change_ticket": "CHG-18C-3-3-PDUS"
+          },
+          "description": "SIMULATED 0U rack PDU - power domain A - DUB-B01-R08"
+        },
+        "reason": "0U PDU domain A in DUB-B01-R08",
+        "definitional": false
+      },
+      {
+        "kind": "create",
+        "endpoint": "tenancy/contact-assignments/",
+        "target": "DUB-B01-R08|pdu-a|contact:operational-owner",
+        "payload": {
+          "object_type": "dcim.device",
+          "object_id": "(new) device:dub-b01-r08-pdu-a",
+          "contact": 3,
+          "role": 1,
+          "priority": "primary"
+        },
+        "reason": "functional contact DCO Operations Desk as operational-owner",
+        "definitional": false
+      },
+      {
+        "kind": "create",
+        "endpoint": "tenancy/contact-assignments/",
+        "target": "DUB-B01-R08|pdu-a|contact:deployment-owner",
+        "payload": {
+          "object_type": "dcim.device",
+          "object_id": "(new) device:dub-b01-r08-pdu-a",
+          "contact": 2,
+          "role": 2,
+          "priority": "secondary"
+        },
+        "reason": "functional contact Network Deployment (GND) Desk as deployment-owner",
+        "definitional": false
+      },
+      {
+        "kind": "create",
+        "endpoint": "tenancy/contact-assignments/",
+        "target": "DUB-B01-R08|pdu-a|contact:escalation",
+        "payload": {
+          "object_type": "dcim.device",
+          "object_id": "(new) device:dub-b01-r08-pdu-a",
+          "contact": 1,
+          "role": 3,
+          "priority": "tertiary"
+        },
+        "reason": "functional contact Network Engineering Desk as escalation",
+        "definitional": false
+      },
+      {
+        "kind": "create",
+        "endpoint": "dcim/devices/",
+        "target": "DUB-B01-R08|pdu-b",
+        "payload": {
+          "name": "dub-b01-r08-pdu-b",
+          "device_type": 7,
+          "role": 11,
+          "site": 1,
+          "location": 2,
+          "rack": 108,
+          "status": "active",
+          "owner": 3,
+          "tags": [
+            5,
+            10
+          ],
+          "custom_fields": {
+            "brick_id": "BRK-B01",
+            "fabric_domain": "not_applicable",
+            "operational_owner": "dco",
+            "lifecycle_state": "active",
+            "commissioning_state": "deployment",
+            "automation_owner": "python",
+            "desired_state": "present",
+            "management_method": "none",
+            "failure_domain": "b",
+            "change_ticket": "CHG-18C-3-3-PDUS"
+          },
+          "description": "SIMULATED 0U rack PDU - power domain B - DUB-B01-R08"
+        },
+        "reason": "0U PDU domain B in DUB-B01-R08",
+        "definitional": false
+      },
+      {
+        "kind": "create",
+        "endpoint": "tenancy/contact-assignments/",
+        "target": "DUB-B01-R08|pdu-b|contact:operational-owner",
+        "payload": {
+          "object_type": "dcim.device",
+          "object_id": "(new) device:dub-b01-r08-pdu-b",
+          "contact": 3,
+          "role": 1,
+          "priority": "primary"
+        },
+        "reason": "functional contact DCO Operations Desk as operational-owner",
+        "definitional": false
+      },
+      {
+        "kind": "create",
+        "endpoint": "tenancy/contact-assignments/",
+        "target": "DUB-B01-R08|pdu-b|contact:deployment-owner",
+        "payload": {
+          "object_type": "dcim.device",
+          "object_id": "(new) device:dub-b01-r08-pdu-b",
+          "contact": 2,
+          "role": 2,
+          "priority": "secondary"
+        },
+        "reason": "functional contact Network Deployment (GND) Desk as deployment-owner",
+        "definitional": false
+      },
+      {
+        "kind": "create",
+        "endpoint": "tenancy/contact-assignments/",
+        "target": "DUB-B01-R08|pdu-b|contact:escalation",
+        "payload": {
+          "object_type": "dcim.device",
+          "object_id": "(new) device:dub-b01-r08-pdu-b",
+          "contact": 1,
+          "role": 3,
+          "priority": "tertiary"
+        },
+        "reason": "functional contact Network Engineering Desk as escalation",
+        "definitional": false
+      },
+      {
+        "kind": "create",
+        "endpoint": "dcim/devices/",
+        "target": "DUB-B01-R09|pdu-a",
+        "payload": {
+          "name": "dub-b01-r09-pdu-a",
+          "device_type": 7,
+          "role": 11,
+          "site": 1,
+          "location": 2,
+          "rack": 109,
+          "status": "active",
+          "owner": 3,
+          "tags": [
+            5,
+            10
+          ],
+          "custom_fields": {
+            "brick_id": "BRK-B01",
+            "fabric_domain": "not_applicable",
+            "operational_owner": "dco",
+            "lifecycle_state": "active",
+            "commissioning_state": "deployment",
+            "automation_owner": "python",
+            "desired_state": "present",
+            "management_method": "none",
+            "failure_domain": "a",
+            "change_ticket": "CHG-18C-3-3-PDUS"
+          },
+          "description": "SIMULATED 0U rack PDU - power domain A - DUB-B01-R09"
+        },
+        "reason": "0U PDU domain A in DUB-B01-R09",
+        "definitional": false
+      },
+      {
+        "kind": "create",
+        "endpoint": "tenancy/contact-assignments/",
+        "target": "DUB-B01-R09|pdu-a|contact:operational-owner",
+        "payload": {
+          "object_type": "dcim.device",
+          "object_id": "(new) device:dub-b01-r09-pdu-a",
+          "contact": 3,
+          "role": 1,
+          "priority": "primary"
+        },
+        "reason": "functional contact DCO Operations Desk as operational-owner",
+        "definitional": false
+      },
+      {
+        "kind": "create",
+        "endpoint": "tenancy/contact-assignments/",
+        "target": "DUB-B01-R09|pdu-a|contact:deployment-owner",
+        "payload": {
+          "object_type": "dcim.device",
+          "object_id": "(new) device:dub-b01-r09-pdu-a",
+          "contact": 2,
+          "role": 2,
+          "priority": "secondary"
+        },
+        "reason": "functional contact Network Deployment (GND) Desk as deployment-owner",
+        "definitional": false
+      },
+      {
+        "kind": "create",
+        "endpoint": "tenancy/contact-assignments/",
+        "target": "DUB-B01-R09|pdu-a|contact:escalation",
+        "payload": {
+          "object_type": "dcim.device",
+          "object_id": "(new) device:dub-b01-r09-pdu-a",
+          "contact": 1,
+          "role": 3,
+          "priority": "tertiary"
+        },
+        "reason": "functional contact Network Engineering Desk as escalation",
+        "definitional": false
+      },
+      {
+        "kind": "create",
+        "endpoint": "dcim/devices/",
+        "target": "DUB-B01-R09|pdu-b",
+        "payload": {
+          "name": "dub-b01-r09-pdu-b",
+          "device_type": 7,
+          "role": 11,
+          "site": 1,
+          "location": 2,
+          "rack": 109,
+          "status": "active",
+          "owner": 3,
+          "tags": [
+            5,
+            10
+          ],
+          "custom_fields": {
+            "brick_id": "BRK-B01",
+            "fabric_domain": "not_applicable",
+            "operational_owner": "dco",
+            "lifecycle_state": "active",
+            "commissioning_state": "deployment",
+            "automation_owner": "python",
+            "desired_state": "present",
+            "management_method": "none",
+            "failure_domain": "b",
+            "change_ticket": "CHG-18C-3-3-PDUS"
+          },
+          "description": "SIMULATED 0U rack PDU - power domain B - DUB-B01-R09"
+        },
+        "reason": "0U PDU domain B in DUB-B01-R09",
+        "definitional": false
+      },
+      {
+        "kind": "create",
+        "endpoint": "tenancy/contact-assignments/",
+        "target": "DUB-B01-R09|pdu-b|contact:operational-owner",
+        "payload": {
+          "object_type": "dcim.device",
+          "object_id": "(new) device:dub-b01-r09-pdu-b",
+          "contact": 3,
+          "role": 1,
+          "priority": "primary"
+        },
+        "reason": "functional contact DCO Operations Desk as operational-owner",
+        "definitional": false
+      },
+      {
+        "kind": "create",
+        "endpoint": "tenancy/contact-assignments/",
+        "target": "DUB-B01-R09|pdu-b|contact:deployment-owner",
+        "payload": {
+          "object_type": "dcim.device",
+          "object_id": "(new) device:dub-b01-r09-pdu-b",
+          "contact": 2,
+          "role": 2,
+          "priority": "secondary"
+        },
+        "reason": "functional contact Network Deployment (GND) Desk as deployment-owner",
+        "definitional": false
+      },
+      {
+        "kind": "create",
+        "endpoint": "tenancy/contact-assignments/",
+        "target": "DUB-B01-R09|pdu-b|contact:escalation",
+        "payload": {
+          "object_type": "dcim.device",
+          "object_id": "(new) device:dub-b01-r09-pdu-b",
+          "contact": 1,
+          "role": 3,
+          "priority": "tertiary"
+        },
+        "reason": "functional contact Network Engineering Desk as escalation",
+        "definitional": false
+      }
+    ],
+    "blocked": []
+  },
+  "executed": [],
+  "remaining_operations": [],
+  "blocked": [],
+  "invariants_before": {
+    "canonical_address_set_sha256": "c01f9570e4ad805d681322294f5d35b0c0a4df6afbcf3b37b584559db9c1a286",
+    "canonical_matches_baseline": true,
+    "canonical_count": 120,
+    "canonical_csv_sha256_ok": true,
+    "prefix14_utilisation": 47.2441,
+    "ip_address_count": 219,
+    "cable_count": 62,
+    "changelog_total": 4777,
+    "changelog_deletes": 291,
+    "brownfield_sha256": "4f7ac1e4f19c2a7ddb1a4eb1b347a5b7a4a668f84d78d172d7435ba074a8ac55",
+    "protected_sha256": "1f101059606bfba6aa2b2c0077edecdab8f3cc80dd52e31fc7c7a565a0915a24",
+    "protected_component_sha256": {
+      "fabric_cables": "d8b8f100ae573626",
+      "brk_non_mgmt_interfaces": "9b3469a25a55c02c",
+      "brk_devices_identity": "c4a038c4a34da494",
+      "underlay_and_loopback_ips": "6928b3033c6b3fba",
+      "asns": "e86b1fd6bcfde136",
+      "config_contexts": "8689e70c6a463020",
+      "prefixes": "f646dd2320766c96",
+      "vlans": "d06f1b25d0a938b9",
+      "ip_ranges": "7072950bc3af617e",
+      "cisco_dell_device_types": "322a6b75d9b0fb00",
+      "cisco_dell_templates": "a6cc464f33ce97d6",
+      "oob_console_cables": "540d6867f616b6f2",
+      "oob_ips": "8033e5893aac15c8",
+      "primary_ip4": "7ae6a815b95bcd8a"
+    },
+    "brownfield_counts": {
+      "devices": 7,
+      "interfaces": 7,
+      "console_ports": 0,
+      "power_ports": 0,
+      "ips": 7
+    },
+    "protected_counts": {
+      "fabric_cables": 28,
+      "brk_non_mgmt_interfaces": 904,
+      "brk_devices_identity": 16,
+      "underlay_and_loopback_ips": 72,
+      "asns": 16,
+      "config_contexts": 1,
+      "prefixes": 53,
+      "vlans": 10,
+      "ip_ranges": 10,
+      "cisco_dell_device_types": 4,
+      "cisco_dell_templates": 128,
+      "oob_console_cables": 34,
+      "oob_ips": 22,
+      "primary_ip4": 20
+    }
+  },
+  "invariants_after": {
+    "canonical_address_set_sha256": "c01f9570e4ad805d681322294f5d35b0c0a4df6afbcf3b37b584559db9c1a286",
+    "canonical_matches_baseline": true,
+    "canonical_count": 120,
+    "canonical_csv_sha256_ok": true,
+    "prefix14_utilisation": 47.2441,
+    "ip_address_count": 219,
+    "cable_count": 62,
+    "changelog_total": 4777,
+    "changelog_deletes": 291,
+    "brownfield_sha256": "4f7ac1e4f19c2a7ddb1a4eb1b347a5b7a4a668f84d78d172d7435ba074a8ac55",
+    "protected_sha256": "1f101059606bfba6aa2b2c0077edecdab8f3cc80dd52e31fc7c7a565a0915a24",
+    "protected_component_sha256": {
+      "fabric_cables": "d8b8f100ae573626",
+      "brk_non_mgmt_interfaces": "9b3469a25a55c02c",
+      "brk_devices_identity": "c4a038c4a34da494",
+      "underlay_and_loopback_ips": "6928b3033c6b3fba",
+      "asns": "e86b1fd6bcfde136",
+      "config_contexts": "8689e70c6a463020",
+      "prefixes": "f646dd2320766c96",
+      "vlans": "d06f1b25d0a938b9",
+      "ip_ranges": "7072950bc3af617e",
+      "cisco_dell_device_types": "322a6b75d9b0fb00",
+      "cisco_dell_templates": "a6cc464f33ce97d6",
+      "oob_console_cables": "540d6867f616b6f2",
+      "oob_ips": "8033e5893aac15c8",
+      "primary_ip4": "7ae6a815b95bcd8a"
+    },
+    "brownfield_counts": {
+      "devices": 7,
+      "interfaces": 7,
+      "console_ports": 0,
+      "power_ports": 0,
+      "ips": 7
+    },
+    "protected_counts": {
+      "fabric_cables": 28,
+      "brk_non_mgmt_interfaces": 904,
+      "brk_devices_identity": 16,
+      "underlay_and_loopback_ips": 72,
+      "asns": 16,
+      "config_contexts": 1,
+      "prefixes": 53,
+      "vlans": 10,
+      "ip_ranges": 10,
+      "cisco_dell_device_types": 4,
+      "cisco_dell_templates": 128,
+      "oob_console_cables": 34,
+      "oob_ips": 22,
+      "primary_ip4": 20
+    }
+  },
+  "invariant_checks": {
+    "t01_t10": true,
+    "no_deletes": true,
+    "ip_count_unchanged": true,
+    "brownfield_unchanged": true,
+    "protected_unchanged": true
+  },
+  "validation": {
+    "pdus_ok": "2/18",
+    "pass": false,
+    "canary_target_valid": true
+  },
+  "canary_targets": [
+    "DUB-B01-R03"
+  ]
+}

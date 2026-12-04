@@ -1,0 +1,83 @@
+# Stage 18C-3 - BRK-B01 redundant A/B power: declarative desired state.
+# Consumed by 05-automation/57-stage18c3-power.py (create-missing / fill-empty only; no deletes).
+# ALL electrical values are SIMULATED lab placeholders. They do not describe the real site, its
+# panels, breakers or PDUs, and must not be used for capacity planning.
+
+site: Dublin Private Data Centre
+location: Data Hall B
+brick: BRK-B01
+owner: DCO Operations
+
+order: [P, C1, C2, C3, C4, C5, C6]
+
+change_references:
+  C1: CHG-18C-3-1-POWER-DEFINITIONS
+  C2: CHG-18C-3-2-PANELS-FEEDS
+  C3: CHG-18C-3-3-PDUS
+  C4: CHG-18C-3-4-FEED-PDU-CABLING
+  C5: CHG-18C-3-5-PSU-CABLING
+  C6: CHG-18C-3-6-COMMISSION
+
+# Racks in scope are DERIVED live: every BRK-B01 rack holding active operational infrastructure
+# (spine, ToR, OOB switch, console server). The precheck asserts this set equals expected_racks
+# and that DUB-B01-R10 holds no device (R10 = FUTURE, not power-modelled).
+expected_racks: [DUB-B01-R01, DUB-B01-R02, DUB-B01-R03, DUB-B01-R04, DUB-B01-R05,
+                 DUB-B01-R06, DUB-B01-R07, DUB-B01-R08, DUB-B01-R09]
+
+domains:
+  a: {panel: DUB-DHB-PP-A, feed_type: primary, psu: PSU1}
+  b: {panel: DUB-DHB-PP-B, feed_type: redundant, psu: PSU2}
+
+# Only fields NetBox accepts; none is required by the schema. Values chosen as the conservative
+# simulation baseline requested by the project (230 V / 16 A / 80 %). SIMULATED.
+simulated_feed:
+  status: active
+  supply: ac
+  phase: single-phase
+  voltage: 230
+  amperage: 16
+  max_utilization: 80
+
+names:
+  feed: "{rack}-FEED-{SIDE}"           # e.g. DUB-B01-R03-FEED-A
+  pdu: "{rack_lc}-pdu-{side}"          # e.g. dub-b01-r03-pdu-a
+  inlet_cable_label: "BRK-B01-PWR-{rack_short}-{SIDE}-IN"
+  outlet_cable_label: "BRK-B01-PWR-{rack_short}-{SIDE}-{n:02d}"
+
+custom_field_extensions:
+  change_ticket: [dcim.powerpanel, dcim.powerfeed]
+
+manufacturer_slug: simulated-infrastructure      # REUSE (created in 18C-2)
+
+role: {name: PDU, slug: pdu, color: "ff9800", description: "Rack power distribution unit (BRK-B01 power A/B model)."}
+
+pdu_type:
+  model: Simulated Rack PDU 0U 1-Phase 12xC13
+  slug: simulated-rack-pdu-0u-1ph-12xc13
+  u_height: 0
+  description: "SIMULATED generic 0U single-phase rack PDU: 1 inlet + 12 x C13 outlets. Lab model, not a real product; no rating is claimed."
+  inlet: {name: Inlet, type: iec-60309-p-n-e-6h}
+  outlets: {prefix: "Outlet ", count: 12, type: iec-60320-c13}
+
+pdu_common:
+  status: active
+  tags: [brick, managed-python]
+  custom_fields:
+    brick_id: BRK-B01
+    fabric_domain: not_applicable
+    operational_owner: dco
+    lifecycle_state: active
+    commissioning_state: deployment
+    automation_owner: python
+    desired_state: present
+    management_method: none
+
+contacts:
+  - {contact: DCO Operations Desk, role: operational-owner, priority: primary}
+  - {contact: Network Deployment (GND) Desk, role: deployment-owner, priority: secondary}
+  - {contact: Network Engineering Desk, role: escalation, priority: tertiary}
+
+cable_type: power
+# Outlet numbering per rack: devices ordered by U position, top first (R01: spine U41 -> 1, OOB switch U40 -> 2,
+# console server U39 -> 3; ToR racks: tor-a U42 -> 1, tor-b U41 -> 2). Remaining outlets are spare capacity.
+device_power_class: dual_a_b      # filled (fill-empty) in C6 only after both PSUs trace to their own domain

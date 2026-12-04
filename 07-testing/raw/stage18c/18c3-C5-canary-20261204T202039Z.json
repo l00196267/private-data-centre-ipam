@@ -1,0 +1,1702 @@
+{
+  "stage": "18C-3",
+  "substage": "C5",
+  "mode": "canary",
+  "change_reference": "CHG-18C-3-5-PSU-CABLING",
+  "timestamp_utc": "20261204T202039Z",
+  "result": "FAIL",
+  "plan": {
+    "operations": [
+      {
+        "kind": "create",
+        "endpoint": "dcim/cables/",
+        "target": "DUB-B01-R01|dub-b01-spine-a|PSU1",
+        "payload": {
+          "a_terminations": [
+            {
+              "object_type": "dcim.poweroutlet",
+              "object_id": 25
+            }
+          ],
+          "b_terminations": [
+            {
+              "object_type": "dcim.powerport",
+              "object_id": 1
+            }
+          ],
+          "type": "power",
+          "status": "connected",
+          "label": "BRK-B01-PWR-R01-A-01",
+          "owner": 3,
+          "description": "Power domain A: dub-b01-r01-pdu-a Outlet 1 -> dub-b01-spine-a PSU1",
+          "custom_fields": {
+            "change_ticket": "CHG-18C-3-5-PSU-CABLING"
+          }
+        },
+        "reason": "Power domain A: dub-b01-r01-pdu-a Outlet 1 -> dub-b01-spine-a PSU1",
+        "definitional": false
+      },
+      {
+        "kind": "create",
+        "endpoint": "dcim/cables/",
+        "target": "DUB-B01-R01|dub-b01-spine-a|PSU2",
+        "payload": {
+          "a_terminations": [
+            {
+              "object_type": "dcim.poweroutlet",
+              "object_id": 37
+            }
+          ],
+          "b_terminations": [
+            {
+              "object_type": "dcim.powerport",
+              "object_id": 2
+            }
+          ],
+          "type": "power",
+          "status": "connected",
+          "label": "BRK-B01-PWR-R01-B-01",
+          "owner": 3,
+          "description": "Power domain B: dub-b01-r01-pdu-b Outlet 1 -> dub-b01-spine-a PSU2",
+          "custom_fields": {
+            "change_ticket": "CHG-18C-3-5-PSU-CABLING"
+          }
+        },
+        "reason": "Power domain B: dub-b01-r01-pdu-b Outlet 1 -> dub-b01-spine-a PSU2",
+        "definitional": false
+      },
+      {
+        "kind": "create",
+        "endpoint": "dcim/cables/",
+        "target": "DUB-B01-R01|dub-b01-r01-oob-sw-a|PSU1",
+        "payload": {
+          "a_terminations": [
+            {
+              "object_type": "dcim.poweroutlet",
+              "object_id": 26
+            }
+          ],
+          "b_terminations": [
+            {
+              "object_type": "dcim.powerport",
+              "object_id": 33
+            }
+          ],
+          "type": "power",
+          "status": "connected",
+          "label": "BRK-B01-PWR-R01-A-02",
+          "owner": 3,
+          "description": "Power domain A: dub-b01-r01-pdu-a Outlet 2 -> dub-b01-r01-oob-sw-a PSU1",
+          "custom_fields": {
+            "change_ticket": "CHG-18C-3-5-PSU-CABLING"
+          }
+        },
+        "reason": "Power domain A: dub-b01-r01-pdu-a Outlet 2 -> dub-b01-r01-oob-sw-a PSU1",
+        "definitional": false
+      },
+      {
+        "kind": "create",
+        "endpoint": "dcim/cables/",
+        "target": "DUB-B01-R01|dub-b01-r01-oob-sw-a|PSU2",
+        "payload": {
+          "a_terminations": [
+            {
+              "object_type": "dcim.poweroutlet",
+              "object_id": 38
+            }
+          ],
+          "b_terminations": [
+            {
+              "object_type": "dcim.powerport",
+              "object_id": 34
+            }
+          ],
+          "type": "power",
+          "status": "connected",
+          "label": "BRK-B01-PWR-R01-B-02",
+          "owner": 3,
+          "description": "Power domain B: dub-b01-r01-pdu-b Outlet 2 -> dub-b01-r01-oob-sw-a PSU2",
+          "custom_fields": {
+            "change_ticket": "CHG-18C-3-5-PSU-CABLING"
+          }
+        },
+        "reason": "Power domain B: dub-b01-r01-pdu-b Outlet 2 -> dub-b01-r01-oob-sw-a PSU2",
+        "definitional": false
+      },
+      {
+        "kind": "create",
+        "endpoint": "dcim/cables/",
+        "target": "DUB-B01-R01|dub-b01-r01-cs-a|PSU1",
+        "payload": {
+          "a_terminations": [
+            {
+              "object_type": "dcim.poweroutlet",
+              "object_id": 27
+            }
+          ],
+          "b_terminations": [
+            {
+              "object_type": "dcim.powerport",
+              "object_id": 37
+            }
+          ],
+          "type": "power",
+          "status": "connected",
+          "label": "BRK-B01-PWR-R01-A-03",
+          "owner": 3,
+          "description": "Power domain A: dub-b01-r01-pdu-a Outlet 3 -> dub-b01-r01-cs-a PSU1",
+          "custom_fields": {
+            "change_ticket": "CHG-18C-3-5-PSU-CABLING"
+          }
+        },
+        "reason": "Power domain A: dub-b01-r01-pdu-a Outlet 3 -> dub-b01-r01-cs-a PSU1",
+        "definitional": false
+      },
+      {
+        "kind": "create",
+        "endpoint": "dcim/cables/",
+        "target": "DUB-B01-R01|dub-b01-r01-cs-a|PSU2",
+        "payload": {
+          "a_terminations": [
+            {
+              "object_type": "dcim.poweroutlet",
+              "object_id": 39
+            }
+          ],
+          "b_terminations": [
+            {
+              "object_type": "dcim.powerport",
+              "object_id": 38
+            }
+          ],
+          "type": "power",
+          "status": "connected",
+          "label": "BRK-B01-PWR-R01-B-03",
+          "owner": 3,
+          "description": "Power domain B: dub-b01-r01-pdu-b Outlet 3 -> dub-b01-r01-cs-a PSU2",
+          "custom_fields": {
+            "change_ticket": "CHG-18C-3-5-PSU-CABLING"
+          }
+        },
+        "reason": "Power domain B: dub-b01-r01-pdu-b Outlet 3 -> dub-b01-r01-cs-a PSU2",
+        "definitional": false
+      },
+      {
+        "kind": "create",
+        "endpoint": "dcim/cables/",
+        "target": "DUB-B01-R02|dub-b01-spine-b|PSU1",
+        "payload": {
+          "a_terminations": [
+            {
+              "object_type": "dcim.poweroutlet",
+              "object_id": 49
+            }
+          ],
+          "b_terminations": [
+            {
+              "object_type": "dcim.powerport",
+              "object_id": 3
+            }
+          ],
+          "type": "power",
+          "status": "connected",
+          "label": "BRK-B01-PWR-R02-A-01",
+          "owner": 3,
+          "description": "Power domain A: dub-b01-r02-pdu-a Outlet 1 -> dub-b01-spine-b PSU1",
+          "custom_fields": {
+            "change_ticket": "CHG-18C-3-5-PSU-CABLING"
+          }
+        },
+        "reason": "Power domain A: dub-b01-r02-pdu-a Outlet 1 -> dub-b01-spine-b PSU1",
+        "definitional": false
+      },
+      {
+        "kind": "create",
+        "endpoint": "dcim/cables/",
+        "target": "DUB-B01-R02|dub-b01-spine-b|PSU2",
+        "payload": {
+          "a_terminations": [
+            {
+              "object_type": "dcim.poweroutlet",
+              "object_id": 61
+            }
+          ],
+          "b_terminations": [
+            {
+              "object_type": "dcim.powerport",
+              "object_id": 4
+            }
+          ],
+          "type": "power",
+          "status": "connected",
+          "label": "BRK-B01-PWR-R02-B-01",
+          "owner": 3,
+          "description": "Power domain B: dub-b01-r02-pdu-b Outlet 1 -> dub-b01-spine-b PSU2",
+          "custom_fields": {
+            "change_ticket": "CHG-18C-3-5-PSU-CABLING"
+          }
+        },
+        "reason": "Power domain B: dub-b01-r02-pdu-b Outlet 1 -> dub-b01-spine-b PSU2",
+        "definitional": false
+      },
+      {
+        "kind": "create",
+        "endpoint": "dcim/cables/",
+        "target": "DUB-B01-R02|dub-b01-r02-oob-sw-b|PSU1",
+        "payload": {
+          "a_terminations": [
+            {
+              "object_type": "dcim.poweroutlet",
+              "object_id": 50
+            }
+          ],
+          "b_terminations": [
+            {
+              "object_type": "dcim.powerport",
+              "object_id": 35
+            }
+          ],
+          "type": "power",
+          "status": "connected",
+          "label": "BRK-B01-PWR-R02-A-02",
+          "owner": 3,
+          "description": "Power domain A: dub-b01-r02-pdu-a Outlet 2 -> dub-b01-r02-oob-sw-b PSU1",
+          "custom_fields": {
+            "change_ticket": "CHG-18C-3-5-PSU-CABLING"
+          }
+        },
+        "reason": "Power domain A: dub-b01-r02-pdu-a Outlet 2 -> dub-b01-r02-oob-sw-b PSU1",
+        "definitional": false
+      },
+      {
+        "kind": "create",
+        "endpoint": "dcim/cables/",
+        "target": "DUB-B01-R02|dub-b01-r02-oob-sw-b|PSU2",
+        "payload": {
+          "a_terminations": [
+            {
+              "object_type": "dcim.poweroutlet",
+              "object_id": 62
+            }
+          ],
+          "b_terminations": [
+            {
+              "object_type": "dcim.powerport",
+              "object_id": 36
+            }
+          ],
+          "type": "power",
+          "status": "connected",
+          "label": "BRK-B01-PWR-R02-B-02",
+          "owner": 3,
+          "description": "Power domain B: dub-b01-r02-pdu-b Outlet 2 -> dub-b01-r02-oob-sw-b PSU2",
+          "custom_fields": {
+            "change_ticket": "CHG-18C-3-5-PSU-CABLING"
+          }
+        },
+        "reason": "Power domain B: dub-b01-r02-pdu-b Outlet 2 -> dub-b01-r02-oob-sw-b PSU2",
+        "definitional": false
+      },
+      {
+        "kind": "create",
+        "endpoint": "dcim/cables/",
+        "target": "DUB-B01-R02|dub-b01-r02-cs-b|PSU1",
+        "payload": {
+          "a_terminations": [
+            {
+              "object_type": "dcim.poweroutlet",
+              "object_id": 51
+            }
+          ],
+          "b_terminations": [
+            {
+              "object_type": "dcim.powerport",
+              "object_id": 39
+            }
+          ],
+          "type": "power",
+          "status": "connected",
+          "label": "BRK-B01-PWR-R02-A-03",
+          "owner": 3,
+          "description": "Power domain A: dub-b01-r02-pdu-a Outlet 3 -> dub-b01-r02-cs-b PSU1",
+          "custom_fields": {
+            "change_ticket": "CHG-18C-3-5-PSU-CABLING"
+          }
+        },
+        "reason": "Power domain A: dub-b01-r02-pdu-a Outlet 3 -> dub-b01-r02-cs-b PSU1",
+        "definitional": false
+      },
+      {
+        "kind": "create",
+        "endpoint": "dcim/cables/",
+        "target": "DUB-B01-R02|dub-b01-r02-cs-b|PSU2",
+        "payload": {
+          "a_terminations": [
+            {
+              "object_type": "dcim.poweroutlet",
+              "object_id": 63
+            }
+          ],
+          "b_terminations": [
+            {
+              "object_type": "dcim.powerport",
+              "object_id": 40
+            }
+          ],
+          "type": "power",
+          "status": "connected",
+          "label": "BRK-B01-PWR-R02-B-03",
+          "owner": 3,
+          "description": "Power domain B: dub-b01-r02-pdu-b Outlet 3 -> dub-b01-r02-cs-b PSU2",
+          "custom_fields": {
+            "change_ticket": "CHG-18C-3-5-PSU-CABLING"
+          }
+        },
+        "reason": "Power domain B: dub-b01-r02-pdu-b Outlet 3 -> dub-b01-r02-cs-b PSU2",
+        "definitional": false
+      },
+      {
+        "kind": "create",
+        "endpoint": "dcim/cables/",
+        "target": "DUB-B01-R03|dub-b01-r03-tor-a|PSU1",
+        "payload": {
+          "a_terminations": [
+            {
+              "object_type": "dcim.poweroutlet",
+              "object_id": 1
+            }
+          ],
+          "b_terminations": [
+            {
+              "object_type": "dcim.powerport",
+              "object_id": 5
+            }
+          ],
+          "type": "power",
+          "status": "connected",
+          "label": "BRK-B01-PWR-R03-A-01",
+          "owner": 3,
+          "description": "Power domain A: dub-b01-r03-pdu-a Outlet 1 -> dub-b01-r03-tor-a PSU1",
+          "custom_fields": {
+            "change_ticket": "CHG-18C-3-5-PSU-CABLING"
+          }
+        },
+        "reason": "Power domain A: dub-b01-r03-pdu-a Outlet 1 -> dub-b01-r03-tor-a PSU1",
+        "definitional": false
+      },
+      {
+        "kind": "create",
+        "endpoint": "dcim/cables/",
+        "target": "DUB-B01-R03|dub-b01-r03-tor-a|PSU2",
+        "payload": {
+          "a_terminations": [
+            {
+              "object_type": "dcim.poweroutlet",
+              "object_id": 13
+            }
+          ],
+          "b_terminations": [
+            {
+              "object_type": "dcim.powerport",
+              "object_id": 6
+            }
+          ],
+          "type": "power",
+          "status": "connected",
+          "label": "BRK-B01-PWR-R03-B-01",
+          "owner": 3,
+          "description": "Power domain B: dub-b01-r03-pdu-b Outlet 1 -> dub-b01-r03-tor-a PSU2",
+          "custom_fields": {
+            "change_ticket": "CHG-18C-3-5-PSU-CABLING"
+          }
+        },
+        "reason": "Power domain B: dub-b01-r03-pdu-b Outlet 1 -> dub-b01-r03-tor-a PSU2",
+        "definitional": false
+      },
+      {
+        "kind": "create",
+        "endpoint": "dcim/cables/",
+        "target": "DUB-B01-R03|dub-b01-r03-tor-b|PSU1",
+        "payload": {
+          "a_terminations": [
+            {
+              "object_type": "dcim.poweroutlet",
+              "object_id": 2
+            }
+          ],
+          "b_terminations": [
+            {
+              "object_type": "dcim.powerport",
+              "object_id": 7
+            }
+          ],
+          "type": "power",
+          "status": "connected",
+          "label": "BRK-B01-PWR-R03-A-02",
+          "owner": 3,
+          "description": "Power domain A: dub-b01-r03-pdu-a Outlet 2 -> dub-b01-r03-tor-b PSU1",
+          "custom_fields": {
+            "change_ticket": "CHG-18C-3-5-PSU-CABLING"
+          }
+        },
+        "reason": "Power domain A: dub-b01-r03-pdu-a Outlet 2 -> dub-b01-r03-tor-b PSU1",
+        "definitional": false
+      },
+      {
+        "kind": "create",
+        "endpoint": "dcim/cables/",
+        "target": "DUB-B01-R03|dub-b01-r03-tor-b|PSU2",
+        "payload": {
+          "a_terminations": [
+            {
+              "object_type": "dcim.poweroutlet",
+              "object_id": 14
+            }
+          ],
+          "b_terminations": [
+            {
+              "object_type": "dcim.powerport",
+              "object_id": 8
+            }
+          ],
+          "type": "power",
+          "status": "connected",
+          "label": "BRK-B01-PWR-R03-B-02",
+          "owner": 3,
+          "description": "Power domain B: dub-b01-r03-pdu-b Outlet 2 -> dub-b01-r03-tor-b PSU2",
+          "custom_fields": {
+            "change_ticket": "CHG-18C-3-5-PSU-CABLING"
+          }
+        },
+        "reason": "Power domain B: dub-b01-r03-pdu-b Outlet 2 -> dub-b01-r03-tor-b PSU2",
+        "definitional": false
+      },
+      {
+        "kind": "create",
+        "endpoint": "dcim/cables/",
+        "target": "DUB-B01-R04|dub-b01-r04-tor-a|PSU1",
+        "payload": {
+          "a_terminations": [
+            {
+              "object_type": "dcim.poweroutlet",
+              "object_id": 73
+            }
+          ],
+          "b_terminations": [
+            {
+              "object_type": "dcim.powerport",
+              "object_id": 9
+            }
+          ],
+          "type": "power",
+          "status": "connected",
+          "label": "BRK-B01-PWR-R04-A-01",
+          "owner": 3,
+          "description": "Power domain A: dub-b01-r04-pdu-a Outlet 1 -> dub-b01-r04-tor-a PSU1",
+          "custom_fields": {
+            "change_ticket": "CHG-18C-3-5-PSU-CABLING"
+          }
+        },
+        "reason": "Power domain A: dub-b01-r04-pdu-a Outlet 1 -> dub-b01-r04-tor-a PSU1",
+        "definitional": false
+      },
+      {
+        "kind": "create",
+        "endpoint": "dcim/cables/",
+        "target": "DUB-B01-R04|dub-b01-r04-tor-a|PSU2",
+        "payload": {
+          "a_terminations": [
+            {
+              "object_type": "dcim.poweroutlet",
+              "object_id": 85
+            }
+          ],
+          "b_terminations": [
+            {
+              "object_type": "dcim.powerport",
+              "object_id": 10
+            }
+          ],
+          "type": "power",
+          "status": "connected",
+          "label": "BRK-B01-PWR-R04-B-01",
+          "owner": 3,
+          "description": "Power domain B: dub-b01-r04-pdu-b Outlet 1 -> dub-b01-r04-tor-a PSU2",
+          "custom_fields": {
+            "change_ticket": "CHG-18C-3-5-PSU-CABLING"
+          }
+        },
+        "reason": "Power domain B: dub-b01-r04-pdu-b Outlet 1 -> dub-b01-r04-tor-a PSU2",
+        "definitional": false
+      },
+      {
+        "kind": "create",
+        "endpoint": "dcim/cables/",
+        "target": "DUB-B01-R04|dub-b01-r04-tor-b|PSU1",
+        "payload": {
+          "a_terminations": [
+            {
+              "object_type": "dcim.poweroutlet",
+              "object_id": 74
+            }
+          ],
+          "b_terminations": [
+            {
+              "object_type": "dcim.powerport",
+              "object_id": 11
+            }
+          ],
+          "type": "power",
+          "status": "connected",
+          "label": "BRK-B01-PWR-R04-A-02",
+          "owner": 3,
+          "description": "Power domain A: dub-b01-r04-pdu-a Outlet 2 -> dub-b01-r04-tor-b PSU1",
+          "custom_fields": {
+            "change_ticket": "CHG-18C-3-5-PSU-CABLING"
+          }
+        },
+        "reason": "Power domain A: dub-b01-r04-pdu-a Outlet 2 -> dub-b01-r04-tor-b PSU1",
+        "definitional": false
+      },
+      {
+        "kind": "create",
+        "endpoint": "dcim/cables/",
+        "target": "DUB-B01-R04|dub-b01-r04-tor-b|PSU2",
+        "payload": {
+          "a_terminations": [
+            {
+              "object_type": "dcim.poweroutlet",
+              "object_id": 86
+            }
+          ],
+          "b_terminations": [
+            {
+              "object_type": "dcim.powerport",
+              "object_id": 12
+            }
+          ],
+          "type": "power",
+          "status": "connected",
+          "label": "BRK-B01-PWR-R04-B-02",
+          "owner": 3,
+          "description": "Power domain B: dub-b01-r04-pdu-b Outlet 2 -> dub-b01-r04-tor-b PSU2",
+          "custom_fields": {
+            "change_ticket": "CHG-18C-3-5-PSU-CABLING"
+          }
+        },
+        "reason": "Power domain B: dub-b01-r04-pdu-b Outlet 2 -> dub-b01-r04-tor-b PSU2",
+        "definitional": false
+      },
+      {
+        "kind": "create",
+        "endpoint": "dcim/cables/",
+        "target": "DUB-B01-R05|dub-b01-r05-tor-a|PSU1",
+        "payload": {
+          "a_terminations": [
+            {
+              "object_type": "dcim.poweroutlet",
+              "object_id": 97
+            }
+          ],
+          "b_terminations": [
+            {
+              "object_type": "dcim.powerport",
+              "object_id": 13
+            }
+          ],
+          "type": "power",
+          "status": "connected",
+          "label": "BRK-B01-PWR-R05-A-01",
+          "owner": 3,
+          "description": "Power domain A: dub-b01-r05-pdu-a Outlet 1 -> dub-b01-r05-tor-a PSU1",
+          "custom_fields": {
+            "change_ticket": "CHG-18C-3-5-PSU-CABLING"
+          }
+        },
+        "reason": "Power domain A: dub-b01-r05-pdu-a Outlet 1 -> dub-b01-r05-tor-a PSU1",
+        "definitional": false
+      },
+      {
+        "kind": "create",
+        "endpoint": "dcim/cables/",
+        "target": "DUB-B01-R05|dub-b01-r05-tor-a|PSU2",
+        "payload": {
+          "a_terminations": [
+            {
+              "object_type": "dcim.poweroutlet",
+              "object_id": 109
+            }
+          ],
+          "b_terminations": [
+            {
+              "object_type": "dcim.powerport",
+              "object_id": 14
+            }
+          ],
+          "type": "power",
+          "status": "connected",
+          "label": "BRK-B01-PWR-R05-B-01",
+          "owner": 3,
+          "description": "Power domain B: dub-b01-r05-pdu-b Outlet 1 -> dub-b01-r05-tor-a PSU2",
+          "custom_fields": {
+            "change_ticket": "CHG-18C-3-5-PSU-CABLING"
+          }
+        },
+        "reason": "Power domain B: dub-b01-r05-pdu-b Outlet 1 -> dub-b01-r05-tor-a PSU2",
+        "definitional": false
+      },
+      {
+        "kind": "create",
+        "endpoint": "dcim/cables/",
+        "target": "DUB-B01-R05|dub-b01-r05-tor-b|PSU1",
+        "payload": {
+          "a_terminations": [
+            {
+              "object_type": "dcim.poweroutlet",
+              "object_id": 98
+            }
+          ],
+          "b_terminations": [
+            {
+              "object_type": "dcim.powerport",
+              "object_id": 15
+            }
+          ],
+          "type": "power",
+          "status": "connected",
+          "label": "BRK-B01-PWR-R05-A-02",
+          "owner": 3,
+          "description": "Power domain A: dub-b01-r05-pdu-a Outlet 2 -> dub-b01-r05-tor-b PSU1",
+          "custom_fields": {
+            "change_ticket": "CHG-18C-3-5-PSU-CABLING"
+          }
+        },
+        "reason": "Power domain A: dub-b01-r05-pdu-a Outlet 2 -> dub-b01-r05-tor-b PSU1",
+        "definitional": false
+      },
+      {
+        "kind": "create",
+        "endpoint": "dcim/cables/",
+        "target": "DUB-B01-R05|dub-b01-r05-tor-b|PSU2",
+        "payload": {
+          "a_terminations": [
+            {
+              "object_type": "dcim.poweroutlet",
+              "object_id": 110
+            }
+          ],
+          "b_terminations": [
+            {
+              "object_type": "dcim.powerport",
+              "object_id": 16
+            }
+          ],
+          "type": "power",
+          "status": "connected",
+          "label": "BRK-B01-PWR-R05-B-02",
+          "owner": 3,
+          "description": "Power domain B: dub-b01-r05-pdu-b Outlet 2 -> dub-b01-r05-tor-b PSU2",
+          "custom_fields": {
+            "change_ticket": "CHG-18C-3-5-PSU-CABLING"
+          }
+        },
+        "reason": "Power domain B: dub-b01-r05-pdu-b Outlet 2 -> dub-b01-r05-tor-b PSU2",
+        "definitional": false
+      },
+      {
+        "kind": "create",
+        "endpoint": "dcim/cables/",
+        "target": "DUB-B01-R06|dub-b01-r06-tor-a|PSU1",
+        "payload": {
+          "a_terminations": [
+            {
+              "object_type": "dcim.poweroutlet",
+              "object_id": 121
+            }
+          ],
+          "b_terminations": [
+            {
+              "object_type": "dcim.powerport",
+              "object_id": 17
+            }
+          ],
+          "type": "power",
+          "status": "connected",
+          "label": "BRK-B01-PWR-R06-A-01",
+          "owner": 3,
+          "description": "Power domain A: dub-b01-r06-pdu-a Outlet 1 -> dub-b01-r06-tor-a PSU1",
+          "custom_fields": {
+            "change_ticket": "CHG-18C-3-5-PSU-CABLING"
+          }
+        },
+        "reason": "Power domain A: dub-b01-r06-pdu-a Outlet 1 -> dub-b01-r06-tor-a PSU1",
+        "definitional": false
+      },
+      {
+        "kind": "create",
+        "endpoint": "dcim/cables/",
+        "target": "DUB-B01-R06|dub-b01-r06-tor-a|PSU2",
+        "payload": {
+          "a_terminations": [
+            {
+              "object_type": "dcim.poweroutlet",
+              "object_id": 133
+            }
+          ],
+          "b_terminations": [
+            {
+              "object_type": "dcim.powerport",
+              "object_id": 18
+            }
+          ],
+          "type": "power",
+          "status": "connected",
+          "label": "BRK-B01-PWR-R06-B-01",
+          "owner": 3,
+          "description": "Power domain B: dub-b01-r06-pdu-b Outlet 1 -> dub-b01-r06-tor-a PSU2",
+          "custom_fields": {
+            "change_ticket": "CHG-18C-3-5-PSU-CABLING"
+          }
+        },
+        "reason": "Power domain B: dub-b01-r06-pdu-b Outlet 1 -> dub-b01-r06-tor-a PSU2",
+        "definitional": false
+      },
+      {
+        "kind": "create",
+        "endpoint": "dcim/cables/",
+        "target": "DUB-B01-R06|dub-b01-r06-tor-b|PSU1",
+        "payload": {
+          "a_terminations": [
+            {
+              "object_type": "dcim.poweroutlet",
+              "object_id": 122
+            }
+          ],
+          "b_terminations": [
+            {
+              "object_type": "dcim.powerport",
+              "object_id": 19
+            }
+          ],
+          "type": "power",
+          "status": "connected",
+          "label": "BRK-B01-PWR-R06-A-02",
+          "owner": 3,
+          "description": "Power domain A: dub-b01-r06-pdu-a Outlet 2 -> dub-b01-r06-tor-b PSU1",
+          "custom_fields": {
+            "change_ticket": "CHG-18C-3-5-PSU-CABLING"
+          }
+        },
+        "reason": "Power domain A: dub-b01-r06-pdu-a Outlet 2 -> dub-b01-r06-tor-b PSU1",
+        "definitional": false
+      },
+      {
+        "kind": "create",
+        "endpoint": "dcim/cables/",
+        "target": "DUB-B01-R06|dub-b01-r06-tor-b|PSU2",
+        "payload": {
+          "a_terminations": [
+            {
+              "object_type": "dcim.poweroutlet",
+              "object_id": 134
+            }
+          ],
+          "b_terminations": [
+            {
+              "object_type": "dcim.powerport",
+              "object_id": 20
+            }
+          ],
+          "type": "power",
+          "status": "connected",
+          "label": "BRK-B01-PWR-R06-B-02",
+          "owner": 3,
+          "description": "Power domain B: dub-b01-r06-pdu-b Outlet 2 -> dub-b01-r06-tor-b PSU2",
+          "custom_fields": {
+            "change_ticket": "CHG-18C-3-5-PSU-CABLING"
+          }
+        },
+        "reason": "Power domain B: dub-b01-r06-pdu-b Outlet 2 -> dub-b01-r06-tor-b PSU2",
+        "definitional": false
+      },
+      {
+        "kind": "create",
+        "endpoint": "dcim/cables/",
+        "target": "DUB-B01-R07|dub-b01-r07-tor-a|PSU1",
+        "payload": {
+          "a_terminations": [
+            {
+              "object_type": "dcim.poweroutlet",
+              "object_id": 145
+            }
+          ],
+          "b_terminations": [
+            {
+              "object_type": "dcim.powerport",
+              "object_id": 21
+            }
+          ],
+          "type": "power",
+          "status": "connected",
+          "label": "BRK-B01-PWR-R07-A-01",
+          "owner": 3,
+          "description": "Power domain A: dub-b01-r07-pdu-a Outlet 1 -> dub-b01-r07-tor-a PSU1",
+          "custom_fields": {
+            "change_ticket": "CHG-18C-3-5-PSU-CABLING"
+          }
+        },
+        "reason": "Power domain A: dub-b01-r07-pdu-a Outlet 1 -> dub-b01-r07-tor-a PSU1",
+        "definitional": false
+      },
+      {
+        "kind": "create",
+        "endpoint": "dcim/cables/",
+        "target": "DUB-B01-R07|dub-b01-r07-tor-a|PSU2",
+        "payload": {
+          "a_terminations": [
+            {
+              "object_type": "dcim.poweroutlet",
+              "object_id": 157
+            }
+          ],
+          "b_terminations": [
+            {
+              "object_type": "dcim.powerport",
+              "object_id": 22
+            }
+          ],
+          "type": "power",
+          "status": "connected",
+          "label": "BRK-B01-PWR-R07-B-01",
+          "owner": 3,
+          "description": "Power domain B: dub-b01-r07-pdu-b Outlet 1 -> dub-b01-r07-tor-a PSU2",
+          "custom_fields": {
+            "change_ticket": "CHG-18C-3-5-PSU-CABLING"
+          }
+        },
+        "reason": "Power domain B: dub-b01-r07-pdu-b Outlet 1 -> dub-b01-r07-tor-a PSU2",
+        "definitional": false
+      },
+      {
+        "kind": "create",
+        "endpoint": "dcim/cables/",
+        "target": "DUB-B01-R07|dub-b01-r07-tor-b|PSU1",
+        "payload": {
+          "a_terminations": [
+            {
+              "object_type": "dcim.poweroutlet",
+              "object_id": 146
+            }
+          ],
+          "b_terminations": [
+            {
+              "object_type": "dcim.powerport",
+              "object_id": 23
+            }
+          ],
+          "type": "power",
+          "status": "connected",
+          "label": "BRK-B01-PWR-R07-A-02",
+          "owner": 3,
+          "description": "Power domain A: dub-b01-r07-pdu-a Outlet 2 -> dub-b01-r07-tor-b PSU1",
+          "custom_fields": {
+            "change_ticket": "CHG-18C-3-5-PSU-CABLING"
+          }
+        },
+        "reason": "Power domain A: dub-b01-r07-pdu-a Outlet 2 -> dub-b01-r07-tor-b PSU1",
+        "definitional": false
+      },
+      {
+        "kind": "create",
+        "endpoint": "dcim/cables/",
+        "target": "DUB-B01-R07|dub-b01-r07-tor-b|PSU2",
+        "payload": {
+          "a_terminations": [
+            {
+              "object_type": "dcim.poweroutlet",
+              "object_id": 158
+            }
+          ],
+          "b_terminations": [
+            {
+              "object_type": "dcim.powerport",
+              "object_id": 24
+            }
+          ],
+          "type": "power",
+          "status": "connected",
+          "label": "BRK-B01-PWR-R07-B-02",
+          "owner": 3,
+          "description": "Power domain B: dub-b01-r07-pdu-b Outlet 2 -> dub-b01-r07-tor-b PSU2",
+          "custom_fields": {
+            "change_ticket": "CHG-18C-3-5-PSU-CABLING"
+          }
+        },
+        "reason": "Power domain B: dub-b01-r07-pdu-b Outlet 2 -> dub-b01-r07-tor-b PSU2",
+        "definitional": false
+      },
+      {
+        "kind": "create",
+        "endpoint": "dcim/cables/",
+        "target": "DUB-B01-R08|dub-b01-r08-tor-a|PSU1",
+        "payload": {
+          "a_terminations": [
+            {
+              "object_type": "dcim.poweroutlet",
+              "object_id": 169
+            }
+          ],
+          "b_terminations": [
+            {
+              "object_type": "dcim.powerport",
+              "object_id": 25
+            }
+          ],
+          "type": "power",
+          "status": "connected",
+          "label": "BRK-B01-PWR-R08-A-01",
+          "owner": 3,
+          "description": "Power domain A: dub-b01-r08-pdu-a Outlet 1 -> dub-b01-r08-tor-a PSU1",
+          "custom_fields": {
+            "change_ticket": "CHG-18C-3-5-PSU-CABLING"
+          }
+        },
+        "reason": "Power domain A: dub-b01-r08-pdu-a Outlet 1 -> dub-b01-r08-tor-a PSU1",
+        "definitional": false
+      },
+      {
+        "kind": "create",
+        "endpoint": "dcim/cables/",
+        "target": "DUB-B01-R08|dub-b01-r08-tor-a|PSU2",
+        "payload": {
+          "a_terminations": [
+            {
+              "object_type": "dcim.poweroutlet",
+              "object_id": 181
+            }
+          ],
+          "b_terminations": [
+            {
+              "object_type": "dcim.powerport",
+              "object_id": 26
+            }
+          ],
+          "type": "power",
+          "status": "connected",
+          "label": "BRK-B01-PWR-R08-B-01",
+          "owner": 3,
+          "description": "Power domain B: dub-b01-r08-pdu-b Outlet 1 -> dub-b01-r08-tor-a PSU2",
+          "custom_fields": {
+            "change_ticket": "CHG-18C-3-5-PSU-CABLING"
+          }
+        },
+        "reason": "Power domain B: dub-b01-r08-pdu-b Outlet 1 -> dub-b01-r08-tor-a PSU2",
+        "definitional": false
+      },
+      {
+        "kind": "create",
+        "endpoint": "dcim/cables/",
+        "target": "DUB-B01-R08|dub-b01-r08-tor-b|PSU1",
+        "payload": {
+          "a_terminations": [
+            {
+              "object_type": "dcim.poweroutlet",
+              "object_id": 170
+            }
+          ],
+          "b_terminations": [
+            {
+              "object_type": "dcim.powerport",
+              "object_id": 27
+            }
+          ],
+          "type": "power",
+          "status": "connected",
+          "label": "BRK-B01-PWR-R08-A-02",
+          "owner": 3,
+          "description": "Power domain A: dub-b01-r08-pdu-a Outlet 2 -> dub-b01-r08-tor-b PSU1",
+          "custom_fields": {
+            "change_ticket": "CHG-18C-3-5-PSU-CABLING"
+          }
+        },
+        "reason": "Power domain A: dub-b01-r08-pdu-a Outlet 2 -> dub-b01-r08-tor-b PSU1",
+        "definitional": false
+      },
+      {
+        "kind": "create",
+        "endpoint": "dcim/cables/",
+        "target": "DUB-B01-R08|dub-b01-r08-tor-b|PSU2",
+        "payload": {
+          "a_terminations": [
+            {
+              "object_type": "dcim.poweroutlet",
+              "object_id": 182
+            }
+          ],
+          "b_terminations": [
+            {
+              "object_type": "dcim.powerport",
+              "object_id": 28
+            }
+          ],
+          "type": "power",
+          "status": "connected",
+          "label": "BRK-B01-PWR-R08-B-02",
+          "owner": 3,
+          "description": "Power domain B: dub-b01-r08-pdu-b Outlet 2 -> dub-b01-r08-tor-b PSU2",
+          "custom_fields": {
+            "change_ticket": "CHG-18C-3-5-PSU-CABLING"
+          }
+        },
+        "reason": "Power domain B: dub-b01-r08-pdu-b Outlet 2 -> dub-b01-r08-tor-b PSU2",
+        "definitional": false
+      },
+      {
+        "kind": "create",
+        "endpoint": "dcim/cables/",
+        "target": "DUB-B01-R09|dub-b01-r09-tor-a|PSU1",
+        "payload": {
+          "a_terminations": [
+            {
+              "object_type": "dcim.poweroutlet",
+              "object_id": 193
+            }
+          ],
+          "b_terminations": [
+            {
+              "object_type": "dcim.powerport",
+              "object_id": 29
+            }
+          ],
+          "type": "power",
+          "status": "connected",
+          "label": "BRK-B01-PWR-R09-A-01",
+          "owner": 3,
+          "description": "Power domain A: dub-b01-r09-pdu-a Outlet 1 -> dub-b01-r09-tor-a PSU1",
+          "custom_fields": {
+            "change_ticket": "CHG-18C-3-5-PSU-CABLING"
+          }
+        },
+        "reason": "Power domain A: dub-b01-r09-pdu-a Outlet 1 -> dub-b01-r09-tor-a PSU1",
+        "definitional": false
+      },
+      {
+        "kind": "create",
+        "endpoint": "dcim/cables/",
+        "target": "DUB-B01-R09|dub-b01-r09-tor-a|PSU2",
+        "payload": {
+          "a_terminations": [
+            {
+              "object_type": "dcim.poweroutlet",
+              "object_id": 205
+            }
+          ],
+          "b_terminations": [
+            {
+              "object_type": "dcim.powerport",
+              "object_id": 30
+            }
+          ],
+          "type": "power",
+          "status": "connected",
+          "label": "BRK-B01-PWR-R09-B-01",
+          "owner": 3,
+          "description": "Power domain B: dub-b01-r09-pdu-b Outlet 1 -> dub-b01-r09-tor-a PSU2",
+          "custom_fields": {
+            "change_ticket": "CHG-18C-3-5-PSU-CABLING"
+          }
+        },
+        "reason": "Power domain B: dub-b01-r09-pdu-b Outlet 1 -> dub-b01-r09-tor-a PSU2",
+        "definitional": false
+      },
+      {
+        "kind": "create",
+        "endpoint": "dcim/cables/",
+        "target": "DUB-B01-R09|dub-b01-r09-tor-b|PSU1",
+        "payload": {
+          "a_terminations": [
+            {
+              "object_type": "dcim.poweroutlet",
+              "object_id": 194
+            }
+          ],
+          "b_terminations": [
+            {
+              "object_type": "dcim.powerport",
+              "object_id": 31
+            }
+          ],
+          "type": "power",
+          "status": "connected",
+          "label": "BRK-B01-PWR-R09-A-02",
+          "owner": 3,
+          "description": "Power domain A: dub-b01-r09-pdu-a Outlet 2 -> dub-b01-r09-tor-b PSU1",
+          "custom_fields": {
+            "change_ticket": "CHG-18C-3-5-PSU-CABLING"
+          }
+        },
+        "reason": "Power domain A: dub-b01-r09-pdu-a Outlet 2 -> dub-b01-r09-tor-b PSU1",
+        "definitional": false
+      },
+      {
+        "kind": "create",
+        "endpoint": "dcim/cables/",
+        "target": "DUB-B01-R09|dub-b01-r09-tor-b|PSU2",
+        "payload": {
+          "a_terminations": [
+            {
+              "object_type": "dcim.poweroutlet",
+              "object_id": 206
+            }
+          ],
+          "b_terminations": [
+            {
+              "object_type": "dcim.powerport",
+              "object_id": 32
+            }
+          ],
+          "type": "power",
+          "status": "connected",
+          "label": "BRK-B01-PWR-R09-B-02",
+          "owner": 3,
+          "description": "Power domain B: dub-b01-r09-pdu-b Outlet 2 -> dub-b01-r09-tor-b PSU2",
+          "custom_fields": {
+            "change_ticket": "CHG-18C-3-5-PSU-CABLING"
+          }
+        },
+        "reason": "Power domain B: dub-b01-r09-pdu-b Outlet 2 -> dub-b01-r09-tor-b PSU2",
+        "definitional": false
+      }
+    ],
+    "blocked": []
+  },
+  "executed": [
+    {
+      "kind": "create",
+      "endpoint": "dcim/cables/",
+      "target": "DUB-B01-R03|dub-b01-r03-tor-a|PSU1",
+      "object_type": "dcim.cable",
+      "object_id": 81,
+      "payload": {
+        "a_terminations": [
+          {
+            "object_type": "dcim.poweroutlet",
+            "object_id": 1
+          }
+        ],
+        "b_terminations": [
+          {
+            "object_type": "dcim.powerport",
+            "object_id": 5
+          }
+        ],
+        "type": "power",
+        "status": "connected",
+        "label": "BRK-B01-PWR-R03-A-01",
+        "owner": 3,
+        "description": "Power domain A: dub-b01-r03-pdu-a Outlet 1 -> dub-b01-r03-tor-a PSU1",
+        "custom_fields": {
+          "change_ticket": "CHG-18C-3-5-PSU-CABLING"
+        }
+      },
+      "previous": null,
+      "journal_entry": 957,
+      "reason": "Power domain A: dub-b01-r03-pdu-a Outlet 1 -> dub-b01-r03-tor-a PSU1"
+    },
+    {
+      "kind": "create",
+      "endpoint": "dcim/cables/",
+      "target": "DUB-B01-R03|dub-b01-r03-tor-a|PSU2",
+      "object_type": "dcim.cable",
+      "object_id": 82,
+      "payload": {
+        "a_terminations": [
+          {
+            "object_type": "dcim.poweroutlet",
+            "object_id": 13
+          }
+        ],
+        "b_terminations": [
+          {
+            "object_type": "dcim.powerport",
+            "object_id": 6
+          }
+        ],
+        "type": "power",
+        "status": "connected",
+        "label": "BRK-B01-PWR-R03-B-01",
+        "owner": 3,
+        "description": "Power domain B: dub-b01-r03-pdu-b Outlet 1 -> dub-b01-r03-tor-a PSU2",
+        "custom_fields": {
+          "change_ticket": "CHG-18C-3-5-PSU-CABLING"
+        }
+      },
+      "previous": null,
+      "journal_entry": 958,
+      "reason": "Power domain B: dub-b01-r03-pdu-b Outlet 1 -> dub-b01-r03-tor-a PSU2"
+    },
+    {
+      "kind": "create",
+      "endpoint": "dcim/cables/",
+      "target": "DUB-B01-R03|dub-b01-r03-tor-b|PSU1",
+      "object_type": "dcim.cable",
+      "object_id": 83,
+      "payload": {
+        "a_terminations": [
+          {
+            "object_type": "dcim.poweroutlet",
+            "object_id": 2
+          }
+        ],
+        "b_terminations": [
+          {
+            "object_type": "dcim.powerport",
+            "object_id": 7
+          }
+        ],
+        "type": "power",
+        "status": "connected",
+        "label": "BRK-B01-PWR-R03-A-02",
+        "owner": 3,
+        "description": "Power domain A: dub-b01-r03-pdu-a Outlet 2 -> dub-b01-r03-tor-b PSU1",
+        "custom_fields": {
+          "change_ticket": "CHG-18C-3-5-PSU-CABLING"
+        }
+      },
+      "previous": null,
+      "journal_entry": 959,
+      "reason": "Power domain A: dub-b01-r03-pdu-a Outlet 2 -> dub-b01-r03-tor-b PSU1"
+    },
+    {
+      "kind": "create",
+      "endpoint": "dcim/cables/",
+      "target": "DUB-B01-R03|dub-b01-r03-tor-b|PSU2",
+      "object_type": "dcim.cable",
+      "object_id": 84,
+      "payload": {
+        "a_terminations": [
+          {
+            "object_type": "dcim.poweroutlet",
+            "object_id": 14
+          }
+        ],
+        "b_terminations": [
+          {
+            "object_type": "dcim.powerport",
+            "object_id": 8
+          }
+        ],
+        "type": "power",
+        "status": "connected",
+        "label": "BRK-B01-PWR-R03-B-02",
+        "owner": 3,
+        "description": "Power domain B: dub-b01-r03-pdu-b Outlet 2 -> dub-b01-r03-tor-b PSU2",
+        "custom_fields": {
+          "change_ticket": "CHG-18C-3-5-PSU-CABLING"
+        }
+      },
+      "previous": null,
+      "journal_entry": 960,
+      "reason": "Power domain B: dub-b01-r03-pdu-b Outlet 2 -> dub-b01-r03-tor-b PSU2"
+    }
+  ],
+  "remaining_operations": [],
+  "blocked": [],
+  "invariants_before": {
+    "canonical_address_set_sha256": "c01f9570e4ad805d681322294f5d35b0c0a4df6afbcf3b37b584559db9c1a286",
+    "canonical_matches_baseline": true,
+    "canonical_count": 120,
+    "canonical_csv_sha256_ok": true,
+    "prefix14_utilisation": 47.2441,
+    "ip_address_count": 219,
+    "cable_count": 80,
+    "changelog_total": 5191,
+    "changelog_deletes": 291,
+    "brownfield_sha256": "4f7ac1e4f19c2a7ddb1a4eb1b347a5b7a4a668f84d78d172d7435ba074a8ac55",
+    "protected_sha256": "1f101059606bfba6aa2b2c0077edecdab8f3cc80dd52e31fc7c7a565a0915a24",
+    "protected_component_sha256": {
+      "fabric_cables": "d8b8f100ae573626",
+      "brk_non_mgmt_interfaces": "9b3469a25a55c02c",
+      "brk_devices_identity": "c4a038c4a34da494",
+      "underlay_and_loopback_ips": "6928b3033c6b3fba",
+      "asns": "e86b1fd6bcfde136",
+      "config_contexts": "8689e70c6a463020",
+      "prefixes": "f646dd2320766c96",
+      "vlans": "d06f1b25d0a938b9",
+      "ip_ranges": "7072950bc3af617e",
+      "cisco_dell_device_types": "322a6b75d9b0fb00",
+      "cisco_dell_templates": "a6cc464f33ce97d6",
+      "oob_console_cables": "540d6867f616b6f2",
+      "oob_ips": "8033e5893aac15c8",
+      "primary_ip4": "7ae6a815b95bcd8a"
+    },
+    "brownfield_counts": {
+      "devices": 7,
+      "interfaces": 7,
+      "console_ports": 0,
+      "power_ports": 0,
+      "ips": 7
+    },
+    "protected_counts": {
+      "fabric_cables": 28,
+      "brk_non_mgmt_interfaces": 904,
+      "brk_devices_identity": 16,
+      "underlay_and_loopback_ips": 72,
+      "asns": 16,
+      "config_contexts": 1,
+      "prefixes": 53,
+      "vlans": 10,
+      "ip_ranges": 10,
+      "cisco_dell_device_types": 4,
+      "cisco_dell_templates": 128,
+      "oob_console_cables": 34,
+      "oob_ips": 22,
+      "primary_ip4": 20
+    }
+  },
+  "invariants_after": {
+    "canonical_address_set_sha256": "c01f9570e4ad805d681322294f5d35b0c0a4df6afbcf3b37b584559db9c1a286",
+    "canonical_matches_baseline": true,
+    "canonical_count": 120,
+    "canonical_csv_sha256_ok": true,
+    "prefix14_utilisation": 47.2441,
+    "ip_address_count": 219,
+    "cable_count": 84,
+    "changelog_total": 5219,
+    "changelog_deletes": 291,
+    "brownfield_sha256": "4f7ac1e4f19c2a7ddb1a4eb1b347a5b7a4a668f84d78d172d7435ba074a8ac55",
+    "protected_sha256": "1f101059606bfba6aa2b2c0077edecdab8f3cc80dd52e31fc7c7a565a0915a24",
+    "protected_component_sha256": {
+      "fabric_cables": "d8b8f100ae573626",
+      "brk_non_mgmt_interfaces": "9b3469a25a55c02c",
+      "brk_devices_identity": "c4a038c4a34da494",
+      "underlay_and_loopback_ips": "6928b3033c6b3fba",
+      "asns": "e86b1fd6bcfde136",
+      "config_contexts": "8689e70c6a463020",
+      "prefixes": "f646dd2320766c96",
+      "vlans": "d06f1b25d0a938b9",
+      "ip_ranges": "7072950bc3af617e",
+      "cisco_dell_device_types": "322a6b75d9b0fb00",
+      "cisco_dell_templates": "a6cc464f33ce97d6",
+      "oob_console_cables": "540d6867f616b6f2",
+      "oob_ips": "8033e5893aac15c8",
+      "primary_ip4": "7ae6a815b95bcd8a"
+    },
+    "brownfield_counts": {
+      "devices": 7,
+      "interfaces": 7,
+      "console_ports": 0,
+      "power_ports": 0,
+      "ips": 7
+    },
+    "protected_counts": {
+      "fabric_cables": 28,
+      "brk_non_mgmt_interfaces": 904,
+      "brk_devices_identity": 16,
+      "underlay_and_loopback_ips": 72,
+      "asns": 16,
+      "config_contexts": 1,
+      "prefixes": 53,
+      "vlans": 10,
+      "ip_ranges": 10,
+      "cisco_dell_device_types": 4,
+      "cisco_dell_templates": 128,
+      "oob_console_cables": 34,
+      "oob_ips": 22,
+      "primary_ip4": 20
+    }
+  },
+  "invariant_checks": {
+    "t01_t10": true,
+    "no_deletes": true,
+    "ip_count_unchanged": true,
+    "brownfield_unchanged": true,
+    "protected_unchanged": true
+  },
+  "validation": {
+    "summary": {
+      "devices": 20,
+      "psu1_to_domain_a": "0/20",
+      "psu2_to_domain_b": "0/20",
+      "dual_power_paths": "0/20",
+      "duplicate_ips_global": [],
+      "cable_termination_conflicts": [],
+      "duplicate_cable_labels": []
+    },
+    "detail": [
+      {
+        "device": "dub-b01-spine-a",
+        "role": "spine-switch",
+        "rack_u": "DUB-B01-R01/U41",
+        "power_redundancy_class": null,
+        "PSU1": null,
+        "a_ok": false,
+        "PSU2": null,
+        "b_ok": false,
+        "dual_path_ok": false
+      },
+      {
+        "device": "dub-b01-r01-oob-sw-a",
+        "role": "management-switch",
+        "rack_u": "DUB-B01-R01/U40",
+        "power_redundancy_class": null,
+        "PSU1": null,
+        "a_ok": false,
+        "PSU2": null,
+        "b_ok": false,
+        "dual_path_ok": false
+      },
+      {
+        "device": "dub-b01-r01-cs-a",
+        "role": "console-server",
+        "rack_u": "DUB-B01-R01/U39",
+        "power_redundancy_class": null,
+        "PSU1": null,
+        "a_ok": false,
+        "PSU2": null,
+        "b_ok": false,
+        "dual_path_ok": false
+      },
+      {
+        "device": "dub-b01-spine-b",
+        "role": "spine-switch",
+        "rack_u": "DUB-B01-R02/U41",
+        "power_redundancy_class": null,
+        "PSU1": null,
+        "a_ok": false,
+        "PSU2": null,
+        "b_ok": false,
+        "dual_path_ok": false
+      },
+      {
+        "device": "dub-b01-r02-oob-sw-b",
+        "role": "management-switch",
+        "rack_u": "DUB-B01-R02/U40",
+        "power_redundancy_class": null,
+        "PSU1": null,
+        "a_ok": false,
+        "PSU2": null,
+        "b_ok": false,
+        "dual_path_ok": false
+      },
+      {
+        "device": "dub-b01-r02-cs-b",
+        "role": "console-server",
+        "rack_u": "DUB-B01-R02/U39",
+        "power_redundancy_class": null,
+        "PSU1": null,
+        "a_ok": false,
+        "PSU2": null,
+        "b_ok": false,
+        "dual_path_ok": false
+      },
+      {
+        "device": "dub-b01-r03-tor-a",
+        "role": "tor-switch",
+        "rack_u": "DUB-B01-R03/U42",
+        "power_redundancy_class": null,
+        "PSU1": {
+          "outlet": [
+            "dub-b01-r03-pdu-a",
+            "Outlet 1"
+          ],
+          "pdu": "dub-b01-r03-pdu-a",
+          "feed": null,
+          "feed_failure_domain": null,
+          "feed_type": null,
+          "panel": null,
+          "segments": 1,
+          "pdu_cable": "BRK-B01-PWR-R03-A-01"
+        },
+        "a_ok": false,
+        "PSU2": {
+          "outlet": [
+            "dub-b01-r03-pdu-b",
+            "Outlet 1"
+          ],
+          "pdu": "dub-b01-r03-pdu-b",
+          "feed": null,
+          "feed_failure_domain": null,
+          "feed_type": null,
+          "panel": null,
+          "segments": 1,
+          "pdu_cable": "BRK-B01-PWR-R03-B-01"
+        },
+        "b_ok": false,
+        "dual_path_ok": false
+      },
+      {
+        "device": "dub-b01-r03-tor-b",
+        "role": "tor-switch",
+        "rack_u": "DUB-B01-R03/U41",
+        "power_redundancy_class": null,
+        "PSU1": {
+          "outlet": [
+            "dub-b01-r03-pdu-a",
+            "Outlet 2"
+          ],
+          "pdu": "dub-b01-r03-pdu-a",
+          "feed": null,
+          "feed_failure_domain": null,
+          "feed_type": null,
+          "panel": null,
+          "segments": 1,
+          "pdu_cable": "BRK-B01-PWR-R03-A-02"
+        },
+        "a_ok": false,
+        "PSU2": {
+          "outlet": [
+            "dub-b01-r03-pdu-b",
+            "Outlet 2"
+          ],
+          "pdu": "dub-b01-r03-pdu-b",
+          "feed": null,
+          "feed_failure_domain": null,
+          "feed_type": null,
+          "panel": null,
+          "segments": 1,
+          "pdu_cable": "BRK-B01-PWR-R03-B-02"
+        },
+        "b_ok": false,
+        "dual_path_ok": false
+      },
+      {
+        "device": "dub-b01-r04-tor-a",
+        "role": "tor-switch",
+        "rack_u": "DUB-B01-R04/U42",
+        "power_redundancy_class": null,
+        "PSU1": null,
+        "a_ok": false,
+        "PSU2": null,
+        "b_ok": false,
+        "dual_path_ok": false
+      },
+      {
+        "device": "dub-b01-r04-tor-b",
+        "role": "tor-switch",
+        "rack_u": "DUB-B01-R04/U41",
+        "power_redundancy_class": null,
+        "PSU1": null,
+        "a_ok": false,
+        "PSU2": null,
+        "b_ok": false,
+        "dual_path_ok": false
+      },
+      {
+        "device": "dub-b01-r05-tor-a",
+        "role": "tor-switch",
+        "rack_u": "DUB-B01-R05/U42",
+        "power_redundancy_class": null,
+        "PSU1": null,
+        "a_ok": false,
+        "PSU2": null,
+        "b_ok": false,
+        "dual_path_ok": false
+      },
+      {
+        "device": "dub-b01-r05-tor-b",
+        "role": "tor-switch",
+        "rack_u": "DUB-B01-R05/U41",
+        "power_redundancy_class": null,
+        "PSU1": null,
+        "a_ok": false,
+        "PSU2": null,
+        "b_ok": false,
+        "dual_path_ok": false
+      },
+      {
+        "device": "dub-b01-r06-tor-a",
+        "role": "tor-switch",
+        "rack_u": "DUB-B01-R06/U42",
+        "power_redundancy_class": null,
+        "PSU1": null,
+        "a_ok": false,
+        "PSU2": null,
+        "b_ok": false,
+        "dual_path_ok": false
+      },
+      {
+        "device": "dub-b01-r06-tor-b",
+        "role": "tor-switch",
+        "rack_u": "DUB-B01-R06/U41",
+        "power_redundancy_class": null,
+        "PSU1": null,
+        "a_ok": false,
+        "PSU2": null,
+        "b_ok": false,
+        "dual_path_ok": false
+      },
+      {
+        "device": "dub-b01-r07-tor-a",
+        "role": "tor-switch",
+        "rack_u": "DUB-B01-R07/U42",
+        "power_redundancy_class": null,
+        "PSU1": null,
+        "a_ok": false,
+        "PSU2": null,
+        "b_ok": false,
+        "dual_path_ok": false
+      },
+      {
+        "device": "dub-b01-r07-tor-b",
+        "role": "tor-switch",
+        "rack_u": "DUB-B01-R07/U41",
+        "power_redundancy_class": null,
+        "PSU1": null,
+        "a_ok": false,
+        "PSU2": null,
+        "b_ok": false,
+        "dual_path_ok": false
+      },
+      {
+        "device": "dub-b01-r08-tor-a",
+        "role": "tor-switch",
+        "rack_u": "DUB-B01-R08/U42",
+        "power_redundancy_class": null,
+        "PSU1": null,
+        "a_ok": false,
+        "PSU2": null,
+        "b_ok": false,
+        "dual_path_ok": false
+      },
+      {
+        "device": "dub-b01-r08-tor-b",
+        "role": "tor-switch",
+        "rack_u": "DUB-B01-R08/U41",
+        "power_redundancy_class": null,
+        "PSU1": null,
+        "a_ok": false,
+        "PSU2": null,
+        "b_ok": false,
+        "dual_path_ok": false
+      },
+      {
+        "device": "dub-b01-r09-tor-a",
+        "role": "tor-switch",
+        "rack_u": "DUB-B01-R09/U42",
+        "power_redundancy_class": null,
+        "PSU1": null,
+        "a_ok": false,
+        "PSU2": null,
+        "b_ok": false,
+        "dual_path_ok": false
+      },
+      {
+        "device": "dub-b01-r09-tor-b",
+        "role": "tor-switch",
+        "rack_u": "DUB-B01-R09/U41",
+        "power_redundancy_class": null,
+        "PSU1": null,
+        "a_ok": false,
+        "PSU2": null,
+        "b_ok": false,
+        "dual_path_ok": false
+      }
+    ],
+    "pass": false,
+    "canary_target_valid": false
+  },
+  "canary_targets": [
+    "DUB-B01-R03"
+  ]
+}

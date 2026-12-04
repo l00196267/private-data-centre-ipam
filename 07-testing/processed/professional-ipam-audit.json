@@ -1,15 +1,15 @@
 {
   "stage": "18A",
   "title": "Professional Source-of-Truth audit (read-only)",
-  "started_utc": "2026-12-03T22:46:28.299159+00:00",
-  "finished_utc": "2026-12-03T22:47:22.012169+00:00",
+  "started_utc": "2026-12-04T23:35:28.455182+00:00",
+  "finished_utc": "2026-12-04T23:36:45.949589+00:00",
   "netbox_version": "4.7.1",
   "plugins": {},
   "read_only_proof": {
     "method_guard": "GET/HEAD/OPTIONS only",
-    "api_get_calls": 156,
-    "object_changes_before": 4155,
-    "object_changes_after": 4155,
+    "api_get_calls": 170,
+    "object_changes_before": 5636,
+    "object_changes_after": 5636,
     "unchanged": true,
     "render_config_reexecuted": false,
     "orm_access": "nbshell Prefix.get_utilization() (read)"
@@ -24,23 +24,23 @@
     "dcim/rack-types": 1,
     "dcim/racks": 200,
     "dcim/rack-reservations": 0,
-    "dcim/manufacturers": 2,
-    "dcim/device-types": 4,
+    "dcim/manufacturers": 3,
+    "dcim/device-types": 7,
     "dcim/module-types": 0,
-    "dcim/device-roles": 10,
+    "dcim/device-roles": 11,
     "dcim/platforms": 1,
-    "dcim/devices": 23,
+    "dcim/devices": 45,
     "dcim/modules": 0,
-    "dcim/interfaces": 927,
+    "dcim/interfaces": 979,
     "dcim/front-ports": 0,
     "dcim/rear-ports": 0,
     "dcim/console-ports": 16,
-    "dcim/console-server-ports": 0,
-    "dcim/power-ports": 32,
-    "dcim/power-outlets": 0,
-    "dcim/power-panels": 0,
-    "dcim/power-feeds": 0,
-    "dcim/cables": 28,
+    "dcim/console-server-ports": 32,
+    "dcim/power-ports": 58,
+    "dcim/power-outlets": 216,
+    "dcim/power-panels": 2,
+    "dcim/power-feeds": 18,
+    "dcim/cables": 120,
     "dcim/virtual-chassis": 0,
     "dcim/inventory-items": 0,
     "dcim/mac-addresses": 0,
@@ -49,7 +49,7 @@
     "tenancy/contact-groups": 0,
     "tenancy/contact-roles": 3,
     "tenancy/contacts": 3,
-    "tenancy/contact-assignments": 50,
+    "tenancy/contact-assignments": 116,
     "ipam/rirs": 2,
     "ipam/aggregates": 1,
     "ipam/roles": 10,
@@ -59,7 +59,7 @@
     "ipam/asns": 16,
     "ipam/prefixes": 53,
     "ipam/ip-ranges": 10,
-    "ipam/ip-addresses": 199,
+    "ipam/ip-addresses": 219,
     "ipam/vlan-groups": 1,
     "ipam/vlans": 10,
     "ipam/services": 0,
@@ -78,18 +78,22 @@
     "extras/custom-field-choice-sets": 14,
     "extras/config-contexts": 1,
     "extras/config-templates": 1,
-    "extras/journal-entries": 795,
+    "extras/journal-entries": 1082,
     "extras/saved-filters": 0,
     "extras/export-templates": 0,
     "extras/custom-links": 0,
     "extras/event-rules": 0,
     "extras/webhooks": 0,
     "extras/scripts": 0,
-    "core/object-changes": 4155,
+    "core/object-changes": 5636,
     "core/data-sources": 0,
-    "core/jobs": 2911,
+    "core/jobs": 3502,
     "users/owners": 3,
-    "users/owner-groups": 1
+    "users/owner-groups": 1,
+    "dcim/cooling-sources": 2,
+    "dcim/cooling-feeds": 18,
+    "dcim/cooling-intakes": 0,
+    "dcim/cooling-outflows": 0
   },
   "facts": {
     "org": {
@@ -112,7 +116,7 @@
       "site_asns_linked": 16,
       "tenants": 0,
       "contacts": 3,
-      "contact_assignments": 50
+      "contact_assignments": 116
     },
     "racks": {
       "total": 200,
@@ -138,8 +142,8 @@
       },
       "total_u": 8400,
       "racks_with_devices": 11,
-      "u_used": 27.0,
-      "u_occupancy_pct": 0.321,
+      "u_used": 31.0,
+      "u_occupancy_pct": 0.369,
       "racks_with_any_custom_field": 200,
       "b01_racks": 10,
       "b01_racks_with_brick_id": 10,
@@ -148,67 +152,71 @@
       "rack_reservations": 0
     },
     "devices": {
-      "total": 23,
+      "total": 45,
       "by_role": {
         "Core Switch": 2,
+        "Console Server": 2,
+        "Management Switch": 2,
+        "PDU": 18,
         "ToR Switch": 14,
         "Spine Switch": 2,
         "Hypervisor": 3,
         "Storage": 2
       },
       "by_status": {
-        "active": 23
+        "active": 45
       },
-      "manufacturers": 2,
+      "manufacturers": 3,
       "device_types": [
         "Nexus 93180YC-FX3",
         "Nexus 9364C",
         "PowerEdge R650",
-        "PowerVault ME5024"
+        "PowerVault ME5024",
+        "Simulated Console Server 16P",
+        "Simulated OOB Management Switch 24P",
+        "Simulated Rack PDU 0U 1-Phase 12xC13"
       ],
-      "device_roles": 10,
+      "device_roles": 11,
       "roles_without_devices": [
-        "Console Server",
         "Edge Router",
         "Firewall",
-        "Load Balancer",
-        "Management Switch"
+        "Load Balancer"
       ],
       "platforms": [
         "Cisco NX-OS"
       ],
       "devices_with_platform": 16,
-      "devices_with_primary_ip4": 7,
+      "devices_with_primary_ip4": 27,
       "devices_with_tenant": 0,
       "devices_with_serial": 0,
       "devices_with_asset_tag": 0,
       "devices_without_rack": [],
       "duplicate_rack_positions": [],
       "custom_field_fill_rate": {
-        "bgp_asn": "16/23",
-        "ansible_managed": "16/23",
-        "automation_owner": "23/23",
-        "desired_state": "23/23",
-        "terraform_managed": "16/23",
-        "change_ticket": "23/23",
-        "incident_ticket": "0/23",
-        "replacement_authorized": "16/23",
-        "replacement_ticket": "0/23",
-        "brick_id": "16/23",
-        "fabric_domain": "16/23",
-        "failure_domain": "16/23",
-        "alerting_enabled": "16/23",
-        "monitoring_profile": "16/23",
-        "telemetry_enabled": "16/23",
-        "commissioning_state": "23/23",
-        "lifecycle_state": "23/23",
-        "operational_owner": "23/23",
-        "power_redundancy_class": "0/23",
-        "bmc_required": "16/23",
-        "console_required": "16/23",
-        "management_method": "16/23",
-        "criticality": "16/23",
-        "service_tier": "16/23"
+        "bgp_asn": "16/45",
+        "ansible_managed": "16/45",
+        "automation_owner": "45/45",
+        "desired_state": "45/45",
+        "terraform_managed": "16/45",
+        "change_ticket": "45/45",
+        "incident_ticket": "0/45",
+        "replacement_authorized": "16/45",
+        "replacement_ticket": "0/45",
+        "brick_id": "38/45",
+        "fabric_domain": "38/45",
+        "failure_domain": "38/45",
+        "alerting_enabled": "16/45",
+        "monitoring_profile": "16/45",
+        "telemetry_enabled": "16/45",
+        "commissioning_state": "45/45",
+        "lifecycle_state": "45/45",
+        "operational_owner": "45/45",
+        "power_redundancy_class": "20/45",
+        "bmc_required": "16/45",
+        "console_required": "16/45",
+        "management_method": "38/45",
+        "criticality": "16/45",
+        "service_tier": "16/45"
       },
       "brownfield_devices_without_any_custom_field": []
     },
@@ -216,12 +224,13 @@
       "devices": 16,
       "spines": 2,
       "tors": 14,
+      "brick_id_devices_incl_infrastructure": 38,
       "fabric_split": {
         "fabric_a": 8,
         "fabric_b": 8
       },
       "platform_set": 16,
-      "primary_ip4_set": 0,
+      "primary_ip4_set": 16,
       "racks_used": [
         "DUB-B01-R01",
         "DUB-B01-R02",
@@ -486,53 +495,59 @@
       "replacement_authorized_true": 0
     },
     "physical": {
-      "interfaces": 927,
+      "interfaces": 979,
       "interfaces_by_type": {
-        "1000base-t": 23,
+        "1000base-t": 75,
         "25gbase-x-sfp28": 672,
         "100gbase-x-qsfp28": 212,
         "virtual": 16,
         "10gbase-x-sfpp": 4
       },
-      "interfaces_cabled": 56,
-      "interfaces_with_ip": 79,
-      "interfaces_with_vlan_mode": 0,
+      "interfaces_cabled": 92,
+      "interfaces_with_ip": 99,
+      "interfaces_with_vlan_mode": 18,
       "wireless_interfaces": 0,
       "loopback0_interfaces": 16,
       "loopback0_with_slash32": 16,
-      "cables": 28,
+      "cables": 120,
       "cable_status": {
-        "connected": 28
+        "connected": 120
       },
       "cable_types": {
-        "smf-os2": 28
+        "smf-os2": 28,
+        "cat6": 34,
+        "power": 58
       },
-      "cables_labelled": 28,
+      "cables_labelled": 120,
       "cable_termination_pairs": {
-        "dcim.interface<->dcim.interface": 28
+        "dcim.interface<->dcim.interface": 46,
+        "dcim.consoleport<->dcim.consoleserverport": 16,
+        "dcim.powerfeed<->dcim.powerport": 18,
+        "dcim.poweroutlet<->dcim.powerport": 40
       },
       "interface_cables_checked_against_ipam": 28,
       "interface_cables_with_matching_31": 28,
       "sample_trace": {
-        "interface": "dub-b01-r03-tor-a:Ethernet1/49",
+        "interface": "dub-b01-r01-cs-a:mgmt0",
         "segments": 1,
-        "far_end": "dub-b01-spine-a:Ethernet1/1"
+        "far_end": "dub-b01-r01-oob-sw-a:GigabitEthernet1/0/9"
       },
       "console_ports": 16,
-      "console_ports_cabled": 0,
-      "console_server_ports": 0,
-      "console_server_devices": 0,
+      "console_ports_cabled": 16,
+      "console_server_ports": 32,
+      "console_server_devices": 2,
       "devices_console_required_true": 16,
-      "power_ports": 32,
-      "power_ports_cabled": 0,
+      "power_ports": 58,
+      "power_ports_cabled": 58,
       "power_port_names": {
-        "PSU1": 16,
-        "PSU2": 16
+        "PSU1": 20,
+        "PSU2": 20,
+        "Inlet": 18
       },
-      "power_outlets": 0,
-      "power_panels": 0,
-      "power_feeds": 0,
-      "power_redundancy_class_filled": 0,
+      "power_outlets": 216,
+      "power_panels": 2,
+      "power_feeds": 18,
+      "power_redundancy_class_filled": 20,
       "front_ports": 0,
       "rear_ports": 0
     },
@@ -597,33 +612,35 @@
         "DUB-FABRIC-UNDERLAY:10.70.0.0/16 inside global 10.0.0.0/8"
       ],
       "ip_ranges": 10,
-      "ip_addresses": 199,
+      "ip_addresses": 219,
       "ip_status": {
-        "active": 199
+        "active": 219
       },
       "ip_roles": {
-        "null": 183,
+        "null": 203,
         "loopback": 16
       },
       "ip_by_vrf": {
-        "global": 127,
+        "global": 147,
         "DUB-FABRIC-UNDERLAY": 72
       },
       "ip_by_mask": {
-        "24": 127,
+        "24": 147,
         "31": 56,
         "32": 16
       },
-      "ips_assigned_to_interface": 79,
+      "ips_assigned_to_interface": 99,
       "ips_with_dns_name": 0,
       "ips_with_tenant": 0,
       "ip_custom_field_fill": {
-        "research_dataset": "0/199"
+        "automation_owner": "20/219",
+        "change_ticket": "20/219",
+        "research_dataset": "0/219"
       },
       "duplicate_ips_same_vrf": [],
       "enforce_global_unique_evidence": "08-evidence/logs/t04-global-unique-setting.txt (ENFORCE_GLOBAL_UNIQUE=True); T04 HTTP 400",
       "available_ips_per_global_leaf_24": {
-        "10.10.10.0/24": 243,
+        "10.10.10.0/24": 223,
         "10.10.20.0/24": 242,
         "10.10.30.0/24": 243,
         "10.20.10.0/24": 245,
@@ -660,7 +677,7 @@
           ],
           "global|10.10.10.0/24": [
             "active",
-            0.7874
+            8.6614
           ],
           "global|10.10.20.0/24": [
             "active",
@@ -1047,27 +1064,27 @@
       "device_push_modules_in_repo": []
     },
     "governance": {
-      "object_changes": 4155,
+      "object_changes": 5636,
       "change_actions": {
-        "create": 2959,
-        "update": 905,
+        "create": 4060,
+        "update": 1285,
         "delete": 291
       },
       "change_users": 1,
-      "change_requests": 2430,
+      "change_requests": 3125,
       "ipaddress_deletes_logged": 250,
-      "journal_entries": 795,
+      "journal_entries": 1082,
       "tags": {
-        "brick": 16,
+        "brick": 38,
         "brownfield": 7,
         "canary": 16,
         "critical": 2,
         "fabric-a": 8,
         "fabric-b": 8,
         "managed-ansible": 0,
-        "managed-python": 16,
+        "managed-python": 38,
         "managed-terraform": 0,
-        "oob": 0,
+        "oob": 4,
         "replacement-controlled": 16,
         "research": 0
       },
@@ -1084,7 +1101,8 @@
         "automation_owner": [
           "dcim.device",
           "dcim.rack",
-          "ipam.prefix"
+          "ipam.prefix",
+          "ipam.ipaddress"
         ],
         "desired_state": [
           "dcim.device"
@@ -1102,7 +1120,13 @@
           "ipam.prefix",
           "ipam.iprange",
           "dcim.rack",
-          "ipam.vlan"
+          "ipam.vlan",
+          "dcim.cable",
+          "ipam.ipaddress",
+          "dcim.powerpanel",
+          "dcim.powerfeed",
+          "dcim.coolingsource",
+          "dcim.coolingfeed"
         ],
         "incident_ticket": [
           "dcim.device",
@@ -1209,11 +1233,11 @@
       "contacts": 3,
       "contact_assignments_by_type": {
         "dcim.site": 1,
-        "dcim.device": 39,
+        "dcim.device": 105,
         "dcim.rack": 10
       },
-      "devices_with_owner": 23,
-      "devices_with_contact": 23,
+      "devices_with_owner": 45,
+      "devices_with_contact": 45,
       "racks_with_owner": 200,
       "prefixes_with_owner": 53,
       "vlans_with_owner": 10,
@@ -1243,6 +1267,28 @@
       "devices_missing_criticality": [
         "dc-core-01",
         "dc-core-02",
+        "dub-b01-r01-cs-a",
+        "dub-b01-r01-oob-sw-a",
+        "dub-b01-r01-pdu-a",
+        "dub-b01-r01-pdu-b",
+        "dub-b01-r02-cs-b",
+        "dub-b01-r02-oob-sw-b",
+        "dub-b01-r02-pdu-a",
+        "dub-b01-r02-pdu-b",
+        "dub-b01-r03-pdu-a",
+        "dub-b01-r03-pdu-b",
+        "dub-b01-r04-pdu-a",
+        "dub-b01-r04-pdu-b",
+        "dub-b01-r05-pdu-a",
+        "dub-b01-r05-pdu-b",
+        "dub-b01-r06-pdu-a",
+        "dub-b01-r06-pdu-b",
+        "dub-b01-r07-pdu-a",
+        "dub-b01-r07-pdu-b",
+        "dub-b01-r08-pdu-a",
+        "dub-b01-r08-pdu-b",
+        "dub-b01-r09-pdu-a",
+        "dub-b01-r09-pdu-b",
         "hypervisor-01",
         "hypervisor-02",
         "hypervisor-03",
@@ -1253,7 +1299,7 @@
     },
     "repository_search": {
       "BFC": [
-        "03-architecture/stage18b-before-after.md:26",
+        "03-architecture/stage18b-before-after.md:27",
         "07-testing/processed/professional-ipam-audit-18a-baseline.json:1187",
         "07-testing/processed/professional-ipam-audit-18a-baseline.json:1917",
         "07-testing/processed/professional-ipam-audit-18a-baseline.json:2073",
@@ -1267,20 +1313,20 @@
         "07-testing/processed/professional-ipam-audit-18a-baseline.json:2162"
       ],
       "Morpheus": [
-        "03-architecture/stage18b-before-after.md:83",
+        "03-architecture/stage18b-before-after.md:85",
         "07-testing/processed/professional-ipam-audit-18a-baseline.json:1189",
         "07-testing/processed/professional-ipam-audit-18a-baseline.json:1929",
         "07-testing/processed/professional-ipam-audit-18a-baseline.json:2134"
       ],
       "break-fix": [
-        "03-architecture/stage18b-before-after.md:81",
+        "03-architecture/stage18b-before-after.md:77",
         "07-testing/processed/professional-ipam-audit-18a-baseline.json:1190",
         "07-testing/processed/professional-ipam-audit-18a-baseline.json:1893",
         "07-testing/processed/professional-ipam-audit-18a-baseline.json:2129",
         "07-testing/processed/professional-ipam-audit-18a-baseline.json:2163"
       ],
       "readiness gate": [
-        "03-architecture/stage18b-before-after.md:83",
+        "03-architecture/stage18b-before-after.md:85",
         "07-testing/processed/professional-ipam-audit-18a-baseline.json:1191",
         "07-testing/processed/professional-ipam-audit-18a-baseline.json:1929",
         "07-testing/processed/professional-ipam-audit-18a-baseline.json:2134"
@@ -1294,7 +1340,7 @@
         "07-testing/processed/professional-ipam-audit-18a-baseline.json:2166"
       ],
       "DIMM": [
-        "03-architecture/stage18b-before-after.md:84",
+        "03-architecture/stage18b-before-after.md:81",
         "07-testing/processed/professional-ipam-audit-18a-baseline.json:1193",
         "07-testing/processed/professional-ipam-audit-18a-baseline.json:1941",
         "07-testing/processed/professional-ipam-audit-18a-baseline.json:2134",
@@ -1306,8 +1352,33 @@
       ]
     },
     "bfc_git_history_commits": [
+      "6cb07e2 IPAM checkpoint 18B - professional IPAM governance implementation",
       "7788ac2 IPAM checkpoint 17B - complete T01-T10 evidence freeze and professional SoT audit"
-    ]
+    ],
+    "stage18c": {
+      "brk_operational_devices": 20,
+      "console_servers_brk": 2,
+      "brk_network_console_cabled": "16/16",
+      "brk_psus_cabled": "40/40",
+      "brk_dual_a_b": "20/20",
+      "brk_racks_cooling_capability": 0,
+      "brk_racks_with_cooling_feed": 9,
+      "brk_devices_cooling_method": "20/20",
+      "brownfield_power_ports": 0,
+      "validation_18c4": {
+        "result": "PASS",
+        "timestamp_utc": "20261204T232948Z",
+        "evidence": "07-testing/raw/stage18c/18c4-physical-validation-20261204T232948Z.json",
+        "devices_pass": "20/20",
+        "oob_path_valid": "18/18",
+        "mgmt_ip_valid": "20/20",
+        "console_path_valid": "16/16",
+        "psu1_reaches_a": "20/20",
+        "psu2_reaches_b": "20/20",
+        "pdus_ok": "18/18"
+      },
+      "brk_racks_cooling_capability_type_controlled_null": 9
+    }
   },
   "sot_questions": [
     {
@@ -1318,7 +1389,7 @@
     {
       "question": "What is allocated?",
       "answerable": "YES",
-      "evidence": "199 IPs; status {'active': 199}"
+      "evidence": "219 IPs; status {'active': 219}"
     },
     {
       "question": "What is available?",
@@ -1338,7 +1409,7 @@
     {
       "question": "Who owns it?",
       "answerable": "YES",
-      "evidence": "native owner: devices 23/23, prefixes 53/53, racks 200/200; contacts 3"
+      "evidence": "native owner: devices 45/45, prefixes 53/53, racks 200/200; contacts 3"
     },
     {
       "question": "What service/environment uses it?",
@@ -1378,17 +1449,17 @@
     {
       "question": "Which lifecycle state?",
       "answerable": "YES",
-      "evidence": "devices with lifecycle 23/23; prefixes via native status"
+      "evidence": "devices with lifecycle 45/45; prefixes via native status"
     },
     {
       "question": "Which operational owner?",
       "answerable": "YES",
-      "evidence": "devices 23/23; BRK-B01 racks with owner field"
+      "evidence": "devices 45/45; BRK-B01 racks with owner field"
     },
     {
       "question": "Which automation mechanism?",
       "answerable": "YES",
-      "evidence": "devices 23/23; prefixes 53/53"
+      "evidence": "devices 45/45; prefixes 53/53"
     },
     {
       "question": "Can conflicts be prevented?",
@@ -1398,7 +1469,7 @@
     {
       "question": "Can allocation history be traced?",
       "answerable": "YES (no per-person actor)",
-      "evidence": "4155 changes, 1 user; journal 795; change refs on 53 prefixes"
+      "evidence": "5636 changes, 1 user; journal 1082; change refs on 53 prefixes"
     },
     {
       "question": "Can release/reallocation be traced?",
@@ -1536,7 +1607,7 @@
       "component": "Available-address answer",
       "area": "IPAM",
       "expected": "available-ips / available-prefixes endpoints",
-      "current": "available IPs per global /24: {'10.10.10.0/24': 243, '10.10.20.0/24': 242, '10.10.30.0/24': 243, '10.20.10.0/24': 245, '10.20.20.0/24': 245, '10.20.30.0/24': 125, '10.30.10.0/24': 245, '10.30.20.0/24': 245, '10.40.10.0/24': 245, '10.50.10.0/24': 245}",
+      "current": "available IPs per global /24: {'10.10.10.0/24': 223, '10.10.20.0/24': 242, '10.10.30.0/24': 243, '10.20.10.0/24': 245, '10.20.20.0/24': 245, '10.20.30.0/24': 125, '10.30.10.0/24': 245, '10.30.20.0/24': 245, '10.40.10.0/24': 245, '10.50.10.0/24': 245}",
       "status": "IMPLEMENTED",
       "evidence": "GET available-ips limit=0 (T07 pagination pitfall documented)",
       "risk": "Default page of 50 misleads clients",
@@ -1572,7 +1643,7 @@
       "component": "IP address ownership / DNS",
       "area": "IPAM",
       "expected": "IP has owner/tenant and DNS name",
-      "current": "IPs with tenant 0/199, with dns_name 0",
+      "current": "IPs with tenant 0/219, with dns_name 0",
       "status": "MISSING",
       "evidence": "ip.tenant / dns_name empty",
       "risk": "Owner of an individual address only via device assignment",
@@ -1584,7 +1655,7 @@
       "component": "Allocation / release / reuse history",
       "area": "IPAM",
       "expected": "Every allocation and release traceable",
-      "current": "object changes 4155; IP deletes logged 250",
+      "current": "object changes 5636; IP deletes logged 250",
       "status": "IMPLEMENTED",
       "evidence": "core/object-changes; T08/T09 10/10 traced",
       "risk": "Single API user -> no per-person attribution; no change ticket on IPAM objects",
@@ -1620,7 +1691,7 @@
       "component": "Contacts / ownership",
       "area": "DCIM",
       "expected": "Contacts and contact assignments to sites, racks, devices, prefixes",
-      "current": "owners ['DCO Operations', 'Network Deployment (GND)', 'Network Engineering']; functional contacts 3; assignments {'dcim.site': 1, 'dcim.device': 39, 'dcim.rack': 10}; devices with owner 23/23 and contact 23/23; racks with owner 200/200",
+      "current": "owners ['DCO Operations', 'Network Deployment (GND)', 'Network Engineering']; functional contacts 3; assignments {'dcim.site': 1, 'dcim.device': 105, 'dcim.rack': 10}; devices with owner 45/45 and contact 45/45; racks with owner 200/200",
       "status": "IMPLEMENTED",
       "evidence": "users/owners=3; tenancy/contacts=3; tenancy/contact-assignments",
       "risk": "No escalation path; ownership is only a select value on 16 devices",
@@ -1656,7 +1727,7 @@
       "component": "Rack occupancy",
       "area": "DCIM",
       "expected": "Device placement with U positions",
-      "current": "11 racks used; 27/8400 U (0.321 %); duplicate positions []",
+      "current": "11 racks used; 31/8400 U (0.369 %); duplicate positions []",
       "status": "IMPLEMENTED",
       "evidence": "device.rack/position",
       "risk": "-",
@@ -1668,7 +1739,7 @@
       "component": "Brownfield device metadata",
       "area": "DCIM",
       "expected": "Every device has lifecycle/owner/criticality",
-      "current": "brownfield missing lifecycle/owner []; devices missing criticality (business input pending) ['dc-core-01', 'dc-core-02', 'hypervisor-01', 'hypervisor-02', 'hypervisor-03', 'storage-01', 'storage-02']",
+      "current": "brownfield missing lifecycle/owner []; devices missing criticality (business input pending) ['dc-core-01', 'dc-core-02', 'dub-b01-r01-cs-a', 'dub-b01-r01-oob-sw-a', 'dub-b01-r01-pdu-a', 'dub-b01-r01-pdu-b', 'dub-b01-r02-cs-b', 'dub-b01-r02-oob-sw-b', 'dub-b01-r02-pdu-a', 'dub-b01-r02-pdu-b', 'dub-b01-r03-pdu-a', 'dub-b01-r03-pdu-b', 'dub-b01-r04-pdu-a', 'dub-b01-r04-pdu-b', 'dub-b01-r05-pdu-a', 'dub-b01-r05-pdu-b', 'dub-b01-r06-pdu-a', 'dub-b01-r06-pdu-b', 'dub-b01-r07-pdu-a', 'dub-b01-r07-pdu-b', 'dub-b01-r08-pdu-a', 'dub-b01-r08-pdu-b', 'dub-b01-r09-pdu-a', 'dub-b01-r09-pdu-b', 'hypervisor-01', 'hypervisor-02', 'hypervisor-03', 'storage-01', 'storage-02']",
       "status": "PARTIAL",
       "evidence": "device custom_fields (brownfield tag)",
       "risk": "7 of 23 devices cannot answer owner / lifecycle / criticality",
@@ -1680,7 +1751,7 @@
       "component": "Asset identity",
       "area": "DCIM",
       "expected": "Serial / asset tag for replacement workflows",
-      "current": "serial 0/23, asset tag 0/23",
+      "current": "serial 0/45, asset tag 0/45",
       "status": "MISSING",
       "evidence": "device.serial empty",
       "risk": "RMA / replacement cannot be correlated to a physical unit",
@@ -1800,7 +1871,7 @@
       "component": "Interface cabling",
       "area": "Physical",
       "expected": "All fabric links cabled and traceable",
-      "current": "28 cables {'smf-os2': 28}; labelled 28; trace {'interface': 'dub-b01-r03-tor-a:Ethernet1/49', 'segments': 1, 'far_end': 'dub-b01-spine-a:Ethernet1/1'}",
+      "current": "120 cables {'smf-os2': 28, 'cat6': 34, 'power': 58}; labelled 120; trace {'interface': 'dub-b01-r01-cs-a:mgmt0', 'segments': 1, 'far_end': 'dub-b01-r01-oob-sw-a:GigabitEthernet1/0/9'}",
       "status": "IMPLEMENTED",
       "evidence": "dcim/cables + interfaces/{id}/trace",
       "risk": "Only spine<->ToR links; no server/core cabling",
@@ -1812,25 +1883,25 @@
       "component": "Console server & console cabling",
       "area": "Physical",
       "expected": "Console server device, console server ports, console cables",
-      "current": "console ports 16 (cabled 0); console server ports 0; console server devices 0; console_required=True on 16",
-      "status": "MISSING",
-      "evidence": "dcim/console-server-ports=0",
-      "risk": "Out-of-band access path for a failed switch cannot be answered",
-      "action": "Add console server per Brick + 16 console cables (canary)",
+      "current": "BRK-B01: console servers 2; network console ports cabled 16/16; console server ports 32; 18C-4 traced console paths 16/16 (validation PASS); brownfield not in scope",
+      "status": "IMPLEMENTED",
+      "evidence": "07-testing/raw/stage18c/ (18c2-*, 18c3-*, 18c4-*, 18c5-*); 07-testing/processed/stage18c-physical-connectivity.json",
+      "risk": "-",
+      "action": "Brownfield console model (future brownfield phase)",
       "priority": "P1",
-      "stage": "18C"
+      "stage": "done"
     },
     {
       "component": "Power A/B",
       "area": "Physical",
       "expected": "Power panels, feeds A/B, PDU outlets, PSU1->A / PSU2->B",
-      "current": "power ports 32 (cabled 0); outlets 0; panels 0; feeds 0; power_redundancy_class filled 0",
-      "status": "MISSING",
-      "evidence": "dcim/power-feeds=0",
-      "risk": "Power redundancy of a device cannot be proven",
-      "action": "Model panels A/B, feeds, rack PDUs, cable PSU1/PSU2 (canary)",
+      "current": "panels 2, feeds 18, outlets 216; BRK-B01 operational PSUs cabled 40/40; power_redundancy_class dual_a_b 20/20; 18C-4 PSU1->A 20/20, PSU2->B 20/20; electrical values SIMULATED; brownfield power ports 0 (not modelled)",
+      "status": "IMPLEMENTED",
+      "evidence": "07-testing/raw/stage18c/ (18c2-*, 18c3-*, 18c4-*, 18c5-*); 07-testing/processed/stage18c-physical-connectivity.json",
+      "risk": "Simulated ratings: utilisation/budget cannot be computed (no PSU draw)",
+      "action": "Real ratings + PSU draw when known; brownfield power model",
       "priority": "P1",
-      "stage": "18C"
+      "stage": "done"
     },
     {
       "component": "Patch panels",
@@ -1852,27 +1923,27 @@
       "status": "FUTURE",
       "evidence": "wireless/* = 0; no wireless interfaces",
       "risk": "No staff/operations connectivity modelled (low risk to IPAM integrity)",
-      "action": "Optional demonstrator: WLAN group 'DUB-OPS', SSID 'DUB-OPS', VLAN + /24 in the management domain, AP in Data Hall A, owner DCO",
+      "action": "DEFERRED (Stage 18C decision) - not required for authoritative private data-centre IPAM/DCIM core; must not delay submission. Optional later demonstrator: WLAN group 'DUB-OPS', SSID, VLAN + /24 in the management domain, AP in Data Hall A, owner DCO",
       "priority": "P2",
       "stage": "18C (optional)"
     },
     {
       "component": "Cooling / environmental",
       "area": "Physical",
-      "expected": "Cooling zones / environmental capacity associated with racks and power",
-      "current": "No native NetBox cooling object; no cooling custom fields; nothing modelled",
-      "status": "MISSING",
-      "evidence": "no cooling-related objects or fields in live schema",
-      "risk": "Thermal capacity of a rack/row cannot be answered",
-      "action": "Model cooling zone per row/location as custom fields (NetBox has no native cooling model)",
+      "expected": "Cooling topology: cooling sources -> feeds associated with racks (native objects, traceable per device)",
+      "current": "Stage 18A assumption: 'no native NetBox cooling object' (cooling would need custom fields). Stage 18C-1 live-schema correction: NetBox 4.7.1 exposes native cooling objects and fields. Now: cooling sources 2, cooling feeds 18 (BRK racks served 9), racks with cooling_capability 0, devices with cooling_method 20/20; intakes/outflows 0/0 (liquid only, not required); no capacity or measurement recorded",
+      "status": "IMPLEMENTED",
+      "evidence": "dcim/cooling-sources, dcim/cooling-feeds, rack.cooling_capability, device.cooling_method; 07-testing/raw/stage18c/ (18c2-*, 18c3-*, 18c4-*, 18c5-*); 07-testing/processed/stage18c-physical-connectivity.json",
+      "risk": "Topology/traceability only: thermal capacity is not recorded (no real data)",
+      "action": "Record real cooling capacity when known; aisle containment (no native field)",
       "priority": "P2",
-      "stage": "18C"
+      "stage": "done"
     },
     {
       "component": "Change log",
       "area": "Governance",
       "expected": "Immutable change history with actor",
-      "current": "4155 changes, 1 user(s), 2430 requests",
+      "current": "5636 changes, 1 user(s), 3125 requests",
       "status": "PARTIAL",
       "evidence": "core/object-changes",
       "risk": "One shared API identity: who changed what is not attributable to a person",
@@ -1884,9 +1955,9 @@
       "component": "Journal",
       "area": "Governance",
       "expected": "Operational notes on objects (incidents, maintenance)",
-      "current": "journal entries 795 (written by governed automation applies)",
+      "current": "journal entries 1082 (written by governed automation applies)",
       "status": "IMPLEMENTED",
-      "evidence": "extras/journal-entries=795",
+      "evidence": "extras/journal-entries=1082",
       "risk": "No operational narrative attached to assets",
       "action": "Write journal entries from workflows",
       "priority": "P1",
@@ -1908,7 +1979,7 @@
       "component": "Tags",
       "area": "Governance",
       "expected": "Tags used consistently",
-      "current": "{'brick': 16, 'brownfield': 7, 'canary': 16, 'critical': 2, 'fabric-a': 8, 'fabric-b': 8, 'managed-ansible': 0, 'managed-python': 16, 'managed-terraform': 0, 'oob': 0, 'replacement-controlled': 16, 'research': 0}",
+      "current": "{'brick': 38, 'brownfield': 7, 'canary': 16, 'critical': 2, 'fabric-a': 8, 'fabric-b': 8, 'managed-ansible': 0, 'managed-python': 38, 'managed-terraform': 0, 'oob': 4, 'replacement-controlled': 16, 'research': 0}",
       "status": "PARTIAL",
       "evidence": "extras/tags",
       "risk": "managed-terraform/ansible, oob, brownfield unused",
@@ -1932,7 +2003,7 @@
       "component": "Cloud sync fields",
       "area": "Cloud",
       "expected": "aws_sync_state / terraform_managed reflect reality",
-      "current": "aws_sync_state 0/53; terraform_managed on devices 16/23",
+      "current": "aws_sync_state 0/53; terraform_managed on devices 16/45",
       "status": "FUTURE",
       "evidence": "terraform/ not validated",
       "risk": "-",
@@ -1956,49 +2027,49 @@
       "component": "Console Server",
       "area": "Operations",
       "expected": "Executable workflow with evidence of state transitions",
-      "current": "Role exists, 0 devices",
-      "status": "MISSING",
-      "evidence": "live API + repository search",
-      "risk": "Operational claims cannot be demonstrated",
-      "action": "Implement as Stage 18C+ workflow (after physical model)",
+      "current": "2 BRK-B01 console servers (commissioning deployment -> complete) (gated plan/canary/apply/verify with state-transition evidence)",
+      "status": "IMPLEMENTED",
+      "evidence": "07-testing/raw/stage18c/ (18c2-*, 18c3-*, 18c4-*, 18c5-*); 07-testing/processed/stage18c-physical-connectivity.json",
+      "risk": "-",
+      "action": "-",
       "priority": "P1",
-      "stage": "18C"
+      "stage": "done"
     },
     {
       "component": "Console Server Ports",
       "area": "Operations",
       "expected": "Executable workflow with evidence of state transitions",
-      "current": "0 objects",
-      "status": "MISSING",
-      "evidence": "live API + repository search",
-      "risk": "Operational claims cannot be demonstrated",
-      "action": "Implement as Stage 18C+ workflow (after physical model)",
+      "current": "32 console server ports (gated plan/canary/apply/verify with state-transition evidence)",
+      "status": "IMPLEMENTED",
+      "evidence": "07-testing/raw/stage18c/ (18c2-*, 18c3-*, 18c4-*, 18c5-*); 07-testing/processed/stage18c-physical-connectivity.json",
+      "risk": "-",
+      "action": "-",
       "priority": "P1",
-      "stage": "18C"
+      "stage": "done"
     },
     {
       "component": "Console cabling",
       "area": "Operations",
       "expected": "Executable workflow with evidence of state transitions",
-      "current": "16 console ports, 0 cabled",
-      "status": "MISSING",
-      "evidence": "live API + repository search",
-      "risk": "Operational claims cannot be demonstrated",
-      "action": "Implement as Stage 18C+ workflow (after physical model)",
+      "current": "BRK-B01 network console ports cabled 16/16, traced 16/16 (gated plan/canary/apply/verify with state-transition evidence)",
+      "status": "IMPLEMENTED",
+      "evidence": "07-testing/raw/stage18c/ (18c2-*, 18c3-*, 18c4-*, 18c5-*); 07-testing/processed/stage18c-physical-connectivity.json",
+      "risk": "-",
+      "action": "-",
       "priority": "P1",
-      "stage": "18C"
+      "stage": "done"
     },
     {
       "component": "Redundant Power A/B",
       "area": "Operations",
       "expected": "Executable workflow with evidence of state transitions",
-      "current": "32 PSU ports, 0 cabled, 0 feeds/panels",
-      "status": "MISSING",
-      "evidence": "live API + repository search",
-      "risk": "Operational claims cannot be demonstrated",
-      "action": "Implement as Stage 18C+ workflow (after physical model)",
+      "current": "PSUs cabled 40/40; traced PSU1->A 20/20, PSU2->B 20/20; PDU commissioning complete (gated plan/canary/apply/verify with state-transition evidence)",
+      "status": "IMPLEMENTED",
+      "evidence": "07-testing/raw/stage18c/ (18c2-*, 18c3-*, 18c4-*, 18c5-*); 07-testing/processed/stage18c-physical-connectivity.json",
+      "risk": "-",
+      "action": "-",
       "priority": "P1",
-      "stage": "18C"
+      "stage": "done"
     },
     {
       "component": "Break-Fix TT",
@@ -2136,21 +2207,57 @@
       "component": "Change references on governed objects",
       "area": "Governance",
       "expected": "Each governed change carries a change reference",
-      "current": "prefixes with change_ticket 53/53; change_ticket object types ['dcim.device', 'circuits.circuit', 'ipam.asn', 'ipam.aggregate', 'ipam.prefix', 'ipam.iprange', 'dcim.rack', 'ipam.vlan']",
+      "current": "prefixes with change_ticket 53/53; change_ticket object types ['dcim.device', 'circuits.circuit', 'ipam.asn', 'ipam.aggregate', 'ipam.prefix', 'ipam.iprange', 'dcim.rack', 'ipam.vlan', 'dcim.cable', 'ipam.ipaddress', 'dcim.powerpanel', 'dcim.powerfeed', 'dcim.coolingsource', 'dcim.coolingfeed']",
       "status": "IMPLEMENTED",
       "evidence": "extras/custom-fields change_ticket; object custom_fields",
       "risk": "Changes cannot be tied to an approved change",
       "action": "change_ticket on prefix/IP/rack/ASN objects, set by each governed apply",
       "priority": "P1",
       "stage": "done"
+    },
+    {
+      "component": "Cooling metadata enrichment",
+      "area": "Physical",
+      "expected": "rack.cooling_capability and device.cooling_method set on in-scope racks/devices",
+      "current": "device cooling_method 20/20; rack cooling_capability set 0/9, TYPE-CONTROLLED / NOT SET 9/9 (NetBox 4.7.1 Rack.RACKTYPE_FIELDS; shared RackType used by 200 racks - not modified, outside BRK-B01 scope)",
+      "status": "PARTIAL",
+      "evidence": "18c5-K4-canary-20261204T230009Z (HTTP 200, not converged), 18c5-K4-verify (TYPE-CONTROLLED), 18c5-K5-* (cooling_method)",
+      "risk": "Rack cooling capability not queryable per rack (topology still answers which source/feed serves each rack)",
+      "action": "Dedicated BRK RackType or shared-type change only with an explicit cross-brick decision",
+      "priority": "P2",
+      "stage": "18B"
+    },
+    {
+      "component": "Brownfield physical components",
+      "area": "Physical",
+      "expected": "Console/power components and cabling on the 7 brownfield devices",
+      "current": "brownfield power ports 0; dc-core-01/02 lack the console/power ports their device type defines (template drift)",
+      "status": "MISSING",
+      "evidence": "03-architecture/stage18c-physical-discovery.md section 9",
+      "risk": "Brownfield physical redundancy cannot be answered",
+      "action": "Explicit component creation in a dedicated brownfield phase (no shared-type change)",
+      "priority": "P2",
+      "stage": "18B"
+    },
+    {
+      "component": "OOB upstream",
+      "area": "Physical",
+      "expected": "OOB switches uplinked to an OOB router/firewall",
+      "current": "OOB switch mgmt0 has an IP but no cable; no OOB upstream device",
+      "status": "FUTURE",
+      "evidence": "03-architecture/stage18c-physical-connectivity.md",
+      "risk": "OOB reachability beyond the two OOB switches is not modelled",
+      "action": "Model OOB router/firewall and uplinks",
+      "priority": "P2",
+      "stage": "18B"
     }
   ],
   "status_summary": {
-    "IMPLEMENTED": 30,
-    "PARTIAL": 7,
-    "MISSING": 19,
+    "IMPLEMENTED": 37,
+    "PARTIAL": 8,
+    "MISSING": 13,
     "NOT REQUIRED": 1,
-    "FUTURE": 3,
+    "FUTURE": 4,
     "UNDEFINED": 1
   },
   "maturity_scorecard": [
@@ -2164,9 +2271,9 @@
     {
       "domain": "DCIM",
       "level": 3,
-      "why": "Controlled: every device has a native owner and functional contact, brownfield lifecycle/owner filled without overwrite, BRK-B01 racks carry Brick/owner/commissioning metadata; governance validation report in 53.",
-      "why_not_higher": "Not 4: no serial/asset identity, criticality pending for brownfield, no physical power/console model.",
-      "next_level_requires": "Asset identity + physical model (18C) under automation."
+      "why": "Controlled: every device has a native owner and functional contact, brownfield lifecycle/owner filled without overwrite, BRK-B01 racks carry Brick/owner/commissioning metadata; governance validation report in 53. Stage 18C: BRK-B01 OOB/console servers, PDUs, power panels/feeds, cooling sources/feeds placed, owned and traced.",
+      "why_not_higher": "Not 4: no serial/asset identity, brownfield criticality pending, brownfield physical components missing.",
+      "next_level_requires": "Asset identity (18D) + brownfield physical model under automation."
     },
     {
       "domain": "Routing Source of Truth",
@@ -2177,10 +2284,10 @@
     },
     {
       "domain": "Physical Connectivity",
-      "level": 2,
-      "why": "Structured: 28 traceable labelled spine<->ToR cables.",
-      "why_not_higher": "Not 3: 0 console cabling, 0 console server ports, 0 power cabling/feeds/panels; brownfield not cabled.",
-      "next_level_requires": "Console server + power A/B model with traces (canary then full Brick)."
+      "level": 3,
+      "why": "Controlled: BRK-B01 OOB, console and A/B power modelled with native objects and traced end-to-end for 20/20 operational devices (18C-4), plus the 28 fabric cables; created by gated, idempotent automation with change references and journal entries; native cooling trace rack -> feed -> source.",
+      "why_not_higher": "Not 4: brownfield devices not cabled/powered, OOB upstream not modelled, no patch panels, electrical/thermal values simulated, validation runs on demand (not continuous / event-driven).",
+      "next_level_requires": "Brownfield physical model, OOB upstream, continuous trace validation (scheduled or event-driven)."
     },
     {
       "domain": "Wireless",
@@ -2193,7 +2300,7 @@
       "domain": "Operations",
       "level": 1,
       "why": "Basic inventory: lifecycle/commissioning/replacement fields and tags on 16 devices.",
-      "why_not_higher": "Not 2: no executable operational workflow, 0 tickets, no health state, BFC undefined (journal entries 795 record governance changes, not operational events).",
+      "why_not_higher": "Not 2: no executable operational workflow, 0 tickets, no health state, BFC undefined (journal entries 1082 record governance changes, not operational events). Stage 18C adds the physical prerequisites for break-fix (traced OOB/console/power paths), but no operational workflow uses them yet.",
       "next_level_requires": "Structured failure->ticket->replacement->validation workflow with evidence."
     },
     {
@@ -2229,13 +2336,14 @@
     "status": "UNDEFINED",
     "repository_definition": "No authoritative project definition exists.",
     "occurrences_working_tree": [
-      "03-architecture/stage18b-before-after.md:26",
+      "03-architecture/stage18b-before-after.md:27",
       "07-testing/processed/professional-ipam-audit-18a-baseline.json:1187",
       "07-testing/processed/professional-ipam-audit-18a-baseline.json:1917",
       "07-testing/processed/professional-ipam-audit-18a-baseline.json:2073",
       "07-testing/processed/professional-ipam-audit-18a-baseline.json:2111"
     ],
     "occurrences_git_history": [
+      "6cb07e2 IPAM checkpoint 18B - professional IPAM governance implementation",
       "7788ac2 IPAM checkpoint 17B - complete T01-T10 evidence freeze and professional SoT audit"
     ],
     "origin_of_term": "Introduced in the project owner's Stage 18A operations checklist; not defined there.",

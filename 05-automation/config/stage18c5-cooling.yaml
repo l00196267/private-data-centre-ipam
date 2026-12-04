@@ -1,0 +1,32 @@
+# Stage 18C-5 - BRK-B01 native cooling model (traceability, not HVAC engineering).
+# Consumed by 05-automation/59-stage18c5-cooling.py (create-missing / fill-empty only; no deletes).
+# No temperature, airflow volume, flow rate or cooling capacity is recorded: none is known for the
+# lab, and none is required by the NetBox 4.7.1 schema. Every object is labelled SIMULATED.
+
+site: Dublin Private Data Centre
+location: Data Hall B
+owner: DCO Operations
+
+order: [P, K1, K2, K3, K4, K5]
+
+change_references:
+  K1: CHG-18C-5-1-COOLING-DEFINITIONS
+  K2: CHG-18C-5-2-COOLING-SOURCES
+  K3: CHG-18C-5-3-COOLING-FEEDS
+  K4: CHG-18C-5-4-RACK-COOLING
+  K5: CHG-18C-5-5-DEVICE-COOLING
+
+custom_field_extensions:
+  change_ticket: [dcim.coolingsource, dcim.coolingfeed]
+
+# Two air-handling units serving Data Hall B, one per cooling path (mirrors power domains A/B).
+sources:
+  a: {name: DUB-DHB-CRAH-A, type: crah, status: active}
+  b: {name: DUB-DHB-CRAH-B, type: crah, status: active}
+
+feed_name: "{rack}-COOL-{SIDE}"       # one feed per in-scope rack per source; status active; no capacity/flow
+rack_cooling_capability: air-only     # BRK-B01 racks hold air-cooled switches only (fill-empty)
+device_cooling_method: air            # 20 operational devices (fill-empty). PDUs (passive, 0U): NOT REQUIRED.
+# Not modelled: cooling intakes/outflows (liquid-cooling couplings; NOT REQUIRED for air-cooled switches),
+# device airflow on the 93180YC-FX3 (SKU-dependent: port-side intake vs exhaust - needs a hardware decision),
+# hot/cold aisle containment (no native field; FUTURE).

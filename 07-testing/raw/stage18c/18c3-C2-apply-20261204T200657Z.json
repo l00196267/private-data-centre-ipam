@@ -1,0 +1,955 @@
+{
+  "stage": "18C-3",
+  "substage": "C2",
+  "mode": "apply",
+  "change_reference": "CHG-18C-3-2-PANELS-FEEDS",
+  "timestamp_utc": "20261204T200657Z",
+  "result": "PASS",
+  "plan": {
+    "operations": [
+      {
+        "kind": "create",
+        "endpoint": "dcim/power-feeds/",
+        "target": "DUB-B01-R01|feed-a",
+        "payload": {
+          "name": "DUB-B01-R01-FEED-A",
+          "power_panel": 1,
+          "status": "active",
+          "type": "primary",
+          "supply": "ac",
+          "phase": "single-phase",
+          "voltage": 230,
+          "amperage": 16,
+          "max_utilization": 80,
+          "rack": 101,
+          "owner": 3,
+          "description": "SIMULATED 230 V / 16 A / 80 % design ceiling - power domain A for DUB-B01-R01; not a real electrical rating",
+          "custom_fields": {
+            "failure_domain": "a",
+            "change_ticket": "CHG-18C-3-2-PANELS-FEEDS"
+          }
+        },
+        "reason": "power feed domain A for DUB-B01-R01",
+        "definitional": false
+      },
+      {
+        "kind": "create",
+        "endpoint": "dcim/power-feeds/",
+        "target": "DUB-B01-R01|feed-b",
+        "payload": {
+          "name": "DUB-B01-R01-FEED-B",
+          "power_panel": 2,
+          "status": "active",
+          "type": "redundant",
+          "supply": "ac",
+          "phase": "single-phase",
+          "voltage": 230,
+          "amperage": 16,
+          "max_utilization": 80,
+          "rack": 101,
+          "owner": 3,
+          "description": "SIMULATED 230 V / 16 A / 80 % design ceiling - power domain B for DUB-B01-R01; not a real electrical rating",
+          "custom_fields": {
+            "failure_domain": "b",
+            "change_ticket": "CHG-18C-3-2-PANELS-FEEDS"
+          }
+        },
+        "reason": "power feed domain B for DUB-B01-R01",
+        "definitional": false
+      },
+      {
+        "kind": "create",
+        "endpoint": "dcim/power-feeds/",
+        "target": "DUB-B01-R02|feed-a",
+        "payload": {
+          "name": "DUB-B01-R02-FEED-A",
+          "power_panel": 1,
+          "status": "active",
+          "type": "primary",
+          "supply": "ac",
+          "phase": "single-phase",
+          "voltage": 230,
+          "amperage": 16,
+          "max_utilization": 80,
+          "rack": 102,
+          "owner": 3,
+          "description": "SIMULATED 230 V / 16 A / 80 % design ceiling - power domain A for DUB-B01-R02; not a real electrical rating",
+          "custom_fields": {
+            "failure_domain": "a",
+            "change_ticket": "CHG-18C-3-2-PANELS-FEEDS"
+          }
+        },
+        "reason": "power feed domain A for DUB-B01-R02",
+        "definitional": false
+      },
+      {
+        "kind": "create",
+        "endpoint": "dcim/power-feeds/",
+        "target": "DUB-B01-R02|feed-b",
+        "payload": {
+          "name": "DUB-B01-R02-FEED-B",
+          "power_panel": 2,
+          "status": "active",
+          "type": "redundant",
+          "supply": "ac",
+          "phase": "single-phase",
+          "voltage": 230,
+          "amperage": 16,
+          "max_utilization": 80,
+          "rack": 102,
+          "owner": 3,
+          "description": "SIMULATED 230 V / 16 A / 80 % design ceiling - power domain B for DUB-B01-R02; not a real electrical rating",
+          "custom_fields": {
+            "failure_domain": "b",
+            "change_ticket": "CHG-18C-3-2-PANELS-FEEDS"
+          }
+        },
+        "reason": "power feed domain B for DUB-B01-R02",
+        "definitional": false
+      },
+      {
+        "kind": "create",
+        "endpoint": "dcim/power-feeds/",
+        "target": "DUB-B01-R04|feed-a",
+        "payload": {
+          "name": "DUB-B01-R04-FEED-A",
+          "power_panel": 1,
+          "status": "active",
+          "type": "primary",
+          "supply": "ac",
+          "phase": "single-phase",
+          "voltage": 230,
+          "amperage": 16,
+          "max_utilization": 80,
+          "rack": 104,
+          "owner": 3,
+          "description": "SIMULATED 230 V / 16 A / 80 % design ceiling - power domain A for DUB-B01-R04; not a real electrical rating",
+          "custom_fields": {
+            "failure_domain": "a",
+            "change_ticket": "CHG-18C-3-2-PANELS-FEEDS"
+          }
+        },
+        "reason": "power feed domain A for DUB-B01-R04",
+        "definitional": false
+      },
+      {
+        "kind": "create",
+        "endpoint": "dcim/power-feeds/",
+        "target": "DUB-B01-R04|feed-b",
+        "payload": {
+          "name": "DUB-B01-R04-FEED-B",
+          "power_panel": 2,
+          "status": "active",
+          "type": "redundant",
+          "supply": "ac",
+          "phase": "single-phase",
+          "voltage": 230,
+          "amperage": 16,
+          "max_utilization": 80,
+          "rack": 104,
+          "owner": 3,
+          "description": "SIMULATED 230 V / 16 A / 80 % design ceiling - power domain B for DUB-B01-R04; not a real electrical rating",
+          "custom_fields": {
+            "failure_domain": "b",
+            "change_ticket": "CHG-18C-3-2-PANELS-FEEDS"
+          }
+        },
+        "reason": "power feed domain B for DUB-B01-R04",
+        "definitional": false
+      },
+      {
+        "kind": "create",
+        "endpoint": "dcim/power-feeds/",
+        "target": "DUB-B01-R05|feed-a",
+        "payload": {
+          "name": "DUB-B01-R05-FEED-A",
+          "power_panel": 1,
+          "status": "active",
+          "type": "primary",
+          "supply": "ac",
+          "phase": "single-phase",
+          "voltage": 230,
+          "amperage": 16,
+          "max_utilization": 80,
+          "rack": 105,
+          "owner": 3,
+          "description": "SIMULATED 230 V / 16 A / 80 % design ceiling - power domain A for DUB-B01-R05; not a real electrical rating",
+          "custom_fields": {
+            "failure_domain": "a",
+            "change_ticket": "CHG-18C-3-2-PANELS-FEEDS"
+          }
+        },
+        "reason": "power feed domain A for DUB-B01-R05",
+        "definitional": false
+      },
+      {
+        "kind": "create",
+        "endpoint": "dcim/power-feeds/",
+        "target": "DUB-B01-R05|feed-b",
+        "payload": {
+          "name": "DUB-B01-R05-FEED-B",
+          "power_panel": 2,
+          "status": "active",
+          "type": "redundant",
+          "supply": "ac",
+          "phase": "single-phase",
+          "voltage": 230,
+          "amperage": 16,
+          "max_utilization": 80,
+          "rack": 105,
+          "owner": 3,
+          "description": "SIMULATED 230 V / 16 A / 80 % design ceiling - power domain B for DUB-B01-R05; not a real electrical rating",
+          "custom_fields": {
+            "failure_domain": "b",
+            "change_ticket": "CHG-18C-3-2-PANELS-FEEDS"
+          }
+        },
+        "reason": "power feed domain B for DUB-B01-R05",
+        "definitional": false
+      },
+      {
+        "kind": "create",
+        "endpoint": "dcim/power-feeds/",
+        "target": "DUB-B01-R06|feed-a",
+        "payload": {
+          "name": "DUB-B01-R06-FEED-A",
+          "power_panel": 1,
+          "status": "active",
+          "type": "primary",
+          "supply": "ac",
+          "phase": "single-phase",
+          "voltage": 230,
+          "amperage": 16,
+          "max_utilization": 80,
+          "rack": 106,
+          "owner": 3,
+          "description": "SIMULATED 230 V / 16 A / 80 % design ceiling - power domain A for DUB-B01-R06; not a real electrical rating",
+          "custom_fields": {
+            "failure_domain": "a",
+            "change_ticket": "CHG-18C-3-2-PANELS-FEEDS"
+          }
+        },
+        "reason": "power feed domain A for DUB-B01-R06",
+        "definitional": false
+      },
+      {
+        "kind": "create",
+        "endpoint": "dcim/power-feeds/",
+        "target": "DUB-B01-R06|feed-b",
+        "payload": {
+          "name": "DUB-B01-R06-FEED-B",
+          "power_panel": 2,
+          "status": "active",
+          "type": "redundant",
+          "supply": "ac",
+          "phase": "single-phase",
+          "voltage": 230,
+          "amperage": 16,
+          "max_utilization": 80,
+          "rack": 106,
+          "owner": 3,
+          "description": "SIMULATED 230 V / 16 A / 80 % design ceiling - power domain B for DUB-B01-R06; not a real electrical rating",
+          "custom_fields": {
+            "failure_domain": "b",
+            "change_ticket": "CHG-18C-3-2-PANELS-FEEDS"
+          }
+        },
+        "reason": "power feed domain B for DUB-B01-R06",
+        "definitional": false
+      },
+      {
+        "kind": "create",
+        "endpoint": "dcim/power-feeds/",
+        "target": "DUB-B01-R07|feed-a",
+        "payload": {
+          "name": "DUB-B01-R07-FEED-A",
+          "power_panel": 1,
+          "status": "active",
+          "type": "primary",
+          "supply": "ac",
+          "phase": "single-phase",
+          "voltage": 230,
+          "amperage": 16,
+          "max_utilization": 80,
+          "rack": 107,
+          "owner": 3,
+          "description": "SIMULATED 230 V / 16 A / 80 % design ceiling - power domain A for DUB-B01-R07; not a real electrical rating",
+          "custom_fields": {
+            "failure_domain": "a",
+            "change_ticket": "CHG-18C-3-2-PANELS-FEEDS"
+          }
+        },
+        "reason": "power feed domain A for DUB-B01-R07",
+        "definitional": false
+      },
+      {
+        "kind": "create",
+        "endpoint": "dcim/power-feeds/",
+        "target": "DUB-B01-R07|feed-b",
+        "payload": {
+          "name": "DUB-B01-R07-FEED-B",
+          "power_panel": 2,
+          "status": "active",
+          "type": "redundant",
+          "supply": "ac",
+          "phase": "single-phase",
+          "voltage": 230,
+          "amperage": 16,
+          "max_utilization": 80,
+          "rack": 107,
+          "owner": 3,
+          "description": "SIMULATED 230 V / 16 A / 80 % design ceiling - power domain B for DUB-B01-R07; not a real electrical rating",
+          "custom_fields": {
+            "failure_domain": "b",
+            "change_ticket": "CHG-18C-3-2-PANELS-FEEDS"
+          }
+        },
+        "reason": "power feed domain B for DUB-B01-R07",
+        "definitional": false
+      },
+      {
+        "kind": "create",
+        "endpoint": "dcim/power-feeds/",
+        "target": "DUB-B01-R08|feed-a",
+        "payload": {
+          "name": "DUB-B01-R08-FEED-A",
+          "power_panel": 1,
+          "status": "active",
+          "type": "primary",
+          "supply": "ac",
+          "phase": "single-phase",
+          "voltage": 230,
+          "amperage": 16,
+          "max_utilization": 80,
+          "rack": 108,
+          "owner": 3,
+          "description": "SIMULATED 230 V / 16 A / 80 % design ceiling - power domain A for DUB-B01-R08; not a real electrical rating",
+          "custom_fields": {
+            "failure_domain": "a",
+            "change_ticket": "CHG-18C-3-2-PANELS-FEEDS"
+          }
+        },
+        "reason": "power feed domain A for DUB-B01-R08",
+        "definitional": false
+      },
+      {
+        "kind": "create",
+        "endpoint": "dcim/power-feeds/",
+        "target": "DUB-B01-R08|feed-b",
+        "payload": {
+          "name": "DUB-B01-R08-FEED-B",
+          "power_panel": 2,
+          "status": "active",
+          "type": "redundant",
+          "supply": "ac",
+          "phase": "single-phase",
+          "voltage": 230,
+          "amperage": 16,
+          "max_utilization": 80,
+          "rack": 108,
+          "owner": 3,
+          "description": "SIMULATED 230 V / 16 A / 80 % design ceiling - power domain B for DUB-B01-R08; not a real electrical rating",
+          "custom_fields": {
+            "failure_domain": "b",
+            "change_ticket": "CHG-18C-3-2-PANELS-FEEDS"
+          }
+        },
+        "reason": "power feed domain B for DUB-B01-R08",
+        "definitional": false
+      },
+      {
+        "kind": "create",
+        "endpoint": "dcim/power-feeds/",
+        "target": "DUB-B01-R09|feed-a",
+        "payload": {
+          "name": "DUB-B01-R09-FEED-A",
+          "power_panel": 1,
+          "status": "active",
+          "type": "primary",
+          "supply": "ac",
+          "phase": "single-phase",
+          "voltage": 230,
+          "amperage": 16,
+          "max_utilization": 80,
+          "rack": 109,
+          "owner": 3,
+          "description": "SIMULATED 230 V / 16 A / 80 % design ceiling - power domain A for DUB-B01-R09; not a real electrical rating",
+          "custom_fields": {
+            "failure_domain": "a",
+            "change_ticket": "CHG-18C-3-2-PANELS-FEEDS"
+          }
+        },
+        "reason": "power feed domain A for DUB-B01-R09",
+        "definitional": false
+      },
+      {
+        "kind": "create",
+        "endpoint": "dcim/power-feeds/",
+        "target": "DUB-B01-R09|feed-b",
+        "payload": {
+          "name": "DUB-B01-R09-FEED-B",
+          "power_panel": 2,
+          "status": "active",
+          "type": "redundant",
+          "supply": "ac",
+          "phase": "single-phase",
+          "voltage": 230,
+          "amperage": 16,
+          "max_utilization": 80,
+          "rack": 109,
+          "owner": 3,
+          "description": "SIMULATED 230 V / 16 A / 80 % design ceiling - power domain B for DUB-B01-R09; not a real electrical rating",
+          "custom_fields": {
+            "failure_domain": "b",
+            "change_ticket": "CHG-18C-3-2-PANELS-FEEDS"
+          }
+        },
+        "reason": "power feed domain B for DUB-B01-R09",
+        "definitional": false
+      }
+    ],
+    "blocked": []
+  },
+  "executed": [
+    {
+      "kind": "create",
+      "endpoint": "dcim/power-feeds/",
+      "target": "DUB-B01-R01|feed-a",
+      "object_type": "dcim.powerfeed",
+      "object_id": 3,
+      "payload": {
+        "name": "DUB-B01-R01-FEED-A",
+        "power_panel": 1,
+        "status": "active",
+        "type": "primary",
+        "supply": "ac",
+        "phase": "single-phase",
+        "voltage": 230,
+        "amperage": 16,
+        "max_utilization": 80,
+        "rack": 101,
+        "owner": 3,
+        "description": "SIMULATED 230 V / 16 A / 80 % design ceiling - power domain A for DUB-B01-R01; not a real electrical rating",
+        "custom_fields": {
+          "failure_domain": "a",
+          "change_ticket": "CHG-18C-3-2-PANELS-FEEDS"
+        }
+      },
+      "previous": null,
+      "journal_entry": 905,
+      "reason": "power feed domain A for DUB-B01-R01"
+    },
+    {
+      "kind": "create",
+      "endpoint": "dcim/power-feeds/",
+      "target": "DUB-B01-R01|feed-b",
+      "object_type": "dcim.powerfeed",
+      "object_id": 4,
+      "payload": {
+        "name": "DUB-B01-R01-FEED-B",
+        "power_panel": 2,
+        "status": "active",
+        "type": "redundant",
+        "supply": "ac",
+        "phase": "single-phase",
+        "voltage": 230,
+        "amperage": 16,
+        "max_utilization": 80,
+        "rack": 101,
+        "owner": 3,
+        "description": "SIMULATED 230 V / 16 A / 80 % design ceiling - power domain B for DUB-B01-R01; not a real electrical rating",
+        "custom_fields": {
+          "failure_domain": "b",
+          "change_ticket": "CHG-18C-3-2-PANELS-FEEDS"
+        }
+      },
+      "previous": null,
+      "journal_entry": 906,
+      "reason": "power feed domain B for DUB-B01-R01"
+    },
+    {
+      "kind": "create",
+      "endpoint": "dcim/power-feeds/",
+      "target": "DUB-B01-R02|feed-a",
+      "object_type": "dcim.powerfeed",
+      "object_id": 5,
+      "payload": {
+        "name": "DUB-B01-R02-FEED-A",
+        "power_panel": 1,
+        "status": "active",
+        "type": "primary",
+        "supply": "ac",
+        "phase": "single-phase",
+        "voltage": 230,
+        "amperage": 16,
+        "max_utilization": 80,
+        "rack": 102,
+        "owner": 3,
+        "description": "SIMULATED 230 V / 16 A / 80 % design ceiling - power domain A for DUB-B01-R02; not a real electrical rating",
+        "custom_fields": {
+          "failure_domain": "a",
+          "change_ticket": "CHG-18C-3-2-PANELS-FEEDS"
+        }
+      },
+      "previous": null,
+      "journal_entry": 907,
+      "reason": "power feed domain A for DUB-B01-R02"
+    },
+    {
+      "kind": "create",
+      "endpoint": "dcim/power-feeds/",
+      "target": "DUB-B01-R02|feed-b",
+      "object_type": "dcim.powerfeed",
+      "object_id": 6,
+      "payload": {
+        "name": "DUB-B01-R02-FEED-B",
+        "power_panel": 2,
+        "status": "active",
+        "type": "redundant",
+        "supply": "ac",
+        "phase": "single-phase",
+        "voltage": 230,
+        "amperage": 16,
+        "max_utilization": 80,
+        "rack": 102,
+        "owner": 3,
+        "description": "SIMULATED 230 V / 16 A / 80 % design ceiling - power domain B for DUB-B01-R02; not a real electrical rating",
+        "custom_fields": {
+          "failure_domain": "b",
+          "change_ticket": "CHG-18C-3-2-PANELS-FEEDS"
+        }
+      },
+      "previous": null,
+      "journal_entry": 908,
+      "reason": "power feed domain B for DUB-B01-R02"
+    },
+    {
+      "kind": "create",
+      "endpoint": "dcim/power-feeds/",
+      "target": "DUB-B01-R04|feed-a",
+      "object_type": "dcim.powerfeed",
+      "object_id": 7,
+      "payload": {
+        "name": "DUB-B01-R04-FEED-A",
+        "power_panel": 1,
+        "status": "active",
+        "type": "primary",
+        "supply": "ac",
+        "phase": "single-phase",
+        "voltage": 230,
+        "amperage": 16,
+        "max_utilization": 80,
+        "rack": 104,
+        "owner": 3,
+        "description": "SIMULATED 230 V / 16 A / 80 % design ceiling - power domain A for DUB-B01-R04; not a real electrical rating",
+        "custom_fields": {
+          "failure_domain": "a",
+          "change_ticket": "CHG-18C-3-2-PANELS-FEEDS"
+        }
+      },
+      "previous": null,
+      "journal_entry": 909,
+      "reason": "power feed domain A for DUB-B01-R04"
+    },
+    {
+      "kind": "create",
+      "endpoint": "dcim/power-feeds/",
+      "target": "DUB-B01-R04|feed-b",
+      "object_type": "dcim.powerfeed",
+      "object_id": 8,
+      "payload": {
+        "name": "DUB-B01-R04-FEED-B",
+        "power_panel": 2,
+        "status": "active",
+        "type": "redundant",
+        "supply": "ac",
+        "phase": "single-phase",
+        "voltage": 230,
+        "amperage": 16,
+        "max_utilization": 80,
+        "rack": 104,
+        "owner": 3,
+        "description": "SIMULATED 230 V / 16 A / 80 % design ceiling - power domain B for DUB-B01-R04; not a real electrical rating",
+        "custom_fields": {
+          "failure_domain": "b",
+          "change_ticket": "CHG-18C-3-2-PANELS-FEEDS"
+        }
+      },
+      "previous": null,
+      "journal_entry": 910,
+      "reason": "power feed domain B for DUB-B01-R04"
+    },
+    {
+      "kind": "create",
+      "endpoint": "dcim/power-feeds/",
+      "target": "DUB-B01-R05|feed-a",
+      "object_type": "dcim.powerfeed",
+      "object_id": 9,
+      "payload": {
+        "name": "DUB-B01-R05-FEED-A",
+        "power_panel": 1,
+        "status": "active",
+        "type": "primary",
+        "supply": "ac",
+        "phase": "single-phase",
+        "voltage": 230,
+        "amperage": 16,
+        "max_utilization": 80,
+        "rack": 105,
+        "owner": 3,
+        "description": "SIMULATED 230 V / 16 A / 80 % design ceiling - power domain A for DUB-B01-R05; not a real electrical rating",
+        "custom_fields": {
+          "failure_domain": "a",
+          "change_ticket": "CHG-18C-3-2-PANELS-FEEDS"
+        }
+      },
+      "previous": null,
+      "journal_entry": 911,
+      "reason": "power feed domain A for DUB-B01-R05"
+    },
+    {
+      "kind": "create",
+      "endpoint": "dcim/power-feeds/",
+      "target": "DUB-B01-R05|feed-b",
+      "object_type": "dcim.powerfeed",
+      "object_id": 10,
+      "payload": {
+        "name": "DUB-B01-R05-FEED-B",
+        "power_panel": 2,
+        "status": "active",
+        "type": "redundant",
+        "supply": "ac",
+        "phase": "single-phase",
+        "voltage": 230,
+        "amperage": 16,
+        "max_utilization": 80,
+        "rack": 105,
+        "owner": 3,
+        "description": "SIMULATED 230 V / 16 A / 80 % design ceiling - power domain B for DUB-B01-R05; not a real electrical rating",
+        "custom_fields": {
+          "failure_domain": "b",
+          "change_ticket": "CHG-18C-3-2-PANELS-FEEDS"
+        }
+      },
+      "previous": null,
+      "journal_entry": 912,
+      "reason": "power feed domain B for DUB-B01-R05"
+    },
+    {
+      "kind": "create",
+      "endpoint": "dcim/power-feeds/",
+      "target": "DUB-B01-R06|feed-a",
+      "object_type": "dcim.powerfeed",
+      "object_id": 11,
+      "payload": {
+        "name": "DUB-B01-R06-FEED-A",
+        "power_panel": 1,
+        "status": "active",
+        "type": "primary",
+        "supply": "ac",
+        "phase": "single-phase",
+        "voltage": 230,
+        "amperage": 16,
+        "max_utilization": 80,
+        "rack": 106,
+        "owner": 3,
+        "description": "SIMULATED 230 V / 16 A / 80 % design ceiling - power domain A for DUB-B01-R06; not a real electrical rating",
+        "custom_fields": {
+          "failure_domain": "a",
+          "change_ticket": "CHG-18C-3-2-PANELS-FEEDS"
+        }
+      },
+      "previous": null,
+      "journal_entry": 913,
+      "reason": "power feed domain A for DUB-B01-R06"
+    },
+    {
+      "kind": "create",
+      "endpoint": "dcim/power-feeds/",
+      "target": "DUB-B01-R06|feed-b",
+      "object_type": "dcim.powerfeed",
+      "object_id": 12,
+      "payload": {
+        "name": "DUB-B01-R06-FEED-B",
+        "power_panel": 2,
+        "status": "active",
+        "type": "redundant",
+        "supply": "ac",
+        "phase": "single-phase",
+        "voltage": 230,
+        "amperage": 16,
+        "max_utilization": 80,
+        "rack": 106,
+        "owner": 3,
+        "description": "SIMULATED 230 V / 16 A / 80 % design ceiling - power domain B for DUB-B01-R06; not a real electrical rating",
+        "custom_fields": {
+          "failure_domain": "b",
+          "change_ticket": "CHG-18C-3-2-PANELS-FEEDS"
+        }
+      },
+      "previous": null,
+      "journal_entry": 914,
+      "reason": "power feed domain B for DUB-B01-R06"
+    },
+    {
+      "kind": "create",
+      "endpoint": "dcim/power-feeds/",
+      "target": "DUB-B01-R07|feed-a",
+      "object_type": "dcim.powerfeed",
+      "object_id": 13,
+      "payload": {
+        "name": "DUB-B01-R07-FEED-A",
+        "power_panel": 1,
+        "status": "active",
+        "type": "primary",
+        "supply": "ac",
+        "phase": "single-phase",
+        "voltage": 230,
+        "amperage": 16,
+        "max_utilization": 80,
+        "rack": 107,
+        "owner": 3,
+        "description": "SIMULATED 230 V / 16 A / 80 % design ceiling - power domain A for DUB-B01-R07; not a real electrical rating",
+        "custom_fields": {
+          "failure_domain": "a",
+          "change_ticket": "CHG-18C-3-2-PANELS-FEEDS"
+        }
+      },
+      "previous": null,
+      "journal_entry": 915,
+      "reason": "power feed domain A for DUB-B01-R07"
+    },
+    {
+      "kind": "create",
+      "endpoint": "dcim/power-feeds/",
+      "target": "DUB-B01-R07|feed-b",
+      "object_type": "dcim.powerfeed",
+      "object_id": 14,
+      "payload": {
+        "name": "DUB-B01-R07-FEED-B",
+        "power_panel": 2,
+        "status": "active",
+        "type": "redundant",
+        "supply": "ac",
+        "phase": "single-phase",
+        "voltage": 230,
+        "amperage": 16,
+        "max_utilization": 80,
+        "rack": 107,
+        "owner": 3,
+        "description": "SIMULATED 230 V / 16 A / 80 % design ceiling - power domain B for DUB-B01-R07; not a real electrical rating",
+        "custom_fields": {
+          "failure_domain": "b",
+          "change_ticket": "CHG-18C-3-2-PANELS-FEEDS"
+        }
+      },
+      "previous": null,
+      "journal_entry": 916,
+      "reason": "power feed domain B for DUB-B01-R07"
+    },
+    {
+      "kind": "create",
+      "endpoint": "dcim/power-feeds/",
+      "target": "DUB-B01-R08|feed-a",
+      "object_type": "dcim.powerfeed",
+      "object_id": 15,
+      "payload": {
+        "name": "DUB-B01-R08-FEED-A",
+        "power_panel": 1,
+        "status": "active",
+        "type": "primary",
+        "supply": "ac",
+        "phase": "single-phase",
+        "voltage": 230,
+        "amperage": 16,
+        "max_utilization": 80,
+        "rack": 108,
+        "owner": 3,
+        "description": "SIMULATED 230 V / 16 A / 80 % design ceiling - power domain A for DUB-B01-R08; not a real electrical rating",
+        "custom_fields": {
+          "failure_domain": "a",
+          "change_ticket": "CHG-18C-3-2-PANELS-FEEDS"
+        }
+      },
+      "previous": null,
+      "journal_entry": 917,
+      "reason": "power feed domain A for DUB-B01-R08"
+    },
+    {
+      "kind": "create",
+      "endpoint": "dcim/power-feeds/",
+      "target": "DUB-B01-R08|feed-b",
+      "object_type": "dcim.powerfeed",
+      "object_id": 16,
+      "payload": {
+        "name": "DUB-B01-R08-FEED-B",
+        "power_panel": 2,
+        "status": "active",
+        "type": "redundant",
+        "supply": "ac",
+        "phase": "single-phase",
+        "voltage": 230,
+        "amperage": 16,
+        "max_utilization": 80,
+        "rack": 108,
+        "owner": 3,
+        "description": "SIMULATED 230 V / 16 A / 80 % design ceiling - power domain B for DUB-B01-R08; not a real electrical rating",
+        "custom_fields": {
+          "failure_domain": "b",
+          "change_ticket": "CHG-18C-3-2-PANELS-FEEDS"
+        }
+      },
+      "previous": null,
+      "journal_entry": 918,
+      "reason": "power feed domain B for DUB-B01-R08"
+    },
+    {
+      "kind": "create",
+      "endpoint": "dcim/power-feeds/",
+      "target": "DUB-B01-R09|feed-a",
+      "object_type": "dcim.powerfeed",
+      "object_id": 17,
+      "payload": {
+        "name": "DUB-B01-R09-FEED-A",
+        "power_panel": 1,
+        "status": "active",
+        "type": "primary",
+        "supply": "ac",
+        "phase": "single-phase",
+        "voltage": 230,
+        "amperage": 16,
+        "max_utilization": 80,
+        "rack": 109,
+        "owner": 3,
+        "description": "SIMULATED 230 V / 16 A / 80 % design ceiling - power domain A for DUB-B01-R09; not a real electrical rating",
+        "custom_fields": {
+          "failure_domain": "a",
+          "change_ticket": "CHG-18C-3-2-PANELS-FEEDS"
+        }
+      },
+      "previous": null,
+      "journal_entry": 919,
+      "reason": "power feed domain A for DUB-B01-R09"
+    },
+    {
+      "kind": "create",
+      "endpoint": "dcim/power-feeds/",
+      "target": "DUB-B01-R09|feed-b",
+      "object_type": "dcim.powerfeed",
+      "object_id": 18,
+      "payload": {
+        "name": "DUB-B01-R09-FEED-B",
+        "power_panel": 2,
+        "status": "active",
+        "type": "redundant",
+        "supply": "ac",
+        "phase": "single-phase",
+        "voltage": 230,
+        "amperage": 16,
+        "max_utilization": 80,
+        "rack": 109,
+        "owner": 3,
+        "description": "SIMULATED 230 V / 16 A / 80 % design ceiling - power domain B for DUB-B01-R09; not a real electrical rating",
+        "custom_fields": {
+          "failure_domain": "b",
+          "change_ticket": "CHG-18C-3-2-PANELS-FEEDS"
+        }
+      },
+      "previous": null,
+      "journal_entry": 920,
+      "reason": "power feed domain B for DUB-B01-R09"
+    }
+  ],
+  "remaining_operations": [],
+  "blocked": [],
+  "invariants_before": {
+    "canonical_address_set_sha256": "c01f9570e4ad805d681322294f5d35b0c0a4df6afbcf3b37b584559db9c1a286",
+    "canonical_matches_baseline": true,
+    "canonical_count": 120,
+    "canonical_csv_sha256_ok": true,
+    "prefix14_utilisation": 47.2441,
+    "ip_address_count": 219,
+    "cable_count": 62,
+    "changelog_total": 4709,
+    "changelog_deletes": 291,
+    "brownfield_sha256": "4f7ac1e4f19c2a7ddb1a4eb1b347a5b7a4a668f84d78d172d7435ba074a8ac55",
+    "protected_sha256": "1f101059606bfba6aa2b2c0077edecdab8f3cc80dd52e31fc7c7a565a0915a24",
+    "brownfield_counts": {
+      "devices": 7,
+      "interfaces": 7,
+      "console_ports": 0,
+      "power_ports": 0,
+      "ips": 7
+    },
+    "protected_counts": {
+      "fabric_cables": 28,
+      "brk_non_mgmt_interfaces": 904,
+      "brk_devices_identity": 16,
+      "underlay_and_loopback_ips": 72,
+      "asns": 16,
+      "config_contexts": 1,
+      "prefixes": 53,
+      "vlans": 10,
+      "ip_ranges": 10,
+      "cisco_dell_device_types": 4,
+      "cisco_dell_templates": 128,
+      "oob_console_cables": 34,
+      "oob_ips": 22,
+      "primary_ip4": 20
+    }
+  },
+  "invariants_after": {
+    "canonical_address_set_sha256": "c01f9570e4ad805d681322294f5d35b0c0a4df6afbcf3b37b584559db9c1a286",
+    "canonical_matches_baseline": true,
+    "canonical_count": 120,
+    "canonical_csv_sha256_ok": true,
+    "prefix14_utilisation": 47.2441,
+    "ip_address_count": 219,
+    "cable_count": 62,
+    "changelog_total": 4741,
+    "changelog_deletes": 291,
+    "brownfield_sha256": "4f7ac1e4f19c2a7ddb1a4eb1b347a5b7a4a668f84d78d172d7435ba074a8ac55",
+    "protected_sha256": "1f101059606bfba6aa2b2c0077edecdab8f3cc80dd52e31fc7c7a565a0915a24",
+    "brownfield_counts": {
+      "devices": 7,
+      "interfaces": 7,
+      "console_ports": 0,
+      "power_ports": 0,
+      "ips": 7
+    },
+    "protected_counts": {
+      "fabric_cables": 28,
+      "brk_non_mgmt_interfaces": 904,
+      "brk_devices_identity": 16,
+      "underlay_and_loopback_ips": 72,
+      "asns": 16,
+      "config_contexts": 1,
+      "prefixes": 53,
+      "vlans": 10,
+      "ip_ranges": 10,
+      "cisco_dell_device_types": 4,
+      "cisco_dell_templates": 128,
+      "oob_console_cables": 34,
+      "oob_ips": 22,
+      "primary_ip4": 20
+    }
+  },
+  "invariant_checks": {
+    "t01_t10": true,
+    "no_deletes": true,
+    "ip_count_unchanged": true,
+    "brownfield_unchanged": true,
+    "protected_unchanged": true
+  },
+  "validation": {
+    "panels": {
+      "DUB-DHB-PP-A": true,
+      "DUB-DHB-PP-B": true
+    },
+    "feeds_ok": "18/18",
+    "pass": true
+  },
+  "canary_targets": [
+    "DUB-B01-R03"
+  ]
+}

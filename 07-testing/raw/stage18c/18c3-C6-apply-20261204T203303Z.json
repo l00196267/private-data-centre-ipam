@@ -1,0 +1,887 @@
+{
+  "stage": "18C-3",
+  "substage": "C6",
+  "mode": "apply",
+  "change_reference": "CHG-18C-3-6-COMMISSION",
+  "timestamp_utc": "20261204T203303Z",
+  "result": "PASS",
+  "plan": {
+    "operations": [],
+    "blocked": []
+  },
+  "executed": [],
+  "remaining_operations": [],
+  "blocked": [],
+  "invariants_before": {
+    "canonical_address_set_sha256": "c01f9570e4ad805d681322294f5d35b0c0a4df6afbcf3b37b584559db9c1a286",
+    "canonical_matches_baseline": true,
+    "canonical_count": 120,
+    "canonical_csv_sha256_ok": true,
+    "prefix14_utilisation": 47.2441,
+    "ip_address_count": 219,
+    "cable_count": 120,
+    "changelog_total": 5547,
+    "changelog_deletes": 291,
+    "brownfield_sha256": "4f7ac1e4f19c2a7ddb1a4eb1b347a5b7a4a668f84d78d172d7435ba074a8ac55",
+    "protected_sha256": "1f101059606bfba6aa2b2c0077edecdab8f3cc80dd52e31fc7c7a565a0915a24",
+    "protected_component_sha256": {
+      "fabric_cables": "d8b8f100ae573626",
+      "brk_non_mgmt_interfaces": "9b3469a25a55c02c",
+      "brk_devices_identity": "c4a038c4a34da494",
+      "underlay_and_loopback_ips": "6928b3033c6b3fba",
+      "asns": "e86b1fd6bcfde136",
+      "config_contexts": "8689e70c6a463020",
+      "prefixes": "f646dd2320766c96",
+      "vlans": "d06f1b25d0a938b9",
+      "ip_ranges": "7072950bc3af617e",
+      "cisco_dell_device_types": "322a6b75d9b0fb00",
+      "cisco_dell_templates": "a6cc464f33ce97d6",
+      "oob_console_cables": "540d6867f616b6f2",
+      "oob_ips": "8033e5893aac15c8",
+      "primary_ip4": "7ae6a815b95bcd8a"
+    },
+    "brownfield_counts": {
+      "devices": 7,
+      "interfaces": 7,
+      "console_ports": 0,
+      "power_ports": 0,
+      "ips": 7
+    },
+    "protected_counts": {
+      "fabric_cables": 28,
+      "brk_non_mgmt_interfaces": 904,
+      "brk_devices_identity": 16,
+      "underlay_and_loopback_ips": 72,
+      "asns": 16,
+      "config_contexts": 1,
+      "prefixes": 53,
+      "vlans": 10,
+      "ip_ranges": 10,
+      "cisco_dell_device_types": 4,
+      "cisco_dell_templates": 128,
+      "oob_console_cables": 34,
+      "oob_ips": 22,
+      "primary_ip4": 20
+    }
+  },
+  "invariants_after": {
+    "canonical_address_set_sha256": "c01f9570e4ad805d681322294f5d35b0c0a4df6afbcf3b37b584559db9c1a286",
+    "canonical_matches_baseline": true,
+    "canonical_count": 120,
+    "canonical_csv_sha256_ok": true,
+    "prefix14_utilisation": 47.2441,
+    "ip_address_count": 219,
+    "cable_count": 120,
+    "changelog_total": 5547,
+    "changelog_deletes": 291,
+    "brownfield_sha256": "4f7ac1e4f19c2a7ddb1a4eb1b347a5b7a4a668f84d78d172d7435ba074a8ac55",
+    "protected_sha256": "1f101059606bfba6aa2b2c0077edecdab8f3cc80dd52e31fc7c7a565a0915a24",
+    "protected_component_sha256": {
+      "fabric_cables": "d8b8f100ae573626",
+      "brk_non_mgmt_interfaces": "9b3469a25a55c02c",
+      "brk_devices_identity": "c4a038c4a34da494",
+      "underlay_and_loopback_ips": "6928b3033c6b3fba",
+      "asns": "e86b1fd6bcfde136",
+      "config_contexts": "8689e70c6a463020",
+      "prefixes": "f646dd2320766c96",
+      "vlans": "d06f1b25d0a938b9",
+      "ip_ranges": "7072950bc3af617e",
+      "cisco_dell_device_types": "322a6b75d9b0fb00",
+      "cisco_dell_templates": "a6cc464f33ce97d6",
+      "oob_console_cables": "540d6867f616b6f2",
+      "oob_ips": "8033e5893aac15c8",
+      "primary_ip4": "7ae6a815b95bcd8a"
+    },
+    "brownfield_counts": {
+      "devices": 7,
+      "interfaces": 7,
+      "console_ports": 0,
+      "power_ports": 0,
+      "ips": 7
+    },
+    "protected_counts": {
+      "fabric_cables": 28,
+      "brk_non_mgmt_interfaces": 904,
+      "brk_devices_identity": 16,
+      "underlay_and_loopback_ips": 72,
+      "asns": 16,
+      "config_contexts": 1,
+      "prefixes": 53,
+      "vlans": 10,
+      "ip_ranges": 10,
+      "cisco_dell_device_types": 4,
+      "cisco_dell_templates": 128,
+      "oob_console_cables": 34,
+      "oob_ips": 22,
+      "primary_ip4": 20
+    }
+  },
+  "invariant_checks": {
+    "t01_t10": true,
+    "no_deletes": true,
+    "ip_count_unchanged": true,
+    "brownfield_unchanged": true,
+    "protected_unchanged": true
+  },
+  "validation": {
+    "summary": {
+      "devices": 20,
+      "psu1_to_domain_a": "20/20",
+      "psu2_to_domain_b": "20/20",
+      "dual_power_paths": "20/20",
+      "duplicate_ips_global": [],
+      "cable_termination_conflicts": [],
+      "duplicate_cable_labels": []
+    },
+    "detail": [
+      {
+        "device": "dub-b01-spine-a",
+        "role": "spine-switch",
+        "rack_u": "DUB-B01-R01/U41",
+        "power_redundancy_class": "dual_a_b",
+        "PSU1": {
+          "outlet": [
+            "dub-b01-r01-pdu-a",
+            "Outlet 1"
+          ],
+          "pdu": "dub-b01-r01-pdu-a",
+          "pdu_inlet": "Inlet",
+          "feed": "DUB-B01-R01-FEED-A",
+          "feed_failure_domain": "a",
+          "feed_type": "primary",
+          "panel": "DUB-DHB-PP-A",
+          "segments": 2,
+          "pdu_cable": "BRK-B01-PWR-R01-A-01"
+        },
+        "a_ok": true,
+        "PSU2": {
+          "outlet": [
+            "dub-b01-r01-pdu-b",
+            "Outlet 1"
+          ],
+          "pdu": "dub-b01-r01-pdu-b",
+          "pdu_inlet": "Inlet",
+          "feed": "DUB-B01-R01-FEED-B",
+          "feed_failure_domain": "b",
+          "feed_type": "redundant",
+          "panel": "DUB-DHB-PP-B",
+          "segments": 2,
+          "pdu_cable": "BRK-B01-PWR-R01-B-01"
+        },
+        "b_ok": true,
+        "dual_path_ok": true
+      },
+      {
+        "device": "dub-b01-r01-oob-sw-a",
+        "role": "management-switch",
+        "rack_u": "DUB-B01-R01/U40",
+        "power_redundancy_class": "dual_a_b",
+        "PSU1": {
+          "outlet": [
+            "dub-b01-r01-pdu-a",
+            "Outlet 2"
+          ],
+          "pdu": "dub-b01-r01-pdu-a",
+          "pdu_inlet": "Inlet",
+          "feed": "DUB-B01-R01-FEED-A",
+          "feed_failure_domain": "a",
+          "feed_type": "primary",
+          "panel": "DUB-DHB-PP-A",
+          "segments": 2,
+          "pdu_cable": "BRK-B01-PWR-R01-A-02"
+        },
+        "a_ok": true,
+        "PSU2": {
+          "outlet": [
+            "dub-b01-r01-pdu-b",
+            "Outlet 2"
+          ],
+          "pdu": "dub-b01-r01-pdu-b",
+          "pdu_inlet": "Inlet",
+          "feed": "DUB-B01-R01-FEED-B",
+          "feed_failure_domain": "b",
+          "feed_type": "redundant",
+          "panel": "DUB-DHB-PP-B",
+          "segments": 2,
+          "pdu_cable": "BRK-B01-PWR-R01-B-02"
+        },
+        "b_ok": true,
+        "dual_path_ok": true
+      },
+      {
+        "device": "dub-b01-r01-cs-a",
+        "role": "console-server",
+        "rack_u": "DUB-B01-R01/U39",
+        "power_redundancy_class": "dual_a_b",
+        "PSU1": {
+          "outlet": [
+            "dub-b01-r01-pdu-a",
+            "Outlet 3"
+          ],
+          "pdu": "dub-b01-r01-pdu-a",
+          "pdu_inlet": "Inlet",
+          "feed": "DUB-B01-R01-FEED-A",
+          "feed_failure_domain": "a",
+          "feed_type": "primary",
+          "panel": "DUB-DHB-PP-A",
+          "segments": 2,
+          "pdu_cable": "BRK-B01-PWR-R01-A-03"
+        },
+        "a_ok": true,
+        "PSU2": {
+          "outlet": [
+            "dub-b01-r01-pdu-b",
+            "Outlet 3"
+          ],
+          "pdu": "dub-b01-r01-pdu-b",
+          "pdu_inlet": "Inlet",
+          "feed": "DUB-B01-R01-FEED-B",
+          "feed_failure_domain": "b",
+          "feed_type": "redundant",
+          "panel": "DUB-DHB-PP-B",
+          "segments": 2,
+          "pdu_cable": "BRK-B01-PWR-R01-B-03"
+        },
+        "b_ok": true,
+        "dual_path_ok": true
+      },
+      {
+        "device": "dub-b01-spine-b",
+        "role": "spine-switch",
+        "rack_u": "DUB-B01-R02/U41",
+        "power_redundancy_class": "dual_a_b",
+        "PSU1": {
+          "outlet": [
+            "dub-b01-r02-pdu-a",
+            "Outlet 1"
+          ],
+          "pdu": "dub-b01-r02-pdu-a",
+          "pdu_inlet": "Inlet",
+          "feed": "DUB-B01-R02-FEED-A",
+          "feed_failure_domain": "a",
+          "feed_type": "primary",
+          "panel": "DUB-DHB-PP-A",
+          "segments": 2,
+          "pdu_cable": "BRK-B01-PWR-R02-A-01"
+        },
+        "a_ok": true,
+        "PSU2": {
+          "outlet": [
+            "dub-b01-r02-pdu-b",
+            "Outlet 1"
+          ],
+          "pdu": "dub-b01-r02-pdu-b",
+          "pdu_inlet": "Inlet",
+          "feed": "DUB-B01-R02-FEED-B",
+          "feed_failure_domain": "b",
+          "feed_type": "redundant",
+          "panel": "DUB-DHB-PP-B",
+          "segments": 2,
+          "pdu_cable": "BRK-B01-PWR-R02-B-01"
+        },
+        "b_ok": true,
+        "dual_path_ok": true
+      },
+      {
+        "device": "dub-b01-r02-oob-sw-b",
+        "role": "management-switch",
+        "rack_u": "DUB-B01-R02/U40",
+        "power_redundancy_class": "dual_a_b",
+        "PSU1": {
+          "outlet": [
+            "dub-b01-r02-pdu-a",
+            "Outlet 2"
+          ],
+          "pdu": "dub-b01-r02-pdu-a",
+          "pdu_inlet": "Inlet",
+          "feed": "DUB-B01-R02-FEED-A",
+          "feed_failure_domain": "a",
+          "feed_type": "primary",
+          "panel": "DUB-DHB-PP-A",
+          "segments": 2,
+          "pdu_cable": "BRK-B01-PWR-R02-A-02"
+        },
+        "a_ok": true,
+        "PSU2": {
+          "outlet": [
+            "dub-b01-r02-pdu-b",
+            "Outlet 2"
+          ],
+          "pdu": "dub-b01-r02-pdu-b",
+          "pdu_inlet": "Inlet",
+          "feed": "DUB-B01-R02-FEED-B",
+          "feed_failure_domain": "b",
+          "feed_type": "redundant",
+          "panel": "DUB-DHB-PP-B",
+          "segments": 2,
+          "pdu_cable": "BRK-B01-PWR-R02-B-02"
+        },
+        "b_ok": true,
+        "dual_path_ok": true
+      },
+      {
+        "device": "dub-b01-r02-cs-b",
+        "role": "console-server",
+        "rack_u": "DUB-B01-R02/U39",
+        "power_redundancy_class": "dual_a_b",
+        "PSU1": {
+          "outlet": [
+            "dub-b01-r02-pdu-a",
+            "Outlet 3"
+          ],
+          "pdu": "dub-b01-r02-pdu-a",
+          "pdu_inlet": "Inlet",
+          "feed": "DUB-B01-R02-FEED-A",
+          "feed_failure_domain": "a",
+          "feed_type": "primary",
+          "panel": "DUB-DHB-PP-A",
+          "segments": 2,
+          "pdu_cable": "BRK-B01-PWR-R02-A-03"
+        },
+        "a_ok": true,
+        "PSU2": {
+          "outlet": [
+            "dub-b01-r02-pdu-b",
+            "Outlet 3"
+          ],
+          "pdu": "dub-b01-r02-pdu-b",
+          "pdu_inlet": "Inlet",
+          "feed": "DUB-B01-R02-FEED-B",
+          "feed_failure_domain": "b",
+          "feed_type": "redundant",
+          "panel": "DUB-DHB-PP-B",
+          "segments": 2,
+          "pdu_cable": "BRK-B01-PWR-R02-B-03"
+        },
+        "b_ok": true,
+        "dual_path_ok": true
+      },
+      {
+        "device": "dub-b01-r03-tor-a",
+        "role": "tor-switch",
+        "rack_u": "DUB-B01-R03/U42",
+        "power_redundancy_class": "dual_a_b",
+        "PSU1": {
+          "outlet": [
+            "dub-b01-r03-pdu-a",
+            "Outlet 1"
+          ],
+          "pdu": "dub-b01-r03-pdu-a",
+          "pdu_inlet": "Inlet",
+          "feed": "DUB-B01-R03-FEED-A",
+          "feed_failure_domain": "a",
+          "feed_type": "primary",
+          "panel": "DUB-DHB-PP-A",
+          "segments": 2,
+          "pdu_cable": "BRK-B01-PWR-R03-A-01"
+        },
+        "a_ok": true,
+        "PSU2": {
+          "outlet": [
+            "dub-b01-r03-pdu-b",
+            "Outlet 1"
+          ],
+          "pdu": "dub-b01-r03-pdu-b",
+          "pdu_inlet": "Inlet",
+          "feed": "DUB-B01-R03-FEED-B",
+          "feed_failure_domain": "b",
+          "feed_type": "redundant",
+          "panel": "DUB-DHB-PP-B",
+          "segments": 2,
+          "pdu_cable": "BRK-B01-PWR-R03-B-01"
+        },
+        "b_ok": true,
+        "dual_path_ok": true
+      },
+      {
+        "device": "dub-b01-r03-tor-b",
+        "role": "tor-switch",
+        "rack_u": "DUB-B01-R03/U41",
+        "power_redundancy_class": "dual_a_b",
+        "PSU1": {
+          "outlet": [
+            "dub-b01-r03-pdu-a",
+            "Outlet 2"
+          ],
+          "pdu": "dub-b01-r03-pdu-a",
+          "pdu_inlet": "Inlet",
+          "feed": "DUB-B01-R03-FEED-A",
+          "feed_failure_domain": "a",
+          "feed_type": "primary",
+          "panel": "DUB-DHB-PP-A",
+          "segments": 2,
+          "pdu_cable": "BRK-B01-PWR-R03-A-02"
+        },
+        "a_ok": true,
+        "PSU2": {
+          "outlet": [
+            "dub-b01-r03-pdu-b",
+            "Outlet 2"
+          ],
+          "pdu": "dub-b01-r03-pdu-b",
+          "pdu_inlet": "Inlet",
+          "feed": "DUB-B01-R03-FEED-B",
+          "feed_failure_domain": "b",
+          "feed_type": "redundant",
+          "panel": "DUB-DHB-PP-B",
+          "segments": 2,
+          "pdu_cable": "BRK-B01-PWR-R03-B-02"
+        },
+        "b_ok": true,
+        "dual_path_ok": true
+      },
+      {
+        "device": "dub-b01-r04-tor-a",
+        "role": "tor-switch",
+        "rack_u": "DUB-B01-R04/U42",
+        "power_redundancy_class": "dual_a_b",
+        "PSU1": {
+          "outlet": [
+            "dub-b01-r04-pdu-a",
+            "Outlet 1"
+          ],
+          "pdu": "dub-b01-r04-pdu-a",
+          "pdu_inlet": "Inlet",
+          "feed": "DUB-B01-R04-FEED-A",
+          "feed_failure_domain": "a",
+          "feed_type": "primary",
+          "panel": "DUB-DHB-PP-A",
+          "segments": 2,
+          "pdu_cable": "BRK-B01-PWR-R04-A-01"
+        },
+        "a_ok": true,
+        "PSU2": {
+          "outlet": [
+            "dub-b01-r04-pdu-b",
+            "Outlet 1"
+          ],
+          "pdu": "dub-b01-r04-pdu-b",
+          "pdu_inlet": "Inlet",
+          "feed": "DUB-B01-R04-FEED-B",
+          "feed_failure_domain": "b",
+          "feed_type": "redundant",
+          "panel": "DUB-DHB-PP-B",
+          "segments": 2,
+          "pdu_cable": "BRK-B01-PWR-R04-B-01"
+        },
+        "b_ok": true,
+        "dual_path_ok": true
+      },
+      {
+        "device": "dub-b01-r04-tor-b",
+        "role": "tor-switch",
+        "rack_u": "DUB-B01-R04/U41",
+        "power_redundancy_class": "dual_a_b",
+        "PSU1": {
+          "outlet": [
+            "dub-b01-r04-pdu-a",
+            "Outlet 2"
+          ],
+          "pdu": "dub-b01-r04-pdu-a",
+          "pdu_inlet": "Inlet",
+          "feed": "DUB-B01-R04-FEED-A",
+          "feed_failure_domain": "a",
+          "feed_type": "primary",
+          "panel": "DUB-DHB-PP-A",
+          "segments": 2,
+          "pdu_cable": "BRK-B01-PWR-R04-A-02"
+        },
+        "a_ok": true,
+        "PSU2": {
+          "outlet": [
+            "dub-b01-r04-pdu-b",
+            "Outlet 2"
+          ],
+          "pdu": "dub-b01-r04-pdu-b",
+          "pdu_inlet": "Inlet",
+          "feed": "DUB-B01-R04-FEED-B",
+          "feed_failure_domain": "b",
+          "feed_type": "redundant",
+          "panel": "DUB-DHB-PP-B",
+          "segments": 2,
+          "pdu_cable": "BRK-B01-PWR-R04-B-02"
+        },
+        "b_ok": true,
+        "dual_path_ok": true
+      },
+      {
+        "device": "dub-b01-r05-tor-a",
+        "role": "tor-switch",
+        "rack_u": "DUB-B01-R05/U42",
+        "power_redundancy_class": "dual_a_b",
+        "PSU1": {
+          "outlet": [
+            "dub-b01-r05-pdu-a",
+            "Outlet 1"
+          ],
+          "pdu": "dub-b01-r05-pdu-a",
+          "pdu_inlet": "Inlet",
+          "feed": "DUB-B01-R05-FEED-A",
+          "feed_failure_domain": "a",
+          "feed_type": "primary",
+          "panel": "DUB-DHB-PP-A",
+          "segments": 2,
+          "pdu_cable": "BRK-B01-PWR-R05-A-01"
+        },
+        "a_ok": true,
+        "PSU2": {
+          "outlet": [
+            "dub-b01-r05-pdu-b",
+            "Outlet 1"
+          ],
+          "pdu": "dub-b01-r05-pdu-b",
+          "pdu_inlet": "Inlet",
+          "feed": "DUB-B01-R05-FEED-B",
+          "feed_failure_domain": "b",
+          "feed_type": "redundant",
+          "panel": "DUB-DHB-PP-B",
+          "segments": 2,
+          "pdu_cable": "BRK-B01-PWR-R05-B-01"
+        },
+        "b_ok": true,
+        "dual_path_ok": true
+      },
+      {
+        "device": "dub-b01-r05-tor-b",
+        "role": "tor-switch",
+        "rack_u": "DUB-B01-R05/U41",
+        "power_redundancy_class": "dual_a_b",
+        "PSU1": {
+          "outlet": [
+            "dub-b01-r05-pdu-a",
+            "Outlet 2"
+          ],
+          "pdu": "dub-b01-r05-pdu-a",
+          "pdu_inlet": "Inlet",
+          "feed": "DUB-B01-R05-FEED-A",
+          "feed_failure_domain": "a",
+          "feed_type": "primary",
+          "panel": "DUB-DHB-PP-A",
+          "segments": 2,
+          "pdu_cable": "BRK-B01-PWR-R05-A-02"
+        },
+        "a_ok": true,
+        "PSU2": {
+          "outlet": [
+            "dub-b01-r05-pdu-b",
+            "Outlet 2"
+          ],
+          "pdu": "dub-b01-r05-pdu-b",
+          "pdu_inlet": "Inlet",
+          "feed": "DUB-B01-R05-FEED-B",
+          "feed_failure_domain": "b",
+          "feed_type": "redundant",
+          "panel": "DUB-DHB-PP-B",
+          "segments": 2,
+          "pdu_cable": "BRK-B01-PWR-R05-B-02"
+        },
+        "b_ok": true,
+        "dual_path_ok": true
+      },
+      {
+        "device": "dub-b01-r06-tor-a",
+        "role": "tor-switch",
+        "rack_u": "DUB-B01-R06/U42",
+        "power_redundancy_class": "dual_a_b",
+        "PSU1": {
+          "outlet": [
+            "dub-b01-r06-pdu-a",
+            "Outlet 1"
+          ],
+          "pdu": "dub-b01-r06-pdu-a",
+          "pdu_inlet": "Inlet",
+          "feed": "DUB-B01-R06-FEED-A",
+          "feed_failure_domain": "a",
+          "feed_type": "primary",
+          "panel": "DUB-DHB-PP-A",
+          "segments": 2,
+          "pdu_cable": "BRK-B01-PWR-R06-A-01"
+        },
+        "a_ok": true,
+        "PSU2": {
+          "outlet": [
+            "dub-b01-r06-pdu-b",
+            "Outlet 1"
+          ],
+          "pdu": "dub-b01-r06-pdu-b",
+          "pdu_inlet": "Inlet",
+          "feed": "DUB-B01-R06-FEED-B",
+          "feed_failure_domain": "b",
+          "feed_type": "redundant",
+          "panel": "DUB-DHB-PP-B",
+          "segments": 2,
+          "pdu_cable": "BRK-B01-PWR-R06-B-01"
+        },
+        "b_ok": true,
+        "dual_path_ok": true
+      },
+      {
+        "device": "dub-b01-r06-tor-b",
+        "role": "tor-switch",
+        "rack_u": "DUB-B01-R06/U41",
+        "power_redundancy_class": "dual_a_b",
+        "PSU1": {
+          "outlet": [
+            "dub-b01-r06-pdu-a",
+            "Outlet 2"
+          ],
+          "pdu": "dub-b01-r06-pdu-a",
+          "pdu_inlet": "Inlet",
+          "feed": "DUB-B01-R06-FEED-A",
+          "feed_failure_domain": "a",
+          "feed_type": "primary",
+          "panel": "DUB-DHB-PP-A",
+          "segments": 2,
+          "pdu_cable": "BRK-B01-PWR-R06-A-02"
+        },
+        "a_ok": true,
+        "PSU2": {
+          "outlet": [
+            "dub-b01-r06-pdu-b",
+            "Outlet 2"
+          ],
+          "pdu": "dub-b01-r06-pdu-b",
+          "pdu_inlet": "Inlet",
+          "feed": "DUB-B01-R06-FEED-B",
+          "feed_failure_domain": "b",
+          "feed_type": "redundant",
+          "panel": "DUB-DHB-PP-B",
+          "segments": 2,
+          "pdu_cable": "BRK-B01-PWR-R06-B-02"
+        },
+        "b_ok": true,
+        "dual_path_ok": true
+      },
+      {
+        "device": "dub-b01-r07-tor-a",
+        "role": "tor-switch",
+        "rack_u": "DUB-B01-R07/U42",
+        "power_redundancy_class": "dual_a_b",
+        "PSU1": {
+          "outlet": [
+            "dub-b01-r07-pdu-a",
+            "Outlet 1"
+          ],
+          "pdu": "dub-b01-r07-pdu-a",
+          "pdu_inlet": "Inlet",
+          "feed": "DUB-B01-R07-FEED-A",
+          "feed_failure_domain": "a",
+          "feed_type": "primary",
+          "panel": "DUB-DHB-PP-A",
+          "segments": 2,
+          "pdu_cable": "BRK-B01-PWR-R07-A-01"
+        },
+        "a_ok": true,
+        "PSU2": {
+          "outlet": [
+            "dub-b01-r07-pdu-b",
+            "Outlet 1"
+          ],
+          "pdu": "dub-b01-r07-pdu-b",
+          "pdu_inlet": "Inlet",
+          "feed": "DUB-B01-R07-FEED-B",
+          "feed_failure_domain": "b",
+          "feed_type": "redundant",
+          "panel": "DUB-DHB-PP-B",
+          "segments": 2,
+          "pdu_cable": "BRK-B01-PWR-R07-B-01"
+        },
+        "b_ok": true,
+        "dual_path_ok": true
+      },
+      {
+        "device": "dub-b01-r07-tor-b",
+        "role": "tor-switch",
+        "rack_u": "DUB-B01-R07/U41",
+        "power_redundancy_class": "dual_a_b",
+        "PSU1": {
+          "outlet": [
+            "dub-b01-r07-pdu-a",
+            "Outlet 2"
+          ],
+          "pdu": "dub-b01-r07-pdu-a",
+          "pdu_inlet": "Inlet",
+          "feed": "DUB-B01-R07-FEED-A",
+          "feed_failure_domain": "a",
+          "feed_type": "primary",
+          "panel": "DUB-DHB-PP-A",
+          "segments": 2,
+          "pdu_cable": "BRK-B01-PWR-R07-A-02"
+        },
+        "a_ok": true,
+        "PSU2": {
+          "outlet": [
+            "dub-b01-r07-pdu-b",
+            "Outlet 2"
+          ],
+          "pdu": "dub-b01-r07-pdu-b",
+          "pdu_inlet": "Inlet",
+          "feed": "DUB-B01-R07-FEED-B",
+          "feed_failure_domain": "b",
+          "feed_type": "redundant",
+          "panel": "DUB-DHB-PP-B",
+          "segments": 2,
+          "pdu_cable": "BRK-B01-PWR-R07-B-02"
+        },
+        "b_ok": true,
+        "dual_path_ok": true
+      },
+      {
+        "device": "dub-b01-r08-tor-a",
+        "role": "tor-switch",
+        "rack_u": "DUB-B01-R08/U42",
+        "power_redundancy_class": "dual_a_b",
+        "PSU1": {
+          "outlet": [
+            "dub-b01-r08-pdu-a",
+            "Outlet 1"
+          ],
+          "pdu": "dub-b01-r08-pdu-a",
+          "pdu_inlet": "Inlet",
+          "feed": "DUB-B01-R08-FEED-A",
+          "feed_failure_domain": "a",
+          "feed_type": "primary",
+          "panel": "DUB-DHB-PP-A",
+          "segments": 2,
+          "pdu_cable": "BRK-B01-PWR-R08-A-01"
+        },
+        "a_ok": true,
+        "PSU2": {
+          "outlet": [
+            "dub-b01-r08-pdu-b",
+            "Outlet 1"
+          ],
+          "pdu": "dub-b01-r08-pdu-b",
+          "pdu_inlet": "Inlet",
+          "feed": "DUB-B01-R08-FEED-B",
+          "feed_failure_domain": "b",
+          "feed_type": "redundant",
+          "panel": "DUB-DHB-PP-B",
+          "segments": 2,
+          "pdu_cable": "BRK-B01-PWR-R08-B-01"
+        },
+        "b_ok": true,
+        "dual_path_ok": true
+      },
+      {
+        "device": "dub-b01-r08-tor-b",
+        "role": "tor-switch",
+        "rack_u": "DUB-B01-R08/U41",
+        "power_redundancy_class": "dual_a_b",
+        "PSU1": {
+          "outlet": [
+            "dub-b01-r08-pdu-a",
+            "Outlet 2"
+          ],
+          "pdu": "dub-b01-r08-pdu-a",
+          "pdu_inlet": "Inlet",
+          "feed": "DUB-B01-R08-FEED-A",
+          "feed_failure_domain": "a",
+          "feed_type": "primary",
+          "panel": "DUB-DHB-PP-A",
+          "segments": 2,
+          "pdu_cable": "BRK-B01-PWR-R08-A-02"
+        },
+        "a_ok": true,
+        "PSU2": {
+          "outlet": [
+            "dub-b01-r08-pdu-b",
+            "Outlet 2"
+          ],
+          "pdu": "dub-b01-r08-pdu-b",
+          "pdu_inlet": "Inlet",
+          "feed": "DUB-B01-R08-FEED-B",
+          "feed_failure_domain": "b",
+          "feed_type": "redundant",
+          "panel": "DUB-DHB-PP-B",
+          "segments": 2,
+          "pdu_cable": "BRK-B01-PWR-R08-B-02"
+        },
+        "b_ok": true,
+        "dual_path_ok": true
+      },
+      {
+        "device": "dub-b01-r09-tor-a",
+        "role": "tor-switch",
+        "rack_u": "DUB-B01-R09/U42",
+        "power_redundancy_class": "dual_a_b",
+        "PSU1": {
+          "outlet": [
+            "dub-b01-r09-pdu-a",
+            "Outlet 1"
+          ],
+          "pdu": "dub-b01-r09-pdu-a",
+          "pdu_inlet": "Inlet",
+          "feed": "DUB-B01-R09-FEED-A",
+          "feed_failure_domain": "a",
+          "feed_type": "primary",
+          "panel": "DUB-DHB-PP-A",
+          "segments": 2,
+          "pdu_cable": "BRK-B01-PWR-R09-A-01"
+        },
+        "a_ok": true,
+        "PSU2": {
+          "outlet": [
+            "dub-b01-r09-pdu-b",
+            "Outlet 1"
+          ],
+          "pdu": "dub-b01-r09-pdu-b",
+          "pdu_inlet": "Inlet",
+          "feed": "DUB-B01-R09-FEED-B",
+          "feed_failure_domain": "b",
+          "feed_type": "redundant",
+          "panel": "DUB-DHB-PP-B",
+          "segments": 2,
+          "pdu_cable": "BRK-B01-PWR-R09-B-01"
+        },
+        "b_ok": true,
+        "dual_path_ok": true
+      },
+      {
+        "device": "dub-b01-r09-tor-b",
+        "role": "tor-switch",
+        "rack_u": "DUB-B01-R09/U41",
+        "power_redundancy_class": "dual_a_b",
+        "PSU1": {
+          "outlet": [
+            "dub-b01-r09-pdu-a",
+            "Outlet 2"
+          ],
+          "pdu": "dub-b01-r09-pdu-a",
+          "pdu_inlet": "Inlet",
+          "feed": "DUB-B01-R09-FEED-A",
+          "feed_failure_domain": "a",
+          "feed_type": "primary",
+          "panel": "DUB-DHB-PP-A",
+          "segments": 2,
+          "pdu_cable": "BRK-B01-PWR-R09-A-02"
+        },
+        "a_ok": true,
+        "PSU2": {
+          "outlet": [
+            "dub-b01-r09-pdu-b",
+            "Outlet 2"
+          ],
+          "pdu": "dub-b01-r09-pdu-b",
+          "pdu_inlet": "Inlet",
+          "feed": "DUB-B01-R09-FEED-B",
+          "feed_failure_domain": "b",
+          "feed_type": "redundant",
+          "panel": "DUB-DHB-PP-B",
+          "segments": 2,
+          "pdu_cable": "BRK-B01-PWR-R09-B-02"
+        },
+        "b_ok": true,
+        "dual_path_ok": true
+      }
+    ],
+    "dual_a_b": "20/20",
+    "pdus_complete": "18/18",
+    "pass": true
+  },
+  "canary_targets": [
+    "DUB-B01-R03",
+    "dub-b01-r03-tor-a",
+    "dub-b01-r03-tor-b"
+  ]
+}

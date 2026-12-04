@@ -1,0 +1,290 @@
+====================================================================================================
+Stage 18C-3 | substage=P | mode=precheck | 20261204T195907Z | change reference -
+====================================================================================================
+Invariants before: {"canonical_address_set_sha256": "c01f9570e4ad805d681322294f5d35b0c0a4df6afbcf3b37b584559db9c1a286", "canonical_matches_baseline": true, "canonical_count": 120, "canonical_csv_sha256_ok": true, "prefix14_utilisation": 47.2441, "ip_address_count": 219, "cable_count": 62, "changelog_total": 4683, "changelog_deletes": 291, "brownfield_sha256": "4f7ac1e4f19c2a7ddb1a4eb1b347a5b7a4a668f84d78d172d7435ba074a8ac55", "protected_sha256": "1f101059606bfba6aa2b2c0077edecdab8f3cc80dd52e31fc7c7a565a0915a24"}
+  PASS  20_operational_devices
+  PASS  scope_racks_equal_R01_R09
+  PASS  R10_empty_not_modelled
+  PASS  psu1_psu2_present_uncabled
+  PASS  power_redundancy_class_empty
+  PASS  outlets_sufficient
+  PASS  panel_feed_pdu_names_unused
+  PASS  pdu_role_and_type_absent
+  PASS  simulation_manufacturer_reusable
+  PASS  owner_dco_and_contacts_exist
+  PASS  location_exists
+  PASS  schema_supports_feed_design
+  PASS  failure_domain_cf_on_powerfeed
+  PASS  dual_a_b_choice_exists
+  PASS  no_cable_conflicts_or_dup_labels
+Facts: {
+ "operational_devices": [
+  {
+   "device": "dub-b01-spine-a",
+   "role": "spine-switch",
+   "rack": "DUB-B01-R01",
+   "u": 41.0,
+   "psus": [
+    "PSU1",
+    "PSU2"
+   ],
+   "power_redundancy_class": null
+  },
+  {
+   "device": "dub-b01-r01-oob-sw-a",
+   "role": "management-switch",
+   "rack": "DUB-B01-R01",
+   "u": 40.0,
+   "psus": [
+    "PSU1",
+    "PSU2"
+   ],
+   "power_redundancy_class": null
+  },
+  {
+   "device": "dub-b01-r01-cs-a",
+   "role": "console-server",
+   "rack": "DUB-B01-R01",
+   "u": 39.0,
+   "psus": [
+    "PSU1",
+    "PSU2"
+   ],
+   "power_redundancy_class": null
+  },
+  {
+   "device": "dub-b01-spine-b",
+   "role": "spine-switch",
+   "rack": "DUB-B01-R02",
+   "u": 41.0,
+   "psus": [
+    "PSU1",
+    "PSU2"
+   ],
+   "power_redundancy_class": null
+  },
+  {
+   "device": "dub-b01-r02-oob-sw-b",
+   "role": "management-switch",
+   "rack": "DUB-B01-R02",
+   "u": 40.0,
+   "psus": [
+    "PSU1",
+    "PSU2"
+   ],
+   "power_redundancy_class": null
+  },
+  {
+   "device": "dub-b01-r02-cs-b",
+   "role": "console-server",
+   "rack": "DUB-B01-R02",
+   "u": 39.0,
+   "psus": [
+    "PSU1",
+    "PSU2"
+   ],
+   "power_redundancy_class": null
+  },
+  {
+   "device": "dub-b01-r03-tor-a",
+   "role": "tor-switch",
+   "rack": "DUB-B01-R03",
+   "u": 42.0,
+   "psus": [
+    "PSU1",
+    "PSU2"
+   ],
+   "power_redundancy_class": null
+  },
+  {
+   "device": "dub-b01-r03-tor-b",
+   "role": "tor-switch",
+   "rack": "DUB-B01-R03",
+   "u": 41.0,
+   "psus": [
+    "PSU1",
+    "PSU2"
+   ],
+   "power_redundancy_class": null
+  },
+  {
+   "device": "dub-b01-r04-tor-a",
+   "role": "tor-switch",
+   "rack": "DUB-B01-R04",
+   "u": 42.0,
+   "psus": [
+    "PSU1",
+    "PSU2"
+   ],
+   "power_redundancy_class": null
+  },
+  {
+   "device": "dub-b01-r04-tor-b",
+   "role": "tor-switch",
+   "rack": "DUB-B01-R04",
+   "u": 41.0,
+   "psus": [
+    "PSU1",
+    "PSU2"
+   ],
+   "power_redundancy_class": null
+  },
+  {
+   "device": "dub-b01-r05-tor-a",
+   "role": "tor-switch",
+   "rack": "DUB-B01-R05",
+   "u": 42.0,
+   "psus": [
+    "PSU1",
+    "PSU2"
+   ],
+   "power_redundancy_class": null
+  },
+  {
+   "device": "dub-b01-r05-tor-b",
+   "role": "tor-switch",
+   "rack": "DUB-B01-R05",
+   "u": 41.0,
+   "psus": [
+    "PSU1",
+    "PSU2"
+   ],
+   "power_redundancy_class": null
+  },
+  {
+   "device": "dub-b01-r06-tor-a",
+   "role": "tor-switch",
+   "rack": "DUB-B01-R06",
+   "u": 42.0,
+   "psus": [
+    "PSU1",
+    "PSU2"
+   ],
+   "power_redundancy_class": null
+  },
+  {
+   "device": "dub-b01-r06-tor-b",
+   "role": "tor-switch",
+   "rack": "DUB-B01-R06",
+   "u": 41.0,
+   "psus": [
+    "PSU1",
+    "PSU2"
+   ],
+   "power_redundancy_class": null
+  },
+  {
+   "device": "dub-b01-r07-tor-a",
+   "role": "tor-switch",
+   "rack": "DUB-B01-R07",
+   "u": 42.0,
+   "psus": [
+    "PSU1",
+    "PSU2"
+   ],
+   "power_redundancy_class": null
+  },
+  {
+   "device": "dub-b01-r07-tor-b",
+   "role": "tor-switch",
+   "rack": "DUB-B01-R07",
+   "u": 41.0,
+   "psus": [
+    "PSU1",
+    "PSU2"
+   ],
+   "power_redundancy_class": null
+  },
+  {
+   "device": "dub-b01-r08-tor-a",
+   "role": "tor-switch",
+   "rack": "DUB-B01-R08",
+   "u": 42.0,
+   "psus": [
+    "PSU1",
+    "PSU2"
+   ],
+   "power_redundancy_class": null
+  },
+  {
+   "device": "dub-b01-r08-tor-b",
+   "role": "tor-switch",
+   "rack": "DUB-B01-R08",
+   "u": 41.0,
+   "psus": [
+    "PSU1",
+    "PSU2"
+   ],
+   "power_redundancy_class": null
+  },
+  {
+   "device": "dub-b01-r09-tor-a",
+   "role": "tor-switch",
+   "rack": "DUB-B01-R09",
+   "u": 42.0,
+   "psus": [
+    "PSU1",
+    "PSU2"
+   ],
+   "power_redundancy_class": null
+  },
+  {
+   "device": "dub-b01-r09-tor-b",
+   "role": "tor-switch",
+   "rack": "DUB-B01-R09",
+   "u": 41.0,
+   "psus": [
+    "PSU1",
+    "PSU2"
+   ],
+   "power_redundancy_class": null
+  }
+ ],
+ "scope_racks_derived": [
+  "DUB-B01-R01",
+  "DUB-B01-R02",
+  "DUB-B01-R03",
+  "DUB-B01-R04",
+  "DUB-B01-R05",
+  "DUB-B01-R06",
+  "DUB-B01-R07",
+  "DUB-B01-R08",
+  "DUB-B01-R09"
+ ],
+ "R10_devices": [],
+ "outlets_needed_per_rack": {
+  "DUB-B01-R01": 3,
+  "DUB-B01-R02": 3,
+  "DUB-B01-R03": 2,
+  "DUB-B01-R04": 2,
+  "DUB-B01-R05": 2,
+  "DUB-B01-R06": 2,
+  "DUB-B01-R07": 2,
+  "DUB-B01-R08": 2,
+  "DUB-B01-R09": 2
+ },
+ "existing_power_objects": {
+  "panels": 0,
+  "feeds": 0,
+  "outlets": 0,
+  "outlet_templates": 0
+ },
+ "power_feed_required_fields": [
+  "name",
+  "power_panel"
+ ],
+ "power_panel_required_fields": [
+  "name",
+  "site"
+ ],
+ "planned_objects": {
+  "panels": 2,
+  "feeds": 18,
+  "pdus": 18,
+  "inlet_cables": 18,
+  "psu_cables": 40
+ }
+}
+T01-T10 invariants hold: True
+RESULT: PASS
+Evidence: 07-testing/raw/stage18c/18c3-P-precheck-20261204T195907Z.json

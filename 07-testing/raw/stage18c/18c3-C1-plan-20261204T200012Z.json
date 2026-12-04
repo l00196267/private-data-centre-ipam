@@ -1,0 +1,574 @@
+{
+  "stage": "18C-3",
+  "substage": "C1",
+  "mode": "plan",
+  "change_reference": "CHG-18C-3-1-POWER-DEFINITIONS",
+  "timestamp_utc": "20261204T200012Z",
+  "result": "PLANNED",
+  "plan": {
+    "operations": [
+      {
+        "kind": "update",
+        "endpoint": "extras/custom-fields/",
+        "object_id": 15,
+        "target": "extras.customfield:change_ticket",
+        "payload": {
+          "object_types": [
+            "circuits.circuit",
+            "dcim.cable",
+            "dcim.device",
+            "dcim.powerfeed",
+            "dcim.powerpanel",
+            "dcim.rack",
+            "ipam.aggregate",
+            "ipam.asn",
+            "ipam.ipaddress",
+            "ipam.iprange",
+            "ipam.prefix",
+            "ipam.vlan"
+          ]
+        },
+        "current": {
+          "object_types": [
+            "dcim.device",
+            "circuits.circuit",
+            "ipam.asn",
+            "ipam.aggregate",
+            "ipam.prefix",
+            "ipam.iprange",
+            "dcim.rack",
+            "ipam.vlan",
+            "dcim.cable",
+            "ipam.ipaddress"
+          ]
+        },
+        "reason": "additive object-type extension ['dcim.powerpanel', 'dcim.powerfeed'] so change references can be recorded",
+        "definitional": true
+      },
+      {
+        "kind": "create",
+        "endpoint": "dcim/device-roles/",
+        "target": "dcim.devicerole:pdu",
+        "payload": {
+          "name": "PDU",
+          "slug": "pdu",
+          "color": "ff9800",
+          "description": "Rack power distribution unit (BRK-B01 power A/B model).",
+          "owner": 3
+        },
+        "reason": "device role for rack PDUs",
+        "definitional": true
+      },
+      {
+        "kind": "create",
+        "endpoint": "dcim/device-types/",
+        "target": "dcim.devicetype:simulated-rack-pdu-0u-1ph-12xc13",
+        "payload": {
+          "manufacturer": 3,
+          "model": "Simulated Rack PDU 0U 1-Phase 12xC13",
+          "slug": "simulated-rack-pdu-0u-1ph-12xc13",
+          "u_height": 0,
+          "is_full_depth": false,
+          "description": "SIMULATED generic 0U single-phase rack PDU: 1 inlet + 12 x C13 outlets. Lab model, not a real product; no rating is claimed.",
+          "owner": 3,
+          "comments": "SIMULATED generic rack PDU type created by Stage 18C-3 (lab only). No electrical rating is claimed."
+        },
+        "reason": "generic simulated 0U PDU device type",
+        "definitional": true
+      },
+      {
+        "kind": "create",
+        "endpoint": "dcim/power-port-templates/",
+        "target": "power-port-templates:simulated-rack-pdu-0u-1ph-12xc13:Inlet",
+        "payload": {
+          "device_type": "(new) dtype:simulated-rack-pdu-0u-1ph-12xc13",
+          "name": "Inlet",
+          "type": "iec-60309-p-n-e-6h",
+          "description": "SIMULATED PDU inlet (connector type only, no rating)"
+        },
+        "reason": "PDU inlet template",
+        "definitional": true
+      },
+      {
+        "kind": "create",
+        "endpoint": "dcim/power-outlet-templates/",
+        "target": "power-outlet-templates:simulated-rack-pdu-0u-1ph-12xc13:Outlet 1",
+        "payload": {
+          "device_type": "(new) dtype:simulated-rack-pdu-0u-1ph-12xc13",
+          "name": "Outlet 1",
+          "type": "iec-60320-c13",
+          "power_port": "(new) pptpl:Inlet"
+        },
+        "reason": "PDU outlet template linked to the inlet",
+        "definitional": true
+      },
+      {
+        "kind": "create",
+        "endpoint": "dcim/power-outlet-templates/",
+        "target": "power-outlet-templates:simulated-rack-pdu-0u-1ph-12xc13:Outlet 2",
+        "payload": {
+          "device_type": "(new) dtype:simulated-rack-pdu-0u-1ph-12xc13",
+          "name": "Outlet 2",
+          "type": "iec-60320-c13",
+          "power_port": "(new) pptpl:Inlet"
+        },
+        "reason": "PDU outlet template linked to the inlet",
+        "definitional": true
+      },
+      {
+        "kind": "create",
+        "endpoint": "dcim/power-outlet-templates/",
+        "target": "power-outlet-templates:simulated-rack-pdu-0u-1ph-12xc13:Outlet 3",
+        "payload": {
+          "device_type": "(new) dtype:simulated-rack-pdu-0u-1ph-12xc13",
+          "name": "Outlet 3",
+          "type": "iec-60320-c13",
+          "power_port": "(new) pptpl:Inlet"
+        },
+        "reason": "PDU outlet template linked to the inlet",
+        "definitional": true
+      },
+      {
+        "kind": "create",
+        "endpoint": "dcim/power-outlet-templates/",
+        "target": "power-outlet-templates:simulated-rack-pdu-0u-1ph-12xc13:Outlet 4",
+        "payload": {
+          "device_type": "(new) dtype:simulated-rack-pdu-0u-1ph-12xc13",
+          "name": "Outlet 4",
+          "type": "iec-60320-c13",
+          "power_port": "(new) pptpl:Inlet"
+        },
+        "reason": "PDU outlet template linked to the inlet",
+        "definitional": true
+      },
+      {
+        "kind": "create",
+        "endpoint": "dcim/power-outlet-templates/",
+        "target": "power-outlet-templates:simulated-rack-pdu-0u-1ph-12xc13:Outlet 5",
+        "payload": {
+          "device_type": "(new) dtype:simulated-rack-pdu-0u-1ph-12xc13",
+          "name": "Outlet 5",
+          "type": "iec-60320-c13",
+          "power_port": "(new) pptpl:Inlet"
+        },
+        "reason": "PDU outlet template linked to the inlet",
+        "definitional": true
+      },
+      {
+        "kind": "create",
+        "endpoint": "dcim/power-outlet-templates/",
+        "target": "power-outlet-templates:simulated-rack-pdu-0u-1ph-12xc13:Outlet 6",
+        "payload": {
+          "device_type": "(new) dtype:simulated-rack-pdu-0u-1ph-12xc13",
+          "name": "Outlet 6",
+          "type": "iec-60320-c13",
+          "power_port": "(new) pptpl:Inlet"
+        },
+        "reason": "PDU outlet template linked to the inlet",
+        "definitional": true
+      },
+      {
+        "kind": "create",
+        "endpoint": "dcim/power-outlet-templates/",
+        "target": "power-outlet-templates:simulated-rack-pdu-0u-1ph-12xc13:Outlet 7",
+        "payload": {
+          "device_type": "(new) dtype:simulated-rack-pdu-0u-1ph-12xc13",
+          "name": "Outlet 7",
+          "type": "iec-60320-c13",
+          "power_port": "(new) pptpl:Inlet"
+        },
+        "reason": "PDU outlet template linked to the inlet",
+        "definitional": true
+      },
+      {
+        "kind": "create",
+        "endpoint": "dcim/power-outlet-templates/",
+        "target": "power-outlet-templates:simulated-rack-pdu-0u-1ph-12xc13:Outlet 8",
+        "payload": {
+          "device_type": "(new) dtype:simulated-rack-pdu-0u-1ph-12xc13",
+          "name": "Outlet 8",
+          "type": "iec-60320-c13",
+          "power_port": "(new) pptpl:Inlet"
+        },
+        "reason": "PDU outlet template linked to the inlet",
+        "definitional": true
+      },
+      {
+        "kind": "create",
+        "endpoint": "dcim/power-outlet-templates/",
+        "target": "power-outlet-templates:simulated-rack-pdu-0u-1ph-12xc13:Outlet 9",
+        "payload": {
+          "device_type": "(new) dtype:simulated-rack-pdu-0u-1ph-12xc13",
+          "name": "Outlet 9",
+          "type": "iec-60320-c13",
+          "power_port": "(new) pptpl:Inlet"
+        },
+        "reason": "PDU outlet template linked to the inlet",
+        "definitional": true
+      },
+      {
+        "kind": "create",
+        "endpoint": "dcim/power-outlet-templates/",
+        "target": "power-outlet-templates:simulated-rack-pdu-0u-1ph-12xc13:Outlet 10",
+        "payload": {
+          "device_type": "(new) dtype:simulated-rack-pdu-0u-1ph-12xc13",
+          "name": "Outlet 10",
+          "type": "iec-60320-c13",
+          "power_port": "(new) pptpl:Inlet"
+        },
+        "reason": "PDU outlet template linked to the inlet",
+        "definitional": true
+      },
+      {
+        "kind": "create",
+        "endpoint": "dcim/power-outlet-templates/",
+        "target": "power-outlet-templates:simulated-rack-pdu-0u-1ph-12xc13:Outlet 11",
+        "payload": {
+          "device_type": "(new) dtype:simulated-rack-pdu-0u-1ph-12xc13",
+          "name": "Outlet 11",
+          "type": "iec-60320-c13",
+          "power_port": "(new) pptpl:Inlet"
+        },
+        "reason": "PDU outlet template linked to the inlet",
+        "definitional": true
+      },
+      {
+        "kind": "create",
+        "endpoint": "dcim/power-outlet-templates/",
+        "target": "power-outlet-templates:simulated-rack-pdu-0u-1ph-12xc13:Outlet 12",
+        "payload": {
+          "device_type": "(new) dtype:simulated-rack-pdu-0u-1ph-12xc13",
+          "name": "Outlet 12",
+          "type": "iec-60320-c13",
+          "power_port": "(new) pptpl:Inlet"
+        },
+        "reason": "PDU outlet template linked to the inlet",
+        "definitional": true
+      }
+    ],
+    "blocked": []
+  },
+  "executed": [],
+  "remaining_operations": [
+    {
+      "kind": "update",
+      "endpoint": "extras/custom-fields/",
+      "object_id": 15,
+      "target": "extras.customfield:change_ticket",
+      "payload": {
+        "object_types": [
+          "circuits.circuit",
+          "dcim.cable",
+          "dcim.device",
+          "dcim.powerfeed",
+          "dcim.powerpanel",
+          "dcim.rack",
+          "ipam.aggregate",
+          "ipam.asn",
+          "ipam.ipaddress",
+          "ipam.iprange",
+          "ipam.prefix",
+          "ipam.vlan"
+        ]
+      },
+      "current": {
+        "object_types": [
+          "dcim.device",
+          "circuits.circuit",
+          "ipam.asn",
+          "ipam.aggregate",
+          "ipam.prefix",
+          "ipam.iprange",
+          "dcim.rack",
+          "ipam.vlan",
+          "dcim.cable",
+          "ipam.ipaddress"
+        ]
+      },
+      "reason": "additive object-type extension ['dcim.powerpanel', 'dcim.powerfeed'] so change references can be recorded",
+      "definitional": true
+    },
+    {
+      "kind": "create",
+      "endpoint": "dcim/device-roles/",
+      "target": "dcim.devicerole:pdu",
+      "payload": {
+        "name": "PDU",
+        "slug": "pdu",
+        "color": "ff9800",
+        "description": "Rack power distribution unit (BRK-B01 power A/B model).",
+        "owner": 3
+      },
+      "reason": "device role for rack PDUs",
+      "definitional": true
+    },
+    {
+      "kind": "create",
+      "endpoint": "dcim/device-types/",
+      "target": "dcim.devicetype:simulated-rack-pdu-0u-1ph-12xc13",
+      "payload": {
+        "manufacturer": 3,
+        "model": "Simulated Rack PDU 0U 1-Phase 12xC13",
+        "slug": "simulated-rack-pdu-0u-1ph-12xc13",
+        "u_height": 0,
+        "is_full_depth": false,
+        "description": "SIMULATED generic 0U single-phase rack PDU: 1 inlet + 12 x C13 outlets. Lab model, not a real product; no rating is claimed.",
+        "owner": 3,
+        "comments": "SIMULATED generic rack PDU type created by Stage 18C-3 (lab only). No electrical rating is claimed."
+      },
+      "reason": "generic simulated 0U PDU device type",
+      "definitional": true
+    },
+    {
+      "kind": "create",
+      "endpoint": "dcim/power-port-templates/",
+      "target": "power-port-templates:simulated-rack-pdu-0u-1ph-12xc13:Inlet",
+      "payload": {
+        "device_type": "(new) dtype:simulated-rack-pdu-0u-1ph-12xc13",
+        "name": "Inlet",
+        "type": "iec-60309-p-n-e-6h",
+        "description": "SIMULATED PDU inlet (connector type only, no rating)"
+      },
+      "reason": "PDU inlet template",
+      "definitional": true
+    },
+    {
+      "kind": "create",
+      "endpoint": "dcim/power-outlet-templates/",
+      "target": "power-outlet-templates:simulated-rack-pdu-0u-1ph-12xc13:Outlet 1",
+      "payload": {
+        "device_type": "(new) dtype:simulated-rack-pdu-0u-1ph-12xc13",
+        "name": "Outlet 1",
+        "type": "iec-60320-c13",
+        "power_port": "(new) pptpl:Inlet"
+      },
+      "reason": "PDU outlet template linked to the inlet",
+      "definitional": true
+    },
+    {
+      "kind": "create",
+      "endpoint": "dcim/power-outlet-templates/",
+      "target": "power-outlet-templates:simulated-rack-pdu-0u-1ph-12xc13:Outlet 2",
+      "payload": {
+        "device_type": "(new) dtype:simulated-rack-pdu-0u-1ph-12xc13",
+        "name": "Outlet 2",
+        "type": "iec-60320-c13",
+        "power_port": "(new) pptpl:Inlet"
+      },
+      "reason": "PDU outlet template linked to the inlet",
+      "definitional": true
+    },
+    {
+      "kind": "create",
+      "endpoint": "dcim/power-outlet-templates/",
+      "target": "power-outlet-templates:simulated-rack-pdu-0u-1ph-12xc13:Outlet 3",
+      "payload": {
+        "device_type": "(new) dtype:simulated-rack-pdu-0u-1ph-12xc13",
+        "name": "Outlet 3",
+        "type": "iec-60320-c13",
+        "power_port": "(new) pptpl:Inlet"
+      },
+      "reason": "PDU outlet template linked to the inlet",
+      "definitional": true
+    },
+    {
+      "kind": "create",
+      "endpoint": "dcim/power-outlet-templates/",
+      "target": "power-outlet-templates:simulated-rack-pdu-0u-1ph-12xc13:Outlet 4",
+      "payload": {
+        "device_type": "(new) dtype:simulated-rack-pdu-0u-1ph-12xc13",
+        "name": "Outlet 4",
+        "type": "iec-60320-c13",
+        "power_port": "(new) pptpl:Inlet"
+      },
+      "reason": "PDU outlet template linked to the inlet",
+      "definitional": true
+    },
+    {
+      "kind": "create",
+      "endpoint": "dcim/power-outlet-templates/",
+      "target": "power-outlet-templates:simulated-rack-pdu-0u-1ph-12xc13:Outlet 5",
+      "payload": {
+        "device_type": "(new) dtype:simulated-rack-pdu-0u-1ph-12xc13",
+        "name": "Outlet 5",
+        "type": "iec-60320-c13",
+        "power_port": "(new) pptpl:Inlet"
+      },
+      "reason": "PDU outlet template linked to the inlet",
+      "definitional": true
+    },
+    {
+      "kind": "create",
+      "endpoint": "dcim/power-outlet-templates/",
+      "target": "power-outlet-templates:simulated-rack-pdu-0u-1ph-12xc13:Outlet 6",
+      "payload": {
+        "device_type": "(new) dtype:simulated-rack-pdu-0u-1ph-12xc13",
+        "name": "Outlet 6",
+        "type": "iec-60320-c13",
+        "power_port": "(new) pptpl:Inlet"
+      },
+      "reason": "PDU outlet template linked to the inlet",
+      "definitional": true
+    },
+    {
+      "kind": "create",
+      "endpoint": "dcim/power-outlet-templates/",
+      "target": "power-outlet-templates:simulated-rack-pdu-0u-1ph-12xc13:Outlet 7",
+      "payload": {
+        "device_type": "(new) dtype:simulated-rack-pdu-0u-1ph-12xc13",
+        "name": "Outlet 7",
+        "type": "iec-60320-c13",
+        "power_port": "(new) pptpl:Inlet"
+      },
+      "reason": "PDU outlet template linked to the inlet",
+      "definitional": true
+    },
+    {
+      "kind": "create",
+      "endpoint": "dcim/power-outlet-templates/",
+      "target": "power-outlet-templates:simulated-rack-pdu-0u-1ph-12xc13:Outlet 8",
+      "payload": {
+        "device_type": "(new) dtype:simulated-rack-pdu-0u-1ph-12xc13",
+        "name": "Outlet 8",
+        "type": "iec-60320-c13",
+        "power_port": "(new) pptpl:Inlet"
+      },
+      "reason": "PDU outlet template linked to the inlet",
+      "definitional": true
+    },
+    {
+      "kind": "create",
+      "endpoint": "dcim/power-outlet-templates/",
+      "target": "power-outlet-templates:simulated-rack-pdu-0u-1ph-12xc13:Outlet 9",
+      "payload": {
+        "device_type": "(new) dtype:simulated-rack-pdu-0u-1ph-12xc13",
+        "name": "Outlet 9",
+        "type": "iec-60320-c13",
+        "power_port": "(new) pptpl:Inlet"
+      },
+      "reason": "PDU outlet template linked to the inlet",
+      "definitional": true
+    },
+    {
+      "kind": "create",
+      "endpoint": "dcim/power-outlet-templates/",
+      "target": "power-outlet-templates:simulated-rack-pdu-0u-1ph-12xc13:Outlet 10",
+      "payload": {
+        "device_type": "(new) dtype:simulated-rack-pdu-0u-1ph-12xc13",
+        "name": "Outlet 10",
+        "type": "iec-60320-c13",
+        "power_port": "(new) pptpl:Inlet"
+      },
+      "reason": "PDU outlet template linked to the inlet",
+      "definitional": true
+    },
+    {
+      "kind": "create",
+      "endpoint": "dcim/power-outlet-templates/",
+      "target": "power-outlet-templates:simulated-rack-pdu-0u-1ph-12xc13:Outlet 11",
+      "payload": {
+        "device_type": "(new) dtype:simulated-rack-pdu-0u-1ph-12xc13",
+        "name": "Outlet 11",
+        "type": "iec-60320-c13",
+        "power_port": "(new) pptpl:Inlet"
+      },
+      "reason": "PDU outlet template linked to the inlet",
+      "definitional": true
+    },
+    {
+      "kind": "create",
+      "endpoint": "dcim/power-outlet-templates/",
+      "target": "power-outlet-templates:simulated-rack-pdu-0u-1ph-12xc13:Outlet 12",
+      "payload": {
+        "device_type": "(new) dtype:simulated-rack-pdu-0u-1ph-12xc13",
+        "name": "Outlet 12",
+        "type": "iec-60320-c13",
+        "power_port": "(new) pptpl:Inlet"
+      },
+      "reason": "PDU outlet template linked to the inlet",
+      "definitional": true
+    }
+  ],
+  "blocked": [],
+  "invariants_before": {
+    "canonical_address_set_sha256": "c01f9570e4ad805d681322294f5d35b0c0a4df6afbcf3b37b584559db9c1a286",
+    "canonical_matches_baseline": true,
+    "canonical_count": 120,
+    "canonical_csv_sha256_ok": true,
+    "prefix14_utilisation": 47.2441,
+    "ip_address_count": 219,
+    "cable_count": 62,
+    "changelog_total": 4683,
+    "changelog_deletes": 291,
+    "brownfield_sha256": "4f7ac1e4f19c2a7ddb1a4eb1b347a5b7a4a668f84d78d172d7435ba074a8ac55",
+    "protected_sha256": "1f101059606bfba6aa2b2c0077edecdab8f3cc80dd52e31fc7c7a565a0915a24",
+    "brownfield_counts": {
+      "devices": 7,
+      "interfaces": 7,
+      "console_ports": 0,
+      "power_ports": 0,
+      "ips": 7
+    },
+    "protected_counts": {
+      "fabric_cables": 28,
+      "brk_non_mgmt_interfaces": 904,
+      "brk_devices_identity": 16,
+      "underlay_and_loopback_ips": 72,
+      "asns": 16,
+      "config_contexts": 1,
+      "prefixes": 53,
+      "vlans": 10,
+      "ip_ranges": 10,
+      "cisco_dell_device_types": 4,
+      "cisco_dell_templates": 128,
+      "oob_console_cables": 34,
+      "oob_ips": 22,
+      "primary_ip4": 20
+    }
+  },
+  "invariants_after": {
+    "canonical_address_set_sha256": "c01f9570e4ad805d681322294f5d35b0c0a4df6afbcf3b37b584559db9c1a286",
+    "canonical_matches_baseline": true,
+    "canonical_count": 120,
+    "canonical_csv_sha256_ok": true,
+    "prefix14_utilisation": 47.2441,
+    "ip_address_count": 219,
+    "cable_count": 62,
+    "changelog_total": 4683,
+    "changelog_deletes": 291,
+    "brownfield_sha256": "4f7ac1e4f19c2a7ddb1a4eb1b347a5b7a4a668f84d78d172d7435ba074a8ac55",
+    "protected_sha256": "1f101059606bfba6aa2b2c0077edecdab8f3cc80dd52e31fc7c7a565a0915a24",
+    "brownfield_counts": {
+      "devices": 7,
+      "interfaces": 7,
+      "console_ports": 0,
+      "power_ports": 0,
+      "ips": 7
+    },
+    "protected_counts": {
+      "fabric_cables": 28,
+      "brk_non_mgmt_interfaces": 904,
+      "brk_devices_identity": 16,
+      "underlay_and_loopback_ips": 72,
+      "asns": 16,
+      "config_contexts": 1,
+      "prefixes": 53,
+      "vlans": 10,
+      "ip_ranges": 10,
+      "cisco_dell_device_types": 4,
+      "cisco_dell_templates": 128,
+      "oob_console_cables": 34,
+      "oob_ips": 22,
+      "primary_ip4": 20
+    }
+  },
+  "invariant_checks": {
+    "t01_t10": true,
+    "no_deletes": true,
+    "ip_count_unchanged": true,
+    "brownfield_unchanged": true,
+    "protected_unchanged": true
+  },
+  "validation": {},
+  "canary_targets": []
+}

@@ -1,0 +1,30 @@
+  PASS  t01_t10_canonical_unchanged
+  PASS  canonical_120_controlled_addresses
+  PASS  brownfield_unchanged
+  PASS  protected_unchanged
+  PASS  28 production fabric cables_unchanged
+  PASS  BGP intent / config context_unchanged
+  PASS  ASNs_unchanged
+  PASS  loopbacks + /31 underlay IPs (VRF)_unchanged
+  PASS  fabric interfaces_unchanged
+  PASS  BRK fabric device identity_unchanged
+  PASS  prefixes_unchanged
+  PASS  VLANs_unchanged
+  PASS  IP ranges_unchanged
+  PASS  Cisco/Dell shared device types_unchanged
+  PASS  Cisco/Dell templates_unchanged
+  PASS  OOB/console cables (18C-2)_unchanged
+  PASS  OOB IPs (18C-2)_unchanged
+  PASS  primary_ip4 (operational)_unchanged
+  PASS  fabric_cable_count_28
+  PASS  asn_count_16
+  PASS  deletes_unchanged_from_18c_baseline
+  PASS  oob_console_topology_intact
+  PASS  power_a_b_intact
+  PASS  cooling_topology_intact
+  PASS  read_only_this_run
+No configuration push: Stage 18C scripts call only the NetBox REST API (no SSH/NETCONF/Ansible to devices); config context and platform template unchanged (config_contexts hash).
+Baselines: 18c2-P-precheck-20261204T175037Z.json, 18c3-P-precheck-20261204T195938Z.json, 18c3-C3-canary-20261204T201313Z.json; validation 18c4-physical-validation-20261204T232948Z.json
+Change log 5636 -> 5636; deletes 291
+RESULT: PASS
+Evidence: 07-testing/raw/stage18c/18c-final-invariants-20261204T233801Z.json

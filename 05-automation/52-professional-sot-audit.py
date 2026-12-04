@@ -104,7 +104,8 @@ circuits/providers circuits/circuits virtualization/clusters virtualization/virt
 vpn/tunnels vpn/l2vpns extras/tags extras/custom-fields extras/custom-field-choice-sets
 extras/config-contexts extras/config-templates extras/journal-entries extras/saved-filters
 extras/export-templates extras/custom-links extras/event-rules extras/webhooks extras/scripts
-core/object-changes core/data-sources core/jobs users/owners users/owner-groups""".split()
+core/object-changes core/data-sources core/jobs users/owners users/owner-groups
+dcim/cooling-sources dcim/cooling-feeds dcim/cooling-intakes dcim/cooling-outflows""".split()
 counts = {ep: count(ep + "/") for ep in ENDPOINTS}
 
 regions, site_groups, sites, locations = (all_(f"dcim/{x}/") for x in ("regions", "site-groups", "sites", "locations"))
@@ -163,7 +164,11 @@ racks_f = {
 
 # ----------------------------------------------------------------- devices
 dev_cf = [f["name"] for f in custom_fields if "dcim.device" in f["object_types"]]
-brk = [d for d in devices if (d.get("custom_fields") or {}).get("brick_id") == "BRK-B01"]
+# BRK-B01 *fabric* (2 spines + 14 ToRs). Since Stage 18C the brick_id is also carried by BRK-B01 infrastructure
+# (OOB switches, console servers, PDUs); those are assessed in the Stage 18C block and must not dilute fabric metrics
+# (e.g. "devices with bgp_asn 16/38" would be a false negative: infrastructure devices run no BGP).
+brk_all = [d for d in devices if (d.get("custom_fields") or {}).get("brick_id") == "BRK-B01"]
+brk = [d for d in brk_all if nm(d, "role") in ("Spine Switch", "ToR Switch")]
 brown = [d for d in devices if d not in brk]
 spines = [d for d in brk if nm(d, "role") == "Spine Switch"]
 tors = [d for d in brk if nm(d, "role") == "ToR Switch"]
@@ -184,7 +189,7 @@ devices_f = {
     "brownfield_devices_without_any_custom_field": [d["name"] for d in brown if not any(filled(d, f) for f in dev_cf)],
 }
 brk_f = {
-    "devices": len(brk), "spines": len(spines), "tors": len(tors),
+    "devices": len(brk), "spines": len(spines), "tors": len(tors), "brick_id_devices_incl_infrastructure": len(brk_all),
     "fabric_split": dict(C((d["custom_fields"].get("fabric_domain") or {}).get("value") for d in brk)),
     "platform_set": sum(1 for d in brk if d.get("platform")),
     "primary_ip4_set": sum(1 for d in brk if d.get("primary_ip4")),
@@ -210,7 +215,9 @@ for ip in ips:
 cable_ip_consistent, cable_checked = 0, 0
 for cab in cables:
     a, b = cab["a_terminations"], cab["b_terminations"]
-    if len(a) == 1 and len(b) == 1 and a[0]["object_type"] == b[0]["object_type"] == "dcim.interface":
+    # routed fabric links only: OOB mgmt0 access cables (Stage 18C-2, label BRK-B01-OOB-*) carry no /31 by design
+    if (len(a) == 1 and len(b) == 1 and a[0]["object_type"] == b[0]["object_type"] == "dcim.interface"
+            and not str(cab.get("label") or "").startswith("BRK-B01-OOB-")):
         cable_checked += 1
         ia, ib = ip_by_if.get(a[0]["object_id"], []), ip_by_if.get(b[0]["object_id"], [])
         nets_a = {ipaddress.ip_interface(x).network for x in ia if x.endswith("/31")}
@@ -578,7 +585,8 @@ gap("Operational wireless (Ops WLAN)", "Wireless",
     "AP device(s), site/location, owner. Never attached to the Spine/ToR fabric.",
     f"{W_}", "FUTURE", "wireless/* = 0; no wireless interfaces",
     "No staff/operations connectivity modelled (low risk to IPAM integrity)",
-    "Optional demonstrator: WLAN group 'DUB-OPS', SSID 'DUB-OPS', VLAN + /24 in the management domain, AP in Data Hall A, owner DCO", "P2")
+    "DEFERRED (Stage 18C decision) - not required for authoritative private data-centre IPAM/DCIM core; must not delay submission. "
+    "Optional later demonstrator: WLAN group 'DUB-OPS', SSID, VLAN + /24 in the management domain, AP in Data Hall A, owner DCO", "P2")
 gap("Cooling / environmental", "Physical", "Cooling zones / environmental capacity associated with racks and power",
     "No native NetBox cooling object; no cooling custom fields; nothing modelled", "MISSING",
     "no cooling-related objects or fields in live schema", "Thermal capacity of a rack/row cannot be answered",
@@ -707,6 +715,110 @@ gap("Change references on governed objects", "Governance", "Each governed change
     f"{governance['custom_field_object_types'].get('change_ticket')}",
     "IMPLEMENTED" if O18["prefixes_with_change_ticket"] else "MISSING", "extras/custom-fields change_ticket; object custom_fields",
     "Changes cannot be tied to an approved change", "change_ticket on prefix/IP/rack/ASN objects, set by each governed apply", "P1")
+
+# ----------------------------------------------------------------- Stage 18C physical re-assessment (rules over live facts)
+# Live counts + the latest read-only 18C-4 trace validation (07-testing/processed/stage18c-physical-connectivity.json).
+PHYS_EVID = PROJECT / "07-testing/processed/stage18c-physical-connectivity.json"
+v18c4 = json.loads(PHYS_EVID.read_text(encoding="utf-8")) if PHYS_EVID.exists() else {}
+v4s = v18c4.get("summary", {})
+
+
+def cfval(d, f):
+    v = (d.get("custom_fields") or {}).get(f)
+    return v.get("value") if isinstance(v, dict) else v
+
+
+brk_ops = [d for d in devices if cfval(d, "brick_id") == "BRK-B01"
+           and (d.get("role") or {}).get("slug") in ("spine-switch", "tor-switch", "management-switch", "console-server")]
+brk_net_ids = {d["id"] for d in brk_ops if d["role"]["slug"] in ("spine-switch", "tor-switch")}
+brk_ops_ids = {d["id"] for d in brk_ops}
+cooling_feeds = all_("dcim/cooling-feeds/") if counts["dcim/cooling-feeds"] else []
+c18 = {
+    "brk_operational_devices": len(brk_ops),
+    "console_servers_brk": sum(1 for d in brk_ops if d["role"]["slug"] == "console-server"),
+    "brk_network_console_cabled": f"{sum(1 for p in console_ports if p['device']['id'] in brk_net_ids and p.get('cable'))}/"
+                                  f"{sum(1 for p in console_ports if p['device']['id'] in brk_net_ids)}",
+    "brk_psus_cabled": f"{sum(1 for p in power_ports if p['device']['id'] in brk_ops_ids and p.get('cable'))}/"
+                       f"{sum(1 for p in power_ports if p['device']['id'] in brk_ops_ids)}",
+    "brk_dual_a_b": f"{sum(1 for d in brk_ops if cfval(d, 'power_redundancy_class') == 'dual_a_b')}/{len(brk_ops)}",
+    "brk_racks_cooling_capability": sum(1 for r in racks if r["name"].startswith("DUB-B01-") and r.get("cooling_capability")),
+    "brk_racks_with_cooling_feed": len({(f.get("rack") or {}).get("id") for f in cooling_feeds if f.get("rack")}),
+    "brk_devices_cooling_method": f"{sum(1 for d in brk_ops if d.get('cooling_method'))}/{len(brk_ops)}",
+    "brownfield_power_ports": sum(1 for p in power_ports if not cfval(next((d for d in devices if d["id"] == p["device"]["id"]), {}), "brick_id")),
+    "validation_18c4": {"result": v18c4.get("result"), "timestamp_utc": v18c4.get("timestamp_utc"), "evidence": v18c4.get("evidence"),
+                        **{k: v4s.get(k) for k in ("devices_pass", "oob_path_valid", "mgmt_ip_valid", "console_path_valid",
+                                                    "psu1_reaches_a", "psu2_reaches_b", "pdus_ok")}},
+}
+facts["stage18c"] = c18
+v4ok = v18c4.get("result") == "PASS"
+console_ok = (c18["console_servers_brk"] >= 2 and full(c18["brk_network_console_cabled"]) and v4ok
+              and v4s.get("console_path_valid") == "16/16")
+power_ok = (counts["dcim/power-panels"] >= 2 and counts["dcim/power-feeds"] >= 18 and full(c18["brk_psus_cabled"])
+            and full(c18["brk_dual_a_b"]) and v4ok and v4s.get("psu1_reaches_a") == v4s.get("psu2_reaches_b") == "20/20")
+# Cooling is assessed in two parts (Stage 18C-5 finding):
+#  - topology: native cooling sources -> cooling feeds -> rack association, traced per device by 18C-4;
+#  - metadata enrichment: rack.cooling_capability + device.cooling_method. In NetBox 4.7.1 rack.cooling_capability is
+#    controlled by the RackType (Rack.RACKTYPE_FIELDS); the single RackType is shared by every rack, so it stays null
+#    by scope decision (TYPE-CONTROLLED / NOT SET) and enrichment can only be PARTIAL - never counted as implemented.
+racks_brk = [r for r in racks if r["id"] in {(d.get("rack") or {}).get("id") for d in brk_ops}]   # in-scope racks R01-R09
+c18["brk_racks_cooling_capability_type_controlled_null"] = sum(1 for r in racks_brk if r.get("rack_type") and not r.get("cooling_capability"))
+cooling_topology_ok = (counts["dcim/cooling-sources"] >= 2 and c18["brk_racks_with_cooling_feed"] >= 9 and v4ok
+                       and v4s.get("cooling_feed_association") == "20/20")
+cooling_enrichment_full = c18["brk_racks_cooling_capability"] >= 9 and full(c18["brk_devices_cooling_method"])
+cooling_ok = cooling_topology_ok
+EV18C = "07-testing/raw/stage18c/ (18c2-*, 18c3-*, 18c4-*, 18c5-*); 07-testing/processed/stage18c-physical-connectivity.json"
+row = next(g for g in gaps if g["component"] == "Console server & console cabling")
+row.update(current=f"BRK-B01: console servers {c18['console_servers_brk']}; network console ports cabled {c18['brk_network_console_cabled']}; "
+                   f"console server ports {P_['console_server_ports']}; 18C-4 traced console paths {v4s.get('console_path_valid')} "
+                   f"(validation {v18c4.get('result')}); brownfield not in scope")
+if console_ok:
+    row.update(status="IMPLEMENTED", evidence=EV18C, risk="-", action="Brownfield console model (future brownfield phase)")
+row = next(g for g in gaps if g["component"] == "Power A/B")
+row.update(current=f"panels {counts['dcim/power-panels']}, feeds {counts['dcim/power-feeds']}, outlets {counts['dcim/power-outlets']}; "
+                   f"BRK-B01 operational PSUs cabled {c18['brk_psus_cabled']}; power_redundancy_class dual_a_b {c18['brk_dual_a_b']}; "
+                   f"18C-4 PSU1->A {v4s.get('psu1_reaches_a')}, PSU2->B {v4s.get('psu2_reaches_b')}; electrical values SIMULATED; "
+                   f"brownfield power ports {c18['brownfield_power_ports']} (not modelled)")
+if power_ok:
+    row.update(status="IMPLEMENTED", evidence=EV18C, risk="Simulated ratings: utilisation/budget cannot be computed (no PSU draw)",
+               action="Real ratings + PSU draw when known; brownfield power model")
+row = next(g for g in gaps if g["component"] == "Cooling / environmental")
+row.update(status="IMPLEMENTED" if cooling_topology_ok else "PARTIAL",
+           expected="Cooling topology: cooling sources -> feeds associated with racks (native objects, traceable per device)",
+           current=(f"Stage 18A assumption: 'no native NetBox cooling object' (cooling would need custom fields). Stage 18C-1 live-schema "
+                    f"correction: NetBox {status.get('netbox-version')} exposes native cooling objects and fields. Now: cooling sources "
+                    f"{counts['dcim/cooling-sources']}, cooling feeds {counts['dcim/cooling-feeds']} (BRK racks served {c18['brk_racks_with_cooling_feed']}), "
+                    f"racks with cooling_capability {c18['brk_racks_cooling_capability']}, devices with cooling_method {c18['brk_devices_cooling_method']}; "
+                    f"intakes/outflows {counts['dcim/cooling-intakes']}/{counts['dcim/cooling-outflows']} (liquid only, not required); "
+                    f"no capacity or measurement recorded"),
+           evidence="dcim/cooling-sources, dcim/cooling-feeds, rack.cooling_capability, device.cooling_method; " + EV18C,
+           risk="Topology/traceability only: thermal capacity is not recorded (no real data)" if cooling_ok else "Thermal capacity of a rack/row cannot be answered",
+           action="Record real cooling capacity when known; aisle containment (no native field)" if cooling_ok
+           else "Model native cooling sources/feeds per rack (native model exists in 4.7.1)")
+for comp_, ok_, cur in (
+        ("Console Server", console_ok, f"{c18['console_servers_brk']} BRK-B01 console servers (commissioning deployment -> complete)"),
+        ("Console Server Ports", console_ok, f"{P_['console_server_ports']} console server ports"),
+        ("Console cabling", console_ok, f"BRK-B01 network console ports cabled {c18['brk_network_console_cabled']}, traced {v4s.get('console_path_valid')}"),
+        ("Redundant Power A/B", power_ok, f"PSUs cabled {c18['brk_psus_cabled']}; traced PSU1->A {v4s.get('psu1_reaches_a')}, "
+                                          f"PSU2->B {v4s.get('psu2_reaches_b')}; PDU commissioning complete")):
+    if ok_:
+        next(g for g in gaps if g["component"] == comp_).update(
+            status="IMPLEMENTED", current=cur + " (gated plan/canary/apply/verify with state-transition evidence)",
+            evidence=EV18C, risk="-", action="-")
+gap("Cooling metadata enrichment", "Physical", "rack.cooling_capability and device.cooling_method set on in-scope racks/devices",
+    f"device cooling_method {c18['brk_devices_cooling_method']}; rack cooling_capability set {c18['brk_racks_cooling_capability']}/9, "
+    f"TYPE-CONTROLLED / NOT SET {c18['brk_racks_cooling_capability_type_controlled_null']}/9 (NetBox 4.7.1 Rack.RACKTYPE_FIELDS; "
+    f"shared RackType used by {sum(1 for r in racks if r.get('rack_type'))} racks - not modified, outside BRK-B01 scope)",
+    "IMPLEMENTED" if cooling_enrichment_full else "PARTIAL",
+    "18c5-K4-canary-20261204T230009Z (HTTP 200, not converged), 18c5-K4-verify (TYPE-CONTROLLED), 18c5-K5-* (cooling_method)",
+    "Rack cooling capability not queryable per rack (topology still answers which source/feed serves each rack)",
+    "Dedicated BRK RackType or shared-type change only with an explicit cross-brick decision", "P2")
+gap("Brownfield physical components", "Physical", "Console/power components and cabling on the 7 brownfield devices",
+    f"brownfield power ports {c18['brownfield_power_ports']}; dc-core-01/02 lack the console/power ports their device type defines (template drift)",
+    "MISSING", "03-architecture/stage18c-physical-discovery.md section 9", "Brownfield physical redundancy cannot be answered",
+    "Explicit component creation in a dedicated brownfield phase (no shared-type change)", "P2")
+gap("OOB upstream", "Physical", "OOB switches uplinked to an OOB router/firewall", "OOB switch mgmt0 has an IP but no cable; no OOB upstream device",
+    "FUTURE", "03-architecture/stage18c-physical-connectivity.md", "OOB reachability beyond the two OOB switches is not modelled",
+    "Model OOB router/firewall and uplinks", "P2")
 
 # ----------------------------------------------------------------- implementation stage per gap
 STAGE_BY_COMPONENT = {
@@ -841,9 +953,25 @@ for s in SCORE:
         s[3] = ("Not 4: single Brick only; routing intent (context JSON) is rendered but not validated against running state "
                 "or pushed by automation.")
         s[4] = "Generate the routing context from SoT objects (bgp_asn, cables, prefixes) and validate rendered vs running state; a second Brick."
+    elif s[0] == "Physical Connectivity" and console_ok and power_ok:
+        s[1:] = [3, f"Controlled: BRK-B01 OOB, console and A/B power modelled with native objects and traced end-to-end for "
+                    f"{v4s.get('devices_pass')} operational devices (18C-4), plus the 28 fabric cables; created by gated, idempotent "
+                    f"automation with change references and journal entries" + ("; native cooling trace rack -> feed -> source." if cooling_ok else "."),
+                 "Not 4: brownfield devices not cabled/powered, OOB upstream not modelled, no patch panels, electrical/thermal values simulated, "
+                 "validation runs on demand (not continuous / event-driven).",
+                 "Brownfield physical model, OOB upstream, continuous trace validation (scheduled or event-driven)."]
     elif s[0] == "Operations":
         s[3] = (f"Not 2: no executable operational workflow, 0 tickets, no health state, BFC undefined "
                 f"(journal entries {G_['journal_entries']} record governance changes, not operational events).")
+for s in SCORE:
+    if s[0] == "DCIM" and s[1] == 3 and console_ok and power_ok:
+        s[2] = s[2] + (" Stage 18C: BRK-B01 OOB/console servers, PDUs, power panels/feeds" +
+                       (", cooling sources/feeds" if cooling_ok else "") + " placed, owned and traced.")
+        s[3] = "Not 4: no serial/asset identity, brownfield criticality pending, brownfield physical components missing."
+        s[4] = "Asset identity (18D) + brownfield physical model under automation."
+    if s[0] == "Operations" and console_ok and power_ok:
+        s[3] = s[3] + (" Stage 18C adds the physical prerequisites for break-fix (traced OOB/console/power paths), "
+                       "but no operational workflow uses them yet.")
 SCORE = [tuple(s) for s in SCORE]
 
 BFC = {

@@ -1,0 +1,703 @@
+{
+  "stage": "18C-5",
+  "substage": "K5",
+  "mode": "canary",
+  "change_reference": "CHG-18C-5-5-DEVICE-COOLING",
+  "timestamp_utc": "20261204T232343Z",
+  "result": "PASS",
+  "plan": {
+    "operations": [
+      {
+        "kind": "update",
+        "endpoint": "dcim/devices/",
+        "object_id": 8,
+        "target": "DUB-B01-R01|dub-b01-spine-a",
+        "payload": {
+          "cooling_method": "air"
+        },
+        "current": {
+          "cooling_method": null
+        },
+        "reason": "device cooling method air - fill-empty",
+        "definitional": false
+      },
+      {
+        "kind": "update",
+        "endpoint": "dcim/devices/",
+        "object_id": 24,
+        "target": "DUB-B01-R01|dub-b01-r01-oob-sw-a",
+        "payload": {
+          "cooling_method": "air"
+        },
+        "current": {
+          "cooling_method": null
+        },
+        "reason": "device cooling method air - fill-empty",
+        "definitional": false
+      },
+      {
+        "kind": "update",
+        "endpoint": "dcim/devices/",
+        "object_id": 26,
+        "target": "DUB-B01-R01|dub-b01-r01-cs-a",
+        "payload": {
+          "cooling_method": "air"
+        },
+        "current": {
+          "cooling_method": null
+        },
+        "reason": "device cooling method air - fill-empty",
+        "definitional": false
+      },
+      {
+        "kind": "update",
+        "endpoint": "dcim/devices/",
+        "object_id": 9,
+        "target": "DUB-B01-R02|dub-b01-spine-b",
+        "payload": {
+          "cooling_method": "air"
+        },
+        "current": {
+          "cooling_method": null
+        },
+        "reason": "device cooling method air - fill-empty",
+        "definitional": false
+      },
+      {
+        "kind": "update",
+        "endpoint": "dcim/devices/",
+        "object_id": 25,
+        "target": "DUB-B01-R02|dub-b01-r02-oob-sw-b",
+        "payload": {
+          "cooling_method": "air"
+        },
+        "current": {
+          "cooling_method": null
+        },
+        "reason": "device cooling method air - fill-empty",
+        "definitional": false
+      },
+      {
+        "kind": "update",
+        "endpoint": "dcim/devices/",
+        "object_id": 27,
+        "target": "DUB-B01-R02|dub-b01-r02-cs-b",
+        "payload": {
+          "cooling_method": "air"
+        },
+        "current": {
+          "cooling_method": null
+        },
+        "reason": "device cooling method air - fill-empty",
+        "definitional": false
+      },
+      {
+        "kind": "update",
+        "endpoint": "dcim/devices/",
+        "object_id": 10,
+        "target": "DUB-B01-R03|dub-b01-r03-tor-a",
+        "payload": {
+          "cooling_method": "air"
+        },
+        "current": {
+          "cooling_method": null
+        },
+        "reason": "device cooling method air - fill-empty",
+        "definitional": false
+      },
+      {
+        "kind": "update",
+        "endpoint": "dcim/devices/",
+        "object_id": 11,
+        "target": "DUB-B01-R03|dub-b01-r03-tor-b",
+        "payload": {
+          "cooling_method": "air"
+        },
+        "current": {
+          "cooling_method": null
+        },
+        "reason": "device cooling method air - fill-empty",
+        "definitional": false
+      },
+      {
+        "kind": "update",
+        "endpoint": "dcim/devices/",
+        "object_id": 12,
+        "target": "DUB-B01-R04|dub-b01-r04-tor-a",
+        "payload": {
+          "cooling_method": "air"
+        },
+        "current": {
+          "cooling_method": null
+        },
+        "reason": "device cooling method air - fill-empty",
+        "definitional": false
+      },
+      {
+        "kind": "update",
+        "endpoint": "dcim/devices/",
+        "object_id": 13,
+        "target": "DUB-B01-R04|dub-b01-r04-tor-b",
+        "payload": {
+          "cooling_method": "air"
+        },
+        "current": {
+          "cooling_method": null
+        },
+        "reason": "device cooling method air - fill-empty",
+        "definitional": false
+      },
+      {
+        "kind": "update",
+        "endpoint": "dcim/devices/",
+        "object_id": 14,
+        "target": "DUB-B01-R05|dub-b01-r05-tor-a",
+        "payload": {
+          "cooling_method": "air"
+        },
+        "current": {
+          "cooling_method": null
+        },
+        "reason": "device cooling method air - fill-empty",
+        "definitional": false
+      },
+      {
+        "kind": "update",
+        "endpoint": "dcim/devices/",
+        "object_id": 15,
+        "target": "DUB-B01-R05|dub-b01-r05-tor-b",
+        "payload": {
+          "cooling_method": "air"
+        },
+        "current": {
+          "cooling_method": null
+        },
+        "reason": "device cooling method air - fill-empty",
+        "definitional": false
+      },
+      {
+        "kind": "update",
+        "endpoint": "dcim/devices/",
+        "object_id": 16,
+        "target": "DUB-B01-R06|dub-b01-r06-tor-a",
+        "payload": {
+          "cooling_method": "air"
+        },
+        "current": {
+          "cooling_method": null
+        },
+        "reason": "device cooling method air - fill-empty",
+        "definitional": false
+      },
+      {
+        "kind": "update",
+        "endpoint": "dcim/devices/",
+        "object_id": 17,
+        "target": "DUB-B01-R06|dub-b01-r06-tor-b",
+        "payload": {
+          "cooling_method": "air"
+        },
+        "current": {
+          "cooling_method": null
+        },
+        "reason": "device cooling method air - fill-empty",
+        "definitional": false
+      },
+      {
+        "kind": "update",
+        "endpoint": "dcim/devices/",
+        "object_id": 18,
+        "target": "DUB-B01-R07|dub-b01-r07-tor-a",
+        "payload": {
+          "cooling_method": "air"
+        },
+        "current": {
+          "cooling_method": null
+        },
+        "reason": "device cooling method air - fill-empty",
+        "definitional": false
+      },
+      {
+        "kind": "update",
+        "endpoint": "dcim/devices/",
+        "object_id": 19,
+        "target": "DUB-B01-R07|dub-b01-r07-tor-b",
+        "payload": {
+          "cooling_method": "air"
+        },
+        "current": {
+          "cooling_method": null
+        },
+        "reason": "device cooling method air - fill-empty",
+        "definitional": false
+      },
+      {
+        "kind": "update",
+        "endpoint": "dcim/devices/",
+        "object_id": 20,
+        "target": "DUB-B01-R08|dub-b01-r08-tor-a",
+        "payload": {
+          "cooling_method": "air"
+        },
+        "current": {
+          "cooling_method": null
+        },
+        "reason": "device cooling method air - fill-empty",
+        "definitional": false
+      },
+      {
+        "kind": "update",
+        "endpoint": "dcim/devices/",
+        "object_id": 21,
+        "target": "DUB-B01-R08|dub-b01-r08-tor-b",
+        "payload": {
+          "cooling_method": "air"
+        },
+        "current": {
+          "cooling_method": null
+        },
+        "reason": "device cooling method air - fill-empty",
+        "definitional": false
+      },
+      {
+        "kind": "update",
+        "endpoint": "dcim/devices/",
+        "object_id": 22,
+        "target": "DUB-B01-R09|dub-b01-r09-tor-a",
+        "payload": {
+          "cooling_method": "air"
+        },
+        "current": {
+          "cooling_method": null
+        },
+        "reason": "device cooling method air - fill-empty",
+        "definitional": false
+      },
+      {
+        "kind": "update",
+        "endpoint": "dcim/devices/",
+        "object_id": 23,
+        "target": "DUB-B01-R09|dub-b01-r09-tor-b",
+        "payload": {
+          "cooling_method": "air"
+        },
+        "current": {
+          "cooling_method": null
+        },
+        "reason": "device cooling method air - fill-empty",
+        "definitional": false
+      }
+    ],
+    "blocked": []
+  },
+  "executed": [
+    {
+      "kind": "update",
+      "endpoint": "dcim/devices/",
+      "target": "DUB-B01-R01|dub-b01-r01-cs-a",
+      "payload": {
+        "cooling_method": "air"
+      },
+      "previous": {
+        "cooling_method": null
+      },
+      "reason": "device cooling method air - fill-empty",
+      "http_status": 200,
+      "object_id": 26,
+      "http_response": {
+        "id": 26,
+        "url": "http://localhost:8000/api/dcim/devices/26/",
+        "cooling_method": {
+          "value": "air",
+          "label": "Air"
+        },
+        "last_updated": "2026-12-04T23:24:15.381161Z"
+      },
+      "read_back_http_status": 200,
+      "read_back": {
+        "id": 26,
+        "url": "http://localhost:8000/api/dcim/devices/26/",
+        "cooling_method": {
+          "value": "air",
+          "label": "Air"
+        },
+        "last_updated": "2026-12-04T23:24:15.381161Z"
+      },
+      "outcome": "HTTP_SUCCESS_AND_CONVERGED",
+      "object_type": "dcim.device",
+      "journal_entry": 1063
+    }
+  ],
+  "remaining_operations": [],
+  "blocked": [],
+  "outcomes": {
+    "HTTP_SUCCESS_AND_CONVERGED": 1,
+    "BLOCKED_BY_POLICY": 0
+  },
+  "constraints": [],
+  "retry_suppressed": [],
+  "max_attempts_per_target_action": 1,
+  "invariants_before": {
+    "canonical_address_set_sha256": "c01f9570e4ad805d681322294f5d35b0c0a4df6afbcf3b37b584559db9c1a286",
+    "canonical_matches_baseline": true,
+    "canonical_count": 120,
+    "canonical_csv_sha256_ok": true,
+    "prefix14_utilisation": 47.2441,
+    "ip_address_count": 219,
+    "cable_count": 120,
+    "changelog_total": 5596,
+    "changelog_deletes": 291,
+    "brownfield_sha256": "4f7ac1e4f19c2a7ddb1a4eb1b347a5b7a4a668f84d78d172d7435ba074a8ac55",
+    "protected_sha256": "1f101059606bfba6aa2b2c0077edecdab8f3cc80dd52e31fc7c7a565a0915a24",
+    "protected_component_sha256": {
+      "fabric_cables": "d8b8f100ae573626",
+      "brk_non_mgmt_interfaces": "9b3469a25a55c02c",
+      "brk_devices_identity": "c4a038c4a34da494",
+      "underlay_and_loopback_ips": "6928b3033c6b3fba",
+      "asns": "e86b1fd6bcfde136",
+      "config_contexts": "8689e70c6a463020",
+      "prefixes": "f646dd2320766c96",
+      "vlans": "d06f1b25d0a938b9",
+      "ip_ranges": "7072950bc3af617e",
+      "cisco_dell_device_types": "322a6b75d9b0fb00",
+      "cisco_dell_templates": "a6cc464f33ce97d6",
+      "oob_console_cables": "540d6867f616b6f2",
+      "oob_ips": "8033e5893aac15c8",
+      "primary_ip4": "7ae6a815b95bcd8a"
+    },
+    "brownfield_counts": {
+      "devices": 7,
+      "interfaces": 7,
+      "console_ports": 0,
+      "power_ports": 0,
+      "ips": 7
+    },
+    "protected_counts": {
+      "fabric_cables": 28,
+      "brk_non_mgmt_interfaces": 904,
+      "brk_devices_identity": 16,
+      "underlay_and_loopback_ips": 72,
+      "asns": 16,
+      "config_contexts": 1,
+      "prefixes": 53,
+      "vlans": 10,
+      "ip_ranges": 10,
+      "cisco_dell_device_types": 4,
+      "cisco_dell_templates": 128,
+      "oob_console_cables": 34,
+      "oob_ips": 22,
+      "primary_ip4": 20
+    }
+  },
+  "invariants_after": {
+    "canonical_address_set_sha256": "c01f9570e4ad805d681322294f5d35b0c0a4df6afbcf3b37b584559db9c1a286",
+    "canonical_matches_baseline": true,
+    "canonical_count": 120,
+    "canonical_csv_sha256_ok": true,
+    "prefix14_utilisation": 47.2441,
+    "ip_address_count": 219,
+    "cable_count": 120,
+    "changelog_total": 5598,
+    "changelog_deletes": 291,
+    "brownfield_sha256": "4f7ac1e4f19c2a7ddb1a4eb1b347a5b7a4a668f84d78d172d7435ba074a8ac55",
+    "protected_sha256": "1f101059606bfba6aa2b2c0077edecdab8f3cc80dd52e31fc7c7a565a0915a24",
+    "protected_component_sha256": {
+      "fabric_cables": "d8b8f100ae573626",
+      "brk_non_mgmt_interfaces": "9b3469a25a55c02c",
+      "brk_devices_identity": "c4a038c4a34da494",
+      "underlay_and_loopback_ips": "6928b3033c6b3fba",
+      "asns": "e86b1fd6bcfde136",
+      "config_contexts": "8689e70c6a463020",
+      "prefixes": "f646dd2320766c96",
+      "vlans": "d06f1b25d0a938b9",
+      "ip_ranges": "7072950bc3af617e",
+      "cisco_dell_device_types": "322a6b75d9b0fb00",
+      "cisco_dell_templates": "a6cc464f33ce97d6",
+      "oob_console_cables": "540d6867f616b6f2",
+      "oob_ips": "8033e5893aac15c8",
+      "primary_ip4": "7ae6a815b95bcd8a"
+    },
+    "brownfield_counts": {
+      "devices": 7,
+      "interfaces": 7,
+      "console_ports": 0,
+      "power_ports": 0,
+      "ips": 7
+    },
+    "protected_counts": {
+      "fabric_cables": 28,
+      "brk_non_mgmt_interfaces": 904,
+      "brk_devices_identity": 16,
+      "underlay_and_loopback_ips": 72,
+      "asns": 16,
+      "config_contexts": 1,
+      "prefixes": 53,
+      "vlans": 10,
+      "ip_ranges": 10,
+      "cisco_dell_device_types": 4,
+      "cisco_dell_templates": 128,
+      "oob_console_cables": 34,
+      "oob_ips": 22,
+      "primary_ip4": 20
+    }
+  },
+  "invariant_checks": {
+    "t01_t10": true,
+    "no_deletes": true,
+    "ip_count_unchanged": true,
+    "brownfield_unchanged": true,
+    "protected_unchanged": true
+  },
+  "validation": {
+    "summary": {
+      "racks_ok": "0/9",
+      "sources": [
+        "DUB-DHB-CRAH-A",
+        "DUB-DHB-CRAH-B"
+      ],
+      "feeds": 18,
+      "devices_cooling_method_air": "1/20",
+      "topology_racks_ok": "9/9",
+      "rack_cooling_capability": {
+        "set": 0,
+        "type_controlled_not_set": 9
+      },
+      "intakes": 0,
+      "outflows": 0
+    },
+    "detail": [
+      {
+        "rack": "DUB-B01-R01",
+        "airflow": "front-to-rear",
+        "cooling_capability": "TYPE-CONTROLLED / NOT SET",
+        "cooling_capacity_kw": null,
+        "feeds": {
+          "a": {
+            "feed": "DUB-B01-R01-COOL-A",
+            "source": "DUB-DHB-CRAH-A",
+            "status": "active"
+          },
+          "b": {
+            "feed": "DUB-B01-R01-COOL-B",
+            "source": "DUB-DHB-CRAH-B",
+            "status": "active"
+          }
+        },
+        "devices": {
+          "dub-b01-spine-a": null,
+          "dub-b01-r01-oob-sw-a": null,
+          "dub-b01-r01-cs-a": "air"
+        },
+        "topology_ok": true,
+        "rack_attribute_ok": true,
+        "ok": false
+      },
+      {
+        "rack": "DUB-B01-R02",
+        "airflow": "front-to-rear",
+        "cooling_capability": "TYPE-CONTROLLED / NOT SET",
+        "cooling_capacity_kw": null,
+        "feeds": {
+          "a": {
+            "feed": "DUB-B01-R02-COOL-A",
+            "source": "DUB-DHB-CRAH-A",
+            "status": "active"
+          },
+          "b": {
+            "feed": "DUB-B01-R02-COOL-B",
+            "source": "DUB-DHB-CRAH-B",
+            "status": "active"
+          }
+        },
+        "devices": {
+          "dub-b01-spine-b": null,
+          "dub-b01-r02-oob-sw-b": null,
+          "dub-b01-r02-cs-b": null
+        },
+        "topology_ok": true,
+        "rack_attribute_ok": true,
+        "ok": false
+      },
+      {
+        "rack": "DUB-B01-R03",
+        "airflow": "front-to-rear",
+        "cooling_capability": "TYPE-CONTROLLED / NOT SET",
+        "cooling_capacity_kw": null,
+        "feeds": {
+          "a": {
+            "feed": "DUB-B01-R03-COOL-A",
+            "source": "DUB-DHB-CRAH-A",
+            "status": "active"
+          },
+          "b": {
+            "feed": "DUB-B01-R03-COOL-B",
+            "source": "DUB-DHB-CRAH-B",
+            "status": "active"
+          }
+        },
+        "devices": {
+          "dub-b01-r03-tor-a": null,
+          "dub-b01-r03-tor-b": null
+        },
+        "topology_ok": true,
+        "rack_attribute_ok": true,
+        "ok": false
+      },
+      {
+        "rack": "DUB-B01-R04",
+        "airflow": "front-to-rear",
+        "cooling_capability": "TYPE-CONTROLLED / NOT SET",
+        "cooling_capacity_kw": null,
+        "feeds": {
+          "a": {
+            "feed": "DUB-B01-R04-COOL-A",
+            "source": "DUB-DHB-CRAH-A",
+            "status": "active"
+          },
+          "b": {
+            "feed": "DUB-B01-R04-COOL-B",
+            "source": "DUB-DHB-CRAH-B",
+            "status": "active"
+          }
+        },
+        "devices": {
+          "dub-b01-r04-tor-a": null,
+          "dub-b01-r04-tor-b": null
+        },
+        "topology_ok": true,
+        "rack_attribute_ok": true,
+        "ok": false
+      },
+      {
+        "rack": "DUB-B01-R05",
+        "airflow": "front-to-rear",
+        "cooling_capability": "TYPE-CONTROLLED / NOT SET",
+        "cooling_capacity_kw": null,
+        "feeds": {
+          "a": {
+            "feed": "DUB-B01-R05-COOL-A",
+            "source": "DUB-DHB-CRAH-A",
+            "status": "active"
+          },
+          "b": {
+            "feed": "DUB-B01-R05-COOL-B",
+            "source": "DUB-DHB-CRAH-B",
+            "status": "active"
+          }
+        },
+        "devices": {
+          "dub-b01-r05-tor-a": null,
+          "dub-b01-r05-tor-b": null
+        },
+        "topology_ok": true,
+        "rack_attribute_ok": true,
+        "ok": false
+      },
+      {
+        "rack": "DUB-B01-R06",
+        "airflow": "front-to-rear",
+        "cooling_capability": "TYPE-CONTROLLED / NOT SET",
+        "cooling_capacity_kw": null,
+        "feeds": {
+          "a": {
+            "feed": "DUB-B01-R06-COOL-A",
+            "source": "DUB-DHB-CRAH-A",
+            "status": "active"
+          },
+          "b": {
+            "feed": "DUB-B01-R06-COOL-B",
+            "source": "DUB-DHB-CRAH-B",
+            "status": "active"
+          }
+        },
+        "devices": {
+          "dub-b01-r06-tor-a": null,
+          "dub-b01-r06-tor-b": null
+        },
+        "topology_ok": true,
+        "rack_attribute_ok": true,
+        "ok": false
+      },
+      {
+        "rack": "DUB-B01-R07",
+        "airflow": "front-to-rear",
+        "cooling_capability": "TYPE-CONTROLLED / NOT SET",
+        "cooling_capacity_kw": null,
+        "feeds": {
+          "a": {
+            "feed": "DUB-B01-R07-COOL-A",
+            "source": "DUB-DHB-CRAH-A",
+            "status": "active"
+          },
+          "b": {
+            "feed": "DUB-B01-R07-COOL-B",
+            "source": "DUB-DHB-CRAH-B",
+            "status": "active"
+          }
+        },
+        "devices": {
+          "dub-b01-r07-tor-a": null,
+          "dub-b01-r07-tor-b": null
+        },
+        "topology_ok": true,
+        "rack_attribute_ok": true,
+        "ok": false
+      },
+      {
+        "rack": "DUB-B01-R08",
+        "airflow": "front-to-rear",
+        "cooling_capability": "TYPE-CONTROLLED / NOT SET",
+        "cooling_capacity_kw": null,
+        "feeds": {
+          "a": {
+            "feed": "DUB-B01-R08-COOL-A",
+            "source": "DUB-DHB-CRAH-A",
+            "status": "active"
+          },
+          "b": {
+            "feed": "DUB-B01-R08-COOL-B",
+            "source": "DUB-DHB-CRAH-B",
+            "status": "active"
+          }
+        },
+        "devices": {
+          "dub-b01-r08-tor-a": null,
+          "dub-b01-r08-tor-b": null
+        },
+        "topology_ok": true,
+        "rack_attribute_ok": true,
+        "ok": false
+      },
+      {
+        "rack": "DUB-B01-R09",
+        "airflow": "front-to-rear",
+        "cooling_capability": "TYPE-CONTROLLED / NOT SET",
+        "cooling_capacity_kw": null,
+        "feeds": {
+          "a": {
+            "feed": "DUB-B01-R09-COOL-A",
+            "source": "DUB-DHB-CRAH-A",
+            "status": "active"
+          },
+          "b": {
+            "feed": "DUB-B01-R09-COOL-B",
+            "source": "DUB-DHB-CRAH-B",
+            "status": "active"
+          }
+        },
+        "devices": {
+          "dub-b01-r09-tor-a": null,
+          "dub-b01-r09-tor-b": null
+        },
+        "topology_ok": true,
+        "rack_attribute_ok": true,
+        "ok": false
+      }
+    ],
+    "pass": false,
+    "canary_target_valid": true
+  },
+  "canary_targets": [
+    "dub-b01-r01-cs-a"
+  ]
+}
