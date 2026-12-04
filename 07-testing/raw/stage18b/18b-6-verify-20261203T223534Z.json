@@ -1,0 +1,42 @@
+{
+  "stage": "18B",
+  "substage": 6,
+  "mode": "verify",
+  "change_reference": "CHG-18B-6-TRACEABILITY",
+  "timestamp_utc": "20261203T223534Z",
+  "result": "PASS",
+  "plan": {
+    "operations": [],
+    "blocked": []
+  },
+  "executed": [],
+  "remaining_operations": [],
+  "blocked": [],
+  "invariants_before": {
+    "canonical_address_set_sha256": "c01f9570e4ad805d681322294f5d35b0c0a4df6afbcf3b37b584559db9c1a286",
+    "canonical_matches_baseline": true,
+    "canonical_count": 120,
+    "canonical_csv_sha256_ok": true,
+    "ip_address_count": 199,
+    "changelog_deletes": 291,
+    "prefix14_utilisation": 47.2441,
+    "prefix14_utilisation_ok": true
+  },
+  "invariants_after": {
+    "canonical_address_set_sha256": "c01f9570e4ad805d681322294f5d35b0c0a4df6afbcf3b37b584559db9c1a286",
+    "canonical_matches_baseline": true,
+    "canonical_count": 120,
+    "canonical_csv_sha256_ok": true,
+    "ip_address_count": 199,
+    "changelog_deletes": 291,
+    "prefix14_utilisation": 47.2441,
+    "prefix14_utilisation_ok": true
+  },
+  "invariants_ok": true,
+  "validation": {
+    "pass": true
+  },
+  "canary_targets": [
+    "ipam.prefix:global|10.40.10.0/24"
+  ]
+}

@@ -1,0 +1,6 @@
+NetBox 4.7.1 | GET calls 156 | change log 4155 -> 4155 | unchanged=True
+Status summary: {'IMPLEMENTED': 30, 'PARTIAL': 7, 'MISSING': 19, 'NOT REQUIRED': 1, 'FUTURE': 3, 'UNDEFINED': 1}
+Scores: {'IPAM': 3, 'DCIM': 3, 'Routing Source of Truth': 3, 'Physical Connectivity': 2, 'Wireless': 0, 'Operations': 1, 'Automation': 3, 'Governance': 3, 'Cloud Integration': 1, 'Monitoring/Observability': 0}
+Utilisation captured: True
+Wrote 07-testing/processed/professional-ipam-audit.json
+Wrote 03-architecture/professional-ipam-gap-analysis.md

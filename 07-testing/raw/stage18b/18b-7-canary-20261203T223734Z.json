@@ -1,0 +1,1140 @@
+{
+  "stage": "18B",
+  "substage": 7,
+  "mode": "canary",
+  "change_reference": "CHG-18B-7-GOVERNANCE",
+  "timestamp_utc": "20261203T223734Z",
+  "result": "PASS",
+  "plan": {
+    "operations": [
+      {
+        "kind": "create",
+        "endpoint": "extras/custom-fields/",
+        "target": "custom-field:bgp_asn",
+        "payload": {
+          "name": "bgp_asn",
+          "label": "BGP ASN",
+          "type": "object",
+          "related_object_type": "ipam.asn",
+          "object_types": [
+            "dcim.device"
+          ],
+          "description": "Local BGP autonomous system of the device (relational link to IPAM ASN)",
+          "required": false
+        },
+        "reason": "Relational ASN <-> device binding",
+        "definitional": true
+      },
+      {
+        "kind": "update",
+        "endpoint": "dcim/devices/",
+        "object_id": 10,
+        "target": "dcim.device:dub-b01-r03-tor-a",
+        "payload": {
+          "custom_fields": {
+            "bgp_asn": 3
+          }
+        },
+        "current": {
+          "bgp_asn": null
+        },
+        "reason": "Bind device to ASN 65111 (from routing intent)",
+        "definitional": false
+      },
+      {
+        "kind": "update",
+        "endpoint": "dcim/devices/",
+        "object_id": 11,
+        "target": "dcim.device:dub-b01-r03-tor-b",
+        "payload": {
+          "custom_fields": {
+            "bgp_asn": 4
+          }
+        },
+        "current": {
+          "bgp_asn": null
+        },
+        "reason": "Bind device to ASN 65112 (from routing intent)",
+        "definitional": false
+      },
+      {
+        "kind": "update",
+        "endpoint": "dcim/devices/",
+        "object_id": 12,
+        "target": "dcim.device:dub-b01-r04-tor-a",
+        "payload": {
+          "custom_fields": {
+            "bgp_asn": 5
+          }
+        },
+        "current": {
+          "bgp_asn": null
+        },
+        "reason": "Bind device to ASN 65113 (from routing intent)",
+        "definitional": false
+      },
+      {
+        "kind": "update",
+        "endpoint": "dcim/devices/",
+        "object_id": 13,
+        "target": "dcim.device:dub-b01-r04-tor-b",
+        "payload": {
+          "custom_fields": {
+            "bgp_asn": 6
+          }
+        },
+        "current": {
+          "bgp_asn": null
+        },
+        "reason": "Bind device to ASN 65114 (from routing intent)",
+        "definitional": false
+      },
+      {
+        "kind": "update",
+        "endpoint": "dcim/devices/",
+        "object_id": 14,
+        "target": "dcim.device:dub-b01-r05-tor-a",
+        "payload": {
+          "custom_fields": {
+            "bgp_asn": 7
+          }
+        },
+        "current": {
+          "bgp_asn": null
+        },
+        "reason": "Bind device to ASN 65115 (from routing intent)",
+        "definitional": false
+      },
+      {
+        "kind": "update",
+        "endpoint": "dcim/devices/",
+        "object_id": 15,
+        "target": "dcim.device:dub-b01-r05-tor-b",
+        "payload": {
+          "custom_fields": {
+            "bgp_asn": 8
+          }
+        },
+        "current": {
+          "bgp_asn": null
+        },
+        "reason": "Bind device to ASN 65116 (from routing intent)",
+        "definitional": false
+      },
+      {
+        "kind": "update",
+        "endpoint": "dcim/devices/",
+        "object_id": 16,
+        "target": "dcim.device:dub-b01-r06-tor-a",
+        "payload": {
+          "custom_fields": {
+            "bgp_asn": 9
+          }
+        },
+        "current": {
+          "bgp_asn": null
+        },
+        "reason": "Bind device to ASN 65117 (from routing intent)",
+        "definitional": false
+      },
+      {
+        "kind": "update",
+        "endpoint": "dcim/devices/",
+        "object_id": 17,
+        "target": "dcim.device:dub-b01-r06-tor-b",
+        "payload": {
+          "custom_fields": {
+            "bgp_asn": 10
+          }
+        },
+        "current": {
+          "bgp_asn": null
+        },
+        "reason": "Bind device to ASN 65118 (from routing intent)",
+        "definitional": false
+      },
+      {
+        "kind": "update",
+        "endpoint": "dcim/devices/",
+        "object_id": 18,
+        "target": "dcim.device:dub-b01-r07-tor-a",
+        "payload": {
+          "custom_fields": {
+            "bgp_asn": 11
+          }
+        },
+        "current": {
+          "bgp_asn": null
+        },
+        "reason": "Bind device to ASN 65119 (from routing intent)",
+        "definitional": false
+      },
+      {
+        "kind": "update",
+        "endpoint": "dcim/devices/",
+        "object_id": 19,
+        "target": "dcim.device:dub-b01-r07-tor-b",
+        "payload": {
+          "custom_fields": {
+            "bgp_asn": 12
+          }
+        },
+        "current": {
+          "bgp_asn": null
+        },
+        "reason": "Bind device to ASN 65120 (from routing intent)",
+        "definitional": false
+      },
+      {
+        "kind": "update",
+        "endpoint": "dcim/devices/",
+        "object_id": 20,
+        "target": "dcim.device:dub-b01-r08-tor-a",
+        "payload": {
+          "custom_fields": {
+            "bgp_asn": 13
+          }
+        },
+        "current": {
+          "bgp_asn": null
+        },
+        "reason": "Bind device to ASN 65121 (from routing intent)",
+        "definitional": false
+      },
+      {
+        "kind": "update",
+        "endpoint": "dcim/devices/",
+        "object_id": 21,
+        "target": "dcim.device:dub-b01-r08-tor-b",
+        "payload": {
+          "custom_fields": {
+            "bgp_asn": 14
+          }
+        },
+        "current": {
+          "bgp_asn": null
+        },
+        "reason": "Bind device to ASN 65122 (from routing intent)",
+        "definitional": false
+      },
+      {
+        "kind": "update",
+        "endpoint": "dcim/devices/",
+        "object_id": 22,
+        "target": "dcim.device:dub-b01-r09-tor-a",
+        "payload": {
+          "custom_fields": {
+            "bgp_asn": 15
+          }
+        },
+        "current": {
+          "bgp_asn": null
+        },
+        "reason": "Bind device to ASN 65123 (from routing intent)",
+        "definitional": false
+      },
+      {
+        "kind": "update",
+        "endpoint": "dcim/devices/",
+        "object_id": 23,
+        "target": "dcim.device:dub-b01-r09-tor-b",
+        "payload": {
+          "custom_fields": {
+            "bgp_asn": 16
+          }
+        },
+        "current": {
+          "bgp_asn": null
+        },
+        "reason": "Bind device to ASN 65124 (from routing intent)",
+        "definitional": false
+      },
+      {
+        "kind": "update",
+        "endpoint": "dcim/devices/",
+        "object_id": 8,
+        "target": "dcim.device:dub-b01-spine-a",
+        "payload": {
+          "custom_fields": {
+            "bgp_asn": 1
+          }
+        },
+        "current": {
+          "bgp_asn": null
+        },
+        "reason": "Bind device to ASN 65001 (from routing intent)",
+        "definitional": false
+      },
+      {
+        "kind": "update",
+        "endpoint": "dcim/devices/",
+        "object_id": 9,
+        "target": "dcim.device:dub-b01-spine-b",
+        "payload": {
+          "custom_fields": {
+            "bgp_asn": 2
+          }
+        },
+        "current": {
+          "bgp_asn": null
+        },
+        "reason": "Bind device to ASN 65002 (from routing intent)",
+        "definitional": false
+      },
+      {
+        "kind": "update",
+        "endpoint": "ipam/asns/",
+        "object_id": 1,
+        "target": "ipam.asn:65001",
+        "payload": {
+          "sites": [
+            1
+          ]
+        },
+        "current": {
+          "sites": []
+        },
+        "reason": "ASN linked to site; non-uniform description aligned (18A finding)",
+        "definitional": false
+      },
+      {
+        "kind": "update",
+        "endpoint": "ipam/asns/",
+        "object_id": 2,
+        "target": "ipam.asn:65002",
+        "payload": {
+          "sites": [
+            1
+          ]
+        },
+        "current": {
+          "sites": []
+        },
+        "reason": "ASN linked to site; non-uniform description aligned (18A finding)",
+        "definitional": false
+      },
+      {
+        "kind": "update",
+        "endpoint": "ipam/asns/",
+        "object_id": 3,
+        "target": "ipam.asn:65111",
+        "payload": {
+          "sites": [
+            1
+          ],
+          "description": "BRK-B01 ToR ASN - dub-b01-r03-tor-a"
+        },
+        "current": {
+          "sites": [],
+          "description": "BRK-B01 ToR"
+        },
+        "reason": "ASN linked to site; non-uniform description aligned (18A finding)",
+        "definitional": false
+      },
+      {
+        "kind": "update",
+        "endpoint": "ipam/asns/",
+        "object_id": 4,
+        "target": "ipam.asn:65112",
+        "payload": {
+          "sites": [
+            1
+          ]
+        },
+        "current": {
+          "sites": []
+        },
+        "reason": "ASN linked to site; non-uniform description aligned (18A finding)",
+        "definitional": false
+      },
+      {
+        "kind": "update",
+        "endpoint": "ipam/asns/",
+        "object_id": 5,
+        "target": "ipam.asn:65113",
+        "payload": {
+          "sites": [
+            1
+          ]
+        },
+        "current": {
+          "sites": []
+        },
+        "reason": "ASN linked to site; non-uniform description aligned (18A finding)",
+        "definitional": false
+      },
+      {
+        "kind": "update",
+        "endpoint": "ipam/asns/",
+        "object_id": 6,
+        "target": "ipam.asn:65114",
+        "payload": {
+          "sites": [
+            1
+          ]
+        },
+        "current": {
+          "sites": []
+        },
+        "reason": "ASN linked to site; non-uniform description aligned (18A finding)",
+        "definitional": false
+      },
+      {
+        "kind": "update",
+        "endpoint": "ipam/asns/",
+        "object_id": 7,
+        "target": "ipam.asn:65115",
+        "payload": {
+          "sites": [
+            1
+          ]
+        },
+        "current": {
+          "sites": []
+        },
+        "reason": "ASN linked to site; non-uniform description aligned (18A finding)",
+        "definitional": false
+      },
+      {
+        "kind": "update",
+        "endpoint": "ipam/asns/",
+        "object_id": 8,
+        "target": "ipam.asn:65116",
+        "payload": {
+          "sites": [
+            1
+          ]
+        },
+        "current": {
+          "sites": []
+        },
+        "reason": "ASN linked to site; non-uniform description aligned (18A finding)",
+        "definitional": false
+      },
+      {
+        "kind": "update",
+        "endpoint": "ipam/asns/",
+        "object_id": 9,
+        "target": "ipam.asn:65117",
+        "payload": {
+          "sites": [
+            1
+          ]
+        },
+        "current": {
+          "sites": []
+        },
+        "reason": "ASN linked to site; non-uniform description aligned (18A finding)",
+        "definitional": false
+      },
+      {
+        "kind": "update",
+        "endpoint": "ipam/asns/",
+        "object_id": 10,
+        "target": "ipam.asn:65118",
+        "payload": {
+          "sites": [
+            1
+          ]
+        },
+        "current": {
+          "sites": []
+        },
+        "reason": "ASN linked to site; non-uniform description aligned (18A finding)",
+        "definitional": false
+      },
+      {
+        "kind": "update",
+        "endpoint": "ipam/asns/",
+        "object_id": 11,
+        "target": "ipam.asn:65119",
+        "payload": {
+          "sites": [
+            1
+          ]
+        },
+        "current": {
+          "sites": []
+        },
+        "reason": "ASN linked to site; non-uniform description aligned (18A finding)",
+        "definitional": false
+      },
+      {
+        "kind": "update",
+        "endpoint": "ipam/asns/",
+        "object_id": 12,
+        "target": "ipam.asn:65120",
+        "payload": {
+          "sites": [
+            1
+          ]
+        },
+        "current": {
+          "sites": []
+        },
+        "reason": "ASN linked to site; non-uniform description aligned (18A finding)",
+        "definitional": false
+      },
+      {
+        "kind": "update",
+        "endpoint": "ipam/asns/",
+        "object_id": 13,
+        "target": "ipam.asn:65121",
+        "payload": {
+          "sites": [
+            1
+          ]
+        },
+        "current": {
+          "sites": []
+        },
+        "reason": "ASN linked to site; non-uniform description aligned (18A finding)",
+        "definitional": false
+      },
+      {
+        "kind": "update",
+        "endpoint": "ipam/asns/",
+        "object_id": 14,
+        "target": "ipam.asn:65122",
+        "payload": {
+          "sites": [
+            1
+          ]
+        },
+        "current": {
+          "sites": []
+        },
+        "reason": "ASN linked to site; non-uniform description aligned (18A finding)",
+        "definitional": false
+      },
+      {
+        "kind": "update",
+        "endpoint": "ipam/asns/",
+        "object_id": 15,
+        "target": "ipam.asn:65123",
+        "payload": {
+          "sites": [
+            1
+          ]
+        },
+        "current": {
+          "sites": []
+        },
+        "reason": "ASN linked to site; non-uniform description aligned (18A finding)",
+        "definitional": false
+      },
+      {
+        "kind": "update",
+        "endpoint": "ipam/asns/",
+        "object_id": 16,
+        "target": "ipam.asn:65124",
+        "payload": {
+          "sites": [
+            1
+          ]
+        },
+        "current": {
+          "sites": []
+        },
+        "reason": "ASN linked to site; non-uniform description aligned (18A finding)",
+        "definitional": false
+      }
+    ],
+    "blocked": []
+  },
+  "executed": [
+    {
+      "kind": "create",
+      "endpoint": "extras/custom-fields/",
+      "target": "custom-field:bgp_asn",
+      "object_type": null,
+      "object_id": 26,
+      "payload": {
+        "name": "bgp_asn",
+        "label": "BGP ASN",
+        "type": "object",
+        "related_object_type": "ipam.asn",
+        "object_types": [
+          "dcim.device"
+        ],
+        "description": "Local BGP autonomous system of the device (relational link to IPAM ASN)",
+        "required": false
+      },
+      "previous": null,
+      "journal_entry": null,
+      "reason": "Relational ASN <-> device binding"
+    },
+    {
+      "kind": "update",
+      "endpoint": "dcim/devices/",
+      "target": "dcim.device:dub-b01-spine-a",
+      "object_type": "dcim.device",
+      "object_id": 8,
+      "payload": {
+        "custom_fields": {
+          "bgp_asn": 1
+        }
+      },
+      "previous": {
+        "bgp_asn": null
+      },
+      "journal_entry": 764,
+      "reason": "Bind device to ASN 65001 (from routing intent)"
+    }
+  ],
+  "remaining_operations": [
+    {
+      "kind": "update",
+      "endpoint": "dcim/devices/",
+      "object_id": 10,
+      "target": "dcim.device:dub-b01-r03-tor-a",
+      "payload": {
+        "custom_fields": {
+          "bgp_asn": 3
+        }
+      },
+      "current": {
+        "bgp_asn": null
+      },
+      "reason": "Bind device to ASN 65111 (from routing intent)",
+      "definitional": false
+    },
+    {
+      "kind": "update",
+      "endpoint": "dcim/devices/",
+      "object_id": 11,
+      "target": "dcim.device:dub-b01-r03-tor-b",
+      "payload": {
+        "custom_fields": {
+          "bgp_asn": 4
+        }
+      },
+      "current": {
+        "bgp_asn": null
+      },
+      "reason": "Bind device to ASN 65112 (from routing intent)",
+      "definitional": false
+    },
+    {
+      "kind": "update",
+      "endpoint": "dcim/devices/",
+      "object_id": 12,
+      "target": "dcim.device:dub-b01-r04-tor-a",
+      "payload": {
+        "custom_fields": {
+          "bgp_asn": 5
+        }
+      },
+      "current": {
+        "bgp_asn": null
+      },
+      "reason": "Bind device to ASN 65113 (from routing intent)",
+      "definitional": false
+    },
+    {
+      "kind": "update",
+      "endpoint": "dcim/devices/",
+      "object_id": 13,
+      "target": "dcim.device:dub-b01-r04-tor-b",
+      "payload": {
+        "custom_fields": {
+          "bgp_asn": 6
+        }
+      },
+      "current": {
+        "bgp_asn": null
+      },
+      "reason": "Bind device to ASN 65114 (from routing intent)",
+      "definitional": false
+    },
+    {
+      "kind": "update",
+      "endpoint": "dcim/devices/",
+      "object_id": 14,
+      "target": "dcim.device:dub-b01-r05-tor-a",
+      "payload": {
+        "custom_fields": {
+          "bgp_asn": 7
+        }
+      },
+      "current": {
+        "bgp_asn": null
+      },
+      "reason": "Bind device to ASN 65115 (from routing intent)",
+      "definitional": false
+    },
+    {
+      "kind": "update",
+      "endpoint": "dcim/devices/",
+      "object_id": 15,
+      "target": "dcim.device:dub-b01-r05-tor-b",
+      "payload": {
+        "custom_fields": {
+          "bgp_asn": 8
+        }
+      },
+      "current": {
+        "bgp_asn": null
+      },
+      "reason": "Bind device to ASN 65116 (from routing intent)",
+      "definitional": false
+    },
+    {
+      "kind": "update",
+      "endpoint": "dcim/devices/",
+      "object_id": 16,
+      "target": "dcim.device:dub-b01-r06-tor-a",
+      "payload": {
+        "custom_fields": {
+          "bgp_asn": 9
+        }
+      },
+      "current": {
+        "bgp_asn": null
+      },
+      "reason": "Bind device to ASN 65117 (from routing intent)",
+      "definitional": false
+    },
+    {
+      "kind": "update",
+      "endpoint": "dcim/devices/",
+      "object_id": 17,
+      "target": "dcim.device:dub-b01-r06-tor-b",
+      "payload": {
+        "custom_fields": {
+          "bgp_asn": 10
+        }
+      },
+      "current": {
+        "bgp_asn": null
+      },
+      "reason": "Bind device to ASN 65118 (from routing intent)",
+      "definitional": false
+    },
+    {
+      "kind": "update",
+      "endpoint": "dcim/devices/",
+      "object_id": 18,
+      "target": "dcim.device:dub-b01-r07-tor-a",
+      "payload": {
+        "custom_fields": {
+          "bgp_asn": 11
+        }
+      },
+      "current": {
+        "bgp_asn": null
+      },
+      "reason": "Bind device to ASN 65119 (from routing intent)",
+      "definitional": false
+    },
+    {
+      "kind": "update",
+      "endpoint": "dcim/devices/",
+      "object_id": 19,
+      "target": "dcim.device:dub-b01-r07-tor-b",
+      "payload": {
+        "custom_fields": {
+          "bgp_asn": 12
+        }
+      },
+      "current": {
+        "bgp_asn": null
+      },
+      "reason": "Bind device to ASN 65120 (from routing intent)",
+      "definitional": false
+    },
+    {
+      "kind": "update",
+      "endpoint": "dcim/devices/",
+      "object_id": 20,
+      "target": "dcim.device:dub-b01-r08-tor-a",
+      "payload": {
+        "custom_fields": {
+          "bgp_asn": 13
+        }
+      },
+      "current": {
+        "bgp_asn": null
+      },
+      "reason": "Bind device to ASN 65121 (from routing intent)",
+      "definitional": false
+    },
+    {
+      "kind": "update",
+      "endpoint": "dcim/devices/",
+      "object_id": 21,
+      "target": "dcim.device:dub-b01-r08-tor-b",
+      "payload": {
+        "custom_fields": {
+          "bgp_asn": 14
+        }
+      },
+      "current": {
+        "bgp_asn": null
+      },
+      "reason": "Bind device to ASN 65122 (from routing intent)",
+      "definitional": false
+    },
+    {
+      "kind": "update",
+      "endpoint": "dcim/devices/",
+      "object_id": 22,
+      "target": "dcim.device:dub-b01-r09-tor-a",
+      "payload": {
+        "custom_fields": {
+          "bgp_asn": 15
+        }
+      },
+      "current": {
+        "bgp_asn": null
+      },
+      "reason": "Bind device to ASN 65123 (from routing intent)",
+      "definitional": false
+    },
+    {
+      "kind": "update",
+      "endpoint": "dcim/devices/",
+      "object_id": 23,
+      "target": "dcim.device:dub-b01-r09-tor-b",
+      "payload": {
+        "custom_fields": {
+          "bgp_asn": 16
+        }
+      },
+      "current": {
+        "bgp_asn": null
+      },
+      "reason": "Bind device to ASN 65124 (from routing intent)",
+      "definitional": false
+    },
+    {
+      "kind": "update",
+      "endpoint": "dcim/devices/",
+      "object_id": 9,
+      "target": "dcim.device:dub-b01-spine-b",
+      "payload": {
+        "custom_fields": {
+          "bgp_asn": 2
+        }
+      },
+      "current": {
+        "bgp_asn": null
+      },
+      "reason": "Bind device to ASN 65002 (from routing intent)",
+      "definitional": false
+    },
+    {
+      "kind": "update",
+      "endpoint": "ipam/asns/",
+      "object_id": 1,
+      "target": "ipam.asn:65001",
+      "payload": {
+        "sites": [
+          1
+        ]
+      },
+      "current": {
+        "sites": []
+      },
+      "reason": "ASN linked to site; non-uniform description aligned (18A finding)",
+      "definitional": false
+    },
+    {
+      "kind": "update",
+      "endpoint": "ipam/asns/",
+      "object_id": 2,
+      "target": "ipam.asn:65002",
+      "payload": {
+        "sites": [
+          1
+        ]
+      },
+      "current": {
+        "sites": []
+      },
+      "reason": "ASN linked to site; non-uniform description aligned (18A finding)",
+      "definitional": false
+    },
+    {
+      "kind": "update",
+      "endpoint": "ipam/asns/",
+      "object_id": 3,
+      "target": "ipam.asn:65111",
+      "payload": {
+        "sites": [
+          1
+        ],
+        "description": "BRK-B01 ToR ASN - dub-b01-r03-tor-a"
+      },
+      "current": {
+        "sites": [],
+        "description": "BRK-B01 ToR"
+      },
+      "reason": "ASN linked to site; non-uniform description aligned (18A finding)",
+      "definitional": false
+    },
+    {
+      "kind": "update",
+      "endpoint": "ipam/asns/",
+      "object_id": 4,
+      "target": "ipam.asn:65112",
+      "payload": {
+        "sites": [
+          1
+        ]
+      },
+      "current": {
+        "sites": []
+      },
+      "reason": "ASN linked to site; non-uniform description aligned (18A finding)",
+      "definitional": false
+    },
+    {
+      "kind": "update",
+      "endpoint": "ipam/asns/",
+      "object_id": 5,
+      "target": "ipam.asn:65113",
+      "payload": {
+        "sites": [
+          1
+        ]
+      },
+      "current": {
+        "sites": []
+      },
+      "reason": "ASN linked to site; non-uniform description aligned (18A finding)",
+      "definitional": false
+    },
+    {
+      "kind": "update",
+      "endpoint": "ipam/asns/",
+      "object_id": 6,
+      "target": "ipam.asn:65114",
+      "payload": {
+        "sites": [
+          1
+        ]
+      },
+      "current": {
+        "sites": []
+      },
+      "reason": "ASN linked to site; non-uniform description aligned (18A finding)",
+      "definitional": false
+    },
+    {
+      "kind": "update",
+      "endpoint": "ipam/asns/",
+      "object_id": 7,
+      "target": "ipam.asn:65115",
+      "payload": {
+        "sites": [
+          1
+        ]
+      },
+      "current": {
+        "sites": []
+      },
+      "reason": "ASN linked to site; non-uniform description aligned (18A finding)",
+      "definitional": false
+    },
+    {
+      "kind": "update",
+      "endpoint": "ipam/asns/",
+      "object_id": 8,
+      "target": "ipam.asn:65116",
+      "payload": {
+        "sites": [
+          1
+        ]
+      },
+      "current": {
+        "sites": []
+      },
+      "reason": "ASN linked to site; non-uniform description aligned (18A finding)",
+      "definitional": false
+    },
+    {
+      "kind": "update",
+      "endpoint": "ipam/asns/",
+      "object_id": 9,
+      "target": "ipam.asn:65117",
+      "payload": {
+        "sites": [
+          1
+        ]
+      },
+      "current": {
+        "sites": []
+      },
+      "reason": "ASN linked to site; non-uniform description aligned (18A finding)",
+      "definitional": false
+    },
+    {
+      "kind": "update",
+      "endpoint": "ipam/asns/",
+      "object_id": 10,
+      "target": "ipam.asn:65118",
+      "payload": {
+        "sites": [
+          1
+        ]
+      },
+      "current": {
+        "sites": []
+      },
+      "reason": "ASN linked to site; non-uniform description aligned (18A finding)",
+      "definitional": false
+    },
+    {
+      "kind": "update",
+      "endpoint": "ipam/asns/",
+      "object_id": 11,
+      "target": "ipam.asn:65119",
+      "payload": {
+        "sites": [
+          1
+        ]
+      },
+      "current": {
+        "sites": []
+      },
+      "reason": "ASN linked to site; non-uniform description aligned (18A finding)",
+      "definitional": false
+    },
+    {
+      "kind": "update",
+      "endpoint": "ipam/asns/",
+      "object_id": 12,
+      "target": "ipam.asn:65120",
+      "payload": {
+        "sites": [
+          1
+        ]
+      },
+      "current": {
+        "sites": []
+      },
+      "reason": "ASN linked to site; non-uniform description aligned (18A finding)",
+      "definitional": false
+    },
+    {
+      "kind": "update",
+      "endpoint": "ipam/asns/",
+      "object_id": 13,
+      "target": "ipam.asn:65121",
+      "payload": {
+        "sites": [
+          1
+        ]
+      },
+      "current": {
+        "sites": []
+      },
+      "reason": "ASN linked to site; non-uniform description aligned (18A finding)",
+      "definitional": false
+    },
+    {
+      "kind": "update",
+      "endpoint": "ipam/asns/",
+      "object_id": 14,
+      "target": "ipam.asn:65122",
+      "payload": {
+        "sites": [
+          1
+        ]
+      },
+      "current": {
+        "sites": []
+      },
+      "reason": "ASN linked to site; non-uniform description aligned (18A finding)",
+      "definitional": false
+    },
+    {
+      "kind": "update",
+      "endpoint": "ipam/asns/",
+      "object_id": 15,
+      "target": "ipam.asn:65123",
+      "payload": {
+        "sites": [
+          1
+        ]
+      },
+      "current": {
+        "sites": []
+      },
+      "reason": "ASN linked to site; non-uniform description aligned (18A finding)",
+      "definitional": false
+    },
+    {
+      "kind": "update",
+      "endpoint": "ipam/asns/",
+      "object_id": 16,
+      "target": "ipam.asn:65124",
+      "payload": {
+        "sites": [
+          1
+        ]
+      },
+      "current": {
+        "sites": []
+      },
+      "reason": "ASN linked to site; non-uniform description aligned (18A finding)",
+      "definitional": false
+    }
+  ],
+  "blocked": [],
+  "invariants_before": {
+    "canonical_address_set_sha256": "c01f9570e4ad805d681322294f5d35b0c0a4df6afbcf3b37b584559db9c1a286",
+    "canonical_matches_baseline": true,
+    "canonical_count": 120,
+    "canonical_csv_sha256_ok": true,
+    "ip_address_count": 199,
+    "changelog_deletes": 291,
+    "prefix14_utilisation": 47.2441,
+    "prefix14_utilisation_ok": true
+  },
+  "invariants_after": {
+    "canonical_address_set_sha256": "c01f9570e4ad805d681322294f5d35b0c0a4df6afbcf3b37b584559db9c1a286",
+    "canonical_matches_baseline": true,
+    "canonical_count": 120,
+    "canonical_csv_sha256_ok": true,
+    "ip_address_count": 199,
+    "changelog_deletes": 291,
+    "prefix14_utilisation": 47.2441,
+    "prefix14_utilisation_ok": true
+  },
+  "invariants_ok": true,
+  "validation": {
+    "brk_context_unchanged": true,
+    "non_brk_with_context": [],
+    "render_matches_frozen": "16/16",
+    "render_changelog_unchanged": true,
+    "bgp_asn_matches_intent": "1/16",
+    "governance": {
+      "devices_with_owner": "23/23",
+      "devices_with_contact": "23/23",
+      "devices_with_lifecycle": "23/23",
+      "devices_with_operational_owner": "23/23",
+      "owner_vs_operational_owner_mismatch": [],
+      "prefixes_with_owner": "53/53",
+      "prefixes_with_role": "52/53",
+      "prefixes_with_scope": "53/53",
+      "vlans_with_role": "10/10",
+      "racks_with_owner": "200/200",
+      "devices_missing_criticality": [
+        "dc-core-01",
+        "dc-core-02",
+        "hypervisor-01",
+        "hypervisor-02",
+        "hypervisor-03",
+        "storage-01",
+        "storage-02"
+      ]
+    },
+    "context_scoped": true,
+    "pass": true
+  },
+  "canary_targets": [
+    "dcim.device:dub-b01-spine-a"
+  ]
+}

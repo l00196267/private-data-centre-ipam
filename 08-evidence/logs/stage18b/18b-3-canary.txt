@@ -1,0 +1,8 @@
+﻿Stage 18B-3 | mode=canary | change reference CHG-18B-3-LIFECYCLE
+Invariants before: {"canonical_address_set_sha256": "c01f9570e4ad805d681322294f5d35b0c0a4df6afbcf3b37b584559db9c1a286", "canonical_matches_baseline": true, "canonical_count": 120, "canonical_csv_sha256_ok": true, "ip_address_count": 199, "changelog_deletes": 291, "prefix14_utilisation": 47.2441, "prefix14_utilisation_ok": true}
+  UPDATE ipam.prefix:DUB-FABRIC-UNDERLAY|10.70.1.64/27           {"status": "container"}
+Operations planned=5 executed=1 remaining_after=4 blocked=0 deferred=0
+Invariants after : {"canonical_address_set_sha256": "c01f9570e4ad805d681322294f5d35b0c0a4df6afbcf3b37b584559db9c1a286", "canonical_matches_baseline": true, "canonical_count": 120, "canonical_csv_sha256_ok": true, "ip_address_count": 199, "changelog_deletes": 291, "prefix14_utilisation": 47.2441, "prefix14_utilisation_ok": true}
+Validation       : {"corrected": {"DUB-FABRIC-UNDERLAY|10.60.0.0/16": ["active", 0.0671], "DUB-FABRIC-UNDERLAY|10.70.0.0/16": ["active", 0.0427], "DUB-FABRIC-UNDERLAY|10.60.1.64/27": ["active", 93.3333], "DUB-FABRIC-UNDERLAY|10.70.1.64/27": ["container", 87.5]}, "pool": {"DUB-FABRIC-UNDERLAY|10.60.254.0/23": false}, "pass": true}
+RESULT: PASS
+Evidence: 07-testing/raw/stage18b/18b-3-canary-20261203T221738Z.json

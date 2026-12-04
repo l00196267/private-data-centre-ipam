@@ -1,0 +1,9 @@
+﻿Stage 18B-6 | mode=canary | change reference CHG-18B-6-TRACEABILITY
+Invariants before: {"canonical_address_set_sha256": "c01f9570e4ad805d681322294f5d35b0c0a4df6afbcf3b37b584559db9c1a286", "canonical_matches_baseline": true, "canonical_count": 120, "canonical_csv_sha256_ok": true, "ip_address_count": 199, "changelog_deletes": 291, "prefix14_utilisation": 47.2441, "prefix14_utilisation_ok": true}
+  UPDATE custom-field:change_ticket                              {"object_types": ["circuits.circuit", "dcim.device", "dcim.rack", "ipam.aggregate", "ipam.asn", "ipam.iprange"
+  UPDATE ipam.prefix:global|10.40.10.0/24                        {"custom_fields": {"change_ticket": "CHG-18B-5-METADATA"}}
+Operations planned=314 executed=2 remaining_after=312 blocked=0 deferred=0
+Invariants after : {"canonical_address_set_sha256": "c01f9570e4ad805d681322294f5d35b0c0a4df6afbcf3b37b584559db9c1a286", "canonical_matches_baseline": true, "canonical_count": 120, "canonical_csv_sha256_ok": true, "ip_address_count": 199, "changelog_deletes": 291, "prefix14_utilisation": 47.2441, "prefix14_utilisation_ok": true}
+Validation       : {"pass": true}
+RESULT: PASS
+Evidence: 07-testing/raw/stage18b/18b-6-canary-20261203T222821Z.json

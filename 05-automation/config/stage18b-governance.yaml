@@ -1,0 +1,165 @@
+# Stage 18B - Professional IPAM governance: declarative desired state.
+# Consumed by 05-automation/53-stage18b-governance.py (create-missing / fill-empty only; no deletes).
+# Change references are internal prototype change records (not an external ITSM system).
+
+site: Dublin Private Data Centre
+underlay_vrf: DUB-FABRIC-UNDERLAY
+brick: BRK-B01
+
+change_references:
+  "1": CHG-18B-1-OWNERSHIP
+  "2": CHG-18B-2-IPAM-ROLES
+  "3": CHG-18B-3-LIFECYCLE
+  "4": CHG-18B-4-RESERVATIONS
+  "5": CHG-18B-5-METADATA
+  "6": CHG-18B-6-TRACEABILITY
+  "7": CHG-18B-7-GOVERNANCE
+
+# ---------------------------------------------------------------- 18B-1 ownership
+owner_group:
+  name: Dublin Private DC
+  description: Functional ownership model for the Dublin private data centre prototype
+
+# Native NetBox owners = functional teams (no individual people are modelled).
+owners:
+  network_engineering:
+    name: Network Engineering
+    description: Owns address space, VLANs, ASNs and the operation of network devices
+  network_deployment:
+    name: Network Deployment (GND)
+    description: Builds and commissions Brick network capacity
+  dco_operations:
+    name: DCO Operations
+    description: Operates racks, physical infrastructure and server/storage hardware
+
+contact_roles:
+  operational-owner: {name: Operational Owner, description: Accountable for day-to-day operation}
+  deployment-owner: {name: Deployment Owner, description: Accountable for build and commissioning}
+  escalation: {name: Escalation, description: Escalation point for incidents}
+
+# Functional contacts (team desks), deliberately without personal names, e-mails or phones.
+contacts:
+  network_engineering: {name: Network Engineering Desk, description: Functional team contact}
+  network_deployment: {name: Network Deployment (GND) Desk, description: Functional team contact}
+  dco_operations: {name: DCO Operations Desk, description: Functional team contact}
+
+# Existing custom field operational_owner -> native owner (reconcile, never duplicate).
+operational_owner_map:
+  network: network_engineering
+  dco: dco_operations
+
+# ---------------------------------------------------------------- 18B-2 IPAM roles
+ipam_roles:
+  management: {name: Management, weight: 100, description: "Out-of-band, hypervisor and network management"}
+  compute: {name: Compute, weight: 200, description: "Production, development and test compute networks"}
+  storage: {name: Storage, weight: 300, description: SAN and storage replication}
+  backup: {name: Backup, weight: 400, description: Backup services}
+  dmz: {name: DMZ, weight: 500, description: Public-facing services}
+  fabric-a: {name: Fabric-A Underlay, weight: 600, description: Fabric-A routed underlay (Spine A side)}
+  fabric-b: {name: Fabric-B Underlay, weight: 610, description: Fabric-B routed underlay (Spine B side)}
+  fabric-loopback: {name: Fabric Loopback, weight: 620, description: Router-ID / BGP loopback pool shared by both fabrics}
+  hybrid: {name: Hybrid Cloud, weight: 700, description: Reserved for AWS hybrid integration}
+  remote-site: {name: Remote Site, weight: 800, description: Reserved for remote-site integration}
+
+# prefix (vrf-qualified where needed) -> role slug. 10.0.0.0/8 is the root container: no role.
+prefix_roles:
+  "10.10.0.0/16": management
+  "10.10.10.0/24": management
+  "10.10.20.0/24": management
+  "10.10.30.0/24": management
+  "10.20.0.0/16": compute
+  "10.20.10.0/24": compute
+  "10.20.20.0/24": compute
+  "10.20.30.0/24": compute
+  "10.30.0.0/16": storage
+  "10.30.10.0/24": storage
+  "10.30.20.0/24": storage
+  "10.40.0.0/16": backup
+  "10.40.10.0/24": backup
+  "10.50.0.0/16": dmz
+  "10.50.10.0/24": dmz
+  "10.100.0.0/16": hybrid
+  "10.110.0.0/16": remote-site
+  "DUB-FABRIC-UNDERLAY|10.60.0.0/16": fabric-a
+  "DUB-FABRIC-UNDERLAY|10.60.1.64/27": fabric-a
+  "DUB-FABRIC-UNDERLAY|10.60.1.*/31": fabric-a
+  "DUB-FABRIC-UNDERLAY|10.70.0.0/16": fabric-b
+  "DUB-FABRIC-UNDERLAY|10.70.1.64/27": fabric-b
+  "DUB-FABRIC-UNDERLAY|10.70.1.*/31": fabric-b
+  "DUB-FABRIC-UNDERLAY|10.60.254.0/23": fabric-loopback
+
+vlan_roles:
+  110: management
+  120: management
+  130: management
+  210: compute
+  220: compute
+  230: compute
+  310: storage
+  320: storage
+  410: backup
+  510: dmz
+
+# ---------------------------------------------------------------- 18B-3 lifecycle
+# Only the inconsistencies found by Stage 18A.
+container_corrections:
+  - "DUB-FABRIC-UNDERLAY|10.60.0.0/16"
+  - "DUB-FABRIC-UNDERLAY|10.70.0.0/16"
+  - "DUB-FABRIC-UNDERLAY|10.60.1.64/27"
+  - "DUB-FABRIC-UNDERLAY|10.70.1.64/27"
+pool_corrections:
+  - "DUB-FABRIC-UNDERLAY|10.60.254.0/23"
+
+# ---------------------------------------------------------------- 18B-4 reservations
+rfc1918_rir: {name: RFC 1918, slug: rfc-1918, is_private: true, description: Private IPv4 address space (RFC 1918)}
+aggregates:
+  - {prefix: 10.0.0.0/8, description: Authoritative root of private IPv4 space for the Dublin private DC}
+global_underlay_placeholders:
+  - {prefix: 10.60.0.0/16, role: fabric-a, description: "Global reservation - allocated in VRF DUB-FABRIC-UNDERLAY (Fabric-A)"}
+  - {prefix: 10.70.0.0/16, role: fabric-b, description: "Global reservation - allocated in VRF DUB-FABRIC-UNDERLAY (Fabric-B)"}
+# First-hop gateway / network-infrastructure block on every VLAN-backed global /24 leaf.
+# mark_populated=true: excluded from available-ips and no IP objects can be created inside (NetBox IPAddress.clean);
+# mark_utilized=false: utilisation unchanged (T07 ground truth preserved).
+infra_range: {first: 1, last: 9, mark_utilized: false, mark_populated: true,
+              description: "Reserved: first-hop gateway, FHRP peers and network infrastructure services"}
+
+# ---------------------------------------------------------------- 18B-5 metadata
+# Provenance: underlay prefixes were created by repo automation (18/20/22) -> python;
+# base prefixes and brownfield devices pre-date the repo automation (checkpoint 8 baseline) -> manual.
+prefix_automation_owner:
+  underlay_vrf: python
+  global: manual
+brownfield_devices:
+  dc-core-01: {operational_owner: network}
+  dc-core-02: {operational_owner: network}
+  hypervisor-01: {operational_owner: dco}
+  hypervisor-02: {operational_owner: dco}
+  hypervisor-03: {operational_owner: dco}
+  storage-01: {operational_owner: dco}
+  storage-02: {operational_owner: dco}
+brownfield_common:
+  lifecycle_state: active
+  desired_state: present
+  commissioning_state: complete
+  automation_owner: manual
+brownfield_tag: brownfield
+
+# ---------------------------------------------------------------- 18B-6 traceability
+change_ticket_extra_object_types:
+  - ipam.prefix
+  - ipam.vlan
+  - ipam.asn
+  - ipam.aggregate
+  - ipam.iprange
+  - dcim.rack
+
+# ---------------------------------------------------------------- 18B-7 governance
+config_context:
+  name: BRK-B01 Routing Intent
+  scope_tags: [brick]
+bgp_asn_field:
+  name: bgp_asn
+  label: BGP ASN
+  description: Local BGP autonomous system of the device (relational link to IPAM ASN)
+  object_types: [dcim.device]
+  related_object_type: ipam.asn

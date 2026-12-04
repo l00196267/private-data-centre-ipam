@@ -1,0 +1,40 @@
+{
+  "stage": "18B",
+  "substage": 1,
+  "mode": "plan",
+  "change_reference": "CHG-18B-1-OWNERSHIP",
+  "timestamp_utc": "20261204T060647Z",
+  "result": "PLANNED",
+  "plan": {
+    "operations": [],
+    "blocked": []
+  },
+  "executed": [],
+  "remaining_operations": null,
+  "blocked": [],
+  "invariants_before": {
+    "canonical_address_set_sha256": "c01f9570e4ad805d681322294f5d35b0c0a4df6afbcf3b37b584559db9c1a286",
+    "canonical_matches_baseline": true,
+    "canonical_count": 120,
+    "canonical_csv_sha256_ok": true,
+    "ip_address_count": 199,
+    "changelog_deletes": 291,
+    "prefix14_utilisation": 47.2441,
+    "prefix14_utilisation_ok": true
+  },
+  "invariants_after": {
+    "canonical_address_set_sha256": "c01f9570e4ad805d681322294f5d35b0c0a4df6afbcf3b37b584559db9c1a286",
+    "canonical_matches_baseline": true,
+    "canonical_count": 120,
+    "canonical_csv_sha256_ok": true,
+    "ip_address_count": 199,
+    "changelog_deletes": 291,
+    "prefix14_utilisation": 47.2441,
+    "prefix14_utilisation_ok": true
+  },
+  "invariants_ok": true,
+  "validation": {},
+  "canary_targets": [
+    "dcim.device:dub-b01-r03-tor-a"
+  ]
+}

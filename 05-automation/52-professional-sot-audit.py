@@ -104,7 +104,7 @@ circuits/providers circuits/circuits virtualization/clusters virtualization/virt
 vpn/tunnels vpn/l2vpns extras/tags extras/custom-fields extras/custom-field-choice-sets
 extras/config-contexts extras/config-templates extras/journal-entries extras/saved-filters
 extras/export-templates extras/custom-links extras/event-rules extras/webhooks extras/scripts
-core/object-changes core/data-sources core/jobs""".split()
+core/object-changes core/data-sources core/jobs users/owners users/owner-groups""".split()
 counts = {ep: count(ep + "/") for ep in ENDPOINTS}
 
 regions, site_groups, sites, locations = (all_(f"dcim/{x}/") for x in ("regions", "site-groups", "sites", "locations"))
@@ -330,7 +330,9 @@ ipam = {
 
 # ----------------------------------------------------------------- routing
 cc = config_contexts[0] if config_contexts else {}
-assign_keys = [k for k, v in cc.items() if isinstance(v, list) and v and isinstance(v[0], dict)]
+CC_ASSIGN_FIELDS = ("regions", "site_groups", "sites", "locations", "device_types", "roles", "platforms",
+                    "cluster_types", "cluster_groups", "clusters", "tenant_groups", "tenants", "tags")
+assign_keys = [k for k in CC_ASSIGN_FIELDS if cc.get(k)]
 br = (cc.get("data") or {}).get("brk_routing", {})
 cc_asns = set()
 for dev, spec in (br.get("devices") or {}).items():
@@ -391,6 +393,38 @@ governance = {
 wireless = {k: counts[f"wireless/{k}"] for k in ("wireless-lan-groups", "wireless-lans", "wireless-links")}
 wireless["wireless_interfaces"] = physical["wireless_interfaces"]
 
+# ----------------------------------------------------------------- ownership / governance (Stage 18B facts)
+owners = all_("users/owners/")
+assigns = all_("tenancy/contact-assignments/")
+ranges = all_("ipam/ip-ranges/")
+aggs = all_("ipam/aggregates/")
+glob_reserved = {p["prefix"] for p in prefixes if not p.get("vrf") and p["status"]["value"] == "reserved"}
+underlay_pf = [p for p in prefixes if nm(p, "vrf")]
+brk_pf = [p for p in underlay_pf if "BRK-B01" in (p.get("description") or "")]
+gov18 = {
+    "owners": [o["name"] for o in owners], "owner_groups": counts["users/owner-groups"],
+    "contact_roles": counts["tenancy/contact-roles"], "contacts": counts["tenancy/contacts"],
+    "contact_assignments_by_type": dict(C(a["object_type"] for a in assigns)),
+    "devices_with_owner": sum(1 for d in devices if d.get("owner")),
+    "devices_with_contact": len({a["object_id"] for a in assigns if a["object_type"] == "dcim.device"}),
+    "racks_with_owner": sum(1 for r in racks if r.get("owner")),
+    "prefixes_with_owner": sum(1 for p in prefixes if p.get("owner")),
+    "vlans_with_owner": sum(1 for v in vlans if v.get("owner")),
+    "asns_with_owner": sum(1 for a in asns if a.get("owner")),
+    "rfc1918_rir": any(r.get("slug") == "rfc-1918" for r in rirs),
+    "aggregates": [a["prefix"] for a in aggs],
+    "ip_ranges": [f"{r['start_address']}-{r['end_address']} {r['status']['value']}" for r in ranges],
+    "underlay_unaccounted_in_global": [p["prefix"] for p in underlay_pf if p["prefix"].endswith("/16") and p["prefix"] not in glob_reserved],
+    "underlay_prefixes_with_fabric": f"{sum(filled(p, 'fabric_domain') for p in underlay_pf)}/{len(underlay_pf)}",
+    "brk_prefixes_with_brick_id": f"{sum(filled(p, 'brick_id') for p in brk_pf)}/{len(brk_pf)}",
+    "prefixes_with_change_ticket": sum(filled(p, "change_ticket") for p in prefixes),
+    "devices_with_bgp_asn": sum(filled(d, "bgp_asn") for d in devices),
+    "brownfield_missing_lifecycle_or_owner": [d["name"] for d in brown if not filled(d, "lifecycle_state") or not d.get("owner")],
+    "devices_missing_criticality": [d["name"] for d in devices if not filled(d, "criticality")],
+    "config_context_scoped": bool(assign_keys),
+}
+facts_ipam_roles = sum(1 for p in prefixes if p.get("role"))
+
 # ----------------------------------------------------------------- repository search
 SKIP = {".venv", ".git", "__pycache__"}
 # This audit's own script and outputs are excluded so they cannot count themselves.
@@ -423,7 +457,7 @@ bfc_git = subprocess.run(["git", "-C", str(PROJECT), "log", "--all", "--oneline"
 changes_after = count("core/object-changes/")
 facts = {"org": org, "racks": racks_f, "devices": devices_f, "brk_b01": brk_f, "physical": physical,
          "ipam": ipam, "routing": routing, "configuration": config, "governance": governance,
-         "wireless": wireless, "repository_search": repo, "bfc_git_history_commits": bfc_git}
+         "wireless": wireless, "ownership_governance": gov18, "repository_search": repo, "bfc_git_history_commits": bfc_git}
 
 # ======================================================================= ASSESSMENT
 D, P_, I_, R_, G_, W_ = devices_f, physical, ipam, routing, governance, wireless
@@ -588,6 +622,92 @@ for name, st, why in OPS:
         "Define term with stakeholder before any work" if st == "UNDEFINED" else "Implement as Stage 18C+ workflow (after physical model)",
         "P1" if st != "UNDEFINED" else "P1 (blocked)")
 
+# ----------------------------------------------------------------- computed re-assessment (rules over live facts)
+O18 = gov18
+n_pf, n_role = I_["prefixes"], I_["prefixes_with_role"]
+
+
+EVID18 = {
+    "Address-space root (RIR / aggregates)": f"ipam/aggregates count={counts['ipam/aggregates']}; ipam/rirs count={counts['ipam/rirs']}",
+    "Prefix hierarchy & status semantics": "ipam/prefixes status / is_pool / children",
+    "Underlay space vs corporate root": "global reserved prefixes vs VRF DUB-FABRIC-UNDERLAY /16",
+    "Prefix role / purpose": f"ipam/roles count={counts['ipam/roles']}; prefix.role / vlan.role",
+    "Prefix ownership / tenant / environment": f"prefix.owner; tenancy/tenants={org['tenants']}",
+    "Prefix scope (site / location)": "prefix.scope_type / scope_id",
+    "Brick / Fabric tagging of address space": "prefix custom_fields fabric_domain / brick_id",
+    "Reservation semantics": f"ipam/ip-ranges count={counts['ipam/ip-ranges']}; reserved prefixes",
+    "Contacts / ownership": f"users/owners={counts['users/owners']}; tenancy/contacts={counts['tenancy/contacts']}; tenancy/contact-assignments",
+    "Rack metadata": "rack custom_fields + rack.owner",
+    "Brownfield device metadata": "device custom_fields (brownfield tag)",
+    "ASN model": "ipam/asns sites/description; device custom_field bgp_asn (object -> ipam.asn)",
+    "Config context scope": "extras/config-contexts assignment criteria",
+    "Journal": f"extras/journal-entries={G_['journal_entries']}",
+    "Service ownership": "users/owners; tenancy/contact-assignments",
+}
+
+
+def setrow(component, status_, current):
+    row = next(g for g in gaps if g["component"] == component)
+    row["status"], row["current"] = status_, current
+    if component in EVID18:
+        row["evidence"] = EVID18[component]
+
+
+def full(ratio):
+    a, b = ratio.split("/")
+    return a == b and b != "0"
+
+
+setrow("Address-space root (RIR / aggregates)",
+       "IMPLEMENTED" if O18["rfc1918_rir"] and "10.0.0.0/8" in O18["aggregates"] else "PARTIAL",
+       f"RIRs: {I_['rirs']}; aggregates: {O18['aggregates']}")
+setrow("Prefix hierarchy & status semantics", "IMPLEMENTED" if not I_["containers_marked_active"] else "PARTIAL",
+       f"status {I_['prefix_status']}; containers marked active: {I_['containers_marked_active']}; pools: {I_['prefixes_is_pool']}")
+setrow("Underlay space vs corporate root", "IMPLEMENTED" if not O18["underlay_unaccounted_in_global"] else "PARTIAL",
+       f"underlay /16 without a global reservation: {O18['underlay_unaccounted_in_global']}")
+setrow("Prefix role / purpose", "IMPLEMENTED" if n_role >= n_pf - 1 else ("PARTIAL" if n_role else "MISSING"),
+       f"roles defined {counts['ipam/roles']}; prefixes with role {n_role}/{n_pf} (root 10.0.0.0/8 intentionally role-less); "
+       f"VLANs with role {I_['vlans_with_role']}/{I_['vlans']}")
+setrow("Prefix ownership / tenant / environment", "PARTIAL" if O18["prefixes_with_owner"] else "MISSING",
+       f"prefixes with native owner {O18['prefixes_with_owner']}/{n_pf}; environment only via role / VLAN name; tenants {org['tenants']}")
+setrow("Prefix scope (site / location)",
+       "IMPLEMENTED" if I_["prefixes_with_scope"] == n_pf else ("PARTIAL" if I_["prefixes_with_scope"] else "MISSING"),
+       f"prefixes with scope {I_['prefixes_with_scope']}/{n_pf}")
+setrow("Brick / Fabric tagging of address space",
+       "IMPLEMENTED" if full(O18["underlay_prefixes_with_fabric"]) and full(O18["brk_prefixes_with_brick_id"]) else "PARTIAL",
+       f"underlay prefixes with fabric_domain {O18['underlay_prefixes_with_fabric']}; BRK-B01 prefixes with brick_id {O18['brk_prefixes_with_brick_id']}")
+setrow("Reservation semantics", "IMPLEMENTED" if O18["ip_ranges"] and I_["reserved_prefixes"] else "PARTIAL",
+       f"reserved prefixes {I_['reserved_prefixes']}; reserved IP ranges {len(O18['ip_ranges'])} (gateway/infra .1-.9, not utilised)")
+setrow("Contacts / ownership",
+       "IMPLEMENTED" if O18["contacts"] and O18["devices_with_owner"] == D["total"] and O18["devices_with_contact"] == D["total"]
+       else ("PARTIAL" if O18["contacts"] else "MISSING"),
+       f"owners {O18['owners']}; functional contacts {O18['contacts']}; assignments {O18['contact_assignments_by_type']}; "
+       f"devices with owner {O18['devices_with_owner']}/{D['total']} and contact {O18['devices_with_contact']}/{D['total']}; "
+       f"racks with owner {O18['racks_with_owner']}/{racks_f['total']}")
+setrow("Rack metadata", "IMPLEMENTED" if racks_f["b01_racks_with_brick_id"] == racks_f["b01_racks"] else "MISSING",
+       f"BRK-B01 racks with brick_id {racks_f['b01_racks_with_brick_id']}/{racks_f['b01_racks']}; racks with owner {O18['racks_with_owner']}/{racks_f['total']}")
+setrow("Brownfield device metadata",
+       "IMPLEMENTED" if not O18["brownfield_missing_lifecycle_or_owner"] and not O18["devices_missing_criticality"]
+       else ("PARTIAL"),
+       f"brownfield missing lifecycle/owner {O18['brownfield_missing_lifecycle_or_owner']}; "
+       f"devices missing criticality (business input pending) {O18['devices_missing_criticality']}")
+setrow("ASN model",
+       "IMPLEMENTED" if O18["devices_with_bgp_asn"] == brk_f["devices"] and R_["asns_linked_to_sites"] == len(R_["asns"])
+       and not R_["asn_descriptions_nonuniform"] else "PARTIAL",
+       f"range {R_['asn_ranges']}; {len(R_['asns'])} ASNs; devices with bgp_asn {O18['devices_with_bgp_asn']}/{brk_f['devices']}; "
+       f"ASNs linked to site {R_['asns_linked_to_sites']}/{len(R_['asns'])}; non-uniform descriptions {R_['asn_descriptions_nonuniform']}")
+setrow("Config context scope", "IMPLEMENTED" if O18["config_context_scoped"] else "PARTIAL",
+       f"'{config['config_contexts'][0]['name'] if config['config_contexts'] else '-'}': criteria {config['config_context_assignment_criteria'] or 'none (global)'}"
+       f" tags={cc.get('tags')} (scope present since context creation; 18A reported it unscoped because the audit ignored string-valued tags)")
+setrow("Journal", "IMPLEMENTED" if G_["journal_entries"] else "MISSING",
+       f"journal entries {G_['journal_entries']} (written by governed automation applies)")
+setrow("Service ownership", "PARTIAL", "native owners + functional contacts on devices/prefixes/racks; no service objects or service catalogue")
+gap("Change references on governed objects", "Governance", "Each governed change carries a change reference",
+    f"prefixes with change_ticket {O18['prefixes_with_change_ticket']}/{n_pf}; change_ticket object types "
+    f"{governance['custom_field_object_types'].get('change_ticket')}",
+    "IMPLEMENTED" if O18["prefixes_with_change_ticket"] else "MISSING", "extras/custom-fields change_ticket; object custom_fields",
+    "Changes cannot be tied to an approved change", "change_ticket on prefix/IP/rack/ASN objects, set by each governed apply", "P1")
+
 # ----------------------------------------------------------------- implementation stage per gap
 STAGE_BY_COMPONENT = {
     "Asset identity": "18D", "Event-driven automation": "18D", "Patch panels": "18C",
@@ -660,6 +780,71 @@ SCORE = [
     ("Monitoring/Observability", 0, "Absent: monitoring_profile/telemetry flags only; no monitoring system or health data.",
      "Fields alone are not capability.", "Integrate a monitoring source and map health to SoT objects."),
 ]
+
+# ----------------------------------------------------------------- computed answers and maturity (rules)
+row_status = {g["component"]: g["status"] for g in gaps}
+QA = {
+    "What address space exists?": ("YES", f"{n_pf} prefixes under aggregate(s) {O18['aggregates']} (RIR RFC 1918) + VRF DUB-FABRIC-UNDERLAY"),
+    "What is utilisation?": ("YES" if not I_["containers_marked_active"] else "YES (distorted parents)",
+                             "native get_utilization(); " + ("containers correctly typed" if not I_["containers_marked_active"]
+                                                             else f"containers marked active: {I_['containers_marked_active']}")),
+    "What is reserved?": ("YES" if row_status["Reservation semantics"] == "IMPLEMENTED" else "PARTIAL",
+                          f"reserved prefixes {I_['reserved_prefixes']}; reserved IP ranges {len(O18['ip_ranges'])}"),
+    "Who owns it?": ("YES" if O18["devices_with_owner"] == D["total"] and O18["prefixes_with_owner"] == n_pf else "PARTIAL",
+                     f"native owner: devices {O18['devices_with_owner']}/{D['total']}, prefixes {O18['prefixes_with_owner']}/{n_pf}, "
+                     f"racks {O18['racks_with_owner']}/{racks_f['total']}; contacts {O18['contacts']}"),
+    "What service/environment uses it?": ("PARTIAL", f"prefix/VLAN roles {n_role}/{n_pf}; no service objects; environment via VLAN name"),
+    "Which site/location/rack/device?": ("YES" if I_["prefixes_with_scope"] == n_pf else "PARTIAL",
+                                         f"devices placed; prefixes scoped {I_['prefixes_with_scope']}/{n_pf}"),
+    "Which Brick?": ("YES" if racks_f["b01_racks_with_brick_id"] == racks_f["b01_racks"] and full(O18["brk_prefixes_with_brick_id"]) else "PARTIAL",
+                     f"devices 16/16; racks {racks_f['b01_racks_with_brick_id']}/{racks_f['b01_racks']}; prefixes {O18['brk_prefixes_with_brick_id']}"),
+    "Which Fabric?": ("YES" if full(O18["underlay_prefixes_with_fabric"]) else "PARTIAL",
+                      f"devices fabric_domain + tags; underlay prefixes {O18['underlay_prefixes_with_fabric']}"),
+    "Which ASN?": ("YES" if row_status["ASN model"] == "IMPLEMENTED" else "PARTIAL",
+                   f"bgp_asn relational field on {O18['devices_with_bgp_asn']} devices"),
+    "Which lifecycle state?": ("YES" if not O18["brownfield_missing_lifecycle_or_owner"] else "PARTIAL",
+                               f"devices with lifecycle {D['custom_field_fill_rate'].get('lifecycle_state')}; prefixes via native status"),
+    "Which operational owner?": ("YES" if D["custom_field_fill_rate"].get("operational_owner", "0/1").split("/")[0] == str(D["total"]) else "PARTIAL",
+                                 f"devices {D['custom_field_fill_rate'].get('operational_owner')}; BRK-B01 racks with owner field"),
+    "Which automation mechanism?": ("YES" if D["custom_field_fill_rate"].get("automation_owner", "0/1").split("/")[0] == str(D["total"]) else "PARTIAL",
+                                    f"devices {D['custom_field_fill_rate'].get('automation_owner')}; prefixes {I_['prefix_custom_field_fill'].get('automation_owner')}"),
+    "Can allocation history be traced?": ("YES (no per-person actor)",
+                                          f"{G_['object_changes']} changes, {G_['change_users']} user; journal {G_['journal_entries']}; change refs on {O18['prefixes_with_change_ticket']} prefixes"),
+}
+Q = [(q, *QA[q]) if q in QA else (q, a, e) for q, a, e in Q]
+
+dcim3 = (row_status["Contacts / ownership"] == "IMPLEMENTED" and row_status["Rack metadata"] == "IMPLEMENTED"
+         and not O18["brownfield_missing_lifecycle_or_owner"])
+gov3 = row_status["Journal"] == "IMPLEMENTED" and row_status["Change references on governed objects"] == "IMPLEMENTED" and bool(O18["owners"])
+ipam4 = all(g["status"] == "IMPLEMENTED" for g in gaps if g["area"] == "IPAM" and g["priority"] == "P0")
+SCORE = [list(s) for s in SCORE]
+for s in SCORE:
+    if s[0] == "IPAM" and ipam4:
+        s[1:] = [4, "Automated: all IPAM P0 governance rows implemented and reconciled by idempotent automation.",
+                 "Not 5: no event-driven integration or operational consumption of IPAM data.", "Event-driven sync and operational workflows."]
+    elif s[0] == "IPAM" and O18["prefixes_with_owner"]:
+        s[1:] = [3, "Controlled: hierarchy with aggregate, roles, native owners, scope, reservations, corrected container states, "
+                    "uniqueness at write, history and reproducibility (T01-T10).",
+                 "Not 4: P0 rows still open: " + ", ".join(g["component"] for g in gaps if g["area"] == "IPAM" and g["priority"] == "P0" and g["status"] != "IMPLEMENTED"),
+                 "Close the remaining P0 rows (environment dimension), then IP-level ownership/DNS."]
+    elif s[0] == "DCIM" and dcim3:
+        s[1:] = [3, "Controlled: every device has a native owner and functional contact, brownfield lifecycle/owner filled without overwrite, "
+                    "BRK-B01 racks carry Brick/owner/commissioning metadata; governance validation report in 53.",
+                 "Not 4: no serial/asset identity, criticality pending for brownfield, no physical power/console model.",
+                 "Asset identity + physical model (18C) under automation."]
+    elif s[0] == "Governance" and gov3:
+        s[1:] = [3, "Controlled: native ownership model, journal entries and change references written by every governed apply, "
+                    "gated plan/canary/apply/verify workflow with invariant checks.",
+                 "Not 4: single shared API identity; custom fields still optional (validated by report, not enforced); no event rules.",
+                 "Per-operator identities, enforced required fields, event-driven controls."]
+    elif s[0] == "Routing Source of Truth" and row_status["ASN model"] == "IMPLEMENTED" and O18["config_context_scoped"]:
+        s[3] = ("Not 4: single Brick only; routing intent (context JSON) is rendered but not validated against running state "
+                "or pushed by automation.")
+        s[4] = "Generate the routing context from SoT objects (bgp_asn, cables, prefixes) and validate rendered vs running state; a second Brick."
+    elif s[0] == "Operations":
+        s[3] = (f"Not 2: no executable operational workflow, 0 tickets, no health state, BFC undefined "
+                f"(journal entries {G_['journal_entries']} record governance changes, not operational events).")
+SCORE = [tuple(s) for s in SCORE]
 
 BFC = {
     "status": "UNDEFINED",

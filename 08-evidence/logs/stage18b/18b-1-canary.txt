@@ -1,0 +1,20 @@
+﻿Stage 18B-1 | mode=canary | change reference CHG-18B-1-OWNERSHIP
+Invariants before: {"canonical_address_set_sha256": "c01f9570e4ad805d681322294f5d35b0c0a4df6afbcf3b37b584559db9c1a286", "canonical_matches_baseline": true, "canonical_count": 120, "canonical_csv_sha256_ok": true, "ip_address_count": 199, "changelog_deletes": 291, "prefix14_utilisation": 47.2441, "prefix14_utilisation_ok": true}
+  CREATE owner-group:Dublin Private DC                           {"name": "Dublin Private DC", "description": "Functional ownership model for the Dublin private data centre pr
+  CREATE contact-role:operational-owner                          {"name": "Operational Owner", "slug": "operational-owner", "description": "Accountable for day-to-day operatio
+  CREATE contact-role:deployment-owner                           {"name": "Deployment Owner", "slug": "deployment-owner", "description": "Accountable for build and commissioni
+  CREATE contact-role:escalation                                 {"name": "Escalation", "slug": "escalation", "description": "Escalation point for incidents"}
+  CREATE owner:Network Engineering                               {"name": "Network Engineering", "group": 1, "description": "Owns address space, VLANs, ASNs and the operation 
+  CREATE owner:Network Deployment (GND)                          {"name": "Network Deployment (GND)", "group": 1, "description": "Builds and commissions Brick network capacity
+  CREATE owner:DCO Operations                                    {"name": "DCO Operations", "group": 1, "description": "Operates racks, physical infrastructure and server/stor
+  CREATE contact:Network Engineering Desk                        {"name": "Network Engineering Desk", "description": "Functional team contact", "owner": 1}
+  CREATE contact:Network Deployment (GND) Desk                   {"name": "Network Deployment (GND) Desk", "description": "Functional team contact", "owner": 2}
+  CREATE contact:DCO Operations Desk                             {"name": "DCO Operations Desk", "description": "Functional team contact", "owner": 3}
+  UPDATE dcim.device:dub-b01-r03-tor-a                           {"owner": 1}
+  CREATE dcim.device:dub-b01-r03-tor-a                           {"object_type": "dcim.device", "object_id": 10, "contact": 1, "role": 1, "priority": "primary"}
+  CREATE dcim.device:dub-b01-r03-tor-a                           {"object_type": "dcim.device", "object_id": 10, "contact": 2, "role": 2, "priority": "secondary"}
+Operations planned=361 executed=13 remaining_after=348 blocked=0 deferred=0
+Invariants after : {"canonical_address_set_sha256": "c01f9570e4ad805d681322294f5d35b0c0a4df6afbcf3b37b584559db9c1a286", "canonical_matches_baseline": true, "canonical_count": 120, "canonical_csv_sha256_ok": true, "ip_address_count": 199, "changelog_deletes": 291, "prefix14_utilisation": 47.2441, "prefix14_utilisation_ok": true}
+Validation       : {"governance": {"devices_with_owner": "1/23", "devices_with_contact": "1/23", "devices_with_lifecycle": "16/23", "devices_with_operational_owner": "16/23", "owner_vs_operational_owner_mismatch": [], "prefixes_with_owner": "0/51", "prefixes_with_role": "0/51", "prefixes_with_scope": "0/51", "vlans_with_role": "0/10", "racks_with_owner": "0/200", "devices_missing_criticality": ["dc-core-01", "dc-core-02", "hypervisor-01", "hypervisor-02", "hypervisor-03", "storage-01", "storage-02"]}, "pass": true}
+RESULT: PASS
+Evidence: 07-testing/raw/stage18b/18b-1-canary-20261203T220757Z.json

@@ -1,0 +1,493 @@
+{
+  "stage": "18B",
+  "substage": 4,
+  "mode": "canary",
+  "change_reference": "CHG-18B-4-RESERVATIONS",
+  "timestamp_utc": "20261203T222202Z",
+  "result": "PASS",
+  "plan": {
+    "operations": [
+      {
+        "kind": "create",
+        "endpoint": "ipam/prefixes/",
+        "target": "ipam.prefix:global|10.60.0.0/16",
+        "payload": {
+          "prefix": "10.60.0.0/16",
+          "status": "reserved",
+          "role": 6,
+          "owner": 1,
+          "scope_type": "dcim.site",
+          "scope_id": 1,
+          "description": "Global reservation - allocated in VRF DUB-FABRIC-UNDERLAY (Fabric-A)"
+        },
+        "reason": "18A gap: underlay space not visible as consumed in the global root",
+        "definitional": false
+      },
+      {
+        "kind": "create",
+        "endpoint": "ipam/prefixes/",
+        "target": "ipam.prefix:global|10.70.0.0/16",
+        "payload": {
+          "prefix": "10.70.0.0/16",
+          "status": "reserved",
+          "role": 7,
+          "owner": 1,
+          "scope_type": "dcim.site",
+          "scope_id": 1,
+          "description": "Global reservation - allocated in VRF DUB-FABRIC-UNDERLAY (Fabric-B)"
+        },
+        "reason": "18A gap: underlay space not visible as consumed in the global root",
+        "definitional": false
+      },
+      {
+        "kind": "create",
+        "endpoint": "ipam/ip-ranges/",
+        "target": "ipam.iprange:10.10.10.1-9",
+        "payload": {
+          "start_address": "10.10.10.1/24",
+          "end_address": "10.10.10.9/24",
+          "status": "reserved",
+          "role": 1,
+          "mark_utilized": false,
+          "mark_populated": true,
+          "owner": 1,
+          "description": "Reserved: first-hop gateway, FHRP peers and network infrastructure services"
+        },
+        "reason": "Gateway/infrastructure reservation on VLAN-backed subnet 10.10.10.0/24 (VLAN OOB-MGMT)",
+        "definitional": false
+      },
+      {
+        "kind": "create",
+        "endpoint": "ipam/ip-ranges/",
+        "target": "ipam.iprange:10.10.20.1-9",
+        "payload": {
+          "start_address": "10.10.20.1/24",
+          "end_address": "10.10.20.9/24",
+          "status": "reserved",
+          "role": 1,
+          "mark_utilized": false,
+          "mark_populated": true,
+          "owner": 1,
+          "description": "Reserved: first-hop gateway, FHRP peers and network infrastructure services"
+        },
+        "reason": "Gateway/infrastructure reservation on VLAN-backed subnet 10.10.20.0/24 (VLAN HYPERVISOR-MGMT)",
+        "definitional": false
+      },
+      {
+        "kind": "create",
+        "endpoint": "ipam/ip-ranges/",
+        "target": "ipam.iprange:10.10.30.1-9",
+        "payload": {
+          "start_address": "10.10.30.1/24",
+          "end_address": "10.10.30.9/24",
+          "status": "reserved",
+          "role": 1,
+          "mark_utilized": false,
+          "mark_populated": true,
+          "owner": 1,
+          "description": "Reserved: first-hop gateway, FHRP peers and network infrastructure services"
+        },
+        "reason": "Gateway/infrastructure reservation on VLAN-backed subnet 10.10.30.0/24 (VLAN NETWORK-MGMT)",
+        "definitional": false
+      },
+      {
+        "kind": "create",
+        "endpoint": "ipam/ip-ranges/",
+        "target": "ipam.iprange:10.20.10.1-9",
+        "payload": {
+          "start_address": "10.20.10.1/24",
+          "end_address": "10.20.10.9/24",
+          "status": "reserved",
+          "role": 2,
+          "mark_utilized": false,
+          "mark_populated": true,
+          "owner": 1,
+          "description": "Reserved: first-hop gateway, FHRP peers and network infrastructure services"
+        },
+        "reason": "Gateway/infrastructure reservation on VLAN-backed subnet 10.20.10.0/24 (VLAN PROD)",
+        "definitional": false
+      },
+      {
+        "kind": "create",
+        "endpoint": "ipam/ip-ranges/",
+        "target": "ipam.iprange:10.20.20.1-9",
+        "payload": {
+          "start_address": "10.20.20.1/24",
+          "end_address": "10.20.20.9/24",
+          "status": "reserved",
+          "role": 2,
+          "mark_utilized": false,
+          "mark_populated": true,
+          "owner": 1,
+          "description": "Reserved: first-hop gateway, FHRP peers and network infrastructure services"
+        },
+        "reason": "Gateway/infrastructure reservation on VLAN-backed subnet 10.20.20.0/24 (VLAN DEV)",
+        "definitional": false
+      },
+      {
+        "kind": "create",
+        "endpoint": "ipam/ip-ranges/",
+        "target": "ipam.iprange:10.20.30.1-9",
+        "payload": {
+          "start_address": "10.20.30.1/24",
+          "end_address": "10.20.30.9/24",
+          "status": "reserved",
+          "role": 2,
+          "mark_utilized": false,
+          "mark_populated": true,
+          "owner": 1,
+          "description": "Reserved: first-hop gateway, FHRP peers and network infrastructure services"
+        },
+        "reason": "Gateway/infrastructure reservation on VLAN-backed subnet 10.20.30.0/24 (VLAN TEST)",
+        "definitional": false
+      },
+      {
+        "kind": "create",
+        "endpoint": "ipam/ip-ranges/",
+        "target": "ipam.iprange:10.30.10.1-9",
+        "payload": {
+          "start_address": "10.30.10.1/24",
+          "end_address": "10.30.10.9/24",
+          "status": "reserved",
+          "role": 3,
+          "mark_utilized": false,
+          "mark_populated": true,
+          "owner": 1,
+          "description": "Reserved: first-hop gateway, FHRP peers and network infrastructure services"
+        },
+        "reason": "Gateway/infrastructure reservation on VLAN-backed subnet 10.30.10.0/24 (VLAN SAN)",
+        "definitional": false
+      },
+      {
+        "kind": "create",
+        "endpoint": "ipam/ip-ranges/",
+        "target": "ipam.iprange:10.30.20.1-9",
+        "payload": {
+          "start_address": "10.30.20.1/24",
+          "end_address": "10.30.20.9/24",
+          "status": "reserved",
+          "role": 3,
+          "mark_utilized": false,
+          "mark_populated": true,
+          "owner": 1,
+          "description": "Reserved: first-hop gateway, FHRP peers and network infrastructure services"
+        },
+        "reason": "Gateway/infrastructure reservation on VLAN-backed subnet 10.30.20.0/24 (VLAN STORAGE-REPLICATION)",
+        "definitional": false
+      },
+      {
+        "kind": "update",
+        "endpoint": "ipam/ip-ranges/",
+        "object_id": 1,
+        "target": "ipam.iprange:10.40.10.1-9",
+        "payload": {
+          "mark_populated": true
+        },
+        "current": {
+          "mark_populated": false
+        },
+        "reason": "Reservation must exclude the block from available-ips (canary finding)",
+        "definitional": false
+      },
+      {
+        "kind": "create",
+        "endpoint": "ipam/ip-ranges/",
+        "target": "ipam.iprange:10.50.10.1-9",
+        "payload": {
+          "start_address": "10.50.10.1/24",
+          "end_address": "10.50.10.9/24",
+          "status": "reserved",
+          "role": 5,
+          "mark_utilized": false,
+          "mark_populated": true,
+          "owner": 1,
+          "description": "Reserved: first-hop gateway, FHRP peers and network infrastructure services"
+        },
+        "reason": "Gateway/infrastructure reservation on VLAN-backed subnet 10.50.10.0/24 (VLAN DMZ)",
+        "definitional": false
+      }
+    ],
+    "blocked": []
+  },
+  "executed": [
+    {
+      "kind": "update",
+      "endpoint": "ipam/ip-ranges/",
+      "target": "ipam.iprange:10.40.10.1-9",
+      "object_type": "ipam.iprange",
+      "object_id": 1,
+      "payload": {
+        "mark_populated": true
+      },
+      "previous": {
+        "mark_populated": false
+      },
+      "journal_entry": 369,
+      "reason": "Reservation must exclude the block from available-ips (canary finding)"
+    }
+  ],
+  "remaining_operations": [
+    {
+      "kind": "create",
+      "endpoint": "ipam/prefixes/",
+      "target": "ipam.prefix:global|10.60.0.0/16",
+      "payload": {
+        "prefix": "10.60.0.0/16",
+        "status": "reserved",
+        "role": 6,
+        "owner": 1,
+        "scope_type": "dcim.site",
+        "scope_id": 1,
+        "description": "Global reservation - allocated in VRF DUB-FABRIC-UNDERLAY (Fabric-A)"
+      },
+      "reason": "18A gap: underlay space not visible as consumed in the global root",
+      "definitional": false
+    },
+    {
+      "kind": "create",
+      "endpoint": "ipam/prefixes/",
+      "target": "ipam.prefix:global|10.70.0.0/16",
+      "payload": {
+        "prefix": "10.70.0.0/16",
+        "status": "reserved",
+        "role": 7,
+        "owner": 1,
+        "scope_type": "dcim.site",
+        "scope_id": 1,
+        "description": "Global reservation - allocated in VRF DUB-FABRIC-UNDERLAY (Fabric-B)"
+      },
+      "reason": "18A gap: underlay space not visible as consumed in the global root",
+      "definitional": false
+    },
+    {
+      "kind": "create",
+      "endpoint": "ipam/ip-ranges/",
+      "target": "ipam.iprange:10.10.10.1-9",
+      "payload": {
+        "start_address": "10.10.10.1/24",
+        "end_address": "10.10.10.9/24",
+        "status": "reserved",
+        "role": 1,
+        "mark_utilized": false,
+        "mark_populated": true,
+        "owner": 1,
+        "description": "Reserved: first-hop gateway, FHRP peers and network infrastructure services"
+      },
+      "reason": "Gateway/infrastructure reservation on VLAN-backed subnet 10.10.10.0/24 (VLAN OOB-MGMT)",
+      "definitional": false
+    },
+    {
+      "kind": "create",
+      "endpoint": "ipam/ip-ranges/",
+      "target": "ipam.iprange:10.10.20.1-9",
+      "payload": {
+        "start_address": "10.10.20.1/24",
+        "end_address": "10.10.20.9/24",
+        "status": "reserved",
+        "role": 1,
+        "mark_utilized": false,
+        "mark_populated": true,
+        "owner": 1,
+        "description": "Reserved: first-hop gateway, FHRP peers and network infrastructure services"
+      },
+      "reason": "Gateway/infrastructure reservation on VLAN-backed subnet 10.10.20.0/24 (VLAN HYPERVISOR-MGMT)",
+      "definitional": false
+    },
+    {
+      "kind": "create",
+      "endpoint": "ipam/ip-ranges/",
+      "target": "ipam.iprange:10.10.30.1-9",
+      "payload": {
+        "start_address": "10.10.30.1/24",
+        "end_address": "10.10.30.9/24",
+        "status": "reserved",
+        "role": 1,
+        "mark_utilized": false,
+        "mark_populated": true,
+        "owner": 1,
+        "description": "Reserved: first-hop gateway, FHRP peers and network infrastructure services"
+      },
+      "reason": "Gateway/infrastructure reservation on VLAN-backed subnet 10.10.30.0/24 (VLAN NETWORK-MGMT)",
+      "definitional": false
+    },
+    {
+      "kind": "create",
+      "endpoint": "ipam/ip-ranges/",
+      "target": "ipam.iprange:10.20.10.1-9",
+      "payload": {
+        "start_address": "10.20.10.1/24",
+        "end_address": "10.20.10.9/24",
+        "status": "reserved",
+        "role": 2,
+        "mark_utilized": false,
+        "mark_populated": true,
+        "owner": 1,
+        "description": "Reserved: first-hop gateway, FHRP peers and network infrastructure services"
+      },
+      "reason": "Gateway/infrastructure reservation on VLAN-backed subnet 10.20.10.0/24 (VLAN PROD)",
+      "definitional": false
+    },
+    {
+      "kind": "create",
+      "endpoint": "ipam/ip-ranges/",
+      "target": "ipam.iprange:10.20.20.1-9",
+      "payload": {
+        "start_address": "10.20.20.1/24",
+        "end_address": "10.20.20.9/24",
+        "status": "reserved",
+        "role": 2,
+        "mark_utilized": false,
+        "mark_populated": true,
+        "owner": 1,
+        "description": "Reserved: first-hop gateway, FHRP peers and network infrastructure services"
+      },
+      "reason": "Gateway/infrastructure reservation on VLAN-backed subnet 10.20.20.0/24 (VLAN DEV)",
+      "definitional": false
+    },
+    {
+      "kind": "create",
+      "endpoint": "ipam/ip-ranges/",
+      "target": "ipam.iprange:10.20.30.1-9",
+      "payload": {
+        "start_address": "10.20.30.1/24",
+        "end_address": "10.20.30.9/24",
+        "status": "reserved",
+        "role": 2,
+        "mark_utilized": false,
+        "mark_populated": true,
+        "owner": 1,
+        "description": "Reserved: first-hop gateway, FHRP peers and network infrastructure services"
+      },
+      "reason": "Gateway/infrastructure reservation on VLAN-backed subnet 10.20.30.0/24 (VLAN TEST)",
+      "definitional": false
+    },
+    {
+      "kind": "create",
+      "endpoint": "ipam/ip-ranges/",
+      "target": "ipam.iprange:10.30.10.1-9",
+      "payload": {
+        "start_address": "10.30.10.1/24",
+        "end_address": "10.30.10.9/24",
+        "status": "reserved",
+        "role": 3,
+        "mark_utilized": false,
+        "mark_populated": true,
+        "owner": 1,
+        "description": "Reserved: first-hop gateway, FHRP peers and network infrastructure services"
+      },
+      "reason": "Gateway/infrastructure reservation on VLAN-backed subnet 10.30.10.0/24 (VLAN SAN)",
+      "definitional": false
+    },
+    {
+      "kind": "create",
+      "endpoint": "ipam/ip-ranges/",
+      "target": "ipam.iprange:10.30.20.1-9",
+      "payload": {
+        "start_address": "10.30.20.1/24",
+        "end_address": "10.30.20.9/24",
+        "status": "reserved",
+        "role": 3,
+        "mark_utilized": false,
+        "mark_populated": true,
+        "owner": 1,
+        "description": "Reserved: first-hop gateway, FHRP peers and network infrastructure services"
+      },
+      "reason": "Gateway/infrastructure reservation on VLAN-backed subnet 10.30.20.0/24 (VLAN STORAGE-REPLICATION)",
+      "definitional": false
+    },
+    {
+      "kind": "create",
+      "endpoint": "ipam/ip-ranges/",
+      "target": "ipam.iprange:10.50.10.1-9",
+      "payload": {
+        "start_address": "10.50.10.1/24",
+        "end_address": "10.50.10.9/24",
+        "status": "reserved",
+        "role": 5,
+        "mark_utilized": false,
+        "mark_populated": true,
+        "owner": 1,
+        "description": "Reserved: first-hop gateway, FHRP peers and network infrastructure services"
+      },
+      "reason": "Gateway/infrastructure reservation on VLAN-backed subnet 10.50.10.0/24 (VLAN DMZ)",
+      "definitional": false
+    }
+  ],
+  "blocked": [],
+  "invariants_before": {
+    "canonical_address_set_sha256": "c01f9570e4ad805d681322294f5d35b0c0a4df6afbcf3b37b584559db9c1a286",
+    "canonical_matches_baseline": true,
+    "canonical_count": 120,
+    "canonical_csv_sha256_ok": true,
+    "ip_address_count": 199,
+    "changelog_deletes": 291,
+    "prefix14_utilisation": 47.2441,
+    "prefix14_utilisation_ok": true
+  },
+  "invariants_after": {
+    "canonical_address_set_sha256": "c01f9570e4ad805d681322294f5d35b0c0a4df6afbcf3b37b584559db9c1a286",
+    "canonical_matches_baseline": true,
+    "canonical_count": 120,
+    "canonical_csv_sha256_ok": true,
+    "ip_address_count": 199,
+    "changelog_deletes": 291,
+    "prefix14_utilisation": 47.2441,
+    "prefix14_utilisation_ok": true
+  },
+  "invariants_ok": true,
+  "validation": {
+    "available_ips_before_after": {
+      "10.10.10.0/24": [
+        252,
+        252
+      ],
+      "10.10.20.0/24": [
+        251,
+        251
+      ],
+      "10.10.30.0/24": [
+        252,
+        252
+      ],
+      "10.20.10.0/24": [
+        254,
+        254
+      ],
+      "10.20.20.0/24": [
+        254,
+        254
+      ],
+      "10.20.30.0/24": [
+        134,
+        134
+      ],
+      "10.30.10.0/24": [
+        254,
+        254
+      ],
+      "10.30.20.0/24": [
+        254,
+        254
+      ],
+      "10.40.10.0/24": [
+        254,
+        245
+      ],
+      "10.50.10.0/24": [
+        254,
+        254
+      ]
+    },
+    "leaf_utilisation_unchanged": true,
+    "reservation_protection": {
+      "10.40.10.0/24": {
+        "mark_populated": true,
+        "available_inside_block": 0
+      }
+    },
+    "pass": true
+  },
+  "canary_targets": [
+    "ipam.iprange:10.40.10.1-9"
+  ]
+}

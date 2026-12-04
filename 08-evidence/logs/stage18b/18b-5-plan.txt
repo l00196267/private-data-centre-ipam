@@ -1,0 +1,77 @@
+﻿Stage 18B-5 | mode=plan | change reference CHG-18B-5-METADATA
+Invariants before: {"canonical_address_set_sha256": "c01f9570e4ad805d681322294f5d35b0c0a4df6afbcf3b37b584559db9c1a286", "canonical_matches_baseline": true, "canonical_count": 120, "canonical_csv_sha256_ok": true, "ip_address_count": 199, "changelog_deletes": 291, "prefix14_utilisation": 47.2441, "prefix14_utilisation_ok": true}
+         UPDATE ipam.prefix:global|10.0.0.0/8                           {"scope_type": "dcim.site", "scope_id": 1, "custom_fields": {"automation_owner": "manual", "terraform_managed"
+         UPDATE ipam.prefix:global|10.10.0.0/16                         {"scope_type": "dcim.site", "scope_id": 1, "custom_fields": {"automation_owner": "manual", "terraform_managed"
+         UPDATE ipam.prefix:global|10.10.10.0/24                        {"scope_type": "dcim.site", "scope_id": 1, "custom_fields": {"automation_owner": "manual", "terraform_managed"
+         UPDATE ipam.prefix:global|10.10.20.0/24                        {"scope_type": "dcim.site", "scope_id": 1, "custom_fields": {"automation_owner": "manual", "terraform_managed"
+         UPDATE ipam.prefix:global|10.10.30.0/24                        {"scope_type": "dcim.site", "scope_id": 1, "custom_fields": {"automation_owner": "manual", "terraform_managed"
+         UPDATE ipam.prefix:global|10.20.0.0/16                         {"scope_type": "dcim.site", "scope_id": 1, "custom_fields": {"automation_owner": "manual", "terraform_managed"
+         UPDATE ipam.prefix:global|10.20.10.0/24                        {"scope_type": "dcim.site", "scope_id": 1, "custom_fields": {"automation_owner": "manual", "terraform_managed"
+         UPDATE ipam.prefix:global|10.20.20.0/24                        {"scope_type": "dcim.site", "scope_id": 1, "custom_fields": {"automation_owner": "manual", "terraform_managed"
+         UPDATE ipam.prefix:global|10.20.30.0/24                        {"scope_type": "dcim.site", "scope_id": 1, "custom_fields": {"automation_owner": "manual", "terraform_managed"
+         UPDATE ipam.prefix:global|10.30.0.0/16                         {"scope_type": "dcim.site", "scope_id": 1, "custom_fields": {"automation_owner": "manual", "terraform_managed"
+         UPDATE ipam.prefix:global|10.30.10.0/24                        {"scope_type": "dcim.site", "scope_id": 1, "custom_fields": {"automation_owner": "manual", "terraform_managed"
+         UPDATE ipam.prefix:global|10.30.20.0/24                        {"scope_type": "dcim.site", "scope_id": 1, "custom_fields": {"automation_owner": "manual", "terraform_managed"
+         UPDATE ipam.prefix:global|10.40.0.0/16                         {"scope_type": "dcim.site", "scope_id": 1, "custom_fields": {"automation_owner": "manual", "terraform_managed"
+         UPDATE ipam.prefix:global|10.40.10.0/24                        {"scope_type": "dcim.site", "scope_id": 1, "custom_fields": {"automation_owner": "manual", "terraform_managed"
+         UPDATE ipam.prefix:global|10.50.0.0/16                         {"scope_type": "dcim.site", "scope_id": 1, "custom_fields": {"automation_owner": "manual", "terraform_managed"
+         UPDATE ipam.prefix:global|10.50.10.0/24                        {"scope_type": "dcim.site", "scope_id": 1, "custom_fields": {"automation_owner": "manual", "terraform_managed"
+         UPDATE ipam.prefix:global|10.60.0.0/16                         {"custom_fields": {"automation_owner": "manual", "terraform_managed": false, "fabric_domain": "fabric_a"}}
+         UPDATE ipam.prefix:global|10.70.0.0/16                         {"custom_fields": {"automation_owner": "manual", "terraform_managed": false, "fabric_domain": "fabric_b"}}
+         UPDATE ipam.prefix:global|10.100.0.0/16                        {"scope_type": "dcim.site", "scope_id": 1, "custom_fields": {"automation_owner": "manual", "terraform_managed"
+         UPDATE ipam.prefix:global|10.110.0.0/16                        {"scope_type": "dcim.site", "scope_id": 1, "custom_fields": {"automation_owner": "manual", "terraform_managed"
+         UPDATE ipam.prefix:DUB-FABRIC-UNDERLAY|10.60.0.0/16            {"scope_type": "dcim.site", "scope_id": 1, "custom_fields": {"automation_owner": "python", "terraform_managed"
+         UPDATE ipam.prefix:DUB-FABRIC-UNDERLAY|10.60.1.64/27           {"scope_type": "dcim.site", "scope_id": 1, "custom_fields": {"automation_owner": "python", "terraform_managed"
+  CANARY UPDATE ipam.prefix:DUB-FABRIC-UNDERLAY|10.60.1.64/31           {"scope_type": "dcim.site", "scope_id": 1, "custom_fields": {"automation_owner": "python", "terraform_managed"
+         UPDATE ipam.prefix:DUB-FABRIC-UNDERLAY|10.60.1.66/31           {"scope_type": "dcim.site", "scope_id": 1, "custom_fields": {"automation_owner": "python", "terraform_managed"
+         UPDATE ipam.prefix:DUB-FABRIC-UNDERLAY|10.60.1.68/31           {"scope_type": "dcim.site", "scope_id": 1, "custom_fields": {"automation_owner": "python", "terraform_managed"
+         UPDATE ipam.prefix:DUB-FABRIC-UNDERLAY|10.60.1.70/31           {"scope_type": "dcim.site", "scope_id": 1, "custom_fields": {"automation_owner": "python", "terraform_managed"
+         UPDATE ipam.prefix:DUB-FABRIC-UNDERLAY|10.60.1.72/31           {"scope_type": "dcim.site", "scope_id": 1, "custom_fields": {"automation_owner": "python", "terraform_managed"
+         UPDATE ipam.prefix:DUB-FABRIC-UNDERLAY|10.60.1.74/31           {"scope_type": "dcim.site", "scope_id": 1, "custom_fields": {"automation_owner": "python", "terraform_managed"
+         UPDATE ipam.prefix:DUB-FABRIC-UNDERLAY|10.60.1.76/31           {"scope_type": "dcim.site", "scope_id": 1, "custom_fields": {"automation_owner": "python", "terraform_managed"
+         UPDATE ipam.prefix:DUB-FABRIC-UNDERLAY|10.60.1.78/31           {"scope_type": "dcim.site", "scope_id": 1, "custom_fields": {"automation_owner": "python", "terraform_managed"
+         UPDATE ipam.prefix:DUB-FABRIC-UNDERLAY|10.60.1.80/31           {"scope_type": "dcim.site", "scope_id": 1, "custom_fields": {"automation_owner": "python", "terraform_managed"
+         UPDATE ipam.prefix:DUB-FABRIC-UNDERLAY|10.60.1.82/31           {"scope_type": "dcim.site", "scope_id": 1, "custom_fields": {"automation_owner": "python", "terraform_managed"
+         UPDATE ipam.prefix:DUB-FABRIC-UNDERLAY|10.60.1.84/31           {"scope_type": "dcim.site", "scope_id": 1, "custom_fields": {"automation_owner": "python", "terraform_managed"
+         UPDATE ipam.prefix:DUB-FABRIC-UNDERLAY|10.60.1.86/31           {"scope_type": "dcim.site", "scope_id": 1, "custom_fields": {"automation_owner": "python", "terraform_managed"
+         UPDATE ipam.prefix:DUB-FABRIC-UNDERLAY|10.60.1.88/31           {"scope_type": "dcim.site", "scope_id": 1, "custom_fields": {"automation_owner": "python", "terraform_managed"
+         UPDATE ipam.prefix:DUB-FABRIC-UNDERLAY|10.60.1.90/31           {"scope_type": "dcim.site", "scope_id": 1, "custom_fields": {"automation_owner": "python", "terraform_managed"
+         UPDATE ipam.prefix:DUB-FABRIC-UNDERLAY|10.60.254.0/23          {"scope_type": "dcim.site", "scope_id": 1, "custom_fields": {"automation_owner": "python", "terraform_managed"
+         UPDATE ipam.prefix:DUB-FABRIC-UNDERLAY|10.70.0.0/16            {"scope_type": "dcim.site", "scope_id": 1, "custom_fields": {"automation_owner": "python", "terraform_managed"
+         UPDATE ipam.prefix:DUB-FABRIC-UNDERLAY|10.70.1.64/27           {"scope_type": "dcim.site", "scope_id": 1, "custom_fields": {"automation_owner": "python", "terraform_managed"
+         UPDATE ipam.prefix:DUB-FABRIC-UNDERLAY|10.70.1.64/31           {"scope_type": "dcim.site", "scope_id": 1, "custom_fields": {"automation_owner": "python", "terraform_managed"
+         UPDATE ipam.prefix:DUB-FABRIC-UNDERLAY|10.70.1.66/31           {"scope_type": "dcim.site", "scope_id": 1, "custom_fields": {"automation_owner": "python", "terraform_managed"
+         UPDATE ipam.prefix:DUB-FABRIC-UNDERLAY|10.70.1.68/31           {"scope_type": "dcim.site", "scope_id": 1, "custom_fields": {"automation_owner": "python", "terraform_managed"
+         UPDATE ipam.prefix:DUB-FABRIC-UNDERLAY|10.70.1.70/31           {"scope_type": "dcim.site", "scope_id": 1, "custom_fields": {"automation_owner": "python", "terraform_managed"
+         UPDATE ipam.prefix:DUB-FABRIC-UNDERLAY|10.70.1.72/31           {"scope_type": "dcim.site", "scope_id": 1, "custom_fields": {"automation_owner": "python", "terraform_managed"
+         UPDATE ipam.prefix:DUB-FABRIC-UNDERLAY|10.70.1.74/31           {"scope_type": "dcim.site", "scope_id": 1, "custom_fields": {"automation_owner": "python", "terraform_managed"
+         UPDATE ipam.prefix:DUB-FABRIC-UNDERLAY|10.70.1.76/31           {"scope_type": "dcim.site", "scope_id": 1, "custom_fields": {"automation_owner": "python", "terraform_managed"
+         UPDATE ipam.prefix:DUB-FABRIC-UNDERLAY|10.70.1.78/31           {"scope_type": "dcim.site", "scope_id": 1, "custom_fields": {"automation_owner": "python", "terraform_managed"
+         UPDATE ipam.prefix:DUB-FABRIC-UNDERLAY|10.70.1.80/31           {"scope_type": "dcim.site", "scope_id": 1, "custom_fields": {"automation_owner": "python", "terraform_managed"
+         UPDATE ipam.prefix:DUB-FABRIC-UNDERLAY|10.70.1.82/31           {"scope_type": "dcim.site", "scope_id": 1, "custom_fields": {"automation_owner": "python", "terraform_managed"
+         UPDATE ipam.prefix:DUB-FABRIC-UNDERLAY|10.70.1.84/31           {"scope_type": "dcim.site", "scope_id": 1, "custom_fields": {"automation_owner": "python", "terraform_managed"
+         UPDATE ipam.prefix:DUB-FABRIC-UNDERLAY|10.70.1.86/31           {"scope_type": "dcim.site", "scope_id": 1, "custom_fields": {"automation_owner": "python", "terraform_managed"
+         UPDATE ipam.prefix:DUB-FABRIC-UNDERLAY|10.70.1.88/31           {"scope_type": "dcim.site", "scope_id": 1, "custom_fields": {"automation_owner": "python", "terraform_managed"
+         UPDATE ipam.prefix:DUB-FABRIC-UNDERLAY|10.70.1.90/31           {"scope_type": "dcim.site", "scope_id": 1, "custom_fields": {"automation_owner": "python", "terraform_managed"
+  CANARY UPDATE dcim.rack:DUB-B01-R01                                   {"custom_fields": {"brick_id": "BRK-B01", "operational_owner": "dco", "automation_owner": "python", "commissio
+         UPDATE dcim.rack:DUB-B01-R02                                   {"custom_fields": {"brick_id": "BRK-B01", "operational_owner": "dco", "automation_owner": "python", "commissio
+         UPDATE dcim.rack:DUB-B01-R03                                   {"custom_fields": {"brick_id": "BRK-B01", "operational_owner": "dco", "automation_owner": "python", "commissio
+         UPDATE dcim.rack:DUB-B01-R04                                   {"custom_fields": {"brick_id": "BRK-B01", "operational_owner": "dco", "automation_owner": "python", "commissio
+         UPDATE dcim.rack:DUB-B01-R05                                   {"custom_fields": {"brick_id": "BRK-B01", "operational_owner": "dco", "automation_owner": "python", "commissio
+         UPDATE dcim.rack:DUB-B01-R06                                   {"custom_fields": {"brick_id": "BRK-B01", "operational_owner": "dco", "automation_owner": "python", "commissio
+         UPDATE dcim.rack:DUB-B01-R07                                   {"custom_fields": {"brick_id": "BRK-B01", "operational_owner": "dco", "automation_owner": "python", "commissio
+         UPDATE dcim.rack:DUB-B01-R08                                   {"custom_fields": {"brick_id": "BRK-B01", "operational_owner": "dco", "automation_owner": "python", "commissio
+         UPDATE dcim.rack:DUB-B01-R09                                   {"custom_fields": {"brick_id": "BRK-B01", "operational_owner": "dco", "automation_owner": "python", "commissio
+         UPDATE dcim.rack:DUB-B01-R10                                   {"custom_fields": {"brick_id": "BRK-B01", "operational_owner": "dco", "automation_owner": "python", "commissio
+         UPDATE dcim.device:dc-core-01                                  {"custom_fields": {"lifecycle_state": "active", "desired_state": "present", "commissioning_state": "complete",
+         UPDATE dcim.device:dc-core-02                                  {"custom_fields": {"lifecycle_state": "active", "desired_state": "present", "commissioning_state": "complete",
+  CANARY UPDATE dcim.device:hypervisor-01                               {"custom_fields": {"lifecycle_state": "active", "desired_state": "present", "commissioning_state": "complete",
+         UPDATE dcim.device:hypervisor-02                               {"custom_fields": {"lifecycle_state": "active", "desired_state": "present", "commissioning_state": "complete",
+         UPDATE dcim.device:hypervisor-03                               {"custom_fields": {"lifecycle_state": "active", "desired_state": "present", "commissioning_state": "complete",
+         UPDATE dcim.device:storage-01                                  {"custom_fields": {"lifecycle_state": "active", "desired_state": "present", "commissioning_state": "complete",
+         UPDATE dcim.device:storage-02                                  {"custom_fields": {"lifecycle_state": "active", "desired_state": "present", "commissioning_state": "complete",
+Operations planned=70 executed=0 remaining_after=70 blocked=0 deferred=0
+Invariants after : {"canonical_address_set_sha256": "c01f9570e4ad805d681322294f5d35b0c0a4df6afbcf3b37b584559db9c1a286", "canonical_matches_baseline": true, "canonical_count": 120, "canonical_csv_sha256_ok": true, "ip_address_count": 199, "changelog_deletes": 291, "prefix14_utilisation": 47.2441, "prefix14_utilisation_ok": true}
+Validation       : {}
+RESULT: PLANNED
+Evidence: 07-testing/raw/stage18b/18b-5-plan-20261203T222425Z.json

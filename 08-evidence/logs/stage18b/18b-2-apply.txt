@@ -1,0 +1,65 @@
+﻿Stage 18B-2 | mode=apply | change reference CHG-18B-2-IPAM-ROLES
+Invariants before: {"canonical_address_set_sha256": "c01f9570e4ad805d681322294f5d35b0c0a4df6afbcf3b37b584559db9c1a286", "canonical_matches_baseline": true, "canonical_count": 120, "canonical_csv_sha256_ok": true, "ip_address_count": 199, "changelog_deletes": 291, "prefix14_utilisation": 47.2441, "prefix14_utilisation_ok": true}
+  UPDATE ipam.prefix:global|10.10.0.0/16                         {"role": 1}
+  UPDATE ipam.prefix:global|10.10.10.0/24                        {"role": 1}
+  UPDATE ipam.prefix:global|10.10.20.0/24                        {"role": 1}
+  UPDATE ipam.prefix:global|10.10.30.0/24                        {"role": 1}
+  UPDATE ipam.prefix:global|10.20.0.0/16                         {"role": 2}
+  UPDATE ipam.prefix:global|10.20.10.0/24                        {"role": 2}
+  UPDATE ipam.prefix:global|10.20.20.0/24                        {"role": 2}
+  UPDATE ipam.prefix:global|10.20.30.0/24                        {"role": 2}
+  UPDATE ipam.prefix:global|10.30.0.0/16                         {"role": 3}
+  UPDATE ipam.prefix:global|10.30.10.0/24                        {"role": 3}
+  UPDATE ipam.prefix:global|10.30.20.0/24                        {"role": 3}
+  UPDATE ipam.prefix:global|10.40.0.0/16                         {"role": 4}
+  UPDATE ipam.prefix:global|10.50.0.0/16                         {"role": 5}
+  UPDATE ipam.prefix:global|10.50.10.0/24                        {"role": 5}
+  UPDATE ipam.prefix:global|10.100.0.0/16                        {"role": 9}
+  UPDATE ipam.prefix:global|10.110.0.0/16                        {"role": 10}
+  UPDATE ipam.prefix:DUB-FABRIC-UNDERLAY|10.60.0.0/16            {"role": 6}
+  UPDATE ipam.prefix:DUB-FABRIC-UNDERLAY|10.60.1.64/27           {"role": 6}
+  UPDATE ipam.prefix:DUB-FABRIC-UNDERLAY|10.60.1.64/31           {"role": 6}
+  UPDATE ipam.prefix:DUB-FABRIC-UNDERLAY|10.60.1.66/31           {"role": 6}
+  UPDATE ipam.prefix:DUB-FABRIC-UNDERLAY|10.60.1.68/31           {"role": 6}
+  UPDATE ipam.prefix:DUB-FABRIC-UNDERLAY|10.60.1.70/31           {"role": 6}
+  UPDATE ipam.prefix:DUB-FABRIC-UNDERLAY|10.60.1.72/31           {"role": 6}
+  UPDATE ipam.prefix:DUB-FABRIC-UNDERLAY|10.60.1.74/31           {"role": 6}
+  UPDATE ipam.prefix:DUB-FABRIC-UNDERLAY|10.60.1.76/31           {"role": 6}
+  UPDATE ipam.prefix:DUB-FABRIC-UNDERLAY|10.60.1.78/31           {"role": 6}
+  UPDATE ipam.prefix:DUB-FABRIC-UNDERLAY|10.60.1.80/31           {"role": 6}
+  UPDATE ipam.prefix:DUB-FABRIC-UNDERLAY|10.60.1.82/31           {"role": 6}
+  UPDATE ipam.prefix:DUB-FABRIC-UNDERLAY|10.60.1.84/31           {"role": 6}
+  UPDATE ipam.prefix:DUB-FABRIC-UNDERLAY|10.60.1.86/31           {"role": 6}
+  UPDATE ipam.prefix:DUB-FABRIC-UNDERLAY|10.60.1.88/31           {"role": 6}
+  UPDATE ipam.prefix:DUB-FABRIC-UNDERLAY|10.60.1.90/31           {"role": 6}
+  UPDATE ipam.prefix:DUB-FABRIC-UNDERLAY|10.60.254.0/23          {"role": 8}
+  UPDATE ipam.prefix:DUB-FABRIC-UNDERLAY|10.70.0.0/16            {"role": 7}
+  UPDATE ipam.prefix:DUB-FABRIC-UNDERLAY|10.70.1.64/27           {"role": 7}
+  UPDATE ipam.prefix:DUB-FABRIC-UNDERLAY|10.70.1.64/31           {"role": 7}
+  UPDATE ipam.prefix:DUB-FABRIC-UNDERLAY|10.70.1.66/31           {"role": 7}
+  UPDATE ipam.prefix:DUB-FABRIC-UNDERLAY|10.70.1.68/31           {"role": 7}
+  UPDATE ipam.prefix:DUB-FABRIC-UNDERLAY|10.70.1.70/31           {"role": 7}
+  UPDATE ipam.prefix:DUB-FABRIC-UNDERLAY|10.70.1.72/31           {"role": 7}
+  UPDATE ipam.prefix:DUB-FABRIC-UNDERLAY|10.70.1.74/31           {"role": 7}
+  UPDATE ipam.prefix:DUB-FABRIC-UNDERLAY|10.70.1.76/31           {"role": 7}
+  UPDATE ipam.prefix:DUB-FABRIC-UNDERLAY|10.70.1.78/31           {"role": 7}
+  UPDATE ipam.prefix:DUB-FABRIC-UNDERLAY|10.70.1.80/31           {"role": 7}
+  UPDATE ipam.prefix:DUB-FABRIC-UNDERLAY|10.70.1.82/31           {"role": 7}
+  UPDATE ipam.prefix:DUB-FABRIC-UNDERLAY|10.70.1.84/31           {"role": 7}
+  UPDATE ipam.prefix:DUB-FABRIC-UNDERLAY|10.70.1.86/31           {"role": 7}
+  UPDATE ipam.prefix:DUB-FABRIC-UNDERLAY|10.70.1.88/31           {"role": 7}
+  UPDATE ipam.prefix:DUB-FABRIC-UNDERLAY|10.70.1.90/31           {"role": 7}
+  UPDATE ipam.vlan:110                                           {"role": 1}
+  UPDATE ipam.vlan:120                                           {"role": 1}
+  UPDATE ipam.vlan:130                                           {"role": 1}
+  UPDATE ipam.vlan:210                                           {"role": 2}
+  UPDATE ipam.vlan:220                                           {"role": 2}
+  UPDATE ipam.vlan:230                                           {"role": 2}
+  UPDATE ipam.vlan:310                                           {"role": 3}
+  UPDATE ipam.vlan:320                                           {"role": 3}
+  UPDATE ipam.vlan:510                                           {"role": 5}
+Operations planned=58 executed=58 remaining_after=0 blocked=0 deferred=0
+Invariants after : {"canonical_address_set_sha256": "c01f9570e4ad805d681322294f5d35b0c0a4df6afbcf3b37b584559db9c1a286", "canonical_matches_baseline": true, "canonical_count": 120, "canonical_csv_sha256_ok": true, "ip_address_count": 199, "changelog_deletes": 291, "prefix14_utilisation": 47.2441, "prefix14_utilisation_ok": true}
+Validation       : {"unroled_prefixes": [], "pass": true}
+RESULT: PASS
+Evidence: 07-testing/raw/stage18b/18b-2-apply-20261203T221528Z.json

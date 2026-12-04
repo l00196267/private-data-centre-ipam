@@ -1,15 +1,15 @@
 {
   "stage": "18A",
   "title": "Professional Source-of-Truth audit (read-only)",
-  "started_utc": "2026-12-03T21:47:41.028147+00:00",
-  "finished_utc": "2026-12-03T21:48:54.119470+00:00",
+  "started_utc": "2026-12-03T22:46:28.299159+00:00",
+  "finished_utc": "2026-12-03T22:47:22.012169+00:00",
   "netbox_version": "4.7.1",
   "plugins": {},
   "read_only_proof": {
     "method_guard": "GET/HEAD/OPTIONS only",
-    "api_get_calls": 138,
-    "object_changes_before": 2509,
-    "object_changes_after": 2509,
+    "api_get_calls": 156,
+    "object_changes_before": 4155,
+    "object_changes_after": 4155,
     "unchanged": true,
     "render_config_reexecuted": false,
     "orm_access": "nbshell Prefix.get_utilization() (read)"
@@ -47,18 +47,18 @@
     "tenancy/tenant-groups": 0,
     "tenancy/tenants": 0,
     "tenancy/contact-groups": 0,
-    "tenancy/contact-roles": 0,
-    "tenancy/contacts": 0,
-    "tenancy/contact-assignments": 0,
-    "ipam/rirs": 1,
-    "ipam/aggregates": 0,
-    "ipam/roles": 0,
+    "tenancy/contact-roles": 3,
+    "tenancy/contacts": 3,
+    "tenancy/contact-assignments": 50,
+    "ipam/rirs": 2,
+    "ipam/aggregates": 1,
+    "ipam/roles": 10,
     "ipam/vrfs": 1,
     "ipam/route-targets": 0,
     "ipam/asn-ranges": 1,
     "ipam/asns": 16,
-    "ipam/prefixes": 51,
-    "ipam/ip-ranges": 0,
+    "ipam/prefixes": 53,
+    "ipam/ip-ranges": 10,
     "ipam/ip-addresses": 199,
     "ipam/vlan-groups": 1,
     "ipam/vlans": 10,
@@ -74,20 +74,22 @@
     "vpn/tunnels": 0,
     "vpn/l2vpns": 0,
     "extras/tags": 12,
-    "extras/custom-fields": 25,
+    "extras/custom-fields": 26,
     "extras/custom-field-choice-sets": 14,
     "extras/config-contexts": 1,
     "extras/config-templates": 1,
-    "extras/journal-entries": 0,
+    "extras/journal-entries": 795,
     "extras/saved-filters": 0,
     "extras/export-templates": 0,
     "extras/custom-links": 0,
     "extras/event-rules": 0,
     "extras/webhooks": 0,
     "extras/scripts": 0,
-    "core/object-changes": 2509,
+    "core/object-changes": 4155,
     "core/data-sources": 0,
-    "core/jobs": 1298
+    "core/jobs": 2911,
+    "users/owners": 3,
+    "users/owner-groups": 1
   },
   "facts": {
     "org": {
@@ -107,10 +109,10 @@
       "site_facility_set": false,
       "site_physical_address_set": false,
       "site_time_zone": "Europe/Dublin",
-      "site_asns_linked": 0,
+      "site_asns_linked": 16,
       "tenants": 0,
-      "contacts": 0,
-      "contact_assignments": 0
+      "contacts": 3,
+      "contact_assignments": 50
     },
     "racks": {
       "total": 200,
@@ -138,9 +140,9 @@
       "racks_with_devices": 11,
       "u_used": 27.0,
       "u_occupancy_pct": 0.321,
-      "racks_with_any_custom_field": 0,
+      "racks_with_any_custom_field": 200,
       "b01_racks": 10,
-      "b01_racks_with_brick_id": 0,
+      "b01_racks_with_brick_id": 10,
       "racks_with_tenant": 0,
       "racks_with_facility_id": 0,
       "rack_reservations": 0
@@ -183,11 +185,12 @@
       "devices_without_rack": [],
       "duplicate_rack_positions": [],
       "custom_field_fill_rate": {
+        "bgp_asn": "16/23",
         "ansible_managed": "16/23",
-        "automation_owner": "16/23",
-        "desired_state": "16/23",
+        "automation_owner": "23/23",
+        "desired_state": "23/23",
         "terraform_managed": "16/23",
-        "change_ticket": "0/23",
+        "change_ticket": "23/23",
         "incident_ticket": "0/23",
         "replacement_authorized": "16/23",
         "replacement_ticket": "0/23",
@@ -197,9 +200,9 @@
         "alerting_enabled": "16/23",
         "monitoring_profile": "16/23",
         "telemetry_enabled": "16/23",
-        "commissioning_state": "16/23",
-        "lifecycle_state": "16/23",
-        "operational_owner": "16/23",
+        "commissioning_state": "23/23",
+        "lifecycle_state": "23/23",
+        "operational_owner": "23/23",
         "power_redundancy_class": "0/23",
         "bmc_required": "16/23",
         "console_required": "16/23",
@@ -207,15 +210,7 @@
         "criticality": "16/23",
         "service_tier": "16/23"
       },
-      "brownfield_devices_without_any_custom_field": [
-        "dc-core-01",
-        "dc-core-02",
-        "hypervisor-01",
-        "hypervisor-02",
-        "hypervisor-03",
-        "storage-01",
-        "storage-02"
-      ]
+      "brownfield_devices_without_any_custom_field": []
     },
     "brk_b01": {
       "devices": 16,
@@ -486,7 +481,7 @@
       "tickets_populated": {
         "incident_ticket": 0,
         "replacement_ticket": 0,
-        "change_ticket": 0
+        "change_ticket": 16
       },
       "replacement_authorized_true": 0
     },
@@ -543,10 +538,11 @@
     },
     "ipam": {
       "rirs": [
+        "RFC 1918",
         "RFC 6996 Private ASN"
       ],
-      "aggregates": 0,
-      "prefix_roles": 0,
+      "aggregates": 1,
+      "prefix_roles": 10,
       "vrfs": [
         {
           "name": "DUB-FABRIC-UNDERLAY",
@@ -555,54 +551,52 @@
         }
       ],
       "route_targets": 0,
-      "prefixes": 51,
+      "prefixes": 53,
       "prefix_status": {
-        "container": 6,
-        "active": 43,
-        "reserved": 2
+        "container": 10,
+        "active": 39,
+        "reserved": 4
       },
       "prefix_by_vrf": {
-        "global": 18,
+        "global": 20,
         "DUB-FABRIC-UNDERLAY": 33
       },
       "prefix_by_length": {
         "8": 1,
-        "16": 9,
+        "16": 11,
         "24": 10,
         "27": 2,
         "31": 28,
         "23": 1
       },
-      "prefixes_with_role": 0,
+      "prefixes_with_role": 52,
       "prefixes_with_vlan": 10,
       "prefixes_with_tenant": 0,
-      "prefixes_with_scope": 0,
+      "prefixes_with_scope": 53,
       "prefixes_with_tags": 0,
-      "prefixes_with_description": 51,
-      "prefixes_is_pool": 0,
+      "prefixes_with_description": 53,
+      "prefixes_is_pool": 1,
       "prefix_custom_field_fill": {
-        "automation_owner": "0/51",
-        "terraform_managed": "0/51",
-        "brick_id": "0/51",
-        "fabric_domain": "0/51",
-        "aws_sync_state": "0/51",
-        "research_dataset": "0/51"
+        "automation_owner": "53/53",
+        "terraform_managed": "53/53",
+        "change_ticket": "53/53",
+        "brick_id": "30/53",
+        "fabric_domain": "35/53",
+        "aws_sync_state": "0/53",
+        "research_dataset": "0/53"
       },
       "reserved_prefixes": [
+        "10.60.0.0/16",
+        "10.70.0.0/16",
         "10.100.0.0/16",
         "10.110.0.0/16"
       ],
-      "containers_marked_active": [
-        "10.60.0.0/16",
-        "10.60.1.64/27",
-        "10.70.0.0/16",
-        "10.70.1.64/27"
-      ],
+      "containers_marked_active": [],
       "cross_vrf_overlaps": [
         "DUB-FABRIC-UNDERLAY:10.60.0.0/16 inside global 10.0.0.0/8",
         "DUB-FABRIC-UNDERLAY:10.70.0.0/16 inside global 10.0.0.0/8"
       ],
-      "ip_ranges": 0,
+      "ip_ranges": 10,
       "ip_addresses": 199,
       "ip_status": {
         "active": 199
@@ -629,24 +623,28 @@
       "duplicate_ips_same_vrf": [],
       "enforce_global_unique_evidence": "08-evidence/logs/t04-global-unique-setting.txt (ENFORCE_GLOBAL_UNIQUE=True); T04 HTTP 400",
       "available_ips_per_global_leaf_24": {
-        "10.10.10.0/24": 252,
-        "10.10.20.0/24": 251,
-        "10.10.30.0/24": 252,
-        "10.20.10.0/24": 254,
-        "10.20.20.0/24": 254,
-        "10.20.30.0/24": 134,
-        "10.30.10.0/24": 254,
-        "10.30.20.0/24": 254,
-        "10.40.10.0/24": 254,
-        "10.50.10.0/24": 254
+        "10.10.10.0/24": 243,
+        "10.10.20.0/24": 242,
+        "10.10.30.0/24": 243,
+        "10.20.10.0/24": 245,
+        "10.20.20.0/24": 245,
+        "10.20.30.0/24": 125,
+        "10.30.10.0/24": 245,
+        "10.30.20.0/24": 245,
+        "10.40.10.0/24": 245,
+        "10.50.10.0/24": 245
       },
       "available_child_prefixes_per_container": {
-        "10.0.0.0/8": 27,
+        "10.0.0.0/8": 33,
         "10.10.0.0/16": 13,
         "10.20.0.0/16": 13,
         "10.30.0.0/16": 11,
         "10.40.0.0/16": 8,
-        "10.50.0.0/16": 8
+        "10.50.0.0/16": 8,
+        "10.60.0.0/16": 16,
+        "10.60.1.64/27": 1,
+        "10.70.0.0/16": 11,
+        "10.70.1.64/27": 1
       },
       "utilisation": {
         "captured": true,
@@ -654,7 +652,7 @@
         "per_prefix": {
           "global|10.0.0.0/8": [
             "container",
-            2.7344
+            3.5156
           ],
           "global|10.10.0.0/16": [
             "container",
@@ -716,6 +714,14 @@
             "active",
             0.0
           ],
+          "global|10.60.0.0/16": [
+            "reserved",
+            0.0
+          ],
+          "global|10.70.0.0/16": [
+            "reserved",
+            0.0
+          ],
           "global|10.100.0.0/16": [
             "reserved",
             0.0
@@ -725,12 +731,12 @@
             0.0
           ],
           "DUB-FABRIC-UNDERLAY|10.60.0.0/16": [
-            "active",
-            0.0671
+            "container",
+            0.8301
           ],
           "DUB-FABRIC-UNDERLAY|10.60.1.64/27": [
-            "active",
-            93.3333
+            "container",
+            87.5
           ],
           "DUB-FABRIC-UNDERLAY|10.60.1.64/31": [
             "active",
@@ -790,15 +796,15 @@
           ],
           "DUB-FABRIC-UNDERLAY|10.60.254.0/23": [
             "active",
-            3.1373
+            3.125
           ],
           "DUB-FABRIC-UNDERLAY|10.70.0.0/16": [
-            "active",
-            0.0427
+            "container",
+            0.0488
           ],
           "DUB-FABRIC-UNDERLAY|10.70.1.64/27": [
-            "active",
-            93.3333
+            "container",
+            87.5
           ],
           "DUB-FABRIC-UNDERLAY|10.70.1.64/31": [
             "active",
@@ -867,74 +873,74 @@
           "vid": 110,
           "name": "OOB-MGMT",
           "status": "active",
-          "role": null,
+          "role": "Management",
           "tenant": null
         },
         {
           "vid": 120,
           "name": "HYPERVISOR-MGMT",
           "status": "active",
-          "role": null,
+          "role": "Management",
           "tenant": null
         },
         {
           "vid": 130,
           "name": "NETWORK-MGMT",
           "status": "active",
-          "role": null,
+          "role": "Management",
           "tenant": null
         },
         {
           "vid": 210,
           "name": "PROD",
           "status": "active",
-          "role": null,
+          "role": "Compute",
           "tenant": null
         },
         {
           "vid": 220,
           "name": "DEV",
           "status": "active",
-          "role": null,
+          "role": "Compute",
           "tenant": null
         },
         {
           "vid": 230,
           "name": "TEST",
           "status": "active",
-          "role": null,
+          "role": "Compute",
           "tenant": null
         },
         {
           "vid": 310,
           "name": "SAN",
           "status": "active",
-          "role": null,
+          "role": "Storage",
           "tenant": null
         },
         {
           "vid": 320,
           "name": "STORAGE-REPLICATION",
           "status": "active",
-          "role": null,
+          "role": "Storage",
           "tenant": null
         },
         {
           "vid": 410,
           "name": "BACKUP",
           "status": "active",
-          "role": null,
+          "role": "Backup",
           "tenant": null
         },
         {
           "vid": 510,
           "name": "DMZ",
           "status": "active",
-          "role": null,
+          "role": "DMZ",
           "tenant": null
         }
       ],
-      "vlans_with_role": 0
+      "vlans_with_role": 10
     },
     "routing": {
       "asn_ranges": [
@@ -963,10 +969,8 @@
         65124
       ],
       "asn_duplicates": [],
-      "asns_linked_to_sites": 0,
-      "asn_descriptions_nonuniform": [
-        65111
-      ],
+      "asns_linked_to_sites": 16,
+      "asn_descriptions_nonuniform": [],
       "config_context_asns": [
         65001,
         65002,
@@ -1016,8 +1020,10 @@
           "active": true
         }
       ],
-      "config_context_assignment_criteria": [],
-      "config_context_scope": "GLOBAL (no assignment criteria: applies to every device)",
+      "config_context_assignment_criteria": [
+        "tags"
+      ],
+      "config_context_scope": "scoped",
       "rendered_config_files": [
         "dub-b01-r03-tor-a.cfg",
         "dub-b01-r03-tor-b.cfg",
@@ -1041,19 +1047,19 @@
       "device_push_modules_in_repo": []
     },
     "governance": {
-      "object_changes": 2509,
+      "object_changes": 4155,
       "change_actions": {
-        "delete": 291,
-        "create": 2083,
-        "update": 135
+        "create": 2959,
+        "update": 905,
+        "delete": 291
       },
       "change_users": 1,
-      "change_requests": 784,
+      "change_requests": 2430,
       "ipaddress_deletes_logged": 250,
-      "journal_entries": 0,
+      "journal_entries": 795,
       "tags": {
         "brick": 16,
-        "brownfield": 0,
+        "brownfield": 7,
         "canary": 16,
         "critical": 2,
         "fabric-a": 8,
@@ -1065,9 +1071,12 @@
         "replacement-controlled": 16,
         "research": 0
       },
-      "custom_fields": 25,
+      "custom_fields": 26,
       "custom_fields_required": 0,
       "custom_field_object_types": {
+        "bgp_asn": [
+          "dcim.device"
+        ],
         "ansible_managed": [
           "dcim.device",
           "virtualization.virtualmachine"
@@ -1087,7 +1096,13 @@
         ],
         "change_ticket": [
           "dcim.device",
-          "circuits.circuit"
+          "circuits.circuit",
+          "ipam.asn",
+          "ipam.aggregate",
+          "ipam.prefix",
+          "ipam.iprange",
+          "dcim.rack",
+          "ipam.vlan"
         ],
         "incident_ticket": [
           "dcim.device",
@@ -1183,26 +1198,122 @@
       "wireless-links": 0,
       "wireless_interfaces": 0
     },
+    "ownership_governance": {
+      "owners": [
+        "DCO Operations",
+        "Network Deployment (GND)",
+        "Network Engineering"
+      ],
+      "owner_groups": 1,
+      "contact_roles": 3,
+      "contacts": 3,
+      "contact_assignments_by_type": {
+        "dcim.site": 1,
+        "dcim.device": 39,
+        "dcim.rack": 10
+      },
+      "devices_with_owner": 23,
+      "devices_with_contact": 23,
+      "racks_with_owner": 200,
+      "prefixes_with_owner": 53,
+      "vlans_with_owner": 10,
+      "asns_with_owner": 16,
+      "rfc1918_rir": true,
+      "aggregates": [
+        "10.0.0.0/8"
+      ],
+      "ip_ranges": [
+        "10.10.10.1/24-10.10.10.9/24 reserved",
+        "10.10.20.1/24-10.10.20.9/24 reserved",
+        "10.10.30.1/24-10.10.30.9/24 reserved",
+        "10.20.10.1/24-10.20.10.9/24 reserved",
+        "10.20.20.1/24-10.20.20.9/24 reserved",
+        "10.20.30.1/24-10.20.30.9/24 reserved",
+        "10.30.10.1/24-10.30.10.9/24 reserved",
+        "10.30.20.1/24-10.30.20.9/24 reserved",
+        "10.40.10.1/24-10.40.10.9/24 reserved",
+        "10.50.10.1/24-10.50.10.9/24 reserved"
+      ],
+      "underlay_unaccounted_in_global": [],
+      "underlay_prefixes_with_fabric": "33/33",
+      "brk_prefixes_with_brick_id": "30/30",
+      "prefixes_with_change_ticket": 53,
+      "devices_with_bgp_asn": 16,
+      "brownfield_missing_lifecycle_or_owner": [],
+      "devices_missing_criticality": [
+        "dc-core-01",
+        "dc-core-02",
+        "hypervisor-01",
+        "hypervisor-02",
+        "hypervisor-03",
+        "storage-01",
+        "storage-02"
+      ],
+      "config_context_scoped": true
+    },
     "repository_search": {
-      "BFC": [],
-      "J5": [],
-      "Morpheus": [],
-      "break-fix": [],
-      "readiness gate": [],
-      "return-to-service": [],
+      "BFC": [
+        "03-architecture/stage18b-before-after.md:26",
+        "07-testing/processed/professional-ipam-audit-18a-baseline.json:1187",
+        "07-testing/processed/professional-ipam-audit-18a-baseline.json:1917",
+        "07-testing/processed/professional-ipam-audit-18a-baseline.json:2073",
+        "07-testing/processed/professional-ipam-audit-18a-baseline.json:2111"
+      ],
+      "J5": [
+        "03-architecture/stage18b-before-after.md:82",
+        "07-testing/processed/professional-ipam-audit-18a-baseline.json:1188",
+        "07-testing/processed/professional-ipam-audit-18a-baseline.json:1905",
+        "07-testing/processed/professional-ipam-audit-18a-baseline.json:2129",
+        "07-testing/processed/professional-ipam-audit-18a-baseline.json:2162"
+      ],
+      "Morpheus": [
+        "03-architecture/stage18b-before-after.md:83",
+        "07-testing/processed/professional-ipam-audit-18a-baseline.json:1189",
+        "07-testing/processed/professional-ipam-audit-18a-baseline.json:1929",
+        "07-testing/processed/professional-ipam-audit-18a-baseline.json:2134"
+      ],
+      "break-fix": [
+        "03-architecture/stage18b-before-after.md:81",
+        "07-testing/processed/professional-ipam-audit-18a-baseline.json:1190",
+        "07-testing/processed/professional-ipam-audit-18a-baseline.json:1893",
+        "07-testing/processed/professional-ipam-audit-18a-baseline.json:2129",
+        "07-testing/processed/professional-ipam-audit-18a-baseline.json:2163"
+      ],
+      "readiness gate": [
+        "03-architecture/stage18b-before-after.md:83",
+        "07-testing/processed/professional-ipam-audit-18a-baseline.json:1191",
+        "07-testing/processed/professional-ipam-audit-18a-baseline.json:1929",
+        "07-testing/processed/professional-ipam-audit-18a-baseline.json:2134"
+      ],
+      "return-to-service": [
+        "03-architecture/stage18b-before-after.md:90",
+        "07-testing/processed/professional-ipam-audit-18a-baseline.json:1192",
+        "07-testing/processed/professional-ipam-audit-18a-baseline.json:2013",
+        "07-testing/processed/professional-ipam-audit-18a-baseline.json:2133",
+        "07-testing/processed/professional-ipam-audit-18a-baseline.json:2134",
+        "07-testing/processed/professional-ipam-audit-18a-baseline.json:2166"
+      ],
       "DIMM": [
+        "03-architecture/stage18b-before-after.md:84",
+        "07-testing/processed/professional-ipam-audit-18a-baseline.json:1193",
+        "07-testing/processed/professional-ipam-audit-18a-baseline.json:1941",
+        "07-testing/processed/professional-ipam-audit-18a-baseline.json:2134",
         "_local/assignment-tracker/assignment-progress.yaml:190",
         "_local/assignment-tracker/assignment-progress.yaml:262"
       ],
-      "trouble ticket": []
+      "trouble ticket": [
+        "07-testing/processed/professional-ipam-audit-18a-baseline.json:1197"
+      ]
     },
-    "bfc_git_history_commits": []
+    "bfc_git_history_commits": [
+      "7788ac2 IPAM checkpoint 17B - complete T01-T10 evidence freeze and professional SoT audit"
+    ]
   },
   "sot_questions": [
     {
       "question": "What address space exists?",
       "answerable": "YES",
-      "evidence": "51 prefixes, hierarchy under 10.0.0.0/8 + underlay VRF; no aggregate"
+      "evidence": "53 prefixes under aggregate(s) ['10.0.0.0/8'] (RIR RFC 1918) + VRF DUB-FABRIC-UNDERLAY"
     },
     {
       "question": "What is allocated?",
@@ -1216,28 +1327,28 @@
     },
     {
       "question": "What is reserved?",
-      "answerable": "PARTIAL",
-      "evidence": "2 reserved /16 prefixes; 0 IP ranges; 0 reserved IPs"
+      "answerable": "YES",
+      "evidence": "reserved prefixes ['10.60.0.0/16', '10.70.0.0/16', '10.100.0.0/16', '10.110.0.0/16']; reserved IP ranges 10"
     },
     {
       "question": "What is utilisation?",
-      "answerable": "YES (distorted parents)",
-      "evidence": "native get_utilization(); containers marked active"
+      "answerable": "YES",
+      "evidence": "native get_utilization(); containers correctly typed"
     },
     {
       "question": "Who owns it?",
-      "answerable": "PARTIAL",
-      "evidence": "operational_owner on 16/23 devices; 0 tenants, 0 contacts, prefixes none"
+      "answerable": "YES",
+      "evidence": "native owner: devices 23/23, prefixes 53/53, racks 200/200; contacts 3"
     },
     {
       "question": "What service/environment uses it?",
       "answerable": "PARTIAL",
-      "evidence": "VLAN names / descriptions only; no roles, tenants or services"
+      "evidence": "prefix/VLAN roles 52/53; no service objects; environment via VLAN name"
     },
     {
       "question": "Which site/location/rack/device?",
-      "answerable": "PARTIAL",
-      "evidence": "devices: yes; prefixes: no scope"
+      "answerable": "YES",
+      "evidence": "devices placed; prefixes scoped 53/53"
     },
     {
       "question": "Which VLAN?",
@@ -1251,33 +1362,33 @@
     },
     {
       "question": "Which Brick?",
-      "answerable": "PARTIAL",
-      "evidence": "devices yes (brick_id); racks and prefixes no"
+      "answerable": "YES",
+      "evidence": "devices 16/16; racks 10/10; prefixes 30/30"
     },
     {
       "question": "Which Fabric?",
-      "answerable": "PARTIAL",
-      "evidence": "devices yes (fabric_domain + tags); prefixes only by description"
+      "answerable": "YES",
+      "evidence": "devices fabric_domain + tags; underlay prefixes 33/33"
     },
     {
       "question": "Which ASN?",
-      "answerable": "PARTIAL",
-      "evidence": "ASN objects exist; device binding only in config-context JSON"
+      "answerable": "YES",
+      "evidence": "bgp_asn relational field on 16 devices"
     },
     {
       "question": "Which lifecycle state?",
-      "answerable": "PARTIAL",
-      "evidence": "16/23 devices; not on prefixes/IPs (status only)"
+      "answerable": "YES",
+      "evidence": "devices with lifecycle 23/23; prefixes via native status"
     },
     {
       "question": "Which operational owner?",
-      "answerable": "PARTIAL",
-      "evidence": "16/23 devices; 0 racks"
+      "answerable": "YES",
+      "evidence": "devices 23/23; BRK-B01 racks with owner field"
     },
     {
       "question": "Which automation mechanism?",
-      "answerable": "PARTIAL",
-      "evidence": "automation_owner on 16 devices; prefixes empty"
+      "answerable": "YES",
+      "evidence": "devices 23/23; prefixes 53/53"
     },
     {
       "question": "Can conflicts be prevented?",
@@ -1287,7 +1398,7 @@
     {
       "question": "Can allocation history be traced?",
       "answerable": "YES (no per-person actor)",
-      "evidence": "2509 changes, 1 user"
+      "evidence": "4155 changes, 1 user; journal 795; change refs on 53 prefixes"
     },
     {
       "question": "Can release/reallocation be traced?",
@@ -1305,57 +1416,57 @@
       "component": "Address-space root (RIR / aggregates)",
       "area": "IPAM",
       "expected": "RFC 1918 aggregate(s) under an RIR so all space is accounted from a root",
-      "current": "RIRs: ['RFC 6996 Private ASN']; aggregates: 0; root is a 10.0.0.0/8 container prefix",
-      "status": "PARTIAL",
-      "evidence": "ipam/aggregates count=0; ipam/rirs",
+      "current": "RIRs: ['RFC 1918', 'RFC 6996 Private ASN']; aggregates: ['10.0.0.0/8']",
+      "status": "IMPLEMENTED",
+      "evidence": "ipam/aggregates count=1; ipam/rirs count=2",
       "risk": "Space outside 10/8 or across VRFs is not accountable from one root",
       "action": "Create RFC1918 RIR + 10.0.0.0/8 aggregate; keep 10.0.0.0/8 container",
       "priority": "P0",
-      "stage": "18B"
+      "stage": "done"
     },
     {
       "component": "Prefix hierarchy & status semantics",
       "area": "IPAM",
       "expected": "containers=container, leaves=active, future=reserved, hierarchy consistent per VRF",
-      "current": "status {'container': 6, 'active': 43, 'reserved': 2}; containers marked active: ['10.60.0.0/16', '10.60.1.64/27', '10.70.0.0/16', '10.70.1.64/27']",
-      "status": "PARTIAL",
-      "evidence": "ipam/prefixes status/children",
+      "current": "status {'container': 10, 'active': 39, 'reserved': 4}; containers marked active: []; pools: 1",
+      "status": "IMPLEMENTED",
+      "evidence": "ipam/prefixes status / is_pool / children",
       "risk": "Active /16 and /27 containers count as allocations and distort utilisation/available space",
       "action": "Set 10.60.0.0/16, 10.70.0.0/16, 10.60.1.64/27, 10.70.1.64/27, 10.60.254.0/23 to container (or mark pool) after canary",
       "priority": "P0",
-      "stage": "18B"
+      "stage": "done"
     },
     {
       "component": "Underlay space vs corporate root",
       "area": "IPAM",
       "expected": "Every block accounted once; cross-VRF reuse explicit",
-      "current": "cross-VRF overlaps: ['DUB-FABRIC-UNDERLAY:10.60.0.0/16 inside global 10.0.0.0/8', 'DUB-FABRIC-UNDERLAY:10.70.0.0/16 inside global 10.0.0.0/8']",
-      "status": "PARTIAL",
-      "evidence": "prefix tree per VRF",
+      "current": "underlay /16 without a global reservation: []",
+      "status": "IMPLEMENTED",
+      "evidence": "global reserved prefixes vs VRF DUB-FABRIC-UNDERLAY /16",
       "risk": "10.60/16 and 10.70/16 exist only in DUB-FABRIC-UNDERLAY; the global 10.0.0.0/8 container does not show them as consumed -> could be re-allocated globally",
       "action": "Add global 'reserved' placeholders (or aggregate-level accounting) for 10.60.0.0/16 and 10.70.0.0/16",
       "priority": "P0",
-      "stage": "18B"
+      "stage": "done"
     },
     {
       "component": "Prefix role / purpose",
       "area": "IPAM",
       "expected": "Every prefix has a role (mgmt, compute, storage, underlay-p2p, loopback, ...)",
-      "current": "prefix roles defined: 0; prefixes with role: 0/51",
-      "status": "MISSING",
-      "evidence": "ipam/roles count=0",
+      "current": "roles defined 10; prefixes with role 52/53 (root 10.0.0.0/8 intentionally role-less); VLANs with role 10/10",
+      "status": "IMPLEMENTED",
+      "evidence": "ipam/roles count=10; prefix.role / vlan.role",
       "risk": "Purpose only in free-text description; not queryable or enforceable",
       "action": "Create IPAM roles and assign to all 51 prefixes",
       "priority": "P0",
-      "stage": "18B"
+      "stage": "done"
     },
     {
       "component": "Prefix ownership / tenant / environment",
       "area": "IPAM",
       "expected": "Owner (tenant/contact) and environment per prefix",
-      "current": "tenants: 0; prefixes with tenant: 0; prefix custom fields: {'automation_owner': '0/51', 'terraform_managed': '0/51', 'brick_id': '0/51', 'fabric_domain': '0/51', 'aws_sync_state': '0/51', 'research_dataset': '0/51'}",
-      "status": "MISSING",
-      "evidence": "tenancy/tenants=0; prefix custom_fields all empty",
+      "current": "prefixes with native owner 53/53; environment only via role / VLAN name; tenants 0",
+      "status": "PARTIAL",
+      "evidence": "prefix.owner; tenancy/tenants=0",
       "risk": "Cannot answer 'who owns this subnet' or 'which environment'",
       "action": "Create tenants (Network, Compute, Storage, Platform) and environment field; populate prefixes",
       "priority": "P0",
@@ -1365,13 +1476,13 @@
       "component": "Prefix scope (site / location)",
       "area": "IPAM",
       "expected": "Prefixes scoped to site/location",
-      "current": "prefixes with scope: 0/51",
-      "status": "MISSING",
-      "evidence": "prefix.scope_type null on all",
+      "current": "prefixes with scope 53/53",
+      "status": "IMPLEMENTED",
+      "evidence": "prefix.scope_type / scope_id",
       "risk": "Site/location association of address space not answerable",
       "action": "Scope prefixes to Dublin site",
       "priority": "P0",
-      "stage": "18B"
+      "stage": "done"
     },
     {
       "component": "Prefix <-> VLAN",
@@ -1401,13 +1512,13 @@
       "component": "Brick / Fabric tagging of address space",
       "area": "IPAM",
       "expected": "brick_id / fabric_domain on underlay prefixes",
-      "current": "brick_id 0/51, fabric_domain 0/51",
-      "status": "PARTIAL",
-      "evidence": "fields exist for ipam.prefix but unpopulated; fabric only inferable from description/VRF",
+      "current": "underlay prefixes with fabric_domain 33/33; BRK-B01 prefixes with brick_id 30/30",
+      "status": "IMPLEMENTED",
+      "evidence": "prefix custom_fields fabric_domain / brick_id",
       "risk": "BRK/fabric of a prefix not queryable",
       "action": "Populate brick_id and fabric_domain on the 33 underlay prefixes",
       "priority": "P0",
-      "stage": "18B"
+      "stage": "done"
     },
     {
       "component": "Utilisation",
@@ -1425,7 +1536,7 @@
       "component": "Available-address answer",
       "area": "IPAM",
       "expected": "available-ips / available-prefixes endpoints",
-      "current": "available IPs per global /24: {'10.10.10.0/24': 252, '10.10.20.0/24': 251, '10.10.30.0/24': 252, '10.20.10.0/24': 254, '10.20.20.0/24': 254, '10.20.30.0/24': 134, '10.30.10.0/24': 254, '10.30.20.0/24': 254, '10.40.10.0/24': 254, '10.50.10.0/24': 254}",
+      "current": "available IPs per global /24: {'10.10.10.0/24': 243, '10.10.20.0/24': 242, '10.10.30.0/24': 243, '10.20.10.0/24': 245, '10.20.20.0/24': 245, '10.20.30.0/24': 125, '10.30.10.0/24': 245, '10.30.20.0/24': 245, '10.40.10.0/24': 245, '10.50.10.0/24': 245}",
       "status": "IMPLEMENTED",
       "evidence": "GET available-ips limit=0 (T07 pagination pitfall documented)",
       "risk": "Default page of 50 misleads clients",
@@ -1437,13 +1548,13 @@
       "component": "Reservation semantics",
       "area": "IPAM",
       "expected": "Reserved prefixes AND reserved IP ranges / IPs (gateways, VIPs, DHCP)",
-      "current": "reserved prefixes: ['10.100.0.0/16', '10.110.0.0/16']; IP ranges: 0; IP status: {'active': 199}",
-      "status": "PARTIAL",
-      "evidence": "ipam/ip-ranges=0; no IP with status reserved",
+      "current": "reserved prefixes ['10.60.0.0/16', '10.70.0.0/16', '10.100.0.0/16', '10.110.0.0/16']; reserved IP ranges 10 (gateway/infra .1-.9, not utilised)",
+      "status": "IMPLEMENTED",
+      "evidence": "ipam/ip-ranges count=10; reserved prefixes",
       "risk": "Gateway/infra addresses can be handed out by next-available",
       "action": "Create reserved IP ranges (.1-.9 gateway/infra) on each /24; mark gateways",
       "priority": "P0",
-      "stage": "18B"
+      "stage": "done"
     },
     {
       "component": "Duplicate / conflict prevention",
@@ -1473,7 +1584,7 @@
       "component": "Allocation / release / reuse history",
       "area": "IPAM",
       "expected": "Every allocation and release traceable",
-      "current": "object changes 2509; IP deletes logged 250",
+      "current": "object changes 4155; IP deletes logged 250",
       "status": "IMPLEMENTED",
       "evidence": "core/object-changes; T08/T09 10/10 traced",
       "risk": "Single API user -> no per-person attribution; no change ticket on IPAM objects",
@@ -1509,13 +1620,13 @@
       "component": "Contacts / ownership",
       "area": "DCIM",
       "expected": "Contacts and contact assignments to sites, racks, devices, prefixes",
-      "current": "contacts 0, assignments 0",
-      "status": "MISSING",
-      "evidence": "tenancy/contacts=0",
+      "current": "owners ['DCO Operations', 'Network Deployment (GND)', 'Network Engineering']; functional contacts 3; assignments {'dcim.site': 1, 'dcim.device': 39, 'dcim.rack': 10}; devices with owner 23/23 and contact 23/23; racks with owner 200/200",
+      "status": "IMPLEMENTED",
+      "evidence": "users/owners=3; tenancy/contacts=3; tenancy/contact-assignments",
       "risk": "No escalation path; ownership is only a select value on 16 devices",
       "action": "Create contact roles/contacts (Network, DCO, DCEO) and assign",
       "priority": "P1",
-      "stage": "18B"
+      "stage": "done"
     },
     {
       "component": "Racks",
@@ -1533,13 +1644,13 @@
       "component": "Rack metadata",
       "area": "DCIM",
       "expected": "brick_id / owner / commissioning on racks",
-      "current": "racks with any custom field 0/200; B01 racks with brick_id 0/10",
-      "status": "MISSING",
-      "evidence": "rack custom_fields empty",
+      "current": "BRK-B01 racks with brick_id 10/10; racks with owner 200/200",
+      "status": "IMPLEMENTED",
+      "evidence": "rack custom_fields + rack.owner",
       "risk": "Rack-level Brick/ownership not queryable",
       "action": "Populate brick_id/operational_owner/commissioning_state on DUB-B01 racks",
       "priority": "P1",
-      "stage": "18B"
+      "stage": "done"
     },
     {
       "component": "Rack occupancy",
@@ -1557,9 +1668,9 @@
       "component": "Brownfield device metadata",
       "area": "DCIM",
       "expected": "Every device has lifecycle/owner/criticality",
-      "current": "devices without any custom field: ['dc-core-01', 'dc-core-02', 'hypervisor-01', 'hypervisor-02', 'hypervisor-03', 'storage-01', 'storage-02']",
+      "current": "brownfield missing lifecycle/owner []; devices missing criticality (business input pending) ['dc-core-01', 'dc-core-02', 'hypervisor-01', 'hypervisor-02', 'hypervisor-03', 'storage-01', 'storage-02']",
       "status": "PARTIAL",
-      "evidence": "device custom_fields fill: ansible_managed=16/23, automation_owner=16/23, desired_state=16/23, terraform_managed=16/23",
+      "evidence": "device custom_fields (brownfield tag)",
       "risk": "7 of 23 devices cannot answer owner / lifecycle / criticality",
       "action": "Populate the 7 brownfield devices (no overwrite of existing values)",
       "priority": "P1",
@@ -1617,13 +1728,13 @@
       "component": "ASN model",
       "area": "Routing",
       "expected": "ASN range, unique ASNs, relational binding to devices",
-      "current": "range [{'name': 'DUB Private Fabric ASN Range', 'start': 65000, 'end': 65199}]; 16 ASNs; context==objects True; ToR unique True; linked to sites 0",
-      "status": "PARTIAL",
-      "evidence": "ipam/asns + config-context brk_routing",
+      "current": "range [{'name': 'DUB Private Fabric ASN Range', 'start': 65000, 'end': 65199}]; 16 ASNs; devices with bgp_asn 16/16; ASNs linked to site 16/16; non-uniform descriptions []",
+      "status": "IMPLEMENTED",
+      "evidence": "ipam/asns sites/description; device custom_field bgp_asn (object -> ipam.asn)",
       "risk": "ASN<->device binding only in JSON; ASN 65111 description non-uniform; no site link",
       "action": "Add device 'bgp_asn' (object custom field -> ipam.asn) and link ASNs to site; align 65111 description",
       "priority": "P1",
-      "stage": "18B"
+      "stage": "done"
     },
     {
       "component": "Underlay VRF",
@@ -1653,13 +1764,13 @@
       "component": "Config context scope",
       "area": "Configuration",
       "expected": "Context scoped to the devices it describes",
-      "current": "'BRK-B01 Routing Intent': GLOBAL (no assignment criteria: applies to every device)",
-      "status": "PARTIAL",
-      "evidence": "config context has no assignment criteria",
+      "current": "'BRK-B01 Routing Intent': criteria ['tags'] tags=['canary'] (scope present since context creation; 18A reported it unscoped because the audit ignored string-valued tags)",
+      "status": "IMPLEMENTED",
+      "evidence": "extras/config-contexts assignment criteria",
       "risk": "BRK-B01 routing intent is inherited by brownfield hypervisors/storage/core",
       "action": "Scope context to tag 'brick' or platform Cisco NX-OS (canary first)",
       "priority": "P1",
-      "stage": "18B"
+      "stage": "done"
     },
     {
       "component": "Config rendering",
@@ -1761,7 +1872,7 @@
       "component": "Change log",
       "area": "Governance",
       "expected": "Immutable change history with actor",
-      "current": "2509 changes, 1 user(s), 784 requests",
+      "current": "4155 changes, 1 user(s), 2430 requests",
       "status": "PARTIAL",
       "evidence": "core/object-changes",
       "risk": "One shared API identity: who changed what is not attributable to a person",
@@ -1773,19 +1884,19 @@
       "component": "Journal",
       "area": "Governance",
       "expected": "Operational notes on objects (incidents, maintenance)",
-      "current": "journal entries 0",
-      "status": "MISSING",
-      "evidence": "extras/journal-entries=0",
+      "current": "journal entries 795 (written by governed automation applies)",
+      "status": "IMPLEMENTED",
+      "evidence": "extras/journal-entries=795",
       "risk": "No operational narrative attached to assets",
       "action": "Write journal entries from workflows",
       "priority": "P1",
-      "stage": "18B"
+      "stage": "done"
     },
     {
       "component": "Custom-field schema",
       "area": "Governance",
       "expected": "Governance fields defined and enforced",
-      "current": "25 fields, required 0, 14 choice sets",
+      "current": "26 fields, required 0, 14 choice sets",
       "status": "PARTIAL",
       "evidence": "extras/custom-fields",
       "risk": "All optional -> incomplete records accepted",
@@ -1797,7 +1908,7 @@
       "component": "Tags",
       "area": "Governance",
       "expected": "Tags used consistently",
-      "current": "{'brick': 16, 'brownfield': 0, 'canary': 16, 'critical': 2, 'fabric-a': 8, 'fabric-b': 8, 'managed-ansible': 0, 'managed-python': 16, 'managed-terraform': 0, 'oob': 0, 'replacement-controlled': 16, 'research': 0}",
+      "current": "{'brick': 16, 'brownfield': 7, 'canary': 16, 'critical': 2, 'fabric-a': 8, 'fabric-b': 8, 'managed-ansible': 0, 'managed-python': 16, 'managed-terraform': 0, 'oob': 0, 'replacement-controlled': 16, 'research': 0}",
       "status": "PARTIAL",
       "evidence": "extras/tags",
       "risk": "managed-terraform/ansible, oob, brownfield unused",
@@ -1821,7 +1932,7 @@
       "component": "Cloud sync fields",
       "area": "Cloud",
       "expected": "aws_sync_state / terraform_managed reflect reality",
-      "current": "aws_sync_state 0/51; terraform_managed on devices 16/23",
+      "current": "aws_sync_state 0/53; terraform_managed on devices 16/23",
       "status": "FUTURE",
       "evidence": "terraform/ not validated",
       "risk": "-",
@@ -1989,9 +2100,9 @@
       "component": "Service ownership",
       "area": "Operations",
       "expected": "Executable workflow with evidence of state transitions",
-      "current": "operational_owner/service_tier/criticality on 16 BRK devices; 0 contacts; no services",
+      "current": "native owners + functional contacts on devices/prefixes/racks; no service objects or service catalogue",
       "status": "PARTIAL",
-      "evidence": "live API + repository search",
+      "evidence": "users/owners; tenancy/contact-assignments",
       "risk": "Operational claims cannot be demonstrated",
       "action": "Implement as Stage 18C+ workflow (after physical model)",
       "priority": "P1",
@@ -2020,12 +2131,24 @@
       "action": "Implement as Stage 18C+ workflow (after physical model)",
       "priority": "P1",
       "stage": "18E"
+    },
+    {
+      "component": "Change references on governed objects",
+      "area": "Governance",
+      "expected": "Each governed change carries a change reference",
+      "current": "prefixes with change_ticket 53/53; change_ticket object types ['dcim.device', 'circuits.circuit', 'ipam.asn', 'ipam.aggregate', 'ipam.prefix', 'ipam.iprange', 'dcim.rack', 'ipam.vlan']",
+      "status": "IMPLEMENTED",
+      "evidence": "extras/custom-fields change_ticket; object custom_fields",
+      "risk": "Changes cannot be tied to an approved change",
+      "action": "change_ticket on prefix/IP/rack/ASN objects, set by each governed apply",
+      "priority": "P1",
+      "stage": "done"
     }
   ],
   "status_summary": {
-    "PARTIAL": 13,
-    "MISSING": 25,
-    "IMPLEMENTED": 17,
+    "IMPLEMENTED": 30,
+    "PARTIAL": 7,
+    "MISSING": 19,
     "NOT REQUIRED": 1,
     "FUTURE": 3,
     "UNDEFINED": 1
@@ -2034,23 +2157,23 @@
     {
       "domain": "IPAM",
       "level": 3,
-      "why": "Controlled: hierarchy, VRF, VLAN binding, uniqueness enforced at write, available/utilisation APIs, history and reproducibility proven (T01-T10).",
-      "why_not_higher": "Not 4: no roles, owners, tenants, scope, reserved ranges; containers mis-statused; underlay space not accounted in global root; fields unpopulated on prefixes.",
-      "next_level_requires": "Roles + tenants + scope + reserved ranges + container fix + populated brick/fabric fields, then automated allocation through them."
+      "why": "Controlled: hierarchy with aggregate, roles, native owners, scope, reservations, corrected container states, uniqueness at write, history and reproducibility (T01-T10).",
+      "why_not_higher": "Not 4: P0 rows still open: Prefix ownership / tenant / environment",
+      "next_level_requires": "Close the remaining P0 rows (environment dimension), then IP-level ownership/DNS."
     },
     {
       "domain": "DCIM",
-      "level": 2,
-      "why": "Structured: region/site/locations, 200 racks with roles/groups/type, 23 placed devices, no duplicate positions.",
-      "why_not_higher": "Not 3: 7/23 devices without metadata, racks without metadata, no contacts, no serial/asset identity, custom fields not enforced.",
-      "next_level_requires": "Backfill metadata, contacts and asset identity; make core fields required."
+      "level": 3,
+      "why": "Controlled: every device has a native owner and functional contact, brownfield lifecycle/owner filled without overwrite, BRK-B01 racks carry Brick/owner/commissioning metadata; governance validation report in 53.",
+      "why_not_higher": "Not 4: no serial/asset identity, criticality pending for brownfield, no physical power/console model.",
+      "next_level_requires": "Asset identity + physical model (18C) under automation."
     },
     {
       "domain": "Routing Source of Truth",
       "level": 3,
       "why": "Controlled for BRK-B01: 16 /32 loopbacks, 28 /31 links consistent with 28 cables, unique ASNs from a range, underlay VRF, rendered configs validated.",
-      "why_not_higher": "Not 4: ASN<->device binding only in JSON, context unscoped, single Brick only.",
-      "next_level_requires": "Relational ASN binding and scoped context; generate context from SoT objects."
+      "why_not_higher": "Not 4: single Brick only; routing intent (context JSON) is rendered but not validated against running state or pushed by automation.",
+      "next_level_requires": "Generate the routing context from SoT objects (bgp_asn, cables, prefixes) and validate rendered vs running state; a second Brick."
     },
     {
       "domain": "Physical Connectivity",
@@ -2070,7 +2193,7 @@
       "domain": "Operations",
       "level": 1,
       "why": "Basic inventory: lifecycle/commissioning/replacement fields and tags on 16 devices.",
-      "why_not_higher": "Not 2: no executable workflow, 0 tickets, 0 journal entries, no health state, BFC undefined.",
+      "why_not_higher": "Not 2: no executable operational workflow, 0 tickets, no health state, BFC undefined (journal entries 795 record governance changes, not operational events).",
       "next_level_requires": "Structured failure->ticket->replacement->validation workflow with evidence."
     },
     {
@@ -2082,10 +2205,10 @@
     },
     {
       "domain": "Governance",
-      "level": 2,
-      "why": "Structured: 2509 change records, 25 custom fields with 14 choice sets, tags.",
-      "why_not_higher": "Not 3: single API identity, 0 journal, all custom fields optional, no change ticket on IPAM objects.",
-      "next_level_requires": "Per-operator identity, required fields, journal usage, change references."
+      "level": 3,
+      "why": "Controlled: native ownership model, journal entries and change references written by every governed apply, gated plan/canary/apply/verify workflow with invariant checks.",
+      "why_not_higher": "Not 4: single shared API identity; custom fields still optional (validated by report, not enforced); no event rules.",
+      "next_level_requires": "Per-operator identities, enforced required fields, event-driven controls."
     },
     {
       "domain": "Cloud Integration",
@@ -2105,8 +2228,16 @@
   "bfc": {
     "status": "UNDEFINED",
     "repository_definition": "No authoritative project definition exists.",
-    "occurrences_working_tree": [],
-    "occurrences_git_history": [],
+    "occurrences_working_tree": [
+      "03-architecture/stage18b-before-after.md:26",
+      "07-testing/processed/professional-ipam-audit-18a-baseline.json:1187",
+      "07-testing/processed/professional-ipam-audit-18a-baseline.json:1917",
+      "07-testing/processed/professional-ipam-audit-18a-baseline.json:2073",
+      "07-testing/processed/professional-ipam-audit-18a-baseline.json:2111"
+    ],
+    "occurrences_git_history": [
+      "7788ac2 IPAM checkpoint 17B - complete T01-T10 evidence freeze and professional SoT audit"
+    ],
     "origin_of_term": "Introduced in the project owner's Stage 18A operations checklist; not defined there.",
     "terminology_review": "Per the project owner's review (2026-12-03), 'BFC' is not treated as an AWS IPAM/DCIM or operational ticketing capability. Known unrelated meanings noted by the project owner: Backpressure Flow Control (data-centre congestion-control research); brownfield connectivity (industrial/OT integration concept). Neither is adopted.",
     "decision": "Do not implement until the project defines a specific operational meaning."

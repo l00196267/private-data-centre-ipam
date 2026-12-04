@@ -1,0 +1,368 @@
+﻿Stage 18B-1 | mode=plan | change reference CHG-18B-1-OWNERSHIP
+Invariants before: {"canonical_address_set_sha256": "c01f9570e4ad805d681322294f5d35b0c0a4df6afbcf3b37b584559db9c1a286", "canonical_matches_baseline": true, "canonical_count": 120, "canonical_csv_sha256_ok": true, "ip_address_count": 199, "changelog_deletes": 291, "prefix14_utilisation": 47.2441, "prefix14_utilisation_ok": true}
+  CANARY CREATE owner-group:Dublin Private DC                           {"name": "Dublin Private DC", "description": "Functional ownership model for the Dublin private data centre pr
+  CANARY CREATE owner:Network Engineering                               {"name": "Network Engineering", "group": "(new) Dublin Private DC", "description": "Owns address space, VLANs,
+  CANARY CREATE owner:Network Deployment (GND)                          {"name": "Network Deployment (GND)", "group": "(new) Dublin Private DC", "description": "Builds and commission
+  CANARY CREATE owner:DCO Operations                                    {"name": "DCO Operations", "group": "(new) Dublin Private DC", "description": "Operates racks, physical infras
+  CANARY CREATE contact-role:operational-owner                          {"name": "Operational Owner", "slug": "operational-owner", "description": "Accountable for day-to-day operatio
+  CANARY CREATE contact-role:deployment-owner                           {"name": "Deployment Owner", "slug": "deployment-owner", "description": "Accountable for build and commissioni
+  CANARY CREATE contact-role:escalation                                 {"name": "Escalation", "slug": "escalation", "description": "Escalation point for incidents"}
+  CANARY CREATE contact:Network Engineering Desk                        {"name": "Network Engineering Desk", "description": "Functional team contact", "owner": "(new) Network Enginee
+  CANARY CREATE contact:Network Deployment (GND) Desk                   {"name": "Network Deployment (GND) Desk", "description": "Functional team contact", "owner": "(new) Network De
+  CANARY CREATE contact:DCO Operations Desk                             {"name": "DCO Operations Desk", "description": "Functional team contact", "owner": "(new) DCO Operations"}
+         CREATE dcim.site:Dublin Private Data Centre                    {"object_type": "dcim.site", "object_id": 1, "contact": "(new) DCO Operations Desk", "role": "(new) operationa
+         CREATE dcim.device:dc-core-01                                  {"object_type": "dcim.device", "object_id": 1, "contact": "(new) Network Engineering Desk", "role": "(new) ope
+         UPDATE dcim.device:dc-core-01                                  {"owner": "(new) Network Engineering"}
+         CREATE dcim.device:dc-core-02                                  {"object_type": "dcim.device", "object_id": 2, "contact": "(new) Network Engineering Desk", "role": "(new) ope
+         UPDATE dcim.device:dc-core-02                                  {"owner": "(new) Network Engineering"}
+  CANARY CREATE dcim.device:dub-b01-r03-tor-a                           {"object_type": "dcim.device", "object_id": 10, "contact": "(new) Network Engineering Desk", "role": "(new) op
+  CANARY CREATE dcim.device:dub-b01-r03-tor-a                           {"object_type": "dcim.device", "object_id": 10, "contact": "(new) Network Deployment (GND) Desk", "role": "(ne
+  CANARY UPDATE dcim.device:dub-b01-r03-tor-a                           {"owner": "(new) Network Engineering"}
+         CREATE dcim.device:dub-b01-r03-tor-b                           {"object_type": "dcim.device", "object_id": 11, "contact": "(new) Network Engineering Desk", "role": "(new) op
+         CREATE dcim.device:dub-b01-r03-tor-b                           {"object_type": "dcim.device", "object_id": 11, "contact": "(new) Network Deployment (GND) Desk", "role": "(ne
+         UPDATE dcim.device:dub-b01-r03-tor-b                           {"owner": "(new) Network Engineering"}
+         CREATE dcim.device:dub-b01-r04-tor-a                           {"object_type": "dcim.device", "object_id": 12, "contact": "(new) Network Engineering Desk", "role": "(new) op
+         CREATE dcim.device:dub-b01-r04-tor-a                           {"object_type": "dcim.device", "object_id": 12, "contact": "(new) Network Deployment (GND) Desk", "role": "(ne
+         UPDATE dcim.device:dub-b01-r04-tor-a                           {"owner": "(new) Network Engineering"}
+         CREATE dcim.device:dub-b01-r04-tor-b                           {"object_type": "dcim.device", "object_id": 13, "contact": "(new) Network Engineering Desk", "role": "(new) op
+         CREATE dcim.device:dub-b01-r04-tor-b                           {"object_type": "dcim.device", "object_id": 13, "contact": "(new) Network Deployment (GND) Desk", "role": "(ne
+         UPDATE dcim.device:dub-b01-r04-tor-b                           {"owner": "(new) Network Engineering"}
+         CREATE dcim.device:dub-b01-r05-tor-a                           {"object_type": "dcim.device", "object_id": 14, "contact": "(new) Network Engineering Desk", "role": "(new) op
+         CREATE dcim.device:dub-b01-r05-tor-a                           {"object_type": "dcim.device", "object_id": 14, "contact": "(new) Network Deployment (GND) Desk", "role": "(ne
+         UPDATE dcim.device:dub-b01-r05-tor-a                           {"owner": "(new) Network Engineering"}
+         CREATE dcim.device:dub-b01-r05-tor-b                           {"object_type": "dcim.device", "object_id": 15, "contact": "(new) Network Engineering Desk", "role": "(new) op
+         CREATE dcim.device:dub-b01-r05-tor-b                           {"object_type": "dcim.device", "object_id": 15, "contact": "(new) Network Deployment (GND) Desk", "role": "(ne
+         UPDATE dcim.device:dub-b01-r05-tor-b                           {"owner": "(new) Network Engineering"}
+         CREATE dcim.device:dub-b01-r06-tor-a                           {"object_type": "dcim.device", "object_id": 16, "contact": "(new) Network Engineering Desk", "role": "(new) op
+         CREATE dcim.device:dub-b01-r06-tor-a                           {"object_type": "dcim.device", "object_id": 16, "contact": "(new) Network Deployment (GND) Desk", "role": "(ne
+         UPDATE dcim.device:dub-b01-r06-tor-a                           {"owner": "(new) Network Engineering"}
+         CREATE dcim.device:dub-b01-r06-tor-b                           {"object_type": "dcim.device", "object_id": 17, "contact": "(new) Network Engineering Desk", "role": "(new) op
+         CREATE dcim.device:dub-b01-r06-tor-b                           {"object_type": "dcim.device", "object_id": 17, "contact": "(new) Network Deployment (GND) Desk", "role": "(ne
+         UPDATE dcim.device:dub-b01-r06-tor-b                           {"owner": "(new) Network Engineering"}
+         CREATE dcim.device:dub-b01-r07-tor-a                           {"object_type": "dcim.device", "object_id": 18, "contact": "(new) Network Engineering Desk", "role": "(new) op
+         CREATE dcim.device:dub-b01-r07-tor-a                           {"object_type": "dcim.device", "object_id": 18, "contact": "(new) Network Deployment (GND) Desk", "role": "(ne
+         UPDATE dcim.device:dub-b01-r07-tor-a                           {"owner": "(new) Network Engineering"}
+         CREATE dcim.device:dub-b01-r07-tor-b                           {"object_type": "dcim.device", "object_id": 19, "contact": "(new) Network Engineering Desk", "role": "(new) op
+         CREATE dcim.device:dub-b01-r07-tor-b                           {"object_type": "dcim.device", "object_id": 19, "contact": "(new) Network Deployment (GND) Desk", "role": "(ne
+         UPDATE dcim.device:dub-b01-r07-tor-b                           {"owner": "(new) Network Engineering"}
+         CREATE dcim.device:dub-b01-r08-tor-a                           {"object_type": "dcim.device", "object_id": 20, "contact": "(new) Network Engineering Desk", "role": "(new) op
+         CREATE dcim.device:dub-b01-r08-tor-a                           {"object_type": "dcim.device", "object_id": 20, "contact": "(new) Network Deployment (GND) Desk", "role": "(ne
+         UPDATE dcim.device:dub-b01-r08-tor-a                           {"owner": "(new) Network Engineering"}
+         CREATE dcim.device:dub-b01-r08-tor-b                           {"object_type": "dcim.device", "object_id": 21, "contact": "(new) Network Engineering Desk", "role": "(new) op
+         CREATE dcim.device:dub-b01-r08-tor-b                           {"object_type": "dcim.device", "object_id": 21, "contact": "(new) Network Deployment (GND) Desk", "role": "(ne
+         UPDATE dcim.device:dub-b01-r08-tor-b                           {"owner": "(new) Network Engineering"}
+         CREATE dcim.device:dub-b01-r09-tor-a                           {"object_type": "dcim.device", "object_id": 22, "contact": "(new) Network Engineering Desk", "role": "(new) op
+         CREATE dcim.device:dub-b01-r09-tor-a                           {"object_type": "dcim.device", "object_id": 22, "contact": "(new) Network Deployment (GND) Desk", "role": "(ne
+         UPDATE dcim.device:dub-b01-r09-tor-a                           {"owner": "(new) Network Engineering"}
+         CREATE dcim.device:dub-b01-r09-tor-b                           {"object_type": "dcim.device", "object_id": 23, "contact": "(new) Network Engineering Desk", "role": "(new) op
+         CREATE dcim.device:dub-b01-r09-tor-b                           {"object_type": "dcim.device", "object_id": 23, "contact": "(new) Network Deployment (GND) Desk", "role": "(ne
+         UPDATE dcim.device:dub-b01-r09-tor-b                           {"owner": "(new) Network Engineering"}
+         CREATE dcim.device:dub-b01-spine-a                             {"object_type": "dcim.device", "object_id": 8, "contact": "(new) Network Engineering Desk", "role": "(new) ope
+         CREATE dcim.device:dub-b01-spine-a                             {"object_type": "dcim.device", "object_id": 8, "contact": "(new) Network Deployment (GND) Desk", "role": "(new
+         UPDATE dcim.device:dub-b01-spine-a                             {"owner": "(new) Network Engineering"}
+         CREATE dcim.device:dub-b01-spine-b                             {"object_type": "dcim.device", "object_id": 9, "contact": "(new) Network Engineering Desk", "role": "(new) ope
+         CREATE dcim.device:dub-b01-spine-b                             {"object_type": "dcim.device", "object_id": 9, "contact": "(new) Network Deployment (GND) Desk", "role": "(new
+         UPDATE dcim.device:dub-b01-spine-b                             {"owner": "(new) Network Engineering"}
+         CREATE dcim.device:hypervisor-01                               {"object_type": "dcim.device", "object_id": 3, "contact": "(new) DCO Operations Desk", "role": "(new) operatio
+         UPDATE dcim.device:hypervisor-01                               {"owner": "(new) DCO Operations"}
+         CREATE dcim.device:hypervisor-02                               {"object_type": "dcim.device", "object_id": 4, "contact": "(new) DCO Operations Desk", "role": "(new) operatio
+         UPDATE dcim.device:hypervisor-02                               {"owner": "(new) DCO Operations"}
+         CREATE dcim.device:hypervisor-03                               {"object_type": "dcim.device", "object_id": 5, "contact": "(new) DCO Operations Desk", "role": "(new) operatio
+         UPDATE dcim.device:hypervisor-03                               {"owner": "(new) DCO Operations"}
+         CREATE dcim.device:storage-01                                  {"object_type": "dcim.device", "object_id": 6, "contact": "(new) DCO Operations Desk", "role": "(new) operatio
+         UPDATE dcim.device:storage-01                                  {"owner": "(new) DCO Operations"}
+         CREATE dcim.device:storage-02                                  {"object_type": "dcim.device", "object_id": 7, "contact": "(new) DCO Operations Desk", "role": "(new) operatio
+         UPDATE dcim.device:storage-02                                  {"owner": "(new) DCO Operations"}
+         UPDATE dcim.rack:DUB-A01-R01                                   {"owner": "(new) DCO Operations"}
+         UPDATE dcim.rack:DUB-A01-R02                                   {"owner": "(new) DCO Operations"}
+         UPDATE dcim.rack:DUB-A01-R03                                   {"owner": "(new) DCO Operations"}
+         UPDATE dcim.rack:DUB-A01-R04                                   {"owner": "(new) DCO Operations"}
+         UPDATE dcim.rack:DUB-A01-R05                                   {"owner": "(new) DCO Operations"}
+         UPDATE dcim.rack:DUB-A01-R06                                   {"owner": "(new) DCO Operations"}
+         UPDATE dcim.rack:DUB-A01-R07                                   {"owner": "(new) DCO Operations"}
+         UPDATE dcim.rack:DUB-A01-R08                                   {"owner": "(new) DCO Operations"}
+         UPDATE dcim.rack:DUB-A01-R09                                   {"owner": "(new) DCO Operations"}
+         UPDATE dcim.rack:DUB-A01-R10                                   {"owner": "(new) DCO Operations"}
+         UPDATE dcim.rack:DUB-A02-R01                                   {"owner": "(new) DCO Operations"}
+         UPDATE dcim.rack:DUB-A02-R02                                   {"owner": "(new) DCO Operations"}
+         UPDATE dcim.rack:DUB-A02-R03                                   {"owner": "(new) DCO Operations"}
+         UPDATE dcim.rack:DUB-A02-R04                                   {"owner": "(new) DCO Operations"}
+         UPDATE dcim.rack:DUB-A02-R05                                   {"owner": "(new) DCO Operations"}
+         UPDATE dcim.rack:DUB-A02-R06                                   {"owner": "(new) DCO Operations"}
+         UPDATE dcim.rack:DUB-A02-R07                                   {"owner": "(new) DCO Operations"}
+         UPDATE dcim.rack:DUB-A02-R08                                   {"owner": "(new) DCO Operations"}
+         UPDATE dcim.rack:DUB-A02-R09                                   {"owner": "(new) DCO Operations"}
+         UPDATE dcim.rack:DUB-A02-R10                                   {"owner": "(new) DCO Operations"}
+         UPDATE dcim.rack:DUB-A03-R01                                   {"owner": "(new) DCO Operations"}
+         UPDATE dcim.rack:DUB-A03-R02                                   {"owner": "(new) DCO Operations"}
+         UPDATE dcim.rack:DUB-A03-R03                                   {"owner": "(new) DCO Operations"}
+         UPDATE dcim.rack:DUB-A03-R04                                   {"owner": "(new) DCO Operations"}
+         UPDATE dcim.rack:DUB-A03-R05                                   {"owner": "(new) DCO Operations"}
+         UPDATE dcim.rack:DUB-A03-R06                                   {"owner": "(new) DCO Operations"}
+         UPDATE dcim.rack:DUB-A03-R07                                   {"owner": "(new) DCO Operations"}
+         UPDATE dcim.rack:DUB-A03-R08                                   {"owner": "(new) DCO Operations"}
+         UPDATE dcim.rack:DUB-A03-R09                                   {"owner": "(new) DCO Operations"}
+         UPDATE dcim.rack:DUB-A03-R10                                   {"owner": "(new) DCO Operations"}
+         UPDATE dcim.rack:DUB-A04-R01                                   {"owner": "(new) DCO Operations"}
+         UPDATE dcim.rack:DUB-A04-R02                                   {"owner": "(new) DCO Operations"}
+         UPDATE dcim.rack:DUB-A04-R03                                   {"owner": "(new) DCO Operations"}
+         UPDATE dcim.rack:DUB-A04-R04                                   {"owner": "(new) DCO Operations"}
+         UPDATE dcim.rack:DUB-A04-R05                                   {"owner": "(new) DCO Operations"}
+         UPDATE dcim.rack:DUB-A04-R06                                   {"owner": "(new) DCO Operations"}
+         UPDATE dcim.rack:DUB-A04-R07                                   {"owner": "(new) DCO Operations"}
+         UPDATE dcim.rack:DUB-A04-R08                                   {"owner": "(new) DCO Operations"}
+         UPDATE dcim.rack:DUB-A04-R09                                   {"owner": "(new) DCO Operations"}
+         UPDATE dcim.rack:DUB-A04-R10                                   {"owner": "(new) DCO Operations"}
+         UPDATE dcim.rack:DUB-A05-R01                                   {"owner": "(new) DCO Operations"}
+         UPDATE dcim.rack:DUB-A05-R02                                   {"owner": "(new) DCO Operations"}
+         UPDATE dcim.rack:DUB-A05-R03                                   {"owner": "(new) DCO Operations"}
+         UPDATE dcim.rack:DUB-A05-R04                                   {"owner": "(new) DCO Operations"}
+         UPDATE dcim.rack:DUB-A05-R05                                   {"owner": "(new) DCO Operations"}
+         UPDATE dcim.rack:DUB-A05-R06                                   {"owner": "(new) DCO Operations"}
+         UPDATE dcim.rack:DUB-A05-R07                                   {"owner": "(new) DCO Operations"}
+         UPDATE dcim.rack:DUB-A05-R08                                   {"owner": "(new) DCO Operations"}
+         UPDATE dcim.rack:DUB-A05-R09                                   {"owner": "(new) DCO Operations"}
+         UPDATE dcim.rack:DUB-A05-R10                                   {"owner": "(new) DCO Operations"}
+         UPDATE dcim.rack:DUB-A06-R01                                   {"owner": "(new) DCO Operations"}
+         UPDATE dcim.rack:DUB-A06-R02                                   {"owner": "(new) DCO Operations"}
+         UPDATE dcim.rack:DUB-A06-R03                                   {"owner": "(new) DCO Operations"}
+         UPDATE dcim.rack:DUB-A06-R04                                   {"owner": "(new) DCO Operations"}
+         UPDATE dcim.rack:DUB-A06-R05                                   {"owner": "(new) DCO Operations"}
+         UPDATE dcim.rack:DUB-A06-R06                                   {"owner": "(new) DCO Operations"}
+         UPDATE dcim.rack:DUB-A06-R07                                   {"owner": "(new) DCO Operations"}
+         UPDATE dcim.rack:DUB-A06-R08                                   {"owner": "(new) DCO Operations"}
+         UPDATE dcim.rack:DUB-A06-R09                                   {"owner": "(new) DCO Operations"}
+         UPDATE dcim.rack:DUB-A06-R10                                   {"owner": "(new) DCO Operations"}
+         UPDATE dcim.rack:DUB-A07-R01                                   {"owner": "(new) DCO Operations"}
+         UPDATE dcim.rack:DUB-A07-R02                                   {"owner": "(new) DCO Operations"}
+         UPDATE dcim.rack:DUB-A07-R03                                   {"owner": "(new) DCO Operations"}
+         UPDATE dcim.rack:DUB-A07-R04                                   {"owner": "(new) DCO Operations"}
+         UPDATE dcim.rack:DUB-A07-R05                                   {"owner": "(new) DCO Operations"}
+         UPDATE dcim.rack:DUB-A07-R06                                   {"owner": "(new) DCO Operations"}
+         UPDATE dcim.rack:DUB-A07-R07                                   {"owner": "(new) DCO Operations"}
+         UPDATE dcim.rack:DUB-A07-R08                                   {"owner": "(new) DCO Operations"}
+         UPDATE dcim.rack:DUB-A07-R09                                   {"owner": "(new) DCO Operations"}
+         UPDATE dcim.rack:DUB-A07-R10                                   {"owner": "(new) DCO Operations"}
+         UPDATE dcim.rack:DUB-A08-R01                                   {"owner": "(new) DCO Operations"}
+         UPDATE dcim.rack:DUB-A08-R02                                   {"owner": "(new) DCO Operations"}
+         UPDATE dcim.rack:DUB-A08-R03                                   {"owner": "(new) DCO Operations"}
+         UPDATE dcim.rack:DUB-A08-R04                                   {"owner": "(new) DCO Operations"}
+         UPDATE dcim.rack:DUB-A08-R05                                   {"owner": "(new) DCO Operations"}
+         UPDATE dcim.rack:DUB-A08-R06                                   {"owner": "(new) DCO Operations"}
+         UPDATE dcim.rack:DUB-A08-R07                                   {"owner": "(new) DCO Operations"}
+         UPDATE dcim.rack:DUB-A08-R08                                   {"owner": "(new) DCO Operations"}
+         UPDATE dcim.rack:DUB-A08-R09                                   {"owner": "(new) DCO Operations"}
+         UPDATE dcim.rack:DUB-A08-R10                                   {"owner": "(new) DCO Operations"}
+         UPDATE dcim.rack:DUB-A09-R01                                   {"owner": "(new) DCO Operations"}
+         UPDATE dcim.rack:DUB-A09-R02                                   {"owner": "(new) DCO Operations"}
+         UPDATE dcim.rack:DUB-A09-R03                                   {"owner": "(new) DCO Operations"}
+         UPDATE dcim.rack:DUB-A09-R04                                   {"owner": "(new) DCO Operations"}
+         UPDATE dcim.rack:DUB-A09-R05                                   {"owner": "(new) DCO Operations"}
+         UPDATE dcim.rack:DUB-A09-R06                                   {"owner": "(new) DCO Operations"}
+         UPDATE dcim.rack:DUB-A09-R07                                   {"owner": "(new) DCO Operations"}
+         UPDATE dcim.rack:DUB-A09-R08                                   {"owner": "(new) DCO Operations"}
+         UPDATE dcim.rack:DUB-A09-R09                                   {"owner": "(new) DCO Operations"}
+         UPDATE dcim.rack:DUB-A09-R10                                   {"owner": "(new) DCO Operations"}
+         UPDATE dcim.rack:DUB-A10-R01                                   {"owner": "(new) DCO Operations"}
+         UPDATE dcim.rack:DUB-A10-R02                                   {"owner": "(new) DCO Operations"}
+         UPDATE dcim.rack:DUB-A10-R03                                   {"owner": "(new) DCO Operations"}
+         UPDATE dcim.rack:DUB-A10-R04                                   {"owner": "(new) DCO Operations"}
+         UPDATE dcim.rack:DUB-A10-R05                                   {"owner": "(new) DCO Operations"}
+         UPDATE dcim.rack:DUB-A10-R06                                   {"owner": "(new) DCO Operations"}
+         UPDATE dcim.rack:DUB-A10-R07                                   {"owner": "(new) DCO Operations"}
+         UPDATE dcim.rack:DUB-A10-R08                                   {"owner": "(new) DCO Operations"}
+         UPDATE dcim.rack:DUB-A10-R09                                   {"owner": "(new) DCO Operations"}
+         UPDATE dcim.rack:DUB-A10-R10                                   {"owner": "(new) DCO Operations"}
+         CREATE dcim.rack:DUB-B01-R01                                   {"object_type": "dcim.rack", "object_id": 101, "contact": "(new) DCO Operations Desk", "role": "(new) operatio
+         UPDATE dcim.rack:DUB-B01-R01                                   {"owner": "(new) DCO Operations"}
+         CREATE dcim.rack:DUB-B01-R02                                   {"object_type": "dcim.rack", "object_id": 102, "contact": "(new) DCO Operations Desk", "role": "(new) operatio
+         UPDATE dcim.rack:DUB-B01-R02                                   {"owner": "(new) DCO Operations"}
+         CREATE dcim.rack:DUB-B01-R03                                   {"object_type": "dcim.rack", "object_id": 103, "contact": "(new) DCO Operations Desk", "role": "(new) operatio
+         UPDATE dcim.rack:DUB-B01-R03                                   {"owner": "(new) DCO Operations"}
+         CREATE dcim.rack:DUB-B01-R04                                   {"object_type": "dcim.rack", "object_id": 104, "contact": "(new) DCO Operations Desk", "role": "(new) operatio
+         UPDATE dcim.rack:DUB-B01-R04                                   {"owner": "(new) DCO Operations"}
+         CREATE dcim.rack:DUB-B01-R05                                   {"object_type": "dcim.rack", "object_id": 105, "contact": "(new) DCO Operations Desk", "role": "(new) operatio
+         UPDATE dcim.rack:DUB-B01-R05                                   {"owner": "(new) DCO Operations"}
+         CREATE dcim.rack:DUB-B01-R06                                   {"object_type": "dcim.rack", "object_id": 106, "contact": "(new) DCO Operations Desk", "role": "(new) operatio
+         UPDATE dcim.rack:DUB-B01-R06                                   {"owner": "(new) DCO Operations"}
+         CREATE dcim.rack:DUB-B01-R07                                   {"object_type": "dcim.rack", "object_id": 107, "contact": "(new) DCO Operations Desk", "role": "(new) operatio
+         UPDATE dcim.rack:DUB-B01-R07                                   {"owner": "(new) DCO Operations"}
+         CREATE dcim.rack:DUB-B01-R08                                   {"object_type": "dcim.rack", "object_id": 108, "contact": "(new) DCO Operations Desk", "role": "(new) operatio
+         UPDATE dcim.rack:DUB-B01-R08                                   {"owner": "(new) DCO Operations"}
+         CREATE dcim.rack:DUB-B01-R09                                   {"object_type": "dcim.rack", "object_id": 109, "contact": "(new) DCO Operations Desk", "role": "(new) operatio
+         UPDATE dcim.rack:DUB-B01-R09                                   {"owner": "(new) DCO Operations"}
+         CREATE dcim.rack:DUB-B01-R10                                   {"object_type": "dcim.rack", "object_id": 110, "contact": "(new) DCO Operations Desk", "role": "(new) operatio
+         UPDATE dcim.rack:DUB-B01-R10                                   {"owner": "(new) DCO Operations"}
+         UPDATE dcim.rack:DUB-B02-R01                                   {"owner": "(new) DCO Operations"}
+         UPDATE dcim.rack:DUB-B02-R02                                   {"owner": "(new) DCO Operations"}
+         UPDATE dcim.rack:DUB-B02-R03                                   {"owner": "(new) DCO Operations"}
+         UPDATE dcim.rack:DUB-B02-R04                                   {"owner": "(new) DCO Operations"}
+         UPDATE dcim.rack:DUB-B02-R05                                   {"owner": "(new) DCO Operations"}
+         UPDATE dcim.rack:DUB-B02-R06                                   {"owner": "(new) DCO Operations"}
+         UPDATE dcim.rack:DUB-B02-R07                                   {"owner": "(new) DCO Operations"}
+         UPDATE dcim.rack:DUB-B02-R08                                   {"owner": "(new) DCO Operations"}
+         UPDATE dcim.rack:DUB-B02-R09                                   {"owner": "(new) DCO Operations"}
+         UPDATE dcim.rack:DUB-B02-R10                                   {"owner": "(new) DCO Operations"}
+         UPDATE dcim.rack:DUB-B03-R01                                   {"owner": "(new) DCO Operations"}
+         UPDATE dcim.rack:DUB-B03-R02                                   {"owner": "(new) DCO Operations"}
+         UPDATE dcim.rack:DUB-B03-R03                                   {"owner": "(new) DCO Operations"}
+         UPDATE dcim.rack:DUB-B03-R04                                   {"owner": "(new) DCO Operations"}
+         UPDATE dcim.rack:DUB-B03-R05                                   {"owner": "(new) DCO Operations"}
+         UPDATE dcim.rack:DUB-B03-R06                                   {"owner": "(new) DCO Operations"}
+         UPDATE dcim.rack:DUB-B03-R07                                   {"owner": "(new) DCO Operations"}
+         UPDATE dcim.rack:DUB-B03-R08                                   {"owner": "(new) DCO Operations"}
+         UPDATE dcim.rack:DUB-B03-R09                                   {"owner": "(new) DCO Operations"}
+         UPDATE dcim.rack:DUB-B03-R10                                   {"owner": "(new) DCO Operations"}
+         UPDATE dcim.rack:DUB-B04-R01                                   {"owner": "(new) DCO Operations"}
+         UPDATE dcim.rack:DUB-B04-R02                                   {"owner": "(new) DCO Operations"}
+         UPDATE dcim.rack:DUB-B04-R03                                   {"owner": "(new) DCO Operations"}
+         UPDATE dcim.rack:DUB-B04-R04                                   {"owner": "(new) DCO Operations"}
+         UPDATE dcim.rack:DUB-B04-R05                                   {"owner": "(new) DCO Operations"}
+         UPDATE dcim.rack:DUB-B04-R06                                   {"owner": "(new) DCO Operations"}
+         UPDATE dcim.rack:DUB-B04-R07                                   {"owner": "(new) DCO Operations"}
+         UPDATE dcim.rack:DUB-B04-R08                                   {"owner": "(new) DCO Operations"}
+         UPDATE dcim.rack:DUB-B04-R09                                   {"owner": "(new) DCO Operations"}
+         UPDATE dcim.rack:DUB-B04-R10                                   {"owner": "(new) DCO Operations"}
+         UPDATE dcim.rack:DUB-B05-R01                                   {"owner": "(new) DCO Operations"}
+         UPDATE dcim.rack:DUB-B05-R02                                   {"owner": "(new) DCO Operations"}
+         UPDATE dcim.rack:DUB-B05-R03                                   {"owner": "(new) DCO Operations"}
+         UPDATE dcim.rack:DUB-B05-R04                                   {"owner": "(new) DCO Operations"}
+         UPDATE dcim.rack:DUB-B05-R05                                   {"owner": "(new) DCO Operations"}
+         UPDATE dcim.rack:DUB-B05-R06                                   {"owner": "(new) DCO Operations"}
+         UPDATE dcim.rack:DUB-B05-R07                                   {"owner": "(new) DCO Operations"}
+         UPDATE dcim.rack:DUB-B05-R08                                   {"owner": "(new) DCO Operations"}
+         UPDATE dcim.rack:DUB-B05-R09                                   {"owner": "(new) DCO Operations"}
+         UPDATE dcim.rack:DUB-B05-R10                                   {"owner": "(new) DCO Operations"}
+         UPDATE dcim.rack:DUB-B06-R01                                   {"owner": "(new) DCO Operations"}
+         UPDATE dcim.rack:DUB-B06-R02                                   {"owner": "(new) DCO Operations"}
+         UPDATE dcim.rack:DUB-B06-R03                                   {"owner": "(new) DCO Operations"}
+         UPDATE dcim.rack:DUB-B06-R04                                   {"owner": "(new) DCO Operations"}
+         UPDATE dcim.rack:DUB-B06-R05                                   {"owner": "(new) DCO Operations"}
+         UPDATE dcim.rack:DUB-B06-R06                                   {"owner": "(new) DCO Operations"}
+         UPDATE dcim.rack:DUB-B06-R07                                   {"owner": "(new) DCO Operations"}
+         UPDATE dcim.rack:DUB-B06-R08                                   {"owner": "(new) DCO Operations"}
+         UPDATE dcim.rack:DUB-B06-R09                                   {"owner": "(new) DCO Operations"}
+         UPDATE dcim.rack:DUB-B06-R10                                   {"owner": "(new) DCO Operations"}
+         UPDATE dcim.rack:DUB-B07-R01                                   {"owner": "(new) DCO Operations"}
+         UPDATE dcim.rack:DUB-B07-R02                                   {"owner": "(new) DCO Operations"}
+         UPDATE dcim.rack:DUB-B07-R03                                   {"owner": "(new) DCO Operations"}
+         UPDATE dcim.rack:DUB-B07-R04                                   {"owner": "(new) DCO Operations"}
+         UPDATE dcim.rack:DUB-B07-R05                                   {"owner": "(new) DCO Operations"}
+         UPDATE dcim.rack:DUB-B07-R06                                   {"owner": "(new) DCO Operations"}
+         UPDATE dcim.rack:DUB-B07-R07                                   {"owner": "(new) DCO Operations"}
+         UPDATE dcim.rack:DUB-B07-R08                                   {"owner": "(new) DCO Operations"}
+         UPDATE dcim.rack:DUB-B07-R09                                   {"owner": "(new) DCO Operations"}
+         UPDATE dcim.rack:DUB-B07-R10                                   {"owner": "(new) DCO Operations"}
+         UPDATE dcim.rack:DUB-B08-R01                                   {"owner": "(new) DCO Operations"}
+         UPDATE dcim.rack:DUB-B08-R02                                   {"owner": "(new) DCO Operations"}
+         UPDATE dcim.rack:DUB-B08-R03                                   {"owner": "(new) DCO Operations"}
+         UPDATE dcim.rack:DUB-B08-R04                                   {"owner": "(new) DCO Operations"}
+         UPDATE dcim.rack:DUB-B08-R05                                   {"owner": "(new) DCO Operations"}
+         UPDATE dcim.rack:DUB-B08-R06                                   {"owner": "(new) DCO Operations"}
+         UPDATE dcim.rack:DUB-B08-R07                                   {"owner": "(new) DCO Operations"}
+         UPDATE dcim.rack:DUB-B08-R08                                   {"owner": "(new) DCO Operations"}
+         UPDATE dcim.rack:DUB-B08-R09                                   {"owner": "(new) DCO Operations"}
+         UPDATE dcim.rack:DUB-B08-R10                                   {"owner": "(new) DCO Operations"}
+         UPDATE dcim.rack:DUB-B09-R01                                   {"owner": "(new) DCO Operations"}
+         UPDATE dcim.rack:DUB-B09-R02                                   {"owner": "(new) DCO Operations"}
+         UPDATE dcim.rack:DUB-B09-R03                                   {"owner": "(new) DCO Operations"}
+         UPDATE dcim.rack:DUB-B09-R04                                   {"owner": "(new) DCO Operations"}
+         UPDATE dcim.rack:DUB-B09-R05                                   {"owner": "(new) DCO Operations"}
+         UPDATE dcim.rack:DUB-B09-R06                                   {"owner": "(new) DCO Operations"}
+         UPDATE dcim.rack:DUB-B09-R07                                   {"owner": "(new) DCO Operations"}
+         UPDATE dcim.rack:DUB-B09-R08                                   {"owner": "(new) DCO Operations"}
+         UPDATE dcim.rack:DUB-B09-R09                                   {"owner": "(new) DCO Operations"}
+         UPDATE dcim.rack:DUB-B09-R10                                   {"owner": "(new) DCO Operations"}
+         UPDATE dcim.rack:DUB-B10-R01                                   {"owner": "(new) DCO Operations"}
+         UPDATE dcim.rack:DUB-B10-R02                                   {"owner": "(new) DCO Operations"}
+         UPDATE dcim.rack:DUB-B10-R03                                   {"owner": "(new) DCO Operations"}
+         UPDATE dcim.rack:DUB-B10-R04                                   {"owner": "(new) DCO Operations"}
+         UPDATE dcim.rack:DUB-B10-R05                                   {"owner": "(new) DCO Operations"}
+         UPDATE dcim.rack:DUB-B10-R06                                   {"owner": "(new) DCO Operations"}
+         UPDATE dcim.rack:DUB-B10-R07                                   {"owner": "(new) DCO Operations"}
+         UPDATE dcim.rack:DUB-B10-R08                                   {"owner": "(new) DCO Operations"}
+         UPDATE dcim.rack:DUB-B10-R09                                   {"owner": "(new) DCO Operations"}
+         UPDATE dcim.rack:DUB-B10-R10                                   {"owner": "(new) DCO Operations"}
+         UPDATE dcim.site:Dublin Private Data Centre                    {"owner": "(new) DCO Operations"}
+         UPDATE ipam.prefix:global|10.0.0.0/8                           {"owner": "(new) Network Engineering"}
+         UPDATE ipam.prefix:global|10.10.0.0/16                         {"owner": "(new) Network Engineering"}
+         UPDATE ipam.prefix:global|10.10.10.0/24                        {"owner": "(new) Network Engineering"}
+         UPDATE ipam.prefix:global|10.10.20.0/24                        {"owner": "(new) Network Engineering"}
+         UPDATE ipam.prefix:global|10.10.30.0/24                        {"owner": "(new) Network Engineering"}
+         UPDATE ipam.prefix:global|10.20.0.0/16                         {"owner": "(new) Network Engineering"}
+         UPDATE ipam.prefix:global|10.20.10.0/24                        {"owner": "(new) Network Engineering"}
+         UPDATE ipam.prefix:global|10.20.20.0/24                        {"owner": "(new) Network Engineering"}
+         UPDATE ipam.prefix:global|10.20.30.0/24                        {"owner": "(new) Network Engineering"}
+         UPDATE ipam.prefix:global|10.30.0.0/16                         {"owner": "(new) Network Engineering"}
+         UPDATE ipam.prefix:global|10.30.10.0/24                        {"owner": "(new) Network Engineering"}
+         UPDATE ipam.prefix:global|10.30.20.0/24                        {"owner": "(new) Network Engineering"}
+         UPDATE ipam.prefix:global|10.40.0.0/16                         {"owner": "(new) Network Engineering"}
+         UPDATE ipam.prefix:global|10.40.10.0/24                        {"owner": "(new) Network Engineering"}
+         UPDATE ipam.prefix:global|10.50.0.0/16                         {"owner": "(new) Network Engineering"}
+         UPDATE ipam.prefix:global|10.50.10.0/24                        {"owner": "(new) Network Engineering"}
+         UPDATE ipam.prefix:global|10.100.0.0/16                        {"owner": "(new) Network Engineering"}
+         UPDATE ipam.prefix:global|10.110.0.0/16                        {"owner": "(new) Network Engineering"}
+         UPDATE ipam.prefix:DUB-FABRIC-UNDERLAY|10.60.0.0/16            {"owner": "(new) Network Engineering"}
+         UPDATE ipam.prefix:DUB-FABRIC-UNDERLAY|10.60.1.64/27           {"owner": "(new) Network Engineering"}
+         UPDATE ipam.prefix:DUB-FABRIC-UNDERLAY|10.60.1.64/31           {"owner": "(new) Network Engineering"}
+         UPDATE ipam.prefix:DUB-FABRIC-UNDERLAY|10.60.1.66/31           {"owner": "(new) Network Engineering"}
+         UPDATE ipam.prefix:DUB-FABRIC-UNDERLAY|10.60.1.68/31           {"owner": "(new) Network Engineering"}
+         UPDATE ipam.prefix:DUB-FABRIC-UNDERLAY|10.60.1.70/31           {"owner": "(new) Network Engineering"}
+         UPDATE ipam.prefix:DUB-FABRIC-UNDERLAY|10.60.1.72/31           {"owner": "(new) Network Engineering"}
+         UPDATE ipam.prefix:DUB-FABRIC-UNDERLAY|10.60.1.74/31           {"owner": "(new) Network Engineering"}
+         UPDATE ipam.prefix:DUB-FABRIC-UNDERLAY|10.60.1.76/31           {"owner": "(new) Network Engineering"}
+         UPDATE ipam.prefix:DUB-FABRIC-UNDERLAY|10.60.1.78/31           {"owner": "(new) Network Engineering"}
+         UPDATE ipam.prefix:DUB-FABRIC-UNDERLAY|10.60.1.80/31           {"owner": "(new) Network Engineering"}
+         UPDATE ipam.prefix:DUB-FABRIC-UNDERLAY|10.60.1.82/31           {"owner": "(new) Network Engineering"}
+         UPDATE ipam.prefix:DUB-FABRIC-UNDERLAY|10.60.1.84/31           {"owner": "(new) Network Engineering"}
+         UPDATE ipam.prefix:DUB-FABRIC-UNDERLAY|10.60.1.86/31           {"owner": "(new) Network Engineering"}
+         UPDATE ipam.prefix:DUB-FABRIC-UNDERLAY|10.60.1.88/31           {"owner": "(new) Network Engineering"}
+         UPDATE ipam.prefix:DUB-FABRIC-UNDERLAY|10.60.1.90/31           {"owner": "(new) Network Engineering"}
+         UPDATE ipam.prefix:DUB-FABRIC-UNDERLAY|10.60.254.0/23          {"owner": "(new) Network Engineering"}
+         UPDATE ipam.prefix:DUB-FABRIC-UNDERLAY|10.70.0.0/16            {"owner": "(new) Network Engineering"}
+         UPDATE ipam.prefix:DUB-FABRIC-UNDERLAY|10.70.1.64/27           {"owner": "(new) Network Engineering"}
+         UPDATE ipam.prefix:DUB-FABRIC-UNDERLAY|10.70.1.64/31           {"owner": "(new) Network Engineering"}
+         UPDATE ipam.prefix:DUB-FABRIC-UNDERLAY|10.70.1.66/31           {"owner": "(new) Network Engineering"}
+         UPDATE ipam.prefix:DUB-FABRIC-UNDERLAY|10.70.1.68/31           {"owner": "(new) Network Engineering"}
+         UPDATE ipam.prefix:DUB-FABRIC-UNDERLAY|10.70.1.70/31           {"owner": "(new) Network Engineering"}
+         UPDATE ipam.prefix:DUB-FABRIC-UNDERLAY|10.70.1.72/31           {"owner": "(new) Network Engineering"}
+         UPDATE ipam.prefix:DUB-FABRIC-UNDERLAY|10.70.1.74/31           {"owner": "(new) Network Engineering"}
+         UPDATE ipam.prefix:DUB-FABRIC-UNDERLAY|10.70.1.76/31           {"owner": "(new) Network Engineering"}
+         UPDATE ipam.prefix:DUB-FABRIC-UNDERLAY|10.70.1.78/31           {"owner": "(new) Network Engineering"}
+         UPDATE ipam.prefix:DUB-FABRIC-UNDERLAY|10.70.1.80/31           {"owner": "(new) Network Engineering"}
+         UPDATE ipam.prefix:DUB-FABRIC-UNDERLAY|10.70.1.82/31           {"owner": "(new) Network Engineering"}
+         UPDATE ipam.prefix:DUB-FABRIC-UNDERLAY|10.70.1.84/31           {"owner": "(new) Network Engineering"}
+         UPDATE ipam.prefix:DUB-FABRIC-UNDERLAY|10.70.1.86/31           {"owner": "(new) Network Engineering"}
+         UPDATE ipam.prefix:DUB-FABRIC-UNDERLAY|10.70.1.88/31           {"owner": "(new) Network Engineering"}
+         UPDATE ipam.prefix:DUB-FABRIC-UNDERLAY|10.70.1.90/31           {"owner": "(new) Network Engineering"}
+         UPDATE ipam.vlan:110                                           {"owner": "(new) Network Engineering"}
+         UPDATE ipam.vlan:120                                           {"owner": "(new) Network Engineering"}
+         UPDATE ipam.vlan:130                                           {"owner": "(new) Network Engineering"}
+         UPDATE ipam.vlan:210                                           {"owner": "(new) Network Engineering"}
+         UPDATE ipam.vlan:220                                           {"owner": "(new) Network Engineering"}
+         UPDATE ipam.vlan:230                                           {"owner": "(new) Network Engineering"}
+         UPDATE ipam.vlan:310                                           {"owner": "(new) Network Engineering"}
+         UPDATE ipam.vlan:320                                           {"owner": "(new) Network Engineering"}
+         UPDATE ipam.vlan:410                                           {"owner": "(new) Network Engineering"}
+         UPDATE ipam.vlan:510                                           {"owner": "(new) Network Engineering"}
+         UPDATE ipam.asn:65001                                          {"owner": "(new) Network Engineering"}
+         UPDATE ipam.asn:65002                                          {"owner": "(new) Network Engineering"}
+         UPDATE ipam.asn:65111                                          {"owner": "(new) Network Engineering"}
+         UPDATE ipam.asn:65112                                          {"owner": "(new) Network Engineering"}
+         UPDATE ipam.asn:65113                                          {"owner": "(new) Network Engineering"}
+         UPDATE ipam.asn:65114                                          {"owner": "(new) Network Engineering"}
+         UPDATE ipam.asn:65115                                          {"owner": "(new) Network Engineering"}
+         UPDATE ipam.asn:65116                                          {"owner": "(new) Network Engineering"}
+         UPDATE ipam.asn:65117                                          {"owner": "(new) Network Engineering"}
+         UPDATE ipam.asn:65118                                          {"owner": "(new) Network Engineering"}
+         UPDATE ipam.asn:65119                                          {"owner": "(new) Network Engineering"}
+         UPDATE ipam.asn:65120                                          {"owner": "(new) Network Engineering"}
+         UPDATE ipam.asn:65121                                          {"owner": "(new) Network Engineering"}
+         UPDATE ipam.asn:65122                                          {"owner": "(new) Network Engineering"}
+         UPDATE ipam.asn:65123                                          {"owner": "(new) Network Engineering"}
+         UPDATE ipam.asn:65124                                          {"owner": "(new) Network Engineering"}
+Operations planned=361 executed=0 remaining_after=361 blocked=0 deferred=0
+Invariants after : {"canonical_address_set_sha256": "c01f9570e4ad805d681322294f5d35b0c0a4df6afbcf3b37b584559db9c1a286", "canonical_matches_baseline": true, "canonical_count": 120, "canonical_csv_sha256_ok": true, "ip_address_count": 199, "changelog_deletes": 291, "prefix14_utilisation": 47.2441, "prefix14_utilisation_ok": true}
+Validation       : {}
+RESULT: PLANNED
+Evidence: 07-testing/raw/stage18b/18b-1-plan-20261203T220710Z.json

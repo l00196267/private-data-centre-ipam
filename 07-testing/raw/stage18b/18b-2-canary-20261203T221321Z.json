@@ -1,0 +1,2069 @@
+{
+  "stage": "18B",
+  "substage": 2,
+  "mode": "canary",
+  "change_reference": "CHG-18B-2-IPAM-ROLES",
+  "timestamp_utc": "20261203T221321Z",
+  "result": "PASS",
+  "plan": {
+    "operations": [
+      {
+        "kind": "create",
+        "endpoint": "ipam/roles/",
+        "target": "ipam-role:management",
+        "payload": {
+          "name": "Management",
+          "slug": "management",
+          "weight": 100,
+          "description": "Out-of-band"
+        },
+        "reason": "Functional IPAM role",
+        "definitional": true
+      },
+      {
+        "kind": "create",
+        "endpoint": "ipam/roles/",
+        "target": "ipam-role:compute",
+        "payload": {
+          "name": "Compute",
+          "slug": "compute",
+          "weight": 200,
+          "description": "Production"
+        },
+        "reason": "Functional IPAM role",
+        "definitional": true
+      },
+      {
+        "kind": "create",
+        "endpoint": "ipam/roles/",
+        "target": "ipam-role:storage",
+        "payload": {
+          "name": "Storage",
+          "slug": "storage",
+          "weight": 300,
+          "description": "SAN and storage replication"
+        },
+        "reason": "Functional IPAM role",
+        "definitional": true
+      },
+      {
+        "kind": "create",
+        "endpoint": "ipam/roles/",
+        "target": "ipam-role:backup",
+        "payload": {
+          "name": "Backup",
+          "slug": "backup",
+          "weight": 400,
+          "description": "Backup services"
+        },
+        "reason": "Functional IPAM role",
+        "definitional": true
+      },
+      {
+        "kind": "create",
+        "endpoint": "ipam/roles/",
+        "target": "ipam-role:dmz",
+        "payload": {
+          "name": "DMZ",
+          "slug": "dmz",
+          "weight": 500,
+          "description": "Public-facing services"
+        },
+        "reason": "Functional IPAM role",
+        "definitional": true
+      },
+      {
+        "kind": "create",
+        "endpoint": "ipam/roles/",
+        "target": "ipam-role:fabric-a",
+        "payload": {
+          "name": "Fabric-A Underlay",
+          "slug": "fabric-a",
+          "weight": 600,
+          "description": "Fabric-A routed underlay (Spine A side)"
+        },
+        "reason": "Functional IPAM role",
+        "definitional": true
+      },
+      {
+        "kind": "create",
+        "endpoint": "ipam/roles/",
+        "target": "ipam-role:fabric-b",
+        "payload": {
+          "name": "Fabric-B Underlay",
+          "slug": "fabric-b",
+          "weight": 610,
+          "description": "Fabric-B routed underlay (Spine B side)"
+        },
+        "reason": "Functional IPAM role",
+        "definitional": true
+      },
+      {
+        "kind": "create",
+        "endpoint": "ipam/roles/",
+        "target": "ipam-role:fabric-loopback",
+        "payload": {
+          "name": "Fabric Loopback",
+          "slug": "fabric-loopback",
+          "weight": 620,
+          "description": "Router-ID / BGP loopback pool shared by both fabrics"
+        },
+        "reason": "Functional IPAM role",
+        "definitional": true
+      },
+      {
+        "kind": "create",
+        "endpoint": "ipam/roles/",
+        "target": "ipam-role:hybrid",
+        "payload": {
+          "name": "Hybrid Cloud",
+          "slug": "hybrid",
+          "weight": 700,
+          "description": "Reserved for AWS hybrid integration"
+        },
+        "reason": "Functional IPAM role",
+        "definitional": true
+      },
+      {
+        "kind": "create",
+        "endpoint": "ipam/roles/",
+        "target": "ipam-role:remote-site",
+        "payload": {
+          "name": "Remote Site",
+          "slug": "remote-site",
+          "weight": 800,
+          "description": "Reserved for remote-site integration"
+        },
+        "reason": "Functional IPAM role",
+        "definitional": true
+      },
+      {
+        "kind": "update",
+        "endpoint": "ipam/prefixes/",
+        "object_id": 2,
+        "target": "ipam.prefix:global|10.10.0.0/16",
+        "payload": {
+          "role": "(new) management"
+        },
+        "current": {
+          "role": null
+        },
+        "reason": "Prefix purpose = management",
+        "definitional": false
+      },
+      {
+        "kind": "update",
+        "endpoint": "ipam/prefixes/",
+        "object_id": 9,
+        "target": "ipam.prefix:global|10.10.10.0/24",
+        "payload": {
+          "role": "(new) management"
+        },
+        "current": {
+          "role": null
+        },
+        "reason": "Prefix purpose = management",
+        "definitional": false
+      },
+      {
+        "kind": "update",
+        "endpoint": "ipam/prefixes/",
+        "object_id": 10,
+        "target": "ipam.prefix:global|10.10.20.0/24",
+        "payload": {
+          "role": "(new) management"
+        },
+        "current": {
+          "role": null
+        },
+        "reason": "Prefix purpose = management",
+        "definitional": false
+      },
+      {
+        "kind": "update",
+        "endpoint": "ipam/prefixes/",
+        "object_id": 11,
+        "target": "ipam.prefix:global|10.10.30.0/24",
+        "payload": {
+          "role": "(new) management"
+        },
+        "current": {
+          "role": null
+        },
+        "reason": "Prefix purpose = management",
+        "definitional": false
+      },
+      {
+        "kind": "update",
+        "endpoint": "ipam/prefixes/",
+        "object_id": 3,
+        "target": "ipam.prefix:global|10.20.0.0/16",
+        "payload": {
+          "role": "(new) compute"
+        },
+        "current": {
+          "role": null
+        },
+        "reason": "Prefix purpose = compute",
+        "definitional": false
+      },
+      {
+        "kind": "update",
+        "endpoint": "ipam/prefixes/",
+        "object_id": 12,
+        "target": "ipam.prefix:global|10.20.10.0/24",
+        "payload": {
+          "role": "(new) compute"
+        },
+        "current": {
+          "role": null
+        },
+        "reason": "Prefix purpose = compute",
+        "definitional": false
+      },
+      {
+        "kind": "update",
+        "endpoint": "ipam/prefixes/",
+        "object_id": 13,
+        "target": "ipam.prefix:global|10.20.20.0/24",
+        "payload": {
+          "role": "(new) compute"
+        },
+        "current": {
+          "role": null
+        },
+        "reason": "Prefix purpose = compute",
+        "definitional": false
+      },
+      {
+        "kind": "update",
+        "endpoint": "ipam/prefixes/",
+        "object_id": 14,
+        "target": "ipam.prefix:global|10.20.30.0/24",
+        "payload": {
+          "role": "(new) compute"
+        },
+        "current": {
+          "role": null
+        },
+        "reason": "Prefix purpose = compute",
+        "definitional": false
+      },
+      {
+        "kind": "update",
+        "endpoint": "ipam/prefixes/",
+        "object_id": 4,
+        "target": "ipam.prefix:global|10.30.0.0/16",
+        "payload": {
+          "role": "(new) storage"
+        },
+        "current": {
+          "role": null
+        },
+        "reason": "Prefix purpose = storage",
+        "definitional": false
+      },
+      {
+        "kind": "update",
+        "endpoint": "ipam/prefixes/",
+        "object_id": 15,
+        "target": "ipam.prefix:global|10.30.10.0/24",
+        "payload": {
+          "role": "(new) storage"
+        },
+        "current": {
+          "role": null
+        },
+        "reason": "Prefix purpose = storage",
+        "definitional": false
+      },
+      {
+        "kind": "update",
+        "endpoint": "ipam/prefixes/",
+        "object_id": 16,
+        "target": "ipam.prefix:global|10.30.20.0/24",
+        "payload": {
+          "role": "(new) storage"
+        },
+        "current": {
+          "role": null
+        },
+        "reason": "Prefix purpose = storage",
+        "definitional": false
+      },
+      {
+        "kind": "update",
+        "endpoint": "ipam/prefixes/",
+        "object_id": 5,
+        "target": "ipam.prefix:global|10.40.0.0/16",
+        "payload": {
+          "role": "(new) backup"
+        },
+        "current": {
+          "role": null
+        },
+        "reason": "Prefix purpose = backup",
+        "definitional": false
+      },
+      {
+        "kind": "update",
+        "endpoint": "ipam/prefixes/",
+        "object_id": 17,
+        "target": "ipam.prefix:global|10.40.10.0/24",
+        "payload": {
+          "role": "(new) backup"
+        },
+        "current": {
+          "role": null
+        },
+        "reason": "Prefix purpose = backup",
+        "definitional": false
+      },
+      {
+        "kind": "update",
+        "endpoint": "ipam/prefixes/",
+        "object_id": 6,
+        "target": "ipam.prefix:global|10.50.0.0/16",
+        "payload": {
+          "role": "(new) dmz"
+        },
+        "current": {
+          "role": null
+        },
+        "reason": "Prefix purpose = dmz",
+        "definitional": false
+      },
+      {
+        "kind": "update",
+        "endpoint": "ipam/prefixes/",
+        "object_id": 18,
+        "target": "ipam.prefix:global|10.50.10.0/24",
+        "payload": {
+          "role": "(new) dmz"
+        },
+        "current": {
+          "role": null
+        },
+        "reason": "Prefix purpose = dmz",
+        "definitional": false
+      },
+      {
+        "kind": "update",
+        "endpoint": "ipam/prefixes/",
+        "object_id": 7,
+        "target": "ipam.prefix:global|10.100.0.0/16",
+        "payload": {
+          "role": "(new) hybrid"
+        },
+        "current": {
+          "role": null
+        },
+        "reason": "Prefix purpose = hybrid",
+        "definitional": false
+      },
+      {
+        "kind": "update",
+        "endpoint": "ipam/prefixes/",
+        "object_id": 8,
+        "target": "ipam.prefix:global|10.110.0.0/16",
+        "payload": {
+          "role": "(new) remote-site"
+        },
+        "current": {
+          "role": null
+        },
+        "reason": "Prefix purpose = remote-site",
+        "definitional": false
+      },
+      {
+        "kind": "update",
+        "endpoint": "ipam/prefixes/",
+        "object_id": 19,
+        "target": "ipam.prefix:DUB-FABRIC-UNDERLAY|10.60.0.0/16",
+        "payload": {
+          "role": "(new) fabric-a"
+        },
+        "current": {
+          "role": null
+        },
+        "reason": "Prefix purpose = fabric-a",
+        "definitional": false
+      },
+      {
+        "kind": "update",
+        "endpoint": "ipam/prefixes/",
+        "object_id": 21,
+        "target": "ipam.prefix:DUB-FABRIC-UNDERLAY|10.60.1.64/27",
+        "payload": {
+          "role": "(new) fabric-a"
+        },
+        "current": {
+          "role": null
+        },
+        "reason": "Prefix purpose = fabric-a",
+        "definitional": false
+      },
+      {
+        "kind": "update",
+        "endpoint": "ipam/prefixes/",
+        "object_id": 23,
+        "target": "ipam.prefix:DUB-FABRIC-UNDERLAY|10.60.1.64/31",
+        "payload": {
+          "role": "(new) fabric-a"
+        },
+        "current": {
+          "role": null
+        },
+        "reason": "Prefix purpose = fabric-a",
+        "definitional": false
+      },
+      {
+        "kind": "update",
+        "endpoint": "ipam/prefixes/",
+        "object_id": 24,
+        "target": "ipam.prefix:DUB-FABRIC-UNDERLAY|10.60.1.66/31",
+        "payload": {
+          "role": "(new) fabric-a"
+        },
+        "current": {
+          "role": null
+        },
+        "reason": "Prefix purpose = fabric-a",
+        "definitional": false
+      },
+      {
+        "kind": "update",
+        "endpoint": "ipam/prefixes/",
+        "object_id": 25,
+        "target": "ipam.prefix:DUB-FABRIC-UNDERLAY|10.60.1.68/31",
+        "payload": {
+          "role": "(new) fabric-a"
+        },
+        "current": {
+          "role": null
+        },
+        "reason": "Prefix purpose = fabric-a",
+        "definitional": false
+      },
+      {
+        "kind": "update",
+        "endpoint": "ipam/prefixes/",
+        "object_id": 26,
+        "target": "ipam.prefix:DUB-FABRIC-UNDERLAY|10.60.1.70/31",
+        "payload": {
+          "role": "(new) fabric-a"
+        },
+        "current": {
+          "role": null
+        },
+        "reason": "Prefix purpose = fabric-a",
+        "definitional": false
+      },
+      {
+        "kind": "update",
+        "endpoint": "ipam/prefixes/",
+        "object_id": 27,
+        "target": "ipam.prefix:DUB-FABRIC-UNDERLAY|10.60.1.72/31",
+        "payload": {
+          "role": "(new) fabric-a"
+        },
+        "current": {
+          "role": null
+        },
+        "reason": "Prefix purpose = fabric-a",
+        "definitional": false
+      },
+      {
+        "kind": "update",
+        "endpoint": "ipam/prefixes/",
+        "object_id": 28,
+        "target": "ipam.prefix:DUB-FABRIC-UNDERLAY|10.60.1.74/31",
+        "payload": {
+          "role": "(new) fabric-a"
+        },
+        "current": {
+          "role": null
+        },
+        "reason": "Prefix purpose = fabric-a",
+        "definitional": false
+      },
+      {
+        "kind": "update",
+        "endpoint": "ipam/prefixes/",
+        "object_id": 29,
+        "target": "ipam.prefix:DUB-FABRIC-UNDERLAY|10.60.1.76/31",
+        "payload": {
+          "role": "(new) fabric-a"
+        },
+        "current": {
+          "role": null
+        },
+        "reason": "Prefix purpose = fabric-a",
+        "definitional": false
+      },
+      {
+        "kind": "update",
+        "endpoint": "ipam/prefixes/",
+        "object_id": 30,
+        "target": "ipam.prefix:DUB-FABRIC-UNDERLAY|10.60.1.78/31",
+        "payload": {
+          "role": "(new) fabric-a"
+        },
+        "current": {
+          "role": null
+        },
+        "reason": "Prefix purpose = fabric-a",
+        "definitional": false
+      },
+      {
+        "kind": "update",
+        "endpoint": "ipam/prefixes/",
+        "object_id": 31,
+        "target": "ipam.prefix:DUB-FABRIC-UNDERLAY|10.60.1.80/31",
+        "payload": {
+          "role": "(new) fabric-a"
+        },
+        "current": {
+          "role": null
+        },
+        "reason": "Prefix purpose = fabric-a",
+        "definitional": false
+      },
+      {
+        "kind": "update",
+        "endpoint": "ipam/prefixes/",
+        "object_id": 32,
+        "target": "ipam.prefix:DUB-FABRIC-UNDERLAY|10.60.1.82/31",
+        "payload": {
+          "role": "(new) fabric-a"
+        },
+        "current": {
+          "role": null
+        },
+        "reason": "Prefix purpose = fabric-a",
+        "definitional": false
+      },
+      {
+        "kind": "update",
+        "endpoint": "ipam/prefixes/",
+        "object_id": 33,
+        "target": "ipam.prefix:DUB-FABRIC-UNDERLAY|10.60.1.84/31",
+        "payload": {
+          "role": "(new) fabric-a"
+        },
+        "current": {
+          "role": null
+        },
+        "reason": "Prefix purpose = fabric-a",
+        "definitional": false
+      },
+      {
+        "kind": "update",
+        "endpoint": "ipam/prefixes/",
+        "object_id": 34,
+        "target": "ipam.prefix:DUB-FABRIC-UNDERLAY|10.60.1.86/31",
+        "payload": {
+          "role": "(new) fabric-a"
+        },
+        "current": {
+          "role": null
+        },
+        "reason": "Prefix purpose = fabric-a",
+        "definitional": false
+      },
+      {
+        "kind": "update",
+        "endpoint": "ipam/prefixes/",
+        "object_id": 35,
+        "target": "ipam.prefix:DUB-FABRIC-UNDERLAY|10.60.1.88/31",
+        "payload": {
+          "role": "(new) fabric-a"
+        },
+        "current": {
+          "role": null
+        },
+        "reason": "Prefix purpose = fabric-a",
+        "definitional": false
+      },
+      {
+        "kind": "update",
+        "endpoint": "ipam/prefixes/",
+        "object_id": 36,
+        "target": "ipam.prefix:DUB-FABRIC-UNDERLAY|10.60.1.90/31",
+        "payload": {
+          "role": "(new) fabric-a"
+        },
+        "current": {
+          "role": null
+        },
+        "reason": "Prefix purpose = fabric-a",
+        "definitional": false
+      },
+      {
+        "kind": "update",
+        "endpoint": "ipam/prefixes/",
+        "object_id": 51,
+        "target": "ipam.prefix:DUB-FABRIC-UNDERLAY|10.60.254.0/23",
+        "payload": {
+          "role": "(new) fabric-loopback"
+        },
+        "current": {
+          "role": null
+        },
+        "reason": "Prefix purpose = fabric-loopback",
+        "definitional": false
+      },
+      {
+        "kind": "update",
+        "endpoint": "ipam/prefixes/",
+        "object_id": 20,
+        "target": "ipam.prefix:DUB-FABRIC-UNDERLAY|10.70.0.0/16",
+        "payload": {
+          "role": "(new) fabric-b"
+        },
+        "current": {
+          "role": null
+        },
+        "reason": "Prefix purpose = fabric-b",
+        "definitional": false
+      },
+      {
+        "kind": "update",
+        "endpoint": "ipam/prefixes/",
+        "object_id": 22,
+        "target": "ipam.prefix:DUB-FABRIC-UNDERLAY|10.70.1.64/27",
+        "payload": {
+          "role": "(new) fabric-b"
+        },
+        "current": {
+          "role": null
+        },
+        "reason": "Prefix purpose = fabric-b",
+        "definitional": false
+      },
+      {
+        "kind": "update",
+        "endpoint": "ipam/prefixes/",
+        "object_id": 37,
+        "target": "ipam.prefix:DUB-FABRIC-UNDERLAY|10.70.1.64/31",
+        "payload": {
+          "role": "(new) fabric-b"
+        },
+        "current": {
+          "role": null
+        },
+        "reason": "Prefix purpose = fabric-b",
+        "definitional": false
+      },
+      {
+        "kind": "update",
+        "endpoint": "ipam/prefixes/",
+        "object_id": 38,
+        "target": "ipam.prefix:DUB-FABRIC-UNDERLAY|10.70.1.66/31",
+        "payload": {
+          "role": "(new) fabric-b"
+        },
+        "current": {
+          "role": null
+        },
+        "reason": "Prefix purpose = fabric-b",
+        "definitional": false
+      },
+      {
+        "kind": "update",
+        "endpoint": "ipam/prefixes/",
+        "object_id": 39,
+        "target": "ipam.prefix:DUB-FABRIC-UNDERLAY|10.70.1.68/31",
+        "payload": {
+          "role": "(new) fabric-b"
+        },
+        "current": {
+          "role": null
+        },
+        "reason": "Prefix purpose = fabric-b",
+        "definitional": false
+      },
+      {
+        "kind": "update",
+        "endpoint": "ipam/prefixes/",
+        "object_id": 40,
+        "target": "ipam.prefix:DUB-FABRIC-UNDERLAY|10.70.1.70/31",
+        "payload": {
+          "role": "(new) fabric-b"
+        },
+        "current": {
+          "role": null
+        },
+        "reason": "Prefix purpose = fabric-b",
+        "definitional": false
+      },
+      {
+        "kind": "update",
+        "endpoint": "ipam/prefixes/",
+        "object_id": 41,
+        "target": "ipam.prefix:DUB-FABRIC-UNDERLAY|10.70.1.72/31",
+        "payload": {
+          "role": "(new) fabric-b"
+        },
+        "current": {
+          "role": null
+        },
+        "reason": "Prefix purpose = fabric-b",
+        "definitional": false
+      },
+      {
+        "kind": "update",
+        "endpoint": "ipam/prefixes/",
+        "object_id": 42,
+        "target": "ipam.prefix:DUB-FABRIC-UNDERLAY|10.70.1.74/31",
+        "payload": {
+          "role": "(new) fabric-b"
+        },
+        "current": {
+          "role": null
+        },
+        "reason": "Prefix purpose = fabric-b",
+        "definitional": false
+      },
+      {
+        "kind": "update",
+        "endpoint": "ipam/prefixes/",
+        "object_id": 43,
+        "target": "ipam.prefix:DUB-FABRIC-UNDERLAY|10.70.1.76/31",
+        "payload": {
+          "role": "(new) fabric-b"
+        },
+        "current": {
+          "role": null
+        },
+        "reason": "Prefix purpose = fabric-b",
+        "definitional": false
+      },
+      {
+        "kind": "update",
+        "endpoint": "ipam/prefixes/",
+        "object_id": 44,
+        "target": "ipam.prefix:DUB-FABRIC-UNDERLAY|10.70.1.78/31",
+        "payload": {
+          "role": "(new) fabric-b"
+        },
+        "current": {
+          "role": null
+        },
+        "reason": "Prefix purpose = fabric-b",
+        "definitional": false
+      },
+      {
+        "kind": "update",
+        "endpoint": "ipam/prefixes/",
+        "object_id": 45,
+        "target": "ipam.prefix:DUB-FABRIC-UNDERLAY|10.70.1.80/31",
+        "payload": {
+          "role": "(new) fabric-b"
+        },
+        "current": {
+          "role": null
+        },
+        "reason": "Prefix purpose = fabric-b",
+        "definitional": false
+      },
+      {
+        "kind": "update",
+        "endpoint": "ipam/prefixes/",
+        "object_id": 46,
+        "target": "ipam.prefix:DUB-FABRIC-UNDERLAY|10.70.1.82/31",
+        "payload": {
+          "role": "(new) fabric-b"
+        },
+        "current": {
+          "role": null
+        },
+        "reason": "Prefix purpose = fabric-b",
+        "definitional": false
+      },
+      {
+        "kind": "update",
+        "endpoint": "ipam/prefixes/",
+        "object_id": 47,
+        "target": "ipam.prefix:DUB-FABRIC-UNDERLAY|10.70.1.84/31",
+        "payload": {
+          "role": "(new) fabric-b"
+        },
+        "current": {
+          "role": null
+        },
+        "reason": "Prefix purpose = fabric-b",
+        "definitional": false
+      },
+      {
+        "kind": "update",
+        "endpoint": "ipam/prefixes/",
+        "object_id": 48,
+        "target": "ipam.prefix:DUB-FABRIC-UNDERLAY|10.70.1.86/31",
+        "payload": {
+          "role": "(new) fabric-b"
+        },
+        "current": {
+          "role": null
+        },
+        "reason": "Prefix purpose = fabric-b",
+        "definitional": false
+      },
+      {
+        "kind": "update",
+        "endpoint": "ipam/prefixes/",
+        "object_id": 49,
+        "target": "ipam.prefix:DUB-FABRIC-UNDERLAY|10.70.1.88/31",
+        "payload": {
+          "role": "(new) fabric-b"
+        },
+        "current": {
+          "role": null
+        },
+        "reason": "Prefix purpose = fabric-b",
+        "definitional": false
+      },
+      {
+        "kind": "update",
+        "endpoint": "ipam/prefixes/",
+        "object_id": 50,
+        "target": "ipam.prefix:DUB-FABRIC-UNDERLAY|10.70.1.90/31",
+        "payload": {
+          "role": "(new) fabric-b"
+        },
+        "current": {
+          "role": null
+        },
+        "reason": "Prefix purpose = fabric-b",
+        "definitional": false
+      },
+      {
+        "kind": "update",
+        "endpoint": "ipam/vlans/",
+        "object_id": 1,
+        "target": "ipam.vlan:110",
+        "payload": {
+          "role": "(new) management"
+        },
+        "current": {
+          "role": null
+        },
+        "reason": "VLAN purpose = management",
+        "definitional": false
+      },
+      {
+        "kind": "update",
+        "endpoint": "ipam/vlans/",
+        "object_id": 2,
+        "target": "ipam.vlan:120",
+        "payload": {
+          "role": "(new) management"
+        },
+        "current": {
+          "role": null
+        },
+        "reason": "VLAN purpose = management",
+        "definitional": false
+      },
+      {
+        "kind": "update",
+        "endpoint": "ipam/vlans/",
+        "object_id": 3,
+        "target": "ipam.vlan:130",
+        "payload": {
+          "role": "(new) management"
+        },
+        "current": {
+          "role": null
+        },
+        "reason": "VLAN purpose = management",
+        "definitional": false
+      },
+      {
+        "kind": "update",
+        "endpoint": "ipam/vlans/",
+        "object_id": 4,
+        "target": "ipam.vlan:210",
+        "payload": {
+          "role": "(new) compute"
+        },
+        "current": {
+          "role": null
+        },
+        "reason": "VLAN purpose = compute",
+        "definitional": false
+      },
+      {
+        "kind": "update",
+        "endpoint": "ipam/vlans/",
+        "object_id": 5,
+        "target": "ipam.vlan:220",
+        "payload": {
+          "role": "(new) compute"
+        },
+        "current": {
+          "role": null
+        },
+        "reason": "VLAN purpose = compute",
+        "definitional": false
+      },
+      {
+        "kind": "update",
+        "endpoint": "ipam/vlans/",
+        "object_id": 6,
+        "target": "ipam.vlan:230",
+        "payload": {
+          "role": "(new) compute"
+        },
+        "current": {
+          "role": null
+        },
+        "reason": "VLAN purpose = compute",
+        "definitional": false
+      },
+      {
+        "kind": "update",
+        "endpoint": "ipam/vlans/",
+        "object_id": 7,
+        "target": "ipam.vlan:310",
+        "payload": {
+          "role": "(new) storage"
+        },
+        "current": {
+          "role": null
+        },
+        "reason": "VLAN purpose = storage",
+        "definitional": false
+      },
+      {
+        "kind": "update",
+        "endpoint": "ipam/vlans/",
+        "object_id": 8,
+        "target": "ipam.vlan:320",
+        "payload": {
+          "role": "(new) storage"
+        },
+        "current": {
+          "role": null
+        },
+        "reason": "VLAN purpose = storage",
+        "definitional": false
+      },
+      {
+        "kind": "update",
+        "endpoint": "ipam/vlans/",
+        "object_id": 9,
+        "target": "ipam.vlan:410",
+        "payload": {
+          "role": "(new) backup"
+        },
+        "current": {
+          "role": null
+        },
+        "reason": "VLAN purpose = backup",
+        "definitional": false
+      },
+      {
+        "kind": "update",
+        "endpoint": "ipam/vlans/",
+        "object_id": 10,
+        "target": "ipam.vlan:510",
+        "payload": {
+          "role": "(new) dmz"
+        },
+        "current": {
+          "role": null
+        },
+        "reason": "VLAN purpose = dmz",
+        "definitional": false
+      }
+    ],
+    "blocked": []
+  },
+  "executed": [
+    {
+      "kind": "create",
+      "endpoint": "ipam/roles/",
+      "target": "ipam-role:management",
+      "object_type": null,
+      "object_id": 1,
+      "payload": {
+        "name": "Management",
+        "slug": "management",
+        "weight": 100,
+        "description": "Out-of-band"
+      },
+      "previous": null,
+      "journal_entry": null,
+      "reason": "Functional IPAM role"
+    },
+    {
+      "kind": "create",
+      "endpoint": "ipam/roles/",
+      "target": "ipam-role:compute",
+      "object_type": null,
+      "object_id": 2,
+      "payload": {
+        "name": "Compute",
+        "slug": "compute",
+        "weight": 200,
+        "description": "Production"
+      },
+      "previous": null,
+      "journal_entry": null,
+      "reason": "Functional IPAM role"
+    },
+    {
+      "kind": "create",
+      "endpoint": "ipam/roles/",
+      "target": "ipam-role:storage",
+      "object_type": null,
+      "object_id": 3,
+      "payload": {
+        "name": "Storage",
+        "slug": "storage",
+        "weight": 300,
+        "description": "SAN and storage replication"
+      },
+      "previous": null,
+      "journal_entry": null,
+      "reason": "Functional IPAM role"
+    },
+    {
+      "kind": "create",
+      "endpoint": "ipam/roles/",
+      "target": "ipam-role:backup",
+      "object_type": null,
+      "object_id": 4,
+      "payload": {
+        "name": "Backup",
+        "slug": "backup",
+        "weight": 400,
+        "description": "Backup services"
+      },
+      "previous": null,
+      "journal_entry": null,
+      "reason": "Functional IPAM role"
+    },
+    {
+      "kind": "create",
+      "endpoint": "ipam/roles/",
+      "target": "ipam-role:dmz",
+      "object_type": null,
+      "object_id": 5,
+      "payload": {
+        "name": "DMZ",
+        "slug": "dmz",
+        "weight": 500,
+        "description": "Public-facing services"
+      },
+      "previous": null,
+      "journal_entry": null,
+      "reason": "Functional IPAM role"
+    },
+    {
+      "kind": "create",
+      "endpoint": "ipam/roles/",
+      "target": "ipam-role:fabric-a",
+      "object_type": null,
+      "object_id": 6,
+      "payload": {
+        "name": "Fabric-A Underlay",
+        "slug": "fabric-a",
+        "weight": 600,
+        "description": "Fabric-A routed underlay (Spine A side)"
+      },
+      "previous": null,
+      "journal_entry": null,
+      "reason": "Functional IPAM role"
+    },
+    {
+      "kind": "create",
+      "endpoint": "ipam/roles/",
+      "target": "ipam-role:fabric-b",
+      "object_type": null,
+      "object_id": 7,
+      "payload": {
+        "name": "Fabric-B Underlay",
+        "slug": "fabric-b",
+        "weight": 610,
+        "description": "Fabric-B routed underlay (Spine B side)"
+      },
+      "previous": null,
+      "journal_entry": null,
+      "reason": "Functional IPAM role"
+    },
+    {
+      "kind": "create",
+      "endpoint": "ipam/roles/",
+      "target": "ipam-role:fabric-loopback",
+      "object_type": null,
+      "object_id": 8,
+      "payload": {
+        "name": "Fabric Loopback",
+        "slug": "fabric-loopback",
+        "weight": 620,
+        "description": "Router-ID / BGP loopback pool shared by both fabrics"
+      },
+      "previous": null,
+      "journal_entry": null,
+      "reason": "Functional IPAM role"
+    },
+    {
+      "kind": "create",
+      "endpoint": "ipam/roles/",
+      "target": "ipam-role:hybrid",
+      "object_type": null,
+      "object_id": 9,
+      "payload": {
+        "name": "Hybrid Cloud",
+        "slug": "hybrid",
+        "weight": 700,
+        "description": "Reserved for AWS hybrid integration"
+      },
+      "previous": null,
+      "journal_entry": null,
+      "reason": "Functional IPAM role"
+    },
+    {
+      "kind": "create",
+      "endpoint": "ipam/roles/",
+      "target": "ipam-role:remote-site",
+      "object_type": null,
+      "object_id": 10,
+      "payload": {
+        "name": "Remote Site",
+        "slug": "remote-site",
+        "weight": 800,
+        "description": "Reserved for remote-site integration"
+      },
+      "previous": null,
+      "journal_entry": null,
+      "reason": "Functional IPAM role"
+    },
+    {
+      "kind": "update",
+      "endpoint": "ipam/prefixes/",
+      "target": "ipam.prefix:global|10.40.10.0/24",
+      "object_type": "ipam.prefix",
+      "object_id": 17,
+      "payload": {
+        "role": 4
+      },
+      "previous": {
+        "role": null
+      },
+      "journal_entry": 302,
+      "reason": "Prefix purpose = backup"
+    },
+    {
+      "kind": "update",
+      "endpoint": "ipam/vlans/",
+      "target": "ipam.vlan:410",
+      "object_type": "ipam.vlan",
+      "object_id": 9,
+      "payload": {
+        "role": 4
+      },
+      "previous": {
+        "role": null
+      },
+      "journal_entry": 303,
+      "reason": "VLAN purpose = backup"
+    }
+  ],
+  "remaining_operations": [
+    {
+      "kind": "update",
+      "endpoint": "ipam/prefixes/",
+      "object_id": 2,
+      "target": "ipam.prefix:global|10.10.0.0/16",
+      "payload": {
+        "role": 1
+      },
+      "current": {
+        "role": null
+      },
+      "reason": "Prefix purpose = management",
+      "definitional": false
+    },
+    {
+      "kind": "update",
+      "endpoint": "ipam/prefixes/",
+      "object_id": 9,
+      "target": "ipam.prefix:global|10.10.10.0/24",
+      "payload": {
+        "role": 1
+      },
+      "current": {
+        "role": null
+      },
+      "reason": "Prefix purpose = management",
+      "definitional": false
+    },
+    {
+      "kind": "update",
+      "endpoint": "ipam/prefixes/",
+      "object_id": 10,
+      "target": "ipam.prefix:global|10.10.20.0/24",
+      "payload": {
+        "role": 1
+      },
+      "current": {
+        "role": null
+      },
+      "reason": "Prefix purpose = management",
+      "definitional": false
+    },
+    {
+      "kind": "update",
+      "endpoint": "ipam/prefixes/",
+      "object_id": 11,
+      "target": "ipam.prefix:global|10.10.30.0/24",
+      "payload": {
+        "role": 1
+      },
+      "current": {
+        "role": null
+      },
+      "reason": "Prefix purpose = management",
+      "definitional": false
+    },
+    {
+      "kind": "update",
+      "endpoint": "ipam/prefixes/",
+      "object_id": 3,
+      "target": "ipam.prefix:global|10.20.0.0/16",
+      "payload": {
+        "role": 2
+      },
+      "current": {
+        "role": null
+      },
+      "reason": "Prefix purpose = compute",
+      "definitional": false
+    },
+    {
+      "kind": "update",
+      "endpoint": "ipam/prefixes/",
+      "object_id": 12,
+      "target": "ipam.prefix:global|10.20.10.0/24",
+      "payload": {
+        "role": 2
+      },
+      "current": {
+        "role": null
+      },
+      "reason": "Prefix purpose = compute",
+      "definitional": false
+    },
+    {
+      "kind": "update",
+      "endpoint": "ipam/prefixes/",
+      "object_id": 13,
+      "target": "ipam.prefix:global|10.20.20.0/24",
+      "payload": {
+        "role": 2
+      },
+      "current": {
+        "role": null
+      },
+      "reason": "Prefix purpose = compute",
+      "definitional": false
+    },
+    {
+      "kind": "update",
+      "endpoint": "ipam/prefixes/",
+      "object_id": 14,
+      "target": "ipam.prefix:global|10.20.30.0/24",
+      "payload": {
+        "role": 2
+      },
+      "current": {
+        "role": null
+      },
+      "reason": "Prefix purpose = compute",
+      "definitional": false
+    },
+    {
+      "kind": "update",
+      "endpoint": "ipam/prefixes/",
+      "object_id": 4,
+      "target": "ipam.prefix:global|10.30.0.0/16",
+      "payload": {
+        "role": 3
+      },
+      "current": {
+        "role": null
+      },
+      "reason": "Prefix purpose = storage",
+      "definitional": false
+    },
+    {
+      "kind": "update",
+      "endpoint": "ipam/prefixes/",
+      "object_id": 15,
+      "target": "ipam.prefix:global|10.30.10.0/24",
+      "payload": {
+        "role": 3
+      },
+      "current": {
+        "role": null
+      },
+      "reason": "Prefix purpose = storage",
+      "definitional": false
+    },
+    {
+      "kind": "update",
+      "endpoint": "ipam/prefixes/",
+      "object_id": 16,
+      "target": "ipam.prefix:global|10.30.20.0/24",
+      "payload": {
+        "role": 3
+      },
+      "current": {
+        "role": null
+      },
+      "reason": "Prefix purpose = storage",
+      "definitional": false
+    },
+    {
+      "kind": "update",
+      "endpoint": "ipam/prefixes/",
+      "object_id": 5,
+      "target": "ipam.prefix:global|10.40.0.0/16",
+      "payload": {
+        "role": 4
+      },
+      "current": {
+        "role": null
+      },
+      "reason": "Prefix purpose = backup",
+      "definitional": false
+    },
+    {
+      "kind": "update",
+      "endpoint": "ipam/prefixes/",
+      "object_id": 6,
+      "target": "ipam.prefix:global|10.50.0.0/16",
+      "payload": {
+        "role": 5
+      },
+      "current": {
+        "role": null
+      },
+      "reason": "Prefix purpose = dmz",
+      "definitional": false
+    },
+    {
+      "kind": "update",
+      "endpoint": "ipam/prefixes/",
+      "object_id": 18,
+      "target": "ipam.prefix:global|10.50.10.0/24",
+      "payload": {
+        "role": 5
+      },
+      "current": {
+        "role": null
+      },
+      "reason": "Prefix purpose = dmz",
+      "definitional": false
+    },
+    {
+      "kind": "update",
+      "endpoint": "ipam/prefixes/",
+      "object_id": 7,
+      "target": "ipam.prefix:global|10.100.0.0/16",
+      "payload": {
+        "role": 9
+      },
+      "current": {
+        "role": null
+      },
+      "reason": "Prefix purpose = hybrid",
+      "definitional": false
+    },
+    {
+      "kind": "update",
+      "endpoint": "ipam/prefixes/",
+      "object_id": 8,
+      "target": "ipam.prefix:global|10.110.0.0/16",
+      "payload": {
+        "role": 10
+      },
+      "current": {
+        "role": null
+      },
+      "reason": "Prefix purpose = remote-site",
+      "definitional": false
+    },
+    {
+      "kind": "update",
+      "endpoint": "ipam/prefixes/",
+      "object_id": 19,
+      "target": "ipam.prefix:DUB-FABRIC-UNDERLAY|10.60.0.0/16",
+      "payload": {
+        "role": 6
+      },
+      "current": {
+        "role": null
+      },
+      "reason": "Prefix purpose = fabric-a",
+      "definitional": false
+    },
+    {
+      "kind": "update",
+      "endpoint": "ipam/prefixes/",
+      "object_id": 21,
+      "target": "ipam.prefix:DUB-FABRIC-UNDERLAY|10.60.1.64/27",
+      "payload": {
+        "role": 6
+      },
+      "current": {
+        "role": null
+      },
+      "reason": "Prefix purpose = fabric-a",
+      "definitional": false
+    },
+    {
+      "kind": "update",
+      "endpoint": "ipam/prefixes/",
+      "object_id": 23,
+      "target": "ipam.prefix:DUB-FABRIC-UNDERLAY|10.60.1.64/31",
+      "payload": {
+        "role": 6
+      },
+      "current": {
+        "role": null
+      },
+      "reason": "Prefix purpose = fabric-a",
+      "definitional": false
+    },
+    {
+      "kind": "update",
+      "endpoint": "ipam/prefixes/",
+      "object_id": 24,
+      "target": "ipam.prefix:DUB-FABRIC-UNDERLAY|10.60.1.66/31",
+      "payload": {
+        "role": 6
+      },
+      "current": {
+        "role": null
+      },
+      "reason": "Prefix purpose = fabric-a",
+      "definitional": false
+    },
+    {
+      "kind": "update",
+      "endpoint": "ipam/prefixes/",
+      "object_id": 25,
+      "target": "ipam.prefix:DUB-FABRIC-UNDERLAY|10.60.1.68/31",
+      "payload": {
+        "role": 6
+      },
+      "current": {
+        "role": null
+      },
+      "reason": "Prefix purpose = fabric-a",
+      "definitional": false
+    },
+    {
+      "kind": "update",
+      "endpoint": "ipam/prefixes/",
+      "object_id": 26,
+      "target": "ipam.prefix:DUB-FABRIC-UNDERLAY|10.60.1.70/31",
+      "payload": {
+        "role": 6
+      },
+      "current": {
+        "role": null
+      },
+      "reason": "Prefix purpose = fabric-a",
+      "definitional": false
+    },
+    {
+      "kind": "update",
+      "endpoint": "ipam/prefixes/",
+      "object_id": 27,
+      "target": "ipam.prefix:DUB-FABRIC-UNDERLAY|10.60.1.72/31",
+      "payload": {
+        "role": 6
+      },
+      "current": {
+        "role": null
+      },
+      "reason": "Prefix purpose = fabric-a",
+      "definitional": false
+    },
+    {
+      "kind": "update",
+      "endpoint": "ipam/prefixes/",
+      "object_id": 28,
+      "target": "ipam.prefix:DUB-FABRIC-UNDERLAY|10.60.1.74/31",
+      "payload": {
+        "role": 6
+      },
+      "current": {
+        "role": null
+      },
+      "reason": "Prefix purpose = fabric-a",
+      "definitional": false
+    },
+    {
+      "kind": "update",
+      "endpoint": "ipam/prefixes/",
+      "object_id": 29,
+      "target": "ipam.prefix:DUB-FABRIC-UNDERLAY|10.60.1.76/31",
+      "payload": {
+        "role": 6
+      },
+      "current": {
+        "role": null
+      },
+      "reason": "Prefix purpose = fabric-a",
+      "definitional": false
+    },
+    {
+      "kind": "update",
+      "endpoint": "ipam/prefixes/",
+      "object_id": 30,
+      "target": "ipam.prefix:DUB-FABRIC-UNDERLAY|10.60.1.78/31",
+      "payload": {
+        "role": 6
+      },
+      "current": {
+        "role": null
+      },
+      "reason": "Prefix purpose = fabric-a",
+      "definitional": false
+    },
+    {
+      "kind": "update",
+      "endpoint": "ipam/prefixes/",
+      "object_id": 31,
+      "target": "ipam.prefix:DUB-FABRIC-UNDERLAY|10.60.1.80/31",
+      "payload": {
+        "role": 6
+      },
+      "current": {
+        "role": null
+      },
+      "reason": "Prefix purpose = fabric-a",
+      "definitional": false
+    },
+    {
+      "kind": "update",
+      "endpoint": "ipam/prefixes/",
+      "object_id": 32,
+      "target": "ipam.prefix:DUB-FABRIC-UNDERLAY|10.60.1.82/31",
+      "payload": {
+        "role": 6
+      },
+      "current": {
+        "role": null
+      },
+      "reason": "Prefix purpose = fabric-a",
+      "definitional": false
+    },
+    {
+      "kind": "update",
+      "endpoint": "ipam/prefixes/",
+      "object_id": 33,
+      "target": "ipam.prefix:DUB-FABRIC-UNDERLAY|10.60.1.84/31",
+      "payload": {
+        "role": 6
+      },
+      "current": {
+        "role": null
+      },
+      "reason": "Prefix purpose = fabric-a",
+      "definitional": false
+    },
+    {
+      "kind": "update",
+      "endpoint": "ipam/prefixes/",
+      "object_id": 34,
+      "target": "ipam.prefix:DUB-FABRIC-UNDERLAY|10.60.1.86/31",
+      "payload": {
+        "role": 6
+      },
+      "current": {
+        "role": null
+      },
+      "reason": "Prefix purpose = fabric-a",
+      "definitional": false
+    },
+    {
+      "kind": "update",
+      "endpoint": "ipam/prefixes/",
+      "object_id": 35,
+      "target": "ipam.prefix:DUB-FABRIC-UNDERLAY|10.60.1.88/31",
+      "payload": {
+        "role": 6
+      },
+      "current": {
+        "role": null
+      },
+      "reason": "Prefix purpose = fabric-a",
+      "definitional": false
+    },
+    {
+      "kind": "update",
+      "endpoint": "ipam/prefixes/",
+      "object_id": 36,
+      "target": "ipam.prefix:DUB-FABRIC-UNDERLAY|10.60.1.90/31",
+      "payload": {
+        "role": 6
+      },
+      "current": {
+        "role": null
+      },
+      "reason": "Prefix purpose = fabric-a",
+      "definitional": false
+    },
+    {
+      "kind": "update",
+      "endpoint": "ipam/prefixes/",
+      "object_id": 51,
+      "target": "ipam.prefix:DUB-FABRIC-UNDERLAY|10.60.254.0/23",
+      "payload": {
+        "role": 8
+      },
+      "current": {
+        "role": null
+      },
+      "reason": "Prefix purpose = fabric-loopback",
+      "definitional": false
+    },
+    {
+      "kind": "update",
+      "endpoint": "ipam/prefixes/",
+      "object_id": 20,
+      "target": "ipam.prefix:DUB-FABRIC-UNDERLAY|10.70.0.0/16",
+      "payload": {
+        "role": 7
+      },
+      "current": {
+        "role": null
+      },
+      "reason": "Prefix purpose = fabric-b",
+      "definitional": false
+    },
+    {
+      "kind": "update",
+      "endpoint": "ipam/prefixes/",
+      "object_id": 22,
+      "target": "ipam.prefix:DUB-FABRIC-UNDERLAY|10.70.1.64/27",
+      "payload": {
+        "role": 7
+      },
+      "current": {
+        "role": null
+      },
+      "reason": "Prefix purpose = fabric-b",
+      "definitional": false
+    },
+    {
+      "kind": "update",
+      "endpoint": "ipam/prefixes/",
+      "object_id": 37,
+      "target": "ipam.prefix:DUB-FABRIC-UNDERLAY|10.70.1.64/31",
+      "payload": {
+        "role": 7
+      },
+      "current": {
+        "role": null
+      },
+      "reason": "Prefix purpose = fabric-b",
+      "definitional": false
+    },
+    {
+      "kind": "update",
+      "endpoint": "ipam/prefixes/",
+      "object_id": 38,
+      "target": "ipam.prefix:DUB-FABRIC-UNDERLAY|10.70.1.66/31",
+      "payload": {
+        "role": 7
+      },
+      "current": {
+        "role": null
+      },
+      "reason": "Prefix purpose = fabric-b",
+      "definitional": false
+    },
+    {
+      "kind": "update",
+      "endpoint": "ipam/prefixes/",
+      "object_id": 39,
+      "target": "ipam.prefix:DUB-FABRIC-UNDERLAY|10.70.1.68/31",
+      "payload": {
+        "role": 7
+      },
+      "current": {
+        "role": null
+      },
+      "reason": "Prefix purpose = fabric-b",
+      "definitional": false
+    },
+    {
+      "kind": "update",
+      "endpoint": "ipam/prefixes/",
+      "object_id": 40,
+      "target": "ipam.prefix:DUB-FABRIC-UNDERLAY|10.70.1.70/31",
+      "payload": {
+        "role": 7
+      },
+      "current": {
+        "role": null
+      },
+      "reason": "Prefix purpose = fabric-b",
+      "definitional": false
+    },
+    {
+      "kind": "update",
+      "endpoint": "ipam/prefixes/",
+      "object_id": 41,
+      "target": "ipam.prefix:DUB-FABRIC-UNDERLAY|10.70.1.72/31",
+      "payload": {
+        "role": 7
+      },
+      "current": {
+        "role": null
+      },
+      "reason": "Prefix purpose = fabric-b",
+      "definitional": false
+    },
+    {
+      "kind": "update",
+      "endpoint": "ipam/prefixes/",
+      "object_id": 42,
+      "target": "ipam.prefix:DUB-FABRIC-UNDERLAY|10.70.1.74/31",
+      "payload": {
+        "role": 7
+      },
+      "current": {
+        "role": null
+      },
+      "reason": "Prefix purpose = fabric-b",
+      "definitional": false
+    },
+    {
+      "kind": "update",
+      "endpoint": "ipam/prefixes/",
+      "object_id": 43,
+      "target": "ipam.prefix:DUB-FABRIC-UNDERLAY|10.70.1.76/31",
+      "payload": {
+        "role": 7
+      },
+      "current": {
+        "role": null
+      },
+      "reason": "Prefix purpose = fabric-b",
+      "definitional": false
+    },
+    {
+      "kind": "update",
+      "endpoint": "ipam/prefixes/",
+      "object_id": 44,
+      "target": "ipam.prefix:DUB-FABRIC-UNDERLAY|10.70.1.78/31",
+      "payload": {
+        "role": 7
+      },
+      "current": {
+        "role": null
+      },
+      "reason": "Prefix purpose = fabric-b",
+      "definitional": false
+    },
+    {
+      "kind": "update",
+      "endpoint": "ipam/prefixes/",
+      "object_id": 45,
+      "target": "ipam.prefix:DUB-FABRIC-UNDERLAY|10.70.1.80/31",
+      "payload": {
+        "role": 7
+      },
+      "current": {
+        "role": null
+      },
+      "reason": "Prefix purpose = fabric-b",
+      "definitional": false
+    },
+    {
+      "kind": "update",
+      "endpoint": "ipam/prefixes/",
+      "object_id": 46,
+      "target": "ipam.prefix:DUB-FABRIC-UNDERLAY|10.70.1.82/31",
+      "payload": {
+        "role": 7
+      },
+      "current": {
+        "role": null
+      },
+      "reason": "Prefix purpose = fabric-b",
+      "definitional": false
+    },
+    {
+      "kind": "update",
+      "endpoint": "ipam/prefixes/",
+      "object_id": 47,
+      "target": "ipam.prefix:DUB-FABRIC-UNDERLAY|10.70.1.84/31",
+      "payload": {
+        "role": 7
+      },
+      "current": {
+        "role": null
+      },
+      "reason": "Prefix purpose = fabric-b",
+      "definitional": false
+    },
+    {
+      "kind": "update",
+      "endpoint": "ipam/prefixes/",
+      "object_id": 48,
+      "target": "ipam.prefix:DUB-FABRIC-UNDERLAY|10.70.1.86/31",
+      "payload": {
+        "role": 7
+      },
+      "current": {
+        "role": null
+      },
+      "reason": "Prefix purpose = fabric-b",
+      "definitional": false
+    },
+    {
+      "kind": "update",
+      "endpoint": "ipam/prefixes/",
+      "object_id": 49,
+      "target": "ipam.prefix:DUB-FABRIC-UNDERLAY|10.70.1.88/31",
+      "payload": {
+        "role": 7
+      },
+      "current": {
+        "role": null
+      },
+      "reason": "Prefix purpose = fabric-b",
+      "definitional": false
+    },
+    {
+      "kind": "update",
+      "endpoint": "ipam/prefixes/",
+      "object_id": 50,
+      "target": "ipam.prefix:DUB-FABRIC-UNDERLAY|10.70.1.90/31",
+      "payload": {
+        "role": 7
+      },
+      "current": {
+        "role": null
+      },
+      "reason": "Prefix purpose = fabric-b",
+      "definitional": false
+    },
+    {
+      "kind": "update",
+      "endpoint": "ipam/vlans/",
+      "object_id": 1,
+      "target": "ipam.vlan:110",
+      "payload": {
+        "role": 1
+      },
+      "current": {
+        "role": null
+      },
+      "reason": "VLAN purpose = management",
+      "definitional": false
+    },
+    {
+      "kind": "update",
+      "endpoint": "ipam/vlans/",
+      "object_id": 2,
+      "target": "ipam.vlan:120",
+      "payload": {
+        "role": 1
+      },
+      "current": {
+        "role": null
+      },
+      "reason": "VLAN purpose = management",
+      "definitional": false
+    },
+    {
+      "kind": "update",
+      "endpoint": "ipam/vlans/",
+      "object_id": 3,
+      "target": "ipam.vlan:130",
+      "payload": {
+        "role": 1
+      },
+      "current": {
+        "role": null
+      },
+      "reason": "VLAN purpose = management",
+      "definitional": false
+    },
+    {
+      "kind": "update",
+      "endpoint": "ipam/vlans/",
+      "object_id": 4,
+      "target": "ipam.vlan:210",
+      "payload": {
+        "role": 2
+      },
+      "current": {
+        "role": null
+      },
+      "reason": "VLAN purpose = compute",
+      "definitional": false
+    },
+    {
+      "kind": "update",
+      "endpoint": "ipam/vlans/",
+      "object_id": 5,
+      "target": "ipam.vlan:220",
+      "payload": {
+        "role": 2
+      },
+      "current": {
+        "role": null
+      },
+      "reason": "VLAN purpose = compute",
+      "definitional": false
+    },
+    {
+      "kind": "update",
+      "endpoint": "ipam/vlans/",
+      "object_id": 6,
+      "target": "ipam.vlan:230",
+      "payload": {
+        "role": 2
+      },
+      "current": {
+        "role": null
+      },
+      "reason": "VLAN purpose = compute",
+      "definitional": false
+    },
+    {
+      "kind": "update",
+      "endpoint": "ipam/vlans/",
+      "object_id": 7,
+      "target": "ipam.vlan:310",
+      "payload": {
+        "role": 3
+      },
+      "current": {
+        "role": null
+      },
+      "reason": "VLAN purpose = storage",
+      "definitional": false
+    },
+    {
+      "kind": "update",
+      "endpoint": "ipam/vlans/",
+      "object_id": 8,
+      "target": "ipam.vlan:320",
+      "payload": {
+        "role": 3
+      },
+      "current": {
+        "role": null
+      },
+      "reason": "VLAN purpose = storage",
+      "definitional": false
+    },
+    {
+      "kind": "update",
+      "endpoint": "ipam/vlans/",
+      "object_id": 10,
+      "target": "ipam.vlan:510",
+      "payload": {
+        "role": 5
+      },
+      "current": {
+        "role": null
+      },
+      "reason": "VLAN purpose = dmz",
+      "definitional": false
+    }
+  ],
+  "blocked": [],
+  "invariants_before": {
+    "canonical_address_set_sha256": "c01f9570e4ad805d681322294f5d35b0c0a4df6afbcf3b37b584559db9c1a286",
+    "canonical_matches_baseline": true,
+    "canonical_count": 120,
+    "canonical_csv_sha256_ok": true,
+    "ip_address_count": 199,
+    "changelog_deletes": 291,
+    "prefix14_utilisation": 47.2441,
+    "prefix14_utilisation_ok": true
+  },
+  "invariants_after": {
+    "canonical_address_set_sha256": "c01f9570e4ad805d681322294f5d35b0c0a4df6afbcf3b37b584559db9c1a286",
+    "canonical_matches_baseline": true,
+    "canonical_count": 120,
+    "canonical_csv_sha256_ok": true,
+    "ip_address_count": 199,
+    "changelog_deletes": 291,
+    "prefix14_utilisation": 47.2441,
+    "prefix14_utilisation_ok": true
+  },
+  "invariants_ok": true,
+  "validation": {
+    "unroled_prefixes": [
+      "global|10.10.0.0/16",
+      "global|10.10.10.0/24",
+      "global|10.10.20.0/24",
+      "global|10.10.30.0/24",
+      "global|10.20.0.0/16",
+      "global|10.20.10.0/24",
+      "global|10.20.20.0/24",
+      "global|10.20.30.0/24",
+      "global|10.30.0.0/16",
+      "global|10.30.10.0/24",
+      "global|10.30.20.0/24",
+      "global|10.40.0.0/16",
+      "global|10.50.0.0/16",
+      "global|10.50.10.0/24",
+      "global|10.100.0.0/16",
+      "global|10.110.0.0/16",
+      "DUB-FABRIC-UNDERLAY|10.60.0.0/16",
+      "DUB-FABRIC-UNDERLAY|10.60.1.64/27",
+      "DUB-FABRIC-UNDERLAY|10.60.1.64/31",
+      "DUB-FABRIC-UNDERLAY|10.60.1.66/31",
+      "DUB-FABRIC-UNDERLAY|10.60.1.68/31",
+      "DUB-FABRIC-UNDERLAY|10.60.1.70/31",
+      "DUB-FABRIC-UNDERLAY|10.60.1.72/31",
+      "DUB-FABRIC-UNDERLAY|10.60.1.74/31",
+      "DUB-FABRIC-UNDERLAY|10.60.1.76/31",
+      "DUB-FABRIC-UNDERLAY|10.60.1.78/31",
+      "DUB-FABRIC-UNDERLAY|10.60.1.80/31",
+      "DUB-FABRIC-UNDERLAY|10.60.1.82/31",
+      "DUB-FABRIC-UNDERLAY|10.60.1.84/31",
+      "DUB-FABRIC-UNDERLAY|10.60.1.86/31",
+      "DUB-FABRIC-UNDERLAY|10.60.1.88/31",
+      "DUB-FABRIC-UNDERLAY|10.60.1.90/31",
+      "DUB-FABRIC-UNDERLAY|10.60.254.0/23",
+      "DUB-FABRIC-UNDERLAY|10.70.0.0/16",
+      "DUB-FABRIC-UNDERLAY|10.70.1.64/27",
+      "DUB-FABRIC-UNDERLAY|10.70.1.64/31",
+      "DUB-FABRIC-UNDERLAY|10.70.1.66/31",
+      "DUB-FABRIC-UNDERLAY|10.70.1.68/31",
+      "DUB-FABRIC-UNDERLAY|10.70.1.70/31",
+      "DUB-FABRIC-UNDERLAY|10.70.1.72/31",
+      "DUB-FABRIC-UNDERLAY|10.70.1.74/31",
+      "DUB-FABRIC-UNDERLAY|10.70.1.76/31",
+      "DUB-FABRIC-UNDERLAY|10.70.1.78/31",
+      "DUB-FABRIC-UNDERLAY|10.70.1.80/31",
+      "DUB-FABRIC-UNDERLAY|10.70.1.82/31",
+      "DUB-FABRIC-UNDERLAY|10.70.1.84/31",
+      "DUB-FABRIC-UNDERLAY|10.70.1.86/31",
+      "DUB-FABRIC-UNDERLAY|10.70.1.88/31",
+      "DUB-FABRIC-UNDERLAY|10.70.1.90/31"
+    ],
+    "pass": true
+  },
+  "canary_targets": [
+    "ipam.prefix:global|10.40.10.0/24",
+    "ipam.vlan:410"
+  ]
+}

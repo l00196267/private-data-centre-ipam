@@ -1,0 +1,1728 @@
+{
+  "stage": "18B",
+  "substage": 5,
+  "mode": "plan",
+  "change_reference": "CHG-18B-5-METADATA",
+  "timestamp_utc": "20261203T222425Z",
+  "result": "PLANNED",
+  "plan": {
+    "operations": [
+      {
+        "kind": "update",
+        "endpoint": "ipam/prefixes/",
+        "object_id": 1,
+        "target": "ipam.prefix:global|10.0.0.0/8",
+        "payload": {
+          "scope_type": "dcim.site",
+          "scope_id": 1,
+          "custom_fields": {
+            "automation_owner": "manual",
+            "terraform_managed": false
+          }
+        },
+        "current": {
+          "scope": null,
+          "automation_owner": null,
+          "terraform_managed": null
+        },
+        "reason": "Professional metadata: scope, automation owner, fabric, Brick",
+        "definitional": false
+      },
+      {
+        "kind": "update",
+        "endpoint": "ipam/prefixes/",
+        "object_id": 2,
+        "target": "ipam.prefix:global|10.10.0.0/16",
+        "payload": {
+          "scope_type": "dcim.site",
+          "scope_id": 1,
+          "custom_fields": {
+            "automation_owner": "manual",
+            "terraform_managed": false
+          }
+        },
+        "current": {
+          "scope": null,
+          "automation_owner": null,
+          "terraform_managed": null
+        },
+        "reason": "Professional metadata: scope, automation owner, fabric, Brick",
+        "definitional": false
+      },
+      {
+        "kind": "update",
+        "endpoint": "ipam/prefixes/",
+        "object_id": 9,
+        "target": "ipam.prefix:global|10.10.10.0/24",
+        "payload": {
+          "scope_type": "dcim.site",
+          "scope_id": 1,
+          "custom_fields": {
+            "automation_owner": "manual",
+            "terraform_managed": false
+          }
+        },
+        "current": {
+          "scope": null,
+          "automation_owner": null,
+          "terraform_managed": null
+        },
+        "reason": "Professional metadata: scope, automation owner, fabric, Brick",
+        "definitional": false
+      },
+      {
+        "kind": "update",
+        "endpoint": "ipam/prefixes/",
+        "object_id": 10,
+        "target": "ipam.prefix:global|10.10.20.0/24",
+        "payload": {
+          "scope_type": "dcim.site",
+          "scope_id": 1,
+          "custom_fields": {
+            "automation_owner": "manual",
+            "terraform_managed": false
+          }
+        },
+        "current": {
+          "scope": null,
+          "automation_owner": null,
+          "terraform_managed": null
+        },
+        "reason": "Professional metadata: scope, automation owner, fabric, Brick",
+        "definitional": false
+      },
+      {
+        "kind": "update",
+        "endpoint": "ipam/prefixes/",
+        "object_id": 11,
+        "target": "ipam.prefix:global|10.10.30.0/24",
+        "payload": {
+          "scope_type": "dcim.site",
+          "scope_id": 1,
+          "custom_fields": {
+            "automation_owner": "manual",
+            "terraform_managed": false
+          }
+        },
+        "current": {
+          "scope": null,
+          "automation_owner": null,
+          "terraform_managed": null
+        },
+        "reason": "Professional metadata: scope, automation owner, fabric, Brick",
+        "definitional": false
+      },
+      {
+        "kind": "update",
+        "endpoint": "ipam/prefixes/",
+        "object_id": 3,
+        "target": "ipam.prefix:global|10.20.0.0/16",
+        "payload": {
+          "scope_type": "dcim.site",
+          "scope_id": 1,
+          "custom_fields": {
+            "automation_owner": "manual",
+            "terraform_managed": false
+          }
+        },
+        "current": {
+          "scope": null,
+          "automation_owner": null,
+          "terraform_managed": null
+        },
+        "reason": "Professional metadata: scope, automation owner, fabric, Brick",
+        "definitional": false
+      },
+      {
+        "kind": "update",
+        "endpoint": "ipam/prefixes/",
+        "object_id": 12,
+        "target": "ipam.prefix:global|10.20.10.0/24",
+        "payload": {
+          "scope_type": "dcim.site",
+          "scope_id": 1,
+          "custom_fields": {
+            "automation_owner": "manual",
+            "terraform_managed": false
+          }
+        },
+        "current": {
+          "scope": null,
+          "automation_owner": null,
+          "terraform_managed": null
+        },
+        "reason": "Professional metadata: scope, automation owner, fabric, Brick",
+        "definitional": false
+      },
+      {
+        "kind": "update",
+        "endpoint": "ipam/prefixes/",
+        "object_id": 13,
+        "target": "ipam.prefix:global|10.20.20.0/24",
+        "payload": {
+          "scope_type": "dcim.site",
+          "scope_id": 1,
+          "custom_fields": {
+            "automation_owner": "manual",
+            "terraform_managed": false
+          }
+        },
+        "current": {
+          "scope": null,
+          "automation_owner": null,
+          "terraform_managed": null
+        },
+        "reason": "Professional metadata: scope, automation owner, fabric, Brick",
+        "definitional": false
+      },
+      {
+        "kind": "update",
+        "endpoint": "ipam/prefixes/",
+        "object_id": 14,
+        "target": "ipam.prefix:global|10.20.30.0/24",
+        "payload": {
+          "scope_type": "dcim.site",
+          "scope_id": 1,
+          "custom_fields": {
+            "automation_owner": "manual",
+            "terraform_managed": false
+          }
+        },
+        "current": {
+          "scope": null,
+          "automation_owner": null,
+          "terraform_managed": null
+        },
+        "reason": "Professional metadata: scope, automation owner, fabric, Brick",
+        "definitional": false
+      },
+      {
+        "kind": "update",
+        "endpoint": "ipam/prefixes/",
+        "object_id": 4,
+        "target": "ipam.prefix:global|10.30.0.0/16",
+        "payload": {
+          "scope_type": "dcim.site",
+          "scope_id": 1,
+          "custom_fields": {
+            "automation_owner": "manual",
+            "terraform_managed": false
+          }
+        },
+        "current": {
+          "scope": null,
+          "automation_owner": null,
+          "terraform_managed": null
+        },
+        "reason": "Professional metadata: scope, automation owner, fabric, Brick",
+        "definitional": false
+      },
+      {
+        "kind": "update",
+        "endpoint": "ipam/prefixes/",
+        "object_id": 15,
+        "target": "ipam.prefix:global|10.30.10.0/24",
+        "payload": {
+          "scope_type": "dcim.site",
+          "scope_id": 1,
+          "custom_fields": {
+            "automation_owner": "manual",
+            "terraform_managed": false
+          }
+        },
+        "current": {
+          "scope": null,
+          "automation_owner": null,
+          "terraform_managed": null
+        },
+        "reason": "Professional metadata: scope, automation owner, fabric, Brick",
+        "definitional": false
+      },
+      {
+        "kind": "update",
+        "endpoint": "ipam/prefixes/",
+        "object_id": 16,
+        "target": "ipam.prefix:global|10.30.20.0/24",
+        "payload": {
+          "scope_type": "dcim.site",
+          "scope_id": 1,
+          "custom_fields": {
+            "automation_owner": "manual",
+            "terraform_managed": false
+          }
+        },
+        "current": {
+          "scope": null,
+          "automation_owner": null,
+          "terraform_managed": null
+        },
+        "reason": "Professional metadata: scope, automation owner, fabric, Brick",
+        "definitional": false
+      },
+      {
+        "kind": "update",
+        "endpoint": "ipam/prefixes/",
+        "object_id": 5,
+        "target": "ipam.prefix:global|10.40.0.0/16",
+        "payload": {
+          "scope_type": "dcim.site",
+          "scope_id": 1,
+          "custom_fields": {
+            "automation_owner": "manual",
+            "terraform_managed": false
+          }
+        },
+        "current": {
+          "scope": null,
+          "automation_owner": null,
+          "terraform_managed": null
+        },
+        "reason": "Professional metadata: scope, automation owner, fabric, Brick",
+        "definitional": false
+      },
+      {
+        "kind": "update",
+        "endpoint": "ipam/prefixes/",
+        "object_id": 17,
+        "target": "ipam.prefix:global|10.40.10.0/24",
+        "payload": {
+          "scope_type": "dcim.site",
+          "scope_id": 1,
+          "custom_fields": {
+            "automation_owner": "manual",
+            "terraform_managed": false
+          }
+        },
+        "current": {
+          "scope": null,
+          "automation_owner": null,
+          "terraform_managed": null
+        },
+        "reason": "Professional metadata: scope, automation owner, fabric, Brick",
+        "definitional": false
+      },
+      {
+        "kind": "update",
+        "endpoint": "ipam/prefixes/",
+        "object_id": 6,
+        "target": "ipam.prefix:global|10.50.0.0/16",
+        "payload": {
+          "scope_type": "dcim.site",
+          "scope_id": 1,
+          "custom_fields": {
+            "automation_owner": "manual",
+            "terraform_managed": false
+          }
+        },
+        "current": {
+          "scope": null,
+          "automation_owner": null,
+          "terraform_managed": null
+        },
+        "reason": "Professional metadata: scope, automation owner, fabric, Brick",
+        "definitional": false
+      },
+      {
+        "kind": "update",
+        "endpoint": "ipam/prefixes/",
+        "object_id": 18,
+        "target": "ipam.prefix:global|10.50.10.0/24",
+        "payload": {
+          "scope_type": "dcim.site",
+          "scope_id": 1,
+          "custom_fields": {
+            "automation_owner": "manual",
+            "terraform_managed": false
+          }
+        },
+        "current": {
+          "scope": null,
+          "automation_owner": null,
+          "terraform_managed": null
+        },
+        "reason": "Professional metadata: scope, automation owner, fabric, Brick",
+        "definitional": false
+      },
+      {
+        "kind": "update",
+        "endpoint": "ipam/prefixes/",
+        "object_id": 88,
+        "target": "ipam.prefix:global|10.60.0.0/16",
+        "payload": {
+          "custom_fields": {
+            "automation_owner": "manual",
+            "terraform_managed": false,
+            "fabric_domain": "fabric_a"
+          }
+        },
+        "current": {
+          "automation_owner": null,
+          "terraform_managed": null,
+          "fabric_domain": null
+        },
+        "reason": "Professional metadata: scope, automation owner, fabric, Brick",
+        "definitional": false
+      },
+      {
+        "kind": "update",
+        "endpoint": "ipam/prefixes/",
+        "object_id": 89,
+        "target": "ipam.prefix:global|10.70.0.0/16",
+        "payload": {
+          "custom_fields": {
+            "automation_owner": "manual",
+            "terraform_managed": false,
+            "fabric_domain": "fabric_b"
+          }
+        },
+        "current": {
+          "automation_owner": null,
+          "terraform_managed": null,
+          "fabric_domain": null
+        },
+        "reason": "Professional metadata: scope, automation owner, fabric, Brick",
+        "definitional": false
+      },
+      {
+        "kind": "update",
+        "endpoint": "ipam/prefixes/",
+        "object_id": 7,
+        "target": "ipam.prefix:global|10.100.0.0/16",
+        "payload": {
+          "scope_type": "dcim.site",
+          "scope_id": 1,
+          "custom_fields": {
+            "automation_owner": "manual",
+            "terraform_managed": false
+          }
+        },
+        "current": {
+          "scope": null,
+          "automation_owner": null,
+          "terraform_managed": null
+        },
+        "reason": "Professional metadata: scope, automation owner, fabric, Brick",
+        "definitional": false
+      },
+      {
+        "kind": "update",
+        "endpoint": "ipam/prefixes/",
+        "object_id": 8,
+        "target": "ipam.prefix:global|10.110.0.0/16",
+        "payload": {
+          "scope_type": "dcim.site",
+          "scope_id": 1,
+          "custom_fields": {
+            "automation_owner": "manual",
+            "terraform_managed": false
+          }
+        },
+        "current": {
+          "scope": null,
+          "automation_owner": null,
+          "terraform_managed": null
+        },
+        "reason": "Professional metadata: scope, automation owner, fabric, Brick",
+        "definitional": false
+      },
+      {
+        "kind": "update",
+        "endpoint": "ipam/prefixes/",
+        "object_id": 19,
+        "target": "ipam.prefix:DUB-FABRIC-UNDERLAY|10.60.0.0/16",
+        "payload": {
+          "scope_type": "dcim.site",
+          "scope_id": 1,
+          "custom_fields": {
+            "automation_owner": "python",
+            "terraform_managed": false,
+            "fabric_domain": "fabric_a"
+          }
+        },
+        "current": {
+          "scope": null,
+          "automation_owner": null,
+          "terraform_managed": null,
+          "fabric_domain": null
+        },
+        "reason": "Professional metadata: scope, automation owner, fabric, Brick",
+        "definitional": false
+      },
+      {
+        "kind": "update",
+        "endpoint": "ipam/prefixes/",
+        "object_id": 21,
+        "target": "ipam.prefix:DUB-FABRIC-UNDERLAY|10.60.1.64/27",
+        "payload": {
+          "scope_type": "dcim.site",
+          "scope_id": 1,
+          "custom_fields": {
+            "automation_owner": "python",
+            "terraform_managed": false,
+            "fabric_domain": "fabric_a",
+            "brick_id": "BRK-B01"
+          }
+        },
+        "current": {
+          "scope": null,
+          "automation_owner": null,
+          "terraform_managed": null,
+          "fabric_domain": null,
+          "brick_id": null
+        },
+        "reason": "Professional metadata: scope, automation owner, fabric, Brick",
+        "definitional": false
+      },
+      {
+        "kind": "update",
+        "endpoint": "ipam/prefixes/",
+        "object_id": 23,
+        "target": "ipam.prefix:DUB-FABRIC-UNDERLAY|10.60.1.64/31",
+        "payload": {
+          "scope_type": "dcim.site",
+          "scope_id": 1,
+          "custom_fields": {
+            "automation_owner": "python",
+            "terraform_managed": false,
+            "fabric_domain": "fabric_a",
+            "brick_id": "BRK-B01"
+          }
+        },
+        "current": {
+          "scope": null,
+          "automation_owner": null,
+          "terraform_managed": null,
+          "fabric_domain": null,
+          "brick_id": null
+        },
+        "reason": "Professional metadata: scope, automation owner, fabric, Brick",
+        "definitional": false
+      },
+      {
+        "kind": "update",
+        "endpoint": "ipam/prefixes/",
+        "object_id": 24,
+        "target": "ipam.prefix:DUB-FABRIC-UNDERLAY|10.60.1.66/31",
+        "payload": {
+          "scope_type": "dcim.site",
+          "scope_id": 1,
+          "custom_fields": {
+            "automation_owner": "python",
+            "terraform_managed": false,
+            "fabric_domain": "fabric_a",
+            "brick_id": "BRK-B01"
+          }
+        },
+        "current": {
+          "scope": null,
+          "automation_owner": null,
+          "terraform_managed": null,
+          "fabric_domain": null,
+          "brick_id": null
+        },
+        "reason": "Professional metadata: scope, automation owner, fabric, Brick",
+        "definitional": false
+      },
+      {
+        "kind": "update",
+        "endpoint": "ipam/prefixes/",
+        "object_id": 25,
+        "target": "ipam.prefix:DUB-FABRIC-UNDERLAY|10.60.1.68/31",
+        "payload": {
+          "scope_type": "dcim.site",
+          "scope_id": 1,
+          "custom_fields": {
+            "automation_owner": "python",
+            "terraform_managed": false,
+            "fabric_domain": "fabric_a",
+            "brick_id": "BRK-B01"
+          }
+        },
+        "current": {
+          "scope": null,
+          "automation_owner": null,
+          "terraform_managed": null,
+          "fabric_domain": null,
+          "brick_id": null
+        },
+        "reason": "Professional metadata: scope, automation owner, fabric, Brick",
+        "definitional": false
+      },
+      {
+        "kind": "update",
+        "endpoint": "ipam/prefixes/",
+        "object_id": 26,
+        "target": "ipam.prefix:DUB-FABRIC-UNDERLAY|10.60.1.70/31",
+        "payload": {
+          "scope_type": "dcim.site",
+          "scope_id": 1,
+          "custom_fields": {
+            "automation_owner": "python",
+            "terraform_managed": false,
+            "fabric_domain": "fabric_a",
+            "brick_id": "BRK-B01"
+          }
+        },
+        "current": {
+          "scope": null,
+          "automation_owner": null,
+          "terraform_managed": null,
+          "fabric_domain": null,
+          "brick_id": null
+        },
+        "reason": "Professional metadata: scope, automation owner, fabric, Brick",
+        "definitional": false
+      },
+      {
+        "kind": "update",
+        "endpoint": "ipam/prefixes/",
+        "object_id": 27,
+        "target": "ipam.prefix:DUB-FABRIC-UNDERLAY|10.60.1.72/31",
+        "payload": {
+          "scope_type": "dcim.site",
+          "scope_id": 1,
+          "custom_fields": {
+            "automation_owner": "python",
+            "terraform_managed": false,
+            "fabric_domain": "fabric_a",
+            "brick_id": "BRK-B01"
+          }
+        },
+        "current": {
+          "scope": null,
+          "automation_owner": null,
+          "terraform_managed": null,
+          "fabric_domain": null,
+          "brick_id": null
+        },
+        "reason": "Professional metadata: scope, automation owner, fabric, Brick",
+        "definitional": false
+      },
+      {
+        "kind": "update",
+        "endpoint": "ipam/prefixes/",
+        "object_id": 28,
+        "target": "ipam.prefix:DUB-FABRIC-UNDERLAY|10.60.1.74/31",
+        "payload": {
+          "scope_type": "dcim.site",
+          "scope_id": 1,
+          "custom_fields": {
+            "automation_owner": "python",
+            "terraform_managed": false,
+            "fabric_domain": "fabric_a",
+            "brick_id": "BRK-B01"
+          }
+        },
+        "current": {
+          "scope": null,
+          "automation_owner": null,
+          "terraform_managed": null,
+          "fabric_domain": null,
+          "brick_id": null
+        },
+        "reason": "Professional metadata: scope, automation owner, fabric, Brick",
+        "definitional": false
+      },
+      {
+        "kind": "update",
+        "endpoint": "ipam/prefixes/",
+        "object_id": 29,
+        "target": "ipam.prefix:DUB-FABRIC-UNDERLAY|10.60.1.76/31",
+        "payload": {
+          "scope_type": "dcim.site",
+          "scope_id": 1,
+          "custom_fields": {
+            "automation_owner": "python",
+            "terraform_managed": false,
+            "fabric_domain": "fabric_a",
+            "brick_id": "BRK-B01"
+          }
+        },
+        "current": {
+          "scope": null,
+          "automation_owner": null,
+          "terraform_managed": null,
+          "fabric_domain": null,
+          "brick_id": null
+        },
+        "reason": "Professional metadata: scope, automation owner, fabric, Brick",
+        "definitional": false
+      },
+      {
+        "kind": "update",
+        "endpoint": "ipam/prefixes/",
+        "object_id": 30,
+        "target": "ipam.prefix:DUB-FABRIC-UNDERLAY|10.60.1.78/31",
+        "payload": {
+          "scope_type": "dcim.site",
+          "scope_id": 1,
+          "custom_fields": {
+            "automation_owner": "python",
+            "terraform_managed": false,
+            "fabric_domain": "fabric_a",
+            "brick_id": "BRK-B01"
+          }
+        },
+        "current": {
+          "scope": null,
+          "automation_owner": null,
+          "terraform_managed": null,
+          "fabric_domain": null,
+          "brick_id": null
+        },
+        "reason": "Professional metadata: scope, automation owner, fabric, Brick",
+        "definitional": false
+      },
+      {
+        "kind": "update",
+        "endpoint": "ipam/prefixes/",
+        "object_id": 31,
+        "target": "ipam.prefix:DUB-FABRIC-UNDERLAY|10.60.1.80/31",
+        "payload": {
+          "scope_type": "dcim.site",
+          "scope_id": 1,
+          "custom_fields": {
+            "automation_owner": "python",
+            "terraform_managed": false,
+            "fabric_domain": "fabric_a",
+            "brick_id": "BRK-B01"
+          }
+        },
+        "current": {
+          "scope": null,
+          "automation_owner": null,
+          "terraform_managed": null,
+          "fabric_domain": null,
+          "brick_id": null
+        },
+        "reason": "Professional metadata: scope, automation owner, fabric, Brick",
+        "definitional": false
+      },
+      {
+        "kind": "update",
+        "endpoint": "ipam/prefixes/",
+        "object_id": 32,
+        "target": "ipam.prefix:DUB-FABRIC-UNDERLAY|10.60.1.82/31",
+        "payload": {
+          "scope_type": "dcim.site",
+          "scope_id": 1,
+          "custom_fields": {
+            "automation_owner": "python",
+            "terraform_managed": false,
+            "fabric_domain": "fabric_a",
+            "brick_id": "BRK-B01"
+          }
+        },
+        "current": {
+          "scope": null,
+          "automation_owner": null,
+          "terraform_managed": null,
+          "fabric_domain": null,
+          "brick_id": null
+        },
+        "reason": "Professional metadata: scope, automation owner, fabric, Brick",
+        "definitional": false
+      },
+      {
+        "kind": "update",
+        "endpoint": "ipam/prefixes/",
+        "object_id": 33,
+        "target": "ipam.prefix:DUB-FABRIC-UNDERLAY|10.60.1.84/31",
+        "payload": {
+          "scope_type": "dcim.site",
+          "scope_id": 1,
+          "custom_fields": {
+            "automation_owner": "python",
+            "terraform_managed": false,
+            "fabric_domain": "fabric_a",
+            "brick_id": "BRK-B01"
+          }
+        },
+        "current": {
+          "scope": null,
+          "automation_owner": null,
+          "terraform_managed": null,
+          "fabric_domain": null,
+          "brick_id": null
+        },
+        "reason": "Professional metadata: scope, automation owner, fabric, Brick",
+        "definitional": false
+      },
+      {
+        "kind": "update",
+        "endpoint": "ipam/prefixes/",
+        "object_id": 34,
+        "target": "ipam.prefix:DUB-FABRIC-UNDERLAY|10.60.1.86/31",
+        "payload": {
+          "scope_type": "dcim.site",
+          "scope_id": 1,
+          "custom_fields": {
+            "automation_owner": "python",
+            "terraform_managed": false,
+            "fabric_domain": "fabric_a",
+            "brick_id": "BRK-B01"
+          }
+        },
+        "current": {
+          "scope": null,
+          "automation_owner": null,
+          "terraform_managed": null,
+          "fabric_domain": null,
+          "brick_id": null
+        },
+        "reason": "Professional metadata: scope, automation owner, fabric, Brick",
+        "definitional": false
+      },
+      {
+        "kind": "update",
+        "endpoint": "ipam/prefixes/",
+        "object_id": 35,
+        "target": "ipam.prefix:DUB-FABRIC-UNDERLAY|10.60.1.88/31",
+        "payload": {
+          "scope_type": "dcim.site",
+          "scope_id": 1,
+          "custom_fields": {
+            "automation_owner": "python",
+            "terraform_managed": false,
+            "fabric_domain": "fabric_a",
+            "brick_id": "BRK-B01"
+          }
+        },
+        "current": {
+          "scope": null,
+          "automation_owner": null,
+          "terraform_managed": null,
+          "fabric_domain": null,
+          "brick_id": null
+        },
+        "reason": "Professional metadata: scope, automation owner, fabric, Brick",
+        "definitional": false
+      },
+      {
+        "kind": "update",
+        "endpoint": "ipam/prefixes/",
+        "object_id": 36,
+        "target": "ipam.prefix:DUB-FABRIC-UNDERLAY|10.60.1.90/31",
+        "payload": {
+          "scope_type": "dcim.site",
+          "scope_id": 1,
+          "custom_fields": {
+            "automation_owner": "python",
+            "terraform_managed": false,
+            "fabric_domain": "fabric_a",
+            "brick_id": "BRK-B01"
+          }
+        },
+        "current": {
+          "scope": null,
+          "automation_owner": null,
+          "terraform_managed": null,
+          "fabric_domain": null,
+          "brick_id": null
+        },
+        "reason": "Professional metadata: scope, automation owner, fabric, Brick",
+        "definitional": false
+      },
+      {
+        "kind": "update",
+        "endpoint": "ipam/prefixes/",
+        "object_id": 51,
+        "target": "ipam.prefix:DUB-FABRIC-UNDERLAY|10.60.254.0/23",
+        "payload": {
+          "scope_type": "dcim.site",
+          "scope_id": 1,
+          "custom_fields": {
+            "automation_owner": "python",
+            "terraform_managed": false,
+            "fabric_domain": "shared"
+          }
+        },
+        "current": {
+          "scope": null,
+          "automation_owner": null,
+          "terraform_managed": null,
+          "fabric_domain": null
+        },
+        "reason": "Professional metadata: scope, automation owner, fabric, Brick",
+        "definitional": false
+      },
+      {
+        "kind": "update",
+        "endpoint": "ipam/prefixes/",
+        "object_id": 20,
+        "target": "ipam.prefix:DUB-FABRIC-UNDERLAY|10.70.0.0/16",
+        "payload": {
+          "scope_type": "dcim.site",
+          "scope_id": 1,
+          "custom_fields": {
+            "automation_owner": "python",
+            "terraform_managed": false,
+            "fabric_domain": "fabric_b"
+          }
+        },
+        "current": {
+          "scope": null,
+          "automation_owner": null,
+          "terraform_managed": null,
+          "fabric_domain": null
+        },
+        "reason": "Professional metadata: scope, automation owner, fabric, Brick",
+        "definitional": false
+      },
+      {
+        "kind": "update",
+        "endpoint": "ipam/prefixes/",
+        "object_id": 22,
+        "target": "ipam.prefix:DUB-FABRIC-UNDERLAY|10.70.1.64/27",
+        "payload": {
+          "scope_type": "dcim.site",
+          "scope_id": 1,
+          "custom_fields": {
+            "automation_owner": "python",
+            "terraform_managed": false,
+            "fabric_domain": "fabric_b",
+            "brick_id": "BRK-B01"
+          }
+        },
+        "current": {
+          "scope": null,
+          "automation_owner": null,
+          "terraform_managed": null,
+          "fabric_domain": null,
+          "brick_id": null
+        },
+        "reason": "Professional metadata: scope, automation owner, fabric, Brick",
+        "definitional": false
+      },
+      {
+        "kind": "update",
+        "endpoint": "ipam/prefixes/",
+        "object_id": 37,
+        "target": "ipam.prefix:DUB-FABRIC-UNDERLAY|10.70.1.64/31",
+        "payload": {
+          "scope_type": "dcim.site",
+          "scope_id": 1,
+          "custom_fields": {
+            "automation_owner": "python",
+            "terraform_managed": false,
+            "fabric_domain": "fabric_b",
+            "brick_id": "BRK-B01"
+          }
+        },
+        "current": {
+          "scope": null,
+          "automation_owner": null,
+          "terraform_managed": null,
+          "fabric_domain": null,
+          "brick_id": null
+        },
+        "reason": "Professional metadata: scope, automation owner, fabric, Brick",
+        "definitional": false
+      },
+      {
+        "kind": "update",
+        "endpoint": "ipam/prefixes/",
+        "object_id": 38,
+        "target": "ipam.prefix:DUB-FABRIC-UNDERLAY|10.70.1.66/31",
+        "payload": {
+          "scope_type": "dcim.site",
+          "scope_id": 1,
+          "custom_fields": {
+            "automation_owner": "python",
+            "terraform_managed": false,
+            "fabric_domain": "fabric_b",
+            "brick_id": "BRK-B01"
+          }
+        },
+        "current": {
+          "scope": null,
+          "automation_owner": null,
+          "terraform_managed": null,
+          "fabric_domain": null,
+          "brick_id": null
+        },
+        "reason": "Professional metadata: scope, automation owner, fabric, Brick",
+        "definitional": false
+      },
+      {
+        "kind": "update",
+        "endpoint": "ipam/prefixes/",
+        "object_id": 39,
+        "target": "ipam.prefix:DUB-FABRIC-UNDERLAY|10.70.1.68/31",
+        "payload": {
+          "scope_type": "dcim.site",
+          "scope_id": 1,
+          "custom_fields": {
+            "automation_owner": "python",
+            "terraform_managed": false,
+            "fabric_domain": "fabric_b",
+            "brick_id": "BRK-B01"
+          }
+        },
+        "current": {
+          "scope": null,
+          "automation_owner": null,
+          "terraform_managed": null,
+          "fabric_domain": null,
+          "brick_id": null
+        },
+        "reason": "Professional metadata: scope, automation owner, fabric, Brick",
+        "definitional": false
+      },
+      {
+        "kind": "update",
+        "endpoint": "ipam/prefixes/",
+        "object_id": 40,
+        "target": "ipam.prefix:DUB-FABRIC-UNDERLAY|10.70.1.70/31",
+        "payload": {
+          "scope_type": "dcim.site",
+          "scope_id": 1,
+          "custom_fields": {
+            "automation_owner": "python",
+            "terraform_managed": false,
+            "fabric_domain": "fabric_b",
+            "brick_id": "BRK-B01"
+          }
+        },
+        "current": {
+          "scope": null,
+          "automation_owner": null,
+          "terraform_managed": null,
+          "fabric_domain": null,
+          "brick_id": null
+        },
+        "reason": "Professional metadata: scope, automation owner, fabric, Brick",
+        "definitional": false
+      },
+      {
+        "kind": "update",
+        "endpoint": "ipam/prefixes/",
+        "object_id": 41,
+        "target": "ipam.prefix:DUB-FABRIC-UNDERLAY|10.70.1.72/31",
+        "payload": {
+          "scope_type": "dcim.site",
+          "scope_id": 1,
+          "custom_fields": {
+            "automation_owner": "python",
+            "terraform_managed": false,
+            "fabric_domain": "fabric_b",
+            "brick_id": "BRK-B01"
+          }
+        },
+        "current": {
+          "scope": null,
+          "automation_owner": null,
+          "terraform_managed": null,
+          "fabric_domain": null,
+          "brick_id": null
+        },
+        "reason": "Professional metadata: scope, automation owner, fabric, Brick",
+        "definitional": false
+      },
+      {
+        "kind": "update",
+        "endpoint": "ipam/prefixes/",
+        "object_id": 42,
+        "target": "ipam.prefix:DUB-FABRIC-UNDERLAY|10.70.1.74/31",
+        "payload": {
+          "scope_type": "dcim.site",
+          "scope_id": 1,
+          "custom_fields": {
+            "automation_owner": "python",
+            "terraform_managed": false,
+            "fabric_domain": "fabric_b",
+            "brick_id": "BRK-B01"
+          }
+        },
+        "current": {
+          "scope": null,
+          "automation_owner": null,
+          "terraform_managed": null,
+          "fabric_domain": null,
+          "brick_id": null
+        },
+        "reason": "Professional metadata: scope, automation owner, fabric, Brick",
+        "definitional": false
+      },
+      {
+        "kind": "update",
+        "endpoint": "ipam/prefixes/",
+        "object_id": 43,
+        "target": "ipam.prefix:DUB-FABRIC-UNDERLAY|10.70.1.76/31",
+        "payload": {
+          "scope_type": "dcim.site",
+          "scope_id": 1,
+          "custom_fields": {
+            "automation_owner": "python",
+            "terraform_managed": false,
+            "fabric_domain": "fabric_b",
+            "brick_id": "BRK-B01"
+          }
+        },
+        "current": {
+          "scope": null,
+          "automation_owner": null,
+          "terraform_managed": null,
+          "fabric_domain": null,
+          "brick_id": null
+        },
+        "reason": "Professional metadata: scope, automation owner, fabric, Brick",
+        "definitional": false
+      },
+      {
+        "kind": "update",
+        "endpoint": "ipam/prefixes/",
+        "object_id": 44,
+        "target": "ipam.prefix:DUB-FABRIC-UNDERLAY|10.70.1.78/31",
+        "payload": {
+          "scope_type": "dcim.site",
+          "scope_id": 1,
+          "custom_fields": {
+            "automation_owner": "python",
+            "terraform_managed": false,
+            "fabric_domain": "fabric_b",
+            "brick_id": "BRK-B01"
+          }
+        },
+        "current": {
+          "scope": null,
+          "automation_owner": null,
+          "terraform_managed": null,
+          "fabric_domain": null,
+          "brick_id": null
+        },
+        "reason": "Professional metadata: scope, automation owner, fabric, Brick",
+        "definitional": false
+      },
+      {
+        "kind": "update",
+        "endpoint": "ipam/prefixes/",
+        "object_id": 45,
+        "target": "ipam.prefix:DUB-FABRIC-UNDERLAY|10.70.1.80/31",
+        "payload": {
+          "scope_type": "dcim.site",
+          "scope_id": 1,
+          "custom_fields": {
+            "automation_owner": "python",
+            "terraform_managed": false,
+            "fabric_domain": "fabric_b",
+            "brick_id": "BRK-B01"
+          }
+        },
+        "current": {
+          "scope": null,
+          "automation_owner": null,
+          "terraform_managed": null,
+          "fabric_domain": null,
+          "brick_id": null
+        },
+        "reason": "Professional metadata: scope, automation owner, fabric, Brick",
+        "definitional": false
+      },
+      {
+        "kind": "update",
+        "endpoint": "ipam/prefixes/",
+        "object_id": 46,
+        "target": "ipam.prefix:DUB-FABRIC-UNDERLAY|10.70.1.82/31",
+        "payload": {
+          "scope_type": "dcim.site",
+          "scope_id": 1,
+          "custom_fields": {
+            "automation_owner": "python",
+            "terraform_managed": false,
+            "fabric_domain": "fabric_b",
+            "brick_id": "BRK-B01"
+          }
+        },
+        "current": {
+          "scope": null,
+          "automation_owner": null,
+          "terraform_managed": null,
+          "fabric_domain": null,
+          "brick_id": null
+        },
+        "reason": "Professional metadata: scope, automation owner, fabric, Brick",
+        "definitional": false
+      },
+      {
+        "kind": "update",
+        "endpoint": "ipam/prefixes/",
+        "object_id": 47,
+        "target": "ipam.prefix:DUB-FABRIC-UNDERLAY|10.70.1.84/31",
+        "payload": {
+          "scope_type": "dcim.site",
+          "scope_id": 1,
+          "custom_fields": {
+            "automation_owner": "python",
+            "terraform_managed": false,
+            "fabric_domain": "fabric_b",
+            "brick_id": "BRK-B01"
+          }
+        },
+        "current": {
+          "scope": null,
+          "automation_owner": null,
+          "terraform_managed": null,
+          "fabric_domain": null,
+          "brick_id": null
+        },
+        "reason": "Professional metadata: scope, automation owner, fabric, Brick",
+        "definitional": false
+      },
+      {
+        "kind": "update",
+        "endpoint": "ipam/prefixes/",
+        "object_id": 48,
+        "target": "ipam.prefix:DUB-FABRIC-UNDERLAY|10.70.1.86/31",
+        "payload": {
+          "scope_type": "dcim.site",
+          "scope_id": 1,
+          "custom_fields": {
+            "automation_owner": "python",
+            "terraform_managed": false,
+            "fabric_domain": "fabric_b",
+            "brick_id": "BRK-B01"
+          }
+        },
+        "current": {
+          "scope": null,
+          "automation_owner": null,
+          "terraform_managed": null,
+          "fabric_domain": null,
+          "brick_id": null
+        },
+        "reason": "Professional metadata: scope, automation owner, fabric, Brick",
+        "definitional": false
+      },
+      {
+        "kind": "update",
+        "endpoint": "ipam/prefixes/",
+        "object_id": 49,
+        "target": "ipam.prefix:DUB-FABRIC-UNDERLAY|10.70.1.88/31",
+        "payload": {
+          "scope_type": "dcim.site",
+          "scope_id": 1,
+          "custom_fields": {
+            "automation_owner": "python",
+            "terraform_managed": false,
+            "fabric_domain": "fabric_b",
+            "brick_id": "BRK-B01"
+          }
+        },
+        "current": {
+          "scope": null,
+          "automation_owner": null,
+          "terraform_managed": null,
+          "fabric_domain": null,
+          "brick_id": null
+        },
+        "reason": "Professional metadata: scope, automation owner, fabric, Brick",
+        "definitional": false
+      },
+      {
+        "kind": "update",
+        "endpoint": "ipam/prefixes/",
+        "object_id": 50,
+        "target": "ipam.prefix:DUB-FABRIC-UNDERLAY|10.70.1.90/31",
+        "payload": {
+          "scope_type": "dcim.site",
+          "scope_id": 1,
+          "custom_fields": {
+            "automation_owner": "python",
+            "terraform_managed": false,
+            "fabric_domain": "fabric_b",
+            "brick_id": "BRK-B01"
+          }
+        },
+        "current": {
+          "scope": null,
+          "automation_owner": null,
+          "terraform_managed": null,
+          "fabric_domain": null,
+          "brick_id": null
+        },
+        "reason": "Professional metadata: scope, automation owner, fabric, Brick",
+        "definitional": false
+      },
+      {
+        "kind": "update",
+        "endpoint": "dcim/racks/",
+        "object_id": 101,
+        "target": "dcim.rack:DUB-B01-R01",
+        "payload": {
+          "custom_fields": {
+            "brick_id": "BRK-B01",
+            "operational_owner": "dco",
+            "automation_owner": "python",
+            "commissioning_state": "complete",
+            "failure_domain": "a"
+          }
+        },
+        "current": {
+          "brick_id": null,
+          "operational_owner": null,
+          "automation_owner": null,
+          "commissioning_state": null,
+          "failure_domain": null
+        },
+        "reason": "BRK-B01 rack metadata derived from hosted devices",
+        "definitional": false
+      },
+      {
+        "kind": "update",
+        "endpoint": "dcim/racks/",
+        "object_id": 102,
+        "target": "dcim.rack:DUB-B01-R02",
+        "payload": {
+          "custom_fields": {
+            "brick_id": "BRK-B01",
+            "operational_owner": "dco",
+            "automation_owner": "python",
+            "commissioning_state": "complete",
+            "failure_domain": "b"
+          }
+        },
+        "current": {
+          "brick_id": null,
+          "operational_owner": null,
+          "automation_owner": null,
+          "commissioning_state": null,
+          "failure_domain": null
+        },
+        "reason": "BRK-B01 rack metadata derived from hosted devices",
+        "definitional": false
+      },
+      {
+        "kind": "update",
+        "endpoint": "dcim/racks/",
+        "object_id": 103,
+        "target": "dcim.rack:DUB-B01-R03",
+        "payload": {
+          "custom_fields": {
+            "brick_id": "BRK-B01",
+            "operational_owner": "dco",
+            "automation_owner": "python",
+            "commissioning_state": "complete",
+            "failure_domain": "shared"
+          }
+        },
+        "current": {
+          "brick_id": null,
+          "operational_owner": null,
+          "automation_owner": null,
+          "commissioning_state": null,
+          "failure_domain": null
+        },
+        "reason": "BRK-B01 rack metadata derived from hosted devices",
+        "definitional": false
+      },
+      {
+        "kind": "update",
+        "endpoint": "dcim/racks/",
+        "object_id": 104,
+        "target": "dcim.rack:DUB-B01-R04",
+        "payload": {
+          "custom_fields": {
+            "brick_id": "BRK-B01",
+            "operational_owner": "dco",
+            "automation_owner": "python",
+            "commissioning_state": "complete",
+            "failure_domain": "shared"
+          }
+        },
+        "current": {
+          "brick_id": null,
+          "operational_owner": null,
+          "automation_owner": null,
+          "commissioning_state": null,
+          "failure_domain": null
+        },
+        "reason": "BRK-B01 rack metadata derived from hosted devices",
+        "definitional": false
+      },
+      {
+        "kind": "update",
+        "endpoint": "dcim/racks/",
+        "object_id": 105,
+        "target": "dcim.rack:DUB-B01-R05",
+        "payload": {
+          "custom_fields": {
+            "brick_id": "BRK-B01",
+            "operational_owner": "dco",
+            "automation_owner": "python",
+            "commissioning_state": "complete",
+            "failure_domain": "shared"
+          }
+        },
+        "current": {
+          "brick_id": null,
+          "operational_owner": null,
+          "automation_owner": null,
+          "commissioning_state": null,
+          "failure_domain": null
+        },
+        "reason": "BRK-B01 rack metadata derived from hosted devices",
+        "definitional": false
+      },
+      {
+        "kind": "update",
+        "endpoint": "dcim/racks/",
+        "object_id": 106,
+        "target": "dcim.rack:DUB-B01-R06",
+        "payload": {
+          "custom_fields": {
+            "brick_id": "BRK-B01",
+            "operational_owner": "dco",
+            "automation_owner": "python",
+            "commissioning_state": "complete",
+            "failure_domain": "shared"
+          }
+        },
+        "current": {
+          "brick_id": null,
+          "operational_owner": null,
+          "automation_owner": null,
+          "commissioning_state": null,
+          "failure_domain": null
+        },
+        "reason": "BRK-B01 rack metadata derived from hosted devices",
+        "definitional": false
+      },
+      {
+        "kind": "update",
+        "endpoint": "dcim/racks/",
+        "object_id": 107,
+        "target": "dcim.rack:DUB-B01-R07",
+        "payload": {
+          "custom_fields": {
+            "brick_id": "BRK-B01",
+            "operational_owner": "dco",
+            "automation_owner": "python",
+            "commissioning_state": "complete",
+            "failure_domain": "shared"
+          }
+        },
+        "current": {
+          "brick_id": null,
+          "operational_owner": null,
+          "automation_owner": null,
+          "commissioning_state": null,
+          "failure_domain": null
+        },
+        "reason": "BRK-B01 rack metadata derived from hosted devices",
+        "definitional": false
+      },
+      {
+        "kind": "update",
+        "endpoint": "dcim/racks/",
+        "object_id": 108,
+        "target": "dcim.rack:DUB-B01-R08",
+        "payload": {
+          "custom_fields": {
+            "brick_id": "BRK-B01",
+            "operational_owner": "dco",
+            "automation_owner": "python",
+            "commissioning_state": "complete",
+            "failure_domain": "shared"
+          }
+        },
+        "current": {
+          "brick_id": null,
+          "operational_owner": null,
+          "automation_owner": null,
+          "commissioning_state": null,
+          "failure_domain": null
+        },
+        "reason": "BRK-B01 rack metadata derived from hosted devices",
+        "definitional": false
+      },
+      {
+        "kind": "update",
+        "endpoint": "dcim/racks/",
+        "object_id": 109,
+        "target": "dcim.rack:DUB-B01-R09",
+        "payload": {
+          "custom_fields": {
+            "brick_id": "BRK-B01",
+            "operational_owner": "dco",
+            "automation_owner": "python",
+            "commissioning_state": "complete",
+            "failure_domain": "shared"
+          }
+        },
+        "current": {
+          "brick_id": null,
+          "operational_owner": null,
+          "automation_owner": null,
+          "commissioning_state": null,
+          "failure_domain": null
+        },
+        "reason": "BRK-B01 rack metadata derived from hosted devices",
+        "definitional": false
+      },
+      {
+        "kind": "update",
+        "endpoint": "dcim/racks/",
+        "object_id": 110,
+        "target": "dcim.rack:DUB-B01-R10",
+        "payload": {
+          "custom_fields": {
+            "brick_id": "BRK-B01",
+            "operational_owner": "dco",
+            "automation_owner": "python",
+            "commissioning_state": "not_started"
+          }
+        },
+        "current": {
+          "brick_id": null,
+          "operational_owner": null,
+          "automation_owner": null,
+          "commissioning_state": null
+        },
+        "reason": "BRK-B01 rack metadata derived from hosted devices",
+        "definitional": false
+      },
+      {
+        "kind": "update",
+        "endpoint": "dcim/devices/",
+        "object_id": 1,
+        "target": "dcim.device:dc-core-01",
+        "payload": {
+          "custom_fields": {
+            "lifecycle_state": "active",
+            "desired_state": "present",
+            "commissioning_state": "complete",
+            "automation_owner": "manual",
+            "operational_owner": "network"
+          },
+          "tags": [
+            {
+              "slug": "brownfield"
+            }
+          ]
+        },
+        "current": {
+          "lifecycle_state": null,
+          "desired_state": null,
+          "commissioning_state": null,
+          "automation_owner": null,
+          "operational_owner": null,
+          "tags": []
+        },
+        "reason": "Protected brownfield device: fill empty governance metadata only",
+        "definitional": false
+      },
+      {
+        "kind": "update",
+        "endpoint": "dcim/devices/",
+        "object_id": 2,
+        "target": "dcim.device:dc-core-02",
+        "payload": {
+          "custom_fields": {
+            "lifecycle_state": "active",
+            "desired_state": "present",
+            "commissioning_state": "complete",
+            "automation_owner": "manual",
+            "operational_owner": "network"
+          },
+          "tags": [
+            {
+              "slug": "brownfield"
+            }
+          ]
+        },
+        "current": {
+          "lifecycle_state": null,
+          "desired_state": null,
+          "commissioning_state": null,
+          "automation_owner": null,
+          "operational_owner": null,
+          "tags": []
+        },
+        "reason": "Protected brownfield device: fill empty governance metadata only",
+        "definitional": false
+      },
+      {
+        "kind": "update",
+        "endpoint": "dcim/devices/",
+        "object_id": 3,
+        "target": "dcim.device:hypervisor-01",
+        "payload": {
+          "custom_fields": {
+            "lifecycle_state": "active",
+            "desired_state": "present",
+            "commissioning_state": "complete",
+            "automation_owner": "manual",
+            "operational_owner": "dco"
+          },
+          "tags": [
+            {
+              "slug": "brownfield"
+            }
+          ]
+        },
+        "current": {
+          "lifecycle_state": null,
+          "desired_state": null,
+          "commissioning_state": null,
+          "automation_owner": null,
+          "operational_owner": null,
+          "tags": []
+        },
+        "reason": "Protected brownfield device: fill empty governance metadata only",
+        "definitional": false
+      },
+      {
+        "kind": "update",
+        "endpoint": "dcim/devices/",
+        "object_id": 4,
+        "target": "dcim.device:hypervisor-02",
+        "payload": {
+          "custom_fields": {
+            "lifecycle_state": "active",
+            "desired_state": "present",
+            "commissioning_state": "complete",
+            "automation_owner": "manual",
+            "operational_owner": "dco"
+          },
+          "tags": [
+            {
+              "slug": "brownfield"
+            }
+          ]
+        },
+        "current": {
+          "lifecycle_state": null,
+          "desired_state": null,
+          "commissioning_state": null,
+          "automation_owner": null,
+          "operational_owner": null,
+          "tags": []
+        },
+        "reason": "Protected brownfield device: fill empty governance metadata only",
+        "definitional": false
+      },
+      {
+        "kind": "update",
+        "endpoint": "dcim/devices/",
+        "object_id": 5,
+        "target": "dcim.device:hypervisor-03",
+        "payload": {
+          "custom_fields": {
+            "lifecycle_state": "active",
+            "desired_state": "present",
+            "commissioning_state": "complete",
+            "automation_owner": "manual",
+            "operational_owner": "dco"
+          },
+          "tags": [
+            {
+              "slug": "brownfield"
+            }
+          ]
+        },
+        "current": {
+          "lifecycle_state": null,
+          "desired_state": null,
+          "commissioning_state": null,
+          "automation_owner": null,
+          "operational_owner": null,
+          "tags": []
+        },
+        "reason": "Protected brownfield device: fill empty governance metadata only",
+        "definitional": false
+      },
+      {
+        "kind": "update",
+        "endpoint": "dcim/devices/",
+        "object_id": 6,
+        "target": "dcim.device:storage-01",
+        "payload": {
+          "custom_fields": {
+            "lifecycle_state": "active",
+            "desired_state": "present",
+            "commissioning_state": "complete",
+            "automation_owner": "manual",
+            "operational_owner": "dco"
+          },
+          "tags": [
+            {
+              "slug": "brownfield"
+            }
+          ]
+        },
+        "current": {
+          "lifecycle_state": null,
+          "desired_state": null,
+          "commissioning_state": null,
+          "automation_owner": null,
+          "operational_owner": null,
+          "tags": []
+        },
+        "reason": "Protected brownfield device: fill empty governance metadata only",
+        "definitional": false
+      },
+      {
+        "kind": "update",
+        "endpoint": "dcim/devices/",
+        "object_id": 7,
+        "target": "dcim.device:storage-02",
+        "payload": {
+          "custom_fields": {
+            "lifecycle_state": "active",
+            "desired_state": "present",
+            "commissioning_state": "complete",
+            "automation_owner": "manual",
+            "operational_owner": "dco"
+          },
+          "tags": [
+            {
+              "slug": "brownfield"
+            }
+          ]
+        },
+        "current": {
+          "lifecycle_state": null,
+          "desired_state": null,
+          "commissioning_state": null,
+          "automation_owner": null,
+          "operational_owner": null,
+          "tags": []
+        },
+        "reason": "Protected brownfield device: fill empty governance metadata only",
+        "definitional": false
+      }
+    ],
+    "blocked": []
+  },
+  "executed": [],
+  "remaining_operations": null,
+  "blocked": [],
+  "invariants_before": {
+    "canonical_address_set_sha256": "c01f9570e4ad805d681322294f5d35b0c0a4df6afbcf3b37b584559db9c1a286",
+    "canonical_matches_baseline": true,
+    "canonical_count": 120,
+    "canonical_csv_sha256_ok": true,
+    "ip_address_count": 199,
+    "changelog_deletes": 291,
+    "prefix14_utilisation": 47.2441,
+    "prefix14_utilisation_ok": true
+  },
+  "invariants_after": {
+    "canonical_address_set_sha256": "c01f9570e4ad805d681322294f5d35b0c0a4df6afbcf3b37b584559db9c1a286",
+    "canonical_matches_baseline": true,
+    "canonical_count": 120,
+    "canonical_csv_sha256_ok": true,
+    "ip_address_count": 199,
+    "changelog_deletes": 291,
+    "prefix14_utilisation": 47.2441,
+    "prefix14_utilisation_ok": true
+  },
+  "invariants_ok": true,
+  "validation": {},
+  "canary_targets": [
+    "dcim.device:hypervisor-01",
+    "dcim.rack:DUB-B01-R01",
+    "ipam.prefix:DUB-FABRIC-UNDERLAY|10.60.1.64/31"
+  ]
+}

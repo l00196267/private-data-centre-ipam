@@ -1,0 +1,207 @@
+{
+  "stage": "18B",
+  "substage": 3,
+  "mode": "canary",
+  "change_reference": "CHG-18B-3-LIFECYCLE",
+  "timestamp_utc": "20261203T221738Z",
+  "result": "PASS",
+  "plan": {
+    "operations": [
+      {
+        "kind": "update",
+        "endpoint": "ipam/prefixes/",
+        "object_id": 19,
+        "target": "ipam.prefix:DUB-FABRIC-UNDERLAY|10.60.0.0/16",
+        "payload": {
+          "status": "container"
+        },
+        "current": {
+          "status": "active"
+        },
+        "reason": "18A inconsistency: active prefix with 16 child prefixes is a container",
+        "definitional": false
+      },
+      {
+        "kind": "update",
+        "endpoint": "ipam/prefixes/",
+        "object_id": 20,
+        "target": "ipam.prefix:DUB-FABRIC-UNDERLAY|10.70.0.0/16",
+        "payload": {
+          "status": "container"
+        },
+        "current": {
+          "status": "active"
+        },
+        "reason": "18A inconsistency: active prefix with 15 child prefixes is a container",
+        "definitional": false
+      },
+      {
+        "kind": "update",
+        "endpoint": "ipam/prefixes/",
+        "object_id": 21,
+        "target": "ipam.prefix:DUB-FABRIC-UNDERLAY|10.60.1.64/27",
+        "payload": {
+          "status": "container"
+        },
+        "current": {
+          "status": "active"
+        },
+        "reason": "18A inconsistency: active prefix with 14 child prefixes is a container",
+        "definitional": false
+      },
+      {
+        "kind": "update",
+        "endpoint": "ipam/prefixes/",
+        "object_id": 22,
+        "target": "ipam.prefix:DUB-FABRIC-UNDERLAY|10.70.1.64/27",
+        "payload": {
+          "status": "container"
+        },
+        "current": {
+          "status": "active"
+        },
+        "reason": "18A inconsistency: active prefix with 14 child prefixes is a container",
+        "definitional": false
+      },
+      {
+        "kind": "update",
+        "endpoint": "ipam/prefixes/",
+        "object_id": 51,
+        "target": "ipam.prefix:DUB-FABRIC-UNDERLAY|10.60.254.0/23",
+        "payload": {
+          "is_pool": true
+        },
+        "current": {
+          "is_pool": false
+        },
+        "reason": "Loopback /32 pool: every address assignable (pool semantics)",
+        "definitional": false
+      }
+    ],
+    "blocked": []
+  },
+  "executed": [
+    {
+      "kind": "update",
+      "endpoint": "ipam/prefixes/",
+      "target": "ipam.prefix:DUB-FABRIC-UNDERLAY|10.70.1.64/27",
+      "object_type": "ipam.prefix",
+      "object_id": 22,
+      "payload": {
+        "status": "container"
+      },
+      "previous": {
+        "status": "active"
+      },
+      "journal_entry": 362,
+      "reason": "18A inconsistency: active prefix with 14 child prefixes is a container"
+    }
+  ],
+  "remaining_operations": [
+    {
+      "kind": "update",
+      "endpoint": "ipam/prefixes/",
+      "object_id": 19,
+      "target": "ipam.prefix:DUB-FABRIC-UNDERLAY|10.60.0.0/16",
+      "payload": {
+        "status": "container"
+      },
+      "current": {
+        "status": "active"
+      },
+      "reason": "18A inconsistency: active prefix with 16 child prefixes is a container",
+      "definitional": false
+    },
+    {
+      "kind": "update",
+      "endpoint": "ipam/prefixes/",
+      "object_id": 20,
+      "target": "ipam.prefix:DUB-FABRIC-UNDERLAY|10.70.0.0/16",
+      "payload": {
+        "status": "container"
+      },
+      "current": {
+        "status": "active"
+      },
+      "reason": "18A inconsistency: active prefix with 15 child prefixes is a container",
+      "definitional": false
+    },
+    {
+      "kind": "update",
+      "endpoint": "ipam/prefixes/",
+      "object_id": 21,
+      "target": "ipam.prefix:DUB-FABRIC-UNDERLAY|10.60.1.64/27",
+      "payload": {
+        "status": "container"
+      },
+      "current": {
+        "status": "active"
+      },
+      "reason": "18A inconsistency: active prefix with 14 child prefixes is a container",
+      "definitional": false
+    },
+    {
+      "kind": "update",
+      "endpoint": "ipam/prefixes/",
+      "object_id": 51,
+      "target": "ipam.prefix:DUB-FABRIC-UNDERLAY|10.60.254.0/23",
+      "payload": {
+        "is_pool": true
+      },
+      "current": {
+        "is_pool": false
+      },
+      "reason": "Loopback /32 pool: every address assignable (pool semantics)",
+      "definitional": false
+    }
+  ],
+  "blocked": [],
+  "invariants_before": {
+    "canonical_address_set_sha256": "c01f9570e4ad805d681322294f5d35b0c0a4df6afbcf3b37b584559db9c1a286",
+    "canonical_matches_baseline": true,
+    "canonical_count": 120,
+    "canonical_csv_sha256_ok": true,
+    "ip_address_count": 199,
+    "changelog_deletes": 291,
+    "prefix14_utilisation": 47.2441,
+    "prefix14_utilisation_ok": true
+  },
+  "invariants_after": {
+    "canonical_address_set_sha256": "c01f9570e4ad805d681322294f5d35b0c0a4df6afbcf3b37b584559db9c1a286",
+    "canonical_matches_baseline": true,
+    "canonical_count": 120,
+    "canonical_csv_sha256_ok": true,
+    "ip_address_count": 199,
+    "changelog_deletes": 291,
+    "prefix14_utilisation": 47.2441,
+    "prefix14_utilisation_ok": true
+  },
+  "invariants_ok": true,
+  "validation": {
+    "corrected": {
+      "DUB-FABRIC-UNDERLAY|10.60.0.0/16": [
+        "active",
+        0.0671
+      ],
+      "DUB-FABRIC-UNDERLAY|10.70.0.0/16": [
+        "active",
+        0.0427
+      ],
+      "DUB-FABRIC-UNDERLAY|10.60.1.64/27": [
+        "active",
+        93.3333
+      ],
+      "DUB-FABRIC-UNDERLAY|10.70.1.64/27": [
+        "container",
+        87.5
+      ]
+    },
+    "pool": {
+      "DUB-FABRIC-UNDERLAY|10.60.254.0/23": false
+    },
+    "pass": true
+  },
+  "canary_targets": [
+    "ipam.prefix:DUB-FABRIC-UNDERLAY|10.70.1.64/27"
+  ]
+}
