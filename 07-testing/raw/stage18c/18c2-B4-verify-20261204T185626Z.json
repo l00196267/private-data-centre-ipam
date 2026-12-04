@@ -1,0 +1,919 @@
+{
+  "stage": "18C-2",
+  "substage": "B4",
+  "mode": "verify",
+  "change_reference": "CHG-18C-2B-4-COMMISSION",
+  "timestamp_utc": "20261204T185626Z",
+  "result": "PASS",
+  "plan": {
+    "operations": [],
+    "blocked": []
+  },
+  "executed": [],
+  "remaining_operations": [],
+  "blocked": [],
+  "invariants_before": {
+    "canonical_address_set_sha256": "c01f9570e4ad805d681322294f5d35b0c0a4df6afbcf3b37b584559db9c1a286",
+    "canonical_matches_baseline": true,
+    "canonical_count": 120,
+    "canonical_csv_sha256_ok": true,
+    "prefix14_utilisation": 47.2441,
+    "ip_address_count": 219,
+    "cable_count": 62,
+    "changelog_total": 4683,
+    "changelog_deletes": 291,
+    "brownfield_sha256": "4f7ac1e4f19c2a7ddb1a4eb1b347a5b7a4a668f84d78d172d7435ba074a8ac55",
+    "protected_sha256": "36191e48c244d8f6b34e02156cc96fded05e92a23368bde7b175eb6151f3a6d2",
+    "brownfield_counts": {
+      "devices": 7,
+      "interfaces": 7,
+      "console_ports": 0,
+      "power_ports": 0,
+      "ips": 7
+    },
+    "protected_counts": {
+      "fabric_cables": 28,
+      "brk_non_mgmt_interfaces": 904,
+      "brk_devices_except_primary": 16,
+      "underlay_and_loopback_ips": 72,
+      "asns": 16,
+      "config_contexts": 1,
+      "prefixes": 53,
+      "vlans": 10,
+      "ip_ranges": 10,
+      "cisco_dell_device_types": 4,
+      "cisco_dell_templates": 128
+    }
+  },
+  "invariants_after": {
+    "canonical_address_set_sha256": "c01f9570e4ad805d681322294f5d35b0c0a4df6afbcf3b37b584559db9c1a286",
+    "canonical_matches_baseline": true,
+    "canonical_count": 120,
+    "canonical_csv_sha256_ok": true,
+    "prefix14_utilisation": 47.2441,
+    "ip_address_count": 219,
+    "cable_count": 62,
+    "changelog_total": 4683,
+    "changelog_deletes": 291,
+    "brownfield_sha256": "4f7ac1e4f19c2a7ddb1a4eb1b347a5b7a4a668f84d78d172d7435ba074a8ac55",
+    "protected_sha256": "36191e48c244d8f6b34e02156cc96fded05e92a23368bde7b175eb6151f3a6d2",
+    "brownfield_counts": {
+      "devices": 7,
+      "interfaces": 7,
+      "console_ports": 0,
+      "power_ports": 0,
+      "ips": 7
+    },
+    "protected_counts": {
+      "fabric_cables": 28,
+      "brk_non_mgmt_interfaces": 904,
+      "brk_devices_except_primary": 16,
+      "underlay_and_loopback_ips": 72,
+      "asns": 16,
+      "config_contexts": 1,
+      "prefixes": 53,
+      "vlans": 10,
+      "ip_ranges": 10,
+      "cisco_dell_device_types": 4,
+      "cisco_dell_templates": 128
+    }
+  },
+  "invariant_checks": {
+    "t01_t10": true,
+    "no_deletes": true,
+    "ip_count_delta_matches": true,
+    "brownfield_unchanged": true,
+    "protected_unchanged": true
+  },
+  "validation": {
+    "report_summary": {
+      "devices": 16,
+      "mapping_problems": [],
+      "management_paths": "16/16",
+      "oob_ips": "16/16",
+      "primary_ip4_on_mgmt0": "16/16",
+      "console_paths": "16/16",
+      "duplicate_ips_global": [],
+      "cable_termination_conflicts": [],
+      "duplicate_cable_labels": [],
+      "primary_is_loopback": [],
+      "infra_ok": {
+        "dub-b01-r01-oob-sw-a": true,
+        "dub-b01-r02-oob-sw-b": true,
+        "dub-b01-r01-cs-a": true,
+        "dub-b01-r02-cs-b": true
+      }
+    },
+    "full_report": {
+      "pass": true,
+      "summary": {
+        "devices": 16,
+        "mapping_problems": [],
+        "management_paths": "16/16",
+        "oob_ips": "16/16",
+        "primary_ip4_on_mgmt0": "16/16",
+        "console_paths": "16/16",
+        "duplicate_ips_global": [],
+        "cable_termination_conflicts": [],
+        "duplicate_cable_labels": [],
+        "primary_is_loopback": [],
+        "infra_ok": {
+          "dub-b01-r01-oob-sw-a": true,
+          "dub-b01-r02-oob-sw-b": true,
+          "dub-b01-r01-cs-a": true,
+          "dub-b01-r02-cs-b": true
+        }
+      },
+      "rows": [
+        {
+          "device": "dub-b01-spine-a",
+          "rack_u": "DUB-B01-R01/U41",
+          "fabric": "fabric_a",
+          "side": "a",
+          "mgmt0": "mgmt0",
+          "oob_ip": "10.10.10.12/24",
+          "mgmt_switch_port": [
+            [
+              "dub-b01-r01-oob-sw-a",
+              "GigabitEthernet1/0/1"
+            ]
+          ],
+          "mgmt_cable": "BRK-B01-OOB-A-01",
+          "console_port": "Console",
+          "console_cable": "BRK-B01-CON-A-01",
+          "console_server_port": [
+            [
+              "dub-b01-r01-cs-a",
+              "Port 1"
+            ]
+          ],
+          "primary_ip4": "10.10.10.12/24",
+          "owner": "Network Engineering",
+          "status": "active",
+          "mgmt_ok": true,
+          "ip_ok": true,
+          "primary_ok": true,
+          "console_ok": true,
+          "mgmt_trace": [
+            [
+              "dub-b01-r01-oob-sw-a",
+              "GigabitEthernet1/0/1"
+            ],
+            1
+          ],
+          "console_trace": [
+            [
+              "dub-b01-r01-cs-a",
+              "Port 1"
+            ],
+            1
+          ]
+        },
+        {
+          "device": "dub-b01-r03-tor-a",
+          "rack_u": "DUB-B01-R03/U42",
+          "fabric": "fabric_a",
+          "side": "a",
+          "mgmt0": "mgmt0",
+          "oob_ip": "10.10.10.14/24",
+          "mgmt_switch_port": [
+            [
+              "dub-b01-r01-oob-sw-a",
+              "GigabitEthernet1/0/2"
+            ]
+          ],
+          "mgmt_cable": "BRK-B01-OOB-A-02",
+          "console_port": "Console",
+          "console_cable": "BRK-B01-CON-A-02",
+          "console_server_port": [
+            [
+              "dub-b01-r01-cs-a",
+              "Port 2"
+            ]
+          ],
+          "primary_ip4": "10.10.10.14/24",
+          "owner": "Network Engineering",
+          "status": "active",
+          "mgmt_ok": true,
+          "ip_ok": true,
+          "primary_ok": true,
+          "console_ok": true,
+          "mgmt_trace": [
+            [
+              "dub-b01-r01-oob-sw-a",
+              "GigabitEthernet1/0/2"
+            ],
+            1
+          ],
+          "console_trace": [
+            [
+              "dub-b01-r01-cs-a",
+              "Port 2"
+            ],
+            1
+          ]
+        },
+        {
+          "device": "dub-b01-r04-tor-a",
+          "rack_u": "DUB-B01-R04/U42",
+          "fabric": "fabric_a",
+          "side": "a",
+          "mgmt0": "mgmt0",
+          "oob_ip": "10.10.10.16/24",
+          "mgmt_switch_port": [
+            [
+              "dub-b01-r01-oob-sw-a",
+              "GigabitEthernet1/0/3"
+            ]
+          ],
+          "mgmt_cable": "BRK-B01-OOB-A-03",
+          "console_port": "Console",
+          "console_cable": "BRK-B01-CON-A-03",
+          "console_server_port": [
+            [
+              "dub-b01-r01-cs-a",
+              "Port 3"
+            ]
+          ],
+          "primary_ip4": "10.10.10.16/24",
+          "owner": "Network Engineering",
+          "status": "active",
+          "mgmt_ok": true,
+          "ip_ok": true,
+          "primary_ok": true,
+          "console_ok": true,
+          "mgmt_trace": [
+            [
+              "dub-b01-r01-oob-sw-a",
+              "GigabitEthernet1/0/3"
+            ],
+            1
+          ],
+          "console_trace": [
+            [
+              "dub-b01-r01-cs-a",
+              "Port 3"
+            ],
+            1
+          ]
+        },
+        {
+          "device": "dub-b01-r05-tor-a",
+          "rack_u": "DUB-B01-R05/U42",
+          "fabric": "fabric_a",
+          "side": "a",
+          "mgmt0": "mgmt0",
+          "oob_ip": "10.10.10.18/24",
+          "mgmt_switch_port": [
+            [
+              "dub-b01-r01-oob-sw-a",
+              "GigabitEthernet1/0/4"
+            ]
+          ],
+          "mgmt_cable": "BRK-B01-OOB-A-04",
+          "console_port": "Console",
+          "console_cable": "BRK-B01-CON-A-04",
+          "console_server_port": [
+            [
+              "dub-b01-r01-cs-a",
+              "Port 4"
+            ]
+          ],
+          "primary_ip4": "10.10.10.18/24",
+          "owner": "Network Engineering",
+          "status": "active",
+          "mgmt_ok": true,
+          "ip_ok": true,
+          "primary_ok": true,
+          "console_ok": true,
+          "mgmt_trace": [
+            [
+              "dub-b01-r01-oob-sw-a",
+              "GigabitEthernet1/0/4"
+            ],
+            1
+          ],
+          "console_trace": [
+            [
+              "dub-b01-r01-cs-a",
+              "Port 4"
+            ],
+            1
+          ]
+        },
+        {
+          "device": "dub-b01-r06-tor-a",
+          "rack_u": "DUB-B01-R06/U42",
+          "fabric": "fabric_a",
+          "side": "a",
+          "mgmt0": "mgmt0",
+          "oob_ip": "10.10.10.22/24",
+          "mgmt_switch_port": [
+            [
+              "dub-b01-r01-oob-sw-a",
+              "GigabitEthernet1/0/5"
+            ]
+          ],
+          "mgmt_cable": "BRK-B01-OOB-A-05",
+          "console_port": "Console",
+          "console_cable": "BRK-B01-CON-A-05",
+          "console_server_port": [
+            [
+              "dub-b01-r01-cs-a",
+              "Port 5"
+            ]
+          ],
+          "primary_ip4": "10.10.10.22/24",
+          "owner": "Network Engineering",
+          "status": "active",
+          "mgmt_ok": true,
+          "ip_ok": true,
+          "primary_ok": true,
+          "console_ok": true,
+          "mgmt_trace": [
+            [
+              "dub-b01-r01-oob-sw-a",
+              "GigabitEthernet1/0/5"
+            ],
+            1
+          ],
+          "console_trace": [
+            [
+              "dub-b01-r01-cs-a",
+              "Port 5"
+            ],
+            1
+          ]
+        },
+        {
+          "device": "dub-b01-r07-tor-a",
+          "rack_u": "DUB-B01-R07/U42",
+          "fabric": "fabric_a",
+          "side": "a",
+          "mgmt0": "mgmt0",
+          "oob_ip": "10.10.10.24/24",
+          "mgmt_switch_port": [
+            [
+              "dub-b01-r01-oob-sw-a",
+              "GigabitEthernet1/0/6"
+            ]
+          ],
+          "mgmt_cable": "BRK-B01-OOB-A-06",
+          "console_port": "Console",
+          "console_cable": "BRK-B01-CON-A-06",
+          "console_server_port": [
+            [
+              "dub-b01-r01-cs-a",
+              "Port 6"
+            ]
+          ],
+          "primary_ip4": "10.10.10.24/24",
+          "owner": "Network Engineering",
+          "status": "active",
+          "mgmt_ok": true,
+          "ip_ok": true,
+          "primary_ok": true,
+          "console_ok": true,
+          "mgmt_trace": [
+            [
+              "dub-b01-r01-oob-sw-a",
+              "GigabitEthernet1/0/6"
+            ],
+            1
+          ],
+          "console_trace": [
+            [
+              "dub-b01-r01-cs-a",
+              "Port 6"
+            ],
+            1
+          ]
+        },
+        {
+          "device": "dub-b01-r08-tor-a",
+          "rack_u": "DUB-B01-R08/U42",
+          "fabric": "fabric_a",
+          "side": "a",
+          "mgmt0": "mgmt0",
+          "oob_ip": "10.10.10.26/24",
+          "mgmt_switch_port": [
+            [
+              "dub-b01-r01-oob-sw-a",
+              "GigabitEthernet1/0/7"
+            ]
+          ],
+          "mgmt_cable": "BRK-B01-OOB-A-07",
+          "console_port": "Console",
+          "console_cable": "BRK-B01-CON-A-07",
+          "console_server_port": [
+            [
+              "dub-b01-r01-cs-a",
+              "Port 7"
+            ]
+          ],
+          "primary_ip4": "10.10.10.26/24",
+          "owner": "Network Engineering",
+          "status": "active",
+          "mgmt_ok": true,
+          "ip_ok": true,
+          "primary_ok": true,
+          "console_ok": true,
+          "mgmt_trace": [
+            [
+              "dub-b01-r01-oob-sw-a",
+              "GigabitEthernet1/0/7"
+            ],
+            1
+          ],
+          "console_trace": [
+            [
+              "dub-b01-r01-cs-a",
+              "Port 7"
+            ],
+            1
+          ]
+        },
+        {
+          "device": "dub-b01-r09-tor-a",
+          "rack_u": "DUB-B01-R09/U42",
+          "fabric": "fabric_a",
+          "side": "a",
+          "mgmt0": "mgmt0",
+          "oob_ip": "10.10.10.28/24",
+          "mgmt_switch_port": [
+            [
+              "dub-b01-r01-oob-sw-a",
+              "GigabitEthernet1/0/8"
+            ]
+          ],
+          "mgmt_cable": "BRK-B01-OOB-A-08",
+          "console_port": "Console",
+          "console_cable": "BRK-B01-CON-A-08",
+          "console_server_port": [
+            [
+              "dub-b01-r01-cs-a",
+              "Port 8"
+            ]
+          ],
+          "primary_ip4": "10.10.10.28/24",
+          "owner": "Network Engineering",
+          "status": "active",
+          "mgmt_ok": true,
+          "ip_ok": true,
+          "primary_ok": true,
+          "console_ok": true,
+          "mgmt_trace": [
+            [
+              "dub-b01-r01-oob-sw-a",
+              "GigabitEthernet1/0/8"
+            ],
+            1
+          ],
+          "console_trace": [
+            [
+              "dub-b01-r01-cs-a",
+              "Port 8"
+            ],
+            1
+          ]
+        },
+        {
+          "device": "dub-b01-spine-b",
+          "rack_u": "DUB-B01-R02/U41",
+          "fabric": "fabric_b",
+          "side": "b",
+          "mgmt0": "mgmt0",
+          "oob_ip": "10.10.10.13/24",
+          "mgmt_switch_port": [
+            [
+              "dub-b01-r02-oob-sw-b",
+              "GigabitEthernet1/0/1"
+            ]
+          ],
+          "mgmt_cable": "BRK-B01-OOB-B-01",
+          "console_port": "Console",
+          "console_cable": "BRK-B01-CON-B-01",
+          "console_server_port": [
+            [
+              "dub-b01-r02-cs-b",
+              "Port 1"
+            ]
+          ],
+          "primary_ip4": "10.10.10.13/24",
+          "owner": "Network Engineering",
+          "status": "active",
+          "mgmt_ok": true,
+          "ip_ok": true,
+          "primary_ok": true,
+          "console_ok": true,
+          "mgmt_trace": [
+            [
+              "dub-b01-r02-oob-sw-b",
+              "GigabitEthernet1/0/1"
+            ],
+            1
+          ],
+          "console_trace": [
+            [
+              "dub-b01-r02-cs-b",
+              "Port 1"
+            ],
+            1
+          ]
+        },
+        {
+          "device": "dub-b01-r03-tor-b",
+          "rack_u": "DUB-B01-R03/U41",
+          "fabric": "fabric_b",
+          "side": "b",
+          "mgmt0": "mgmt0",
+          "oob_ip": "10.10.10.15/24",
+          "mgmt_switch_port": [
+            [
+              "dub-b01-r02-oob-sw-b",
+              "GigabitEthernet1/0/2"
+            ]
+          ],
+          "mgmt_cable": "BRK-B01-OOB-B-02",
+          "console_port": "Console",
+          "console_cable": "BRK-B01-CON-B-02",
+          "console_server_port": [
+            [
+              "dub-b01-r02-cs-b",
+              "Port 2"
+            ]
+          ],
+          "primary_ip4": "10.10.10.15/24",
+          "owner": "Network Engineering",
+          "status": "active",
+          "mgmt_ok": true,
+          "ip_ok": true,
+          "primary_ok": true,
+          "console_ok": true,
+          "mgmt_trace": [
+            [
+              "dub-b01-r02-oob-sw-b",
+              "GigabitEthernet1/0/2"
+            ],
+            1
+          ],
+          "console_trace": [
+            [
+              "dub-b01-r02-cs-b",
+              "Port 2"
+            ],
+            1
+          ]
+        },
+        {
+          "device": "dub-b01-r04-tor-b",
+          "rack_u": "DUB-B01-R04/U41",
+          "fabric": "fabric_b",
+          "side": "b",
+          "mgmt0": "mgmt0",
+          "oob_ip": "10.10.10.17/24",
+          "mgmt_switch_port": [
+            [
+              "dub-b01-r02-oob-sw-b",
+              "GigabitEthernet1/0/3"
+            ]
+          ],
+          "mgmt_cable": "BRK-B01-OOB-B-03",
+          "console_port": "Console",
+          "console_cable": "BRK-B01-CON-B-03",
+          "console_server_port": [
+            [
+              "dub-b01-r02-cs-b",
+              "Port 3"
+            ]
+          ],
+          "primary_ip4": "10.10.10.17/24",
+          "owner": "Network Engineering",
+          "status": "active",
+          "mgmt_ok": true,
+          "ip_ok": true,
+          "primary_ok": true,
+          "console_ok": true,
+          "mgmt_trace": [
+            [
+              "dub-b01-r02-oob-sw-b",
+              "GigabitEthernet1/0/3"
+            ],
+            1
+          ],
+          "console_trace": [
+            [
+              "dub-b01-r02-cs-b",
+              "Port 3"
+            ],
+            1
+          ]
+        },
+        {
+          "device": "dub-b01-r05-tor-b",
+          "rack_u": "DUB-B01-R05/U41",
+          "fabric": "fabric_b",
+          "side": "b",
+          "mgmt0": "mgmt0",
+          "oob_ip": "10.10.10.19/24",
+          "mgmt_switch_port": [
+            [
+              "dub-b01-r02-oob-sw-b",
+              "GigabitEthernet1/0/4"
+            ]
+          ],
+          "mgmt_cable": "BRK-B01-OOB-B-04",
+          "console_port": "Console",
+          "console_cable": "BRK-B01-CON-B-04",
+          "console_server_port": [
+            [
+              "dub-b01-r02-cs-b",
+              "Port 4"
+            ]
+          ],
+          "primary_ip4": "10.10.10.19/24",
+          "owner": "Network Engineering",
+          "status": "active",
+          "mgmt_ok": true,
+          "ip_ok": true,
+          "primary_ok": true,
+          "console_ok": true,
+          "mgmt_trace": [
+            [
+              "dub-b01-r02-oob-sw-b",
+              "GigabitEthernet1/0/4"
+            ],
+            1
+          ],
+          "console_trace": [
+            [
+              "dub-b01-r02-cs-b",
+              "Port 4"
+            ],
+            1
+          ]
+        },
+        {
+          "device": "dub-b01-r06-tor-b",
+          "rack_u": "DUB-B01-R06/U41",
+          "fabric": "fabric_b",
+          "side": "b",
+          "mgmt0": "mgmt0",
+          "oob_ip": "10.10.10.23/24",
+          "mgmt_switch_port": [
+            [
+              "dub-b01-r02-oob-sw-b",
+              "GigabitEthernet1/0/5"
+            ]
+          ],
+          "mgmt_cable": "BRK-B01-OOB-B-05",
+          "console_port": "Console",
+          "console_cable": "BRK-B01-CON-B-05",
+          "console_server_port": [
+            [
+              "dub-b01-r02-cs-b",
+              "Port 5"
+            ]
+          ],
+          "primary_ip4": "10.10.10.23/24",
+          "owner": "Network Engineering",
+          "status": "active",
+          "mgmt_ok": true,
+          "ip_ok": true,
+          "primary_ok": true,
+          "console_ok": true,
+          "mgmt_trace": [
+            [
+              "dub-b01-r02-oob-sw-b",
+              "GigabitEthernet1/0/5"
+            ],
+            1
+          ],
+          "console_trace": [
+            [
+              "dub-b01-r02-cs-b",
+              "Port 5"
+            ],
+            1
+          ]
+        },
+        {
+          "device": "dub-b01-r07-tor-b",
+          "rack_u": "DUB-B01-R07/U41",
+          "fabric": "fabric_b",
+          "side": "b",
+          "mgmt0": "mgmt0",
+          "oob_ip": "10.10.10.25/24",
+          "mgmt_switch_port": [
+            [
+              "dub-b01-r02-oob-sw-b",
+              "GigabitEthernet1/0/6"
+            ]
+          ],
+          "mgmt_cable": "BRK-B01-OOB-B-06",
+          "console_port": "Console",
+          "console_cable": "BRK-B01-CON-B-06",
+          "console_server_port": [
+            [
+              "dub-b01-r02-cs-b",
+              "Port 6"
+            ]
+          ],
+          "primary_ip4": "10.10.10.25/24",
+          "owner": "Network Engineering",
+          "status": "active",
+          "mgmt_ok": true,
+          "ip_ok": true,
+          "primary_ok": true,
+          "console_ok": true,
+          "mgmt_trace": [
+            [
+              "dub-b01-r02-oob-sw-b",
+              "GigabitEthernet1/0/6"
+            ],
+            1
+          ],
+          "console_trace": [
+            [
+              "dub-b01-r02-cs-b",
+              "Port 6"
+            ],
+            1
+          ]
+        },
+        {
+          "device": "dub-b01-r08-tor-b",
+          "rack_u": "DUB-B01-R08/U41",
+          "fabric": "fabric_b",
+          "side": "b",
+          "mgmt0": "mgmt0",
+          "oob_ip": "10.10.10.27/24",
+          "mgmt_switch_port": [
+            [
+              "dub-b01-r02-oob-sw-b",
+              "GigabitEthernet1/0/7"
+            ]
+          ],
+          "mgmt_cable": "BRK-B01-OOB-B-07",
+          "console_port": "Console",
+          "console_cable": "BRK-B01-CON-B-07",
+          "console_server_port": [
+            [
+              "dub-b01-r02-cs-b",
+              "Port 7"
+            ]
+          ],
+          "primary_ip4": "10.10.10.27/24",
+          "owner": "Network Engineering",
+          "status": "active",
+          "mgmt_ok": true,
+          "ip_ok": true,
+          "primary_ok": true,
+          "console_ok": true,
+          "mgmt_trace": [
+            [
+              "dub-b01-r02-oob-sw-b",
+              "GigabitEthernet1/0/7"
+            ],
+            1
+          ],
+          "console_trace": [
+            [
+              "dub-b01-r02-cs-b",
+              "Port 7"
+            ],
+            1
+          ]
+        },
+        {
+          "device": "dub-b01-r09-tor-b",
+          "rack_u": "DUB-B01-R09/U41",
+          "fabric": "fabric_b",
+          "side": "b",
+          "mgmt0": "mgmt0",
+          "oob_ip": "10.10.10.29/24",
+          "mgmt_switch_port": [
+            [
+              "dub-b01-r02-oob-sw-b",
+              "GigabitEthernet1/0/8"
+            ]
+          ],
+          "mgmt_cable": "BRK-B01-OOB-B-08",
+          "console_port": "Console",
+          "console_cable": "BRK-B01-CON-B-08",
+          "console_server_port": [
+            [
+              "dub-b01-r02-cs-b",
+              "Port 8"
+            ]
+          ],
+          "primary_ip4": "10.10.10.29/24",
+          "owner": "Network Engineering",
+          "status": "active",
+          "mgmt_ok": true,
+          "ip_ok": true,
+          "primary_ok": true,
+          "console_ok": true,
+          "mgmt_trace": [
+            [
+              "dub-b01-r02-oob-sw-b",
+              "GigabitEthernet1/0/8"
+            ],
+            1
+          ],
+          "console_trace": [
+            [
+              "dub-b01-r02-cs-b",
+              "Port 8"
+            ],
+            1
+          ]
+        }
+      ],
+      "infrastructure": {
+        "dub-b01-r01-oob-sw-a": {
+          "rack_u": "DUB-B01-R01/U40",
+          "owner": "Network Engineering",
+          "role": "Management Switch",
+          "status": "active",
+          "commissioning": "complete",
+          "mgmt_ip": "10.10.10.10/24",
+          "primary_ip4": "10.10.10.10/24",
+          "mgmt_uplink": [],
+          "ports_used": 9,
+          "ok": true
+        },
+        "dub-b01-r02-oob-sw-b": {
+          "rack_u": "DUB-B01-R02/U40",
+          "owner": "Network Engineering",
+          "role": "Management Switch",
+          "status": "active",
+          "commissioning": "complete",
+          "mgmt_ip": "10.10.10.11/24",
+          "primary_ip4": "10.10.10.11/24",
+          "mgmt_uplink": [],
+          "ports_used": 9,
+          "ok": true
+        },
+        "dub-b01-r01-cs-a": {
+          "rack_u": "DUB-B01-R01/U39",
+          "owner": "Network Engineering",
+          "role": "Console Server",
+          "status": "active",
+          "commissioning": "complete",
+          "mgmt_ip": "10.10.10.30/24",
+          "primary_ip4": "10.10.10.30/24",
+          "mgmt_uplink": [
+            [
+              "dub-b01-r01-oob-sw-a",
+              "GigabitEthernet1/0/9"
+            ]
+          ],
+          "console_connections": 8,
+          "spare_ports": [
+            "Port 9",
+            "Port 10",
+            "Port 11",
+            "Port 12",
+            "Port 13",
+            "Port 14",
+            "Port 15",
+            "Port 16"
+          ],
+          "ok": true
+        },
+        "dub-b01-r02-cs-b": {
+          "rack_u": "DUB-B01-R02/U39",
+          "owner": "Network Engineering",
+          "role": "Console Server",
+          "status": "active",
+          "commissioning": "complete",
+          "mgmt_ip": "10.10.10.31/24",
+          "primary_ip4": "10.10.10.31/24",
+          "mgmt_uplink": [
+            [
+              "dub-b01-r02-oob-sw-b",
+              "GigabitEthernet1/0/9"
+            ]
+          ],
+          "console_connections": 8,
+          "spare_ports": [
+            "Port 9",
+            "Port 10",
+            "Port 11",
+            "Port 12",
+            "Port 13",
+            "Port 14",
+            "Port 15",
+            "Port 16"
+          ],
+          "ok": true
+        }
+      }
+    },
+    "pass": true
+  },
+  "canary_targets": [
+    "dub-b01-r01-oob-sw-a"
+  ]
+}

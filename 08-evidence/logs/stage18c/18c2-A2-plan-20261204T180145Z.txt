@@ -1,0 +1,18 @@
+====================================================================================================
+Stage 18C-2 | substage=A2 | mode=plan | 20261204T180145Z | change reference CHG-18C-2A-2-OOB-SWITCHES
+====================================================================================================
+Invariants before: {"canonical_address_set_sha256": "c01f9570e4ad805d681322294f5d35b0c0a4df6afbcf3b37b584559db9c1a286", "canonical_matches_baseline": true, "canonical_count": 120, "canonical_csv_sha256_ok": true, "prefix14_utilisation": 47.2441, "ip_address_count": 199, "cable_count": 28, "changelog_total": 4209, "changelog_deletes": 291, "brownfield_sha256": "4f7ac1e4f19c2a7ddb1a4eb1b347a5b7a4a668f84d78d172d7435ba074a8ac55", "protected_sha256": "36191e48c244d8f6b34e02156cc96fded05e92a23368bde7b175eb6151f3a6d2"}
+  CANARY CREATE dub-b01-r01-oob-sw-a                             {"name": "dub-b01-r01-oob-sw-a", "device_type": 5, "role": 7, "site": 1, "location": 2, "rack": 101, "position": 40, "fa
+  CANARY CREATE dub-b01-r01-oob-sw-a|contact:operational-owner   {"object_type": "dcim.device", "object_id": "(new) device:dub-b01-r01-oob-sw-a", "contact": 1, "role": 1, "priority": "p
+  CANARY CREATE dub-b01-r01-oob-sw-a|contact:deployment-owner    {"object_type": "dcim.device", "object_id": "(new) device:dub-b01-r01-oob-sw-a", "contact": 2, "role": 2, "priority": "s
+  CANARY CREATE dub-b01-r01-oob-sw-a|contact:escalation          {"object_type": "dcim.device", "object_id": "(new) device:dub-b01-r01-oob-sw-a", "contact": 3, "role": 3, "priority": "t
+         CREATE dub-b01-r02-oob-sw-b                             {"name": "dub-b01-r02-oob-sw-b", "device_type": 5, "role": 7, "site": 1, "location": 2, "rack": 102, "position": 40, "fa
+         CREATE dub-b01-r02-oob-sw-b|contact:operational-owner   {"object_type": "dcim.device", "object_id": "(new) device:dub-b01-r02-oob-sw-b", "contact": 1, "role": 1, "priority": "p
+         CREATE dub-b01-r02-oob-sw-b|contact:deployment-owner    {"object_type": "dcim.device", "object_id": "(new) device:dub-b01-r02-oob-sw-b", "contact": 2, "role": 2, "priority": "s
+         CREATE dub-b01-r02-oob-sw-b|contact:escalation          {"object_type": "dcim.device", "object_id": "(new) device:dub-b01-r02-oob-sw-b", "contact": 3, "role": 3, "priority": "t
+Operations planned=8 executed=0 remaining=8 blocked=0 deferred=0 ips_created=0
+Invariants after : {"canonical_address_set_sha256": "c01f9570e4ad805d681322294f5d35b0c0a4df6afbcf3b37b584559db9c1a286", "canonical_matches_baseline": true, "canonical_count": 120, "canonical_csv_sha256_ok": true, "prefix14_utilisation": 47.2441, "ip_address_count": 199, "cable_count": 28, "changelog_total": 4209, "changelog_deletes": 291, "brownfield_sha256": "4f7ac1e4f19c2a7ddb1a4eb1b347a5b7a4a668f84d78d172d7435ba074a8ac55", "protected_sha256": "36191e48c244d8f6b34e02156cc96fded05e92a23368bde7b175eb6151f3a6d2"}
+Invariant checks : {"t01_t10": true, "no_deletes": true, "ip_count_delta_matches": true, "brownfield_unchanged": true, "protected_unchanged": true}
+Validation       : {}
+RESULT: PLANNED
+Evidence: 07-testing/raw/stage18c/18c2-A2-plan-20261204T180145Z.json

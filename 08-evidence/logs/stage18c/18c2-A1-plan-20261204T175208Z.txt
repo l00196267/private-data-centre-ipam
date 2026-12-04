@@ -1,0 +1,61 @@
+====================================================================================================
+Stage 18C-2 | substage=A1 | mode=plan | 20261204T175208Z | change reference CHG-18C-2A-1-DEFINITIONS
+====================================================================================================
+Invariants before: {"canonical_address_set_sha256": "c01f9570e4ad805d681322294f5d35b0c0a4df6afbcf3b37b584559db9c1a286", "canonical_matches_baseline": true, "canonical_count": 120, "canonical_csv_sha256_ok": true, "prefix14_utilisation": 47.2441, "ip_address_count": 199, "cable_count": 28, "changelog_total": 4155, "changelog_deletes": 291, "brownfield_sha256": "4f7ac1e4f19c2a7ddb1a4eb1b347a5b7a4a668f84d78d172d7435ba074a8ac55", "protected_sha256": "36191e48c244d8f6b34e02156cc96fded05e92a23368bde7b175eb6151f3a6d2"}
+  CANARY CREATE dcim.manufacturer:simulated-infrastructure       {"name": "Simulated Infrastructure", "slug": "simulated-infrastructure", "description": "SIMULATED generic vendor for la
+  CANARY CREATE dcim.devicetype:simulated-oob-mgmt-switch-24p    {"manufacturer": "(new) manufacturer:simulated-infrastructure", "model": "Simulated OOB Management Switch 24P", "slug": 
+  CANARY CREATE interface-templates:simulated-oob-mgmt-switch-24p:GigabitEthernet1/0/1 {"device_type": "(new) dtype:simulated-oob-mgmt-switch-24p", "name": "GigabitEthernet1/0/1", "type": "1000base-t"}
+  CANARY CREATE interface-templates:simulated-oob-mgmt-switch-24p:GigabitEthernet1/0/2 {"device_type": "(new) dtype:simulated-oob-mgmt-switch-24p", "name": "GigabitEthernet1/0/2", "type": "1000base-t"}
+  CANARY CREATE interface-templates:simulated-oob-mgmt-switch-24p:GigabitEthernet1/0/3 {"device_type": "(new) dtype:simulated-oob-mgmt-switch-24p", "name": "GigabitEthernet1/0/3", "type": "1000base-t"}
+  CANARY CREATE interface-templates:simulated-oob-mgmt-switch-24p:GigabitEthernet1/0/4 {"device_type": "(new) dtype:simulated-oob-mgmt-switch-24p", "name": "GigabitEthernet1/0/4", "type": "1000base-t"}
+  CANARY CREATE interface-templates:simulated-oob-mgmt-switch-24p:GigabitEthernet1/0/5 {"device_type": "(new) dtype:simulated-oob-mgmt-switch-24p", "name": "GigabitEthernet1/0/5", "type": "1000base-t"}
+  CANARY CREATE interface-templates:simulated-oob-mgmt-switch-24p:GigabitEthernet1/0/6 {"device_type": "(new) dtype:simulated-oob-mgmt-switch-24p", "name": "GigabitEthernet1/0/6", "type": "1000base-t"}
+  CANARY CREATE interface-templates:simulated-oob-mgmt-switch-24p:GigabitEthernet1/0/7 {"device_type": "(new) dtype:simulated-oob-mgmt-switch-24p", "name": "GigabitEthernet1/0/7", "type": "1000base-t"}
+  CANARY CREATE interface-templates:simulated-oob-mgmt-switch-24p:GigabitEthernet1/0/8 {"device_type": "(new) dtype:simulated-oob-mgmt-switch-24p", "name": "GigabitEthernet1/0/8", "type": "1000base-t"}
+  CANARY CREATE interface-templates:simulated-oob-mgmt-switch-24p:GigabitEthernet1/0/9 {"device_type": "(new) dtype:simulated-oob-mgmt-switch-24p", "name": "GigabitEthernet1/0/9", "type": "1000base-t"}
+  CANARY CREATE interface-templates:simulated-oob-mgmt-switch-24p:GigabitEthernet1/0/10 {"device_type": "(new) dtype:simulated-oob-mgmt-switch-24p", "name": "GigabitEthernet1/0/10", "type": "1000base-t"}
+  CANARY CREATE interface-templates:simulated-oob-mgmt-switch-24p:GigabitEthernet1/0/11 {"device_type": "(new) dtype:simulated-oob-mgmt-switch-24p", "name": "GigabitEthernet1/0/11", "type": "1000base-t"}
+  CANARY CREATE interface-templates:simulated-oob-mgmt-switch-24p:GigabitEthernet1/0/12 {"device_type": "(new) dtype:simulated-oob-mgmt-switch-24p", "name": "GigabitEthernet1/0/12", "type": "1000base-t"}
+  CANARY CREATE interface-templates:simulated-oob-mgmt-switch-24p:GigabitEthernet1/0/13 {"device_type": "(new) dtype:simulated-oob-mgmt-switch-24p", "name": "GigabitEthernet1/0/13", "type": "1000base-t"}
+  CANARY CREATE interface-templates:simulated-oob-mgmt-switch-24p:GigabitEthernet1/0/14 {"device_type": "(new) dtype:simulated-oob-mgmt-switch-24p", "name": "GigabitEthernet1/0/14", "type": "1000base-t"}
+  CANARY CREATE interface-templates:simulated-oob-mgmt-switch-24p:GigabitEthernet1/0/15 {"device_type": "(new) dtype:simulated-oob-mgmt-switch-24p", "name": "GigabitEthernet1/0/15", "type": "1000base-t"}
+  CANARY CREATE interface-templates:simulated-oob-mgmt-switch-24p:GigabitEthernet1/0/16 {"device_type": "(new) dtype:simulated-oob-mgmt-switch-24p", "name": "GigabitEthernet1/0/16", "type": "1000base-t"}
+  CANARY CREATE interface-templates:simulated-oob-mgmt-switch-24p:GigabitEthernet1/0/17 {"device_type": "(new) dtype:simulated-oob-mgmt-switch-24p", "name": "GigabitEthernet1/0/17", "type": "1000base-t"}
+  CANARY CREATE interface-templates:simulated-oob-mgmt-switch-24p:GigabitEthernet1/0/18 {"device_type": "(new) dtype:simulated-oob-mgmt-switch-24p", "name": "GigabitEthernet1/0/18", "type": "1000base-t"}
+  CANARY CREATE interface-templates:simulated-oob-mgmt-switch-24p:GigabitEthernet1/0/19 {"device_type": "(new) dtype:simulated-oob-mgmt-switch-24p", "name": "GigabitEthernet1/0/19", "type": "1000base-t"}
+  CANARY CREATE interface-templates:simulated-oob-mgmt-switch-24p:GigabitEthernet1/0/20 {"device_type": "(new) dtype:simulated-oob-mgmt-switch-24p", "name": "GigabitEthernet1/0/20", "type": "1000base-t"}
+  CANARY CREATE interface-templates:simulated-oob-mgmt-switch-24p:GigabitEthernet1/0/21 {"device_type": "(new) dtype:simulated-oob-mgmt-switch-24p", "name": "GigabitEthernet1/0/21", "type": "1000base-t"}
+  CANARY CREATE interface-templates:simulated-oob-mgmt-switch-24p:GigabitEthernet1/0/22 {"device_type": "(new) dtype:simulated-oob-mgmt-switch-24p", "name": "GigabitEthernet1/0/22", "type": "1000base-t"}
+  CANARY CREATE interface-templates:simulated-oob-mgmt-switch-24p:GigabitEthernet1/0/23 {"device_type": "(new) dtype:simulated-oob-mgmt-switch-24p", "name": "GigabitEthernet1/0/23", "type": "1000base-t"}
+  CANARY CREATE interface-templates:simulated-oob-mgmt-switch-24p:GigabitEthernet1/0/24 {"device_type": "(new) dtype:simulated-oob-mgmt-switch-24p", "name": "GigabitEthernet1/0/24", "type": "1000base-t"}
+  CANARY CREATE interface-templates:simulated-oob-mgmt-switch-24p:mgmt0 {"device_type": "(new) dtype:simulated-oob-mgmt-switch-24p", "name": "mgmt0", "type": "1000base-t", "mgmt_only": true}
+  CANARY CREATE power-port-templates:simulated-oob-mgmt-switch-24p:PSU1 {"device_type": "(new) dtype:simulated-oob-mgmt-switch-24p", "name": "PSU1", "type": "iec-60320-c14"}
+  CANARY CREATE power-port-templates:simulated-oob-mgmt-switch-24p:PSU2 {"device_type": "(new) dtype:simulated-oob-mgmt-switch-24p", "name": "PSU2", "type": "iec-60320-c14"}
+  CANARY CREATE dcim.devicetype:simulated-console-server-16p     {"manufacturer": "(new) manufacturer:simulated-infrastructure", "model": "Simulated Console Server 16P", "slug": "simula
+  CANARY CREATE interface-templates:simulated-console-server-16p:mgmt0 {"device_type": "(new) dtype:simulated-console-server-16p", "name": "mgmt0", "type": "1000base-t", "mgmt_only": true}
+  CANARY CREATE console-server-port-templates:simulated-console-server-16p:Port 1 {"device_type": "(new) dtype:simulated-console-server-16p", "name": "Port 1", "type": "rj-45"}
+  CANARY CREATE console-server-port-templates:simulated-console-server-16p:Port 2 {"device_type": "(new) dtype:simulated-console-server-16p", "name": "Port 2", "type": "rj-45"}
+  CANARY CREATE console-server-port-templates:simulated-console-server-16p:Port 3 {"device_type": "(new) dtype:simulated-console-server-16p", "name": "Port 3", "type": "rj-45"}
+  CANARY CREATE console-server-port-templates:simulated-console-server-16p:Port 4 {"device_type": "(new) dtype:simulated-console-server-16p", "name": "Port 4", "type": "rj-45"}
+  CANARY CREATE console-server-port-templates:simulated-console-server-16p:Port 5 {"device_type": "(new) dtype:simulated-console-server-16p", "name": "Port 5", "type": "rj-45"}
+  CANARY CREATE console-server-port-templates:simulated-console-server-16p:Port 6 {"device_type": "(new) dtype:simulated-console-server-16p", "name": "Port 6", "type": "rj-45"}
+  CANARY CREATE console-server-port-templates:simulated-console-server-16p:Port 7 {"device_type": "(new) dtype:simulated-console-server-16p", "name": "Port 7", "type": "rj-45"}
+  CANARY CREATE console-server-port-templates:simulated-console-server-16p:Port 8 {"device_type": "(new) dtype:simulated-console-server-16p", "name": "Port 8", "type": "rj-45"}
+  CANARY CREATE console-server-port-templates:simulated-console-server-16p:Port 9 {"device_type": "(new) dtype:simulated-console-server-16p", "name": "Port 9", "type": "rj-45"}
+  CANARY CREATE console-server-port-templates:simulated-console-server-16p:Port 10 {"device_type": "(new) dtype:simulated-console-server-16p", "name": "Port 10", "type": "rj-45"}
+  CANARY CREATE console-server-port-templates:simulated-console-server-16p:Port 11 {"device_type": "(new) dtype:simulated-console-server-16p", "name": "Port 11", "type": "rj-45"}
+  CANARY CREATE console-server-port-templates:simulated-console-server-16p:Port 12 {"device_type": "(new) dtype:simulated-console-server-16p", "name": "Port 12", "type": "rj-45"}
+  CANARY CREATE console-server-port-templates:simulated-console-server-16p:Port 13 {"device_type": "(new) dtype:simulated-console-server-16p", "name": "Port 13", "type": "rj-45"}
+  CANARY CREATE console-server-port-templates:simulated-console-server-16p:Port 14 {"device_type": "(new) dtype:simulated-console-server-16p", "name": "Port 14", "type": "rj-45"}
+  CANARY CREATE console-server-port-templates:simulated-console-server-16p:Port 15 {"device_type": "(new) dtype:simulated-console-server-16p", "name": "Port 15", "type": "rj-45"}
+  CANARY CREATE console-server-port-templates:simulated-console-server-16p:Port 16 {"device_type": "(new) dtype:simulated-console-server-16p", "name": "Port 16", "type": "rj-45"}
+  CANARY CREATE power-port-templates:simulated-console-server-16p:PSU1 {"device_type": "(new) dtype:simulated-console-server-16p", "name": "PSU1", "type": "iec-60320-c14"}
+  CANARY CREATE power-port-templates:simulated-console-server-16p:PSU2 {"device_type": "(new) dtype:simulated-console-server-16p", "name": "PSU2", "type": "iec-60320-c14"}
+  CANARY UPDATE extras.customfield:change_ticket                 {"object_types": ["circuits.circuit", "dcim.cable", "dcim.device", "dcim.rack", "ipam.aggregate", "ipam.asn", "ipam.ipad
+  CANARY UPDATE extras.customfield:automation_owner              {"object_types": ["dcim.device", "dcim.rack", "ipam.ipaddress", "ipam.prefix"]}
+Operations planned=51 executed=0 remaining=51 blocked=0 deferred=0 ips_created=0
+Invariants after : {"canonical_address_set_sha256": "c01f9570e4ad805d681322294f5d35b0c0a4df6afbcf3b37b584559db9c1a286", "canonical_matches_baseline": true, "canonical_count": 120, "canonical_csv_sha256_ok": true, "prefix14_utilisation": 47.2441, "ip_address_count": 199, "cable_count": 28, "changelog_total": 4155, "changelog_deletes": 291, "brownfield_sha256": "4f7ac1e4f19c2a7ddb1a4eb1b347a5b7a4a668f84d78d172d7435ba074a8ac55", "protected_sha256": "36191e48c244d8f6b34e02156cc96fded05e92a23368bde7b175eb6151f3a6d2"}
+Invariant checks : {"t01_t10": true, "no_deletes": true, "ip_count_delta_matches": true, "brownfield_unchanged": true, "protected_unchanged": true}
+Validation       : {}
+RESULT: PLANNED
+Evidence: 07-testing/raw/stage18c/18c2-A1-plan-20261204T175208Z.json

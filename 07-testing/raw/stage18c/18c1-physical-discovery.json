@@ -1,0 +1,7332 @@
+{
+  "stage": "18C-1",
+  "title": "Live physical discovery (read-only)",
+  "brick": "BRK-B01",
+  "started_utc": "2026-12-04T17:28:21.438254+00:00",
+  "finished_utc": "2026-12-04T17:29:05.992450+00:00",
+  "netbox_version": "4.7.1",
+  "plugins": {},
+  "read_only_proof": {
+    "method_guard": "GET/HEAD/OPTIONS only",
+    "api_get_calls": 91,
+    "object_changes_before": 4155,
+    "object_changes_after": 4155,
+    "unchanged": true
+  },
+  "endpoint_counts": {
+    "dcim/sites": 1,
+    "dcim/locations": 2,
+    "dcim/racks": 200,
+    "dcim/rack-reservations": 0,
+    "dcim/rack-types": 1,
+    "dcim/manufacturers": 2,
+    "dcim/device-types": 4,
+    "dcim/device-roles": 10,
+    "dcim/platforms": 1,
+    "dcim/devices": 23,
+    "dcim/modules": 0,
+    "dcim/interfaces": 927,
+    "dcim/console-ports": 16,
+    "dcim/console-server-ports": 0,
+    "dcim/console-port-templates": 2,
+    "dcim/console-server-port-templates": 0,
+    "dcim/power-ports": 32,
+    "dcim/power-outlets": 0,
+    "dcim/power-port-templates": 4,
+    "dcim/power-outlet-templates": 0,
+    "dcim/power-panels": 0,
+    "dcim/power-feeds": 0,
+    "dcim/cables": 28,
+    "dcim/cable-terminations": 56,
+    "dcim/cable-bundles": 0,
+    "dcim/front-ports": 0,
+    "dcim/rear-ports": 0,
+    "dcim/cooling-sources": 0,
+    "dcim/cooling-feeds": 0,
+    "dcim/cooling-intakes": 0,
+    "dcim/cooling-outflows": 0,
+    "dcim/cooling-intake-templates": 0,
+    "dcim/cooling-outflow-templates": 0,
+    "wireless/wireless-lan-groups": 0,
+    "wireless/wireless-lans": 0,
+    "wireless/wireless-links": 0
+  },
+  "org": {
+    "sites": [
+      "Dublin Private Data Centre"
+    ],
+    "locations": [
+      "Data Hall A",
+      "Data Hall B"
+    ],
+    "manufacturers": [
+      "Cisco",
+      "Dell Technologies"
+    ],
+    "platforms": [
+      "Cisco NX-OS"
+    ],
+    "device_roles": [
+      {
+        "name": "Console Server",
+        "slug": "console-server",
+        "device_count": 0
+      },
+      {
+        "name": "Core Switch",
+        "slug": "core-switch",
+        "device_count": 2
+      },
+      {
+        "name": "Edge Router",
+        "slug": "edge-router",
+        "device_count": 0
+      },
+      {
+        "name": "Firewall",
+        "slug": "firewall",
+        "device_count": 0
+      },
+      {
+        "name": "Hypervisor",
+        "slug": "hypervisor",
+        "device_count": 3
+      },
+      {
+        "name": "Load Balancer",
+        "slug": "load-balancer",
+        "device_count": 0
+      },
+      {
+        "name": "Management Switch",
+        "slug": "management-switch",
+        "device_count": 0
+      },
+      {
+        "name": "Spine Switch",
+        "slug": "spine-switch",
+        "device_count": 2
+      },
+      {
+        "name": "Storage",
+        "slug": "storage",
+        "device_count": 2
+      },
+      {
+        "name": "ToR Switch",
+        "slug": "tor-switch",
+        "device_count": 14
+      }
+    ],
+    "tags": [
+      "brick",
+      "brownfield",
+      "canary",
+      "critical",
+      "fabric-a",
+      "fabric-b",
+      "managed-ansible",
+      "managed-python",
+      "managed-terraform",
+      "oob",
+      "replacement-controlled",
+      "research"
+    ]
+  },
+  "device_types": [
+    {
+      "id": 1,
+      "manufacturer": "Cisco",
+      "model": "Nexus 93180YC-FX3",
+      "slug": "nexus-93180yc-fx3",
+      "u_height": 1.0,
+      "is_full_depth": true,
+      "airflow": null,
+      "cooling_method": null,
+      "device_count": 16,
+      "template_counts": {
+        "console_port_template_count": 1,
+        "console_server_port_template_count": 0,
+        "power_port_template_count": 2,
+        "power_outlet_template_count": 0,
+        "cooling_intake_template_count": 0,
+        "cooling_outflow_template_count": 0,
+        "interface_template_count": 55,
+        "front_port_template_count": 0,
+        "rear_port_template_count": 0,
+        "device_bay_template_count": 0,
+        "module_bay_template_count": 0,
+        "inventory_item_template_count": 0
+      }
+    },
+    {
+      "id": 4,
+      "manufacturer": "Cisco",
+      "model": "Nexus 9364C",
+      "slug": "nexus-9364c",
+      "u_height": 2.0,
+      "is_full_depth": true,
+      "airflow": "front-to-rear",
+      "cooling_method": null,
+      "device_count": 2,
+      "template_counts": {
+        "console_port_template_count": 1,
+        "console_server_port_template_count": 0,
+        "power_port_template_count": 2,
+        "power_outlet_template_count": 0,
+        "cooling_intake_template_count": 0,
+        "cooling_outflow_template_count": 0,
+        "interface_template_count": 67,
+        "front_port_template_count": 0,
+        "rear_port_template_count": 0,
+        "device_bay_template_count": 0,
+        "module_bay_template_count": 0,
+        "inventory_item_template_count": 0
+      }
+    },
+    {
+      "id": 2,
+      "manufacturer": "Dell Technologies",
+      "model": "PowerEdge R650",
+      "slug": "poweredge-r650",
+      "u_height": 1.0,
+      "is_full_depth": true,
+      "airflow": null,
+      "cooling_method": null,
+      "device_count": 3,
+      "template_counts": {
+        "console_port_template_count": 0,
+        "console_server_port_template_count": 0,
+        "power_port_template_count": 0,
+        "power_outlet_template_count": 0,
+        "cooling_intake_template_count": 0,
+        "cooling_outflow_template_count": 0,
+        "interface_template_count": 0,
+        "front_port_template_count": 0,
+        "rear_port_template_count": 0,
+        "device_bay_template_count": 0,
+        "module_bay_template_count": 0,
+        "inventory_item_template_count": 0
+      }
+    },
+    {
+      "id": 3,
+      "manufacturer": "Dell Technologies",
+      "model": "PowerVault ME5024",
+      "slug": "powervault-me5024",
+      "u_height": 2.0,
+      "is_full_depth": true,
+      "airflow": null,
+      "cooling_method": null,
+      "device_count": 2,
+      "template_counts": {
+        "console_port_template_count": 0,
+        "console_server_port_template_count": 0,
+        "power_port_template_count": 0,
+        "power_outlet_template_count": 0,
+        "cooling_intake_template_count": 0,
+        "cooling_outflow_template_count": 0,
+        "interface_template_count": 0,
+        "front_port_template_count": 0,
+        "rear_port_template_count": 0,
+        "device_bay_template_count": 0,
+        "module_bay_template_count": 0,
+        "inventory_item_template_count": 0
+      }
+    }
+  ],
+  "brk_b01": {
+    "device_count": 16,
+    "by_role": {
+      "ToR Switch": 14,
+      "Spine Switch": 2
+    },
+    "by_fabric": {
+      "fabric_a": 8,
+      "fabric_b": 8
+    },
+    "devices": [
+      {
+        "id": 10,
+        "name": "dub-b01-r03-tor-a",
+        "role": "ToR Switch",
+        "device_type": "Nexus 93180YC-FX3",
+        "manufacturer": "Cisco",
+        "platform": "Cisco NX-OS",
+        "status": "active",
+        "brick_id": "BRK-B01",
+        "fabric_domain": "fabric_a",
+        "site": "Dublin Private Data Centre",
+        "location": "Data Hall B",
+        "rack": "DUB-B01-R03",
+        "position": 42.0,
+        "u_height": 1.0,
+        "face": "front",
+        "airflow_device": null,
+        "airflow_device_type": null,
+        "cooling_method": null,
+        "owner": "Network Engineering",
+        "operational_owner": "network",
+        "lifecycle_state": "active",
+        "commissioning_state": "complete",
+        "console_required": true,
+        "power_redundancy_class": null,
+        "management_method": "network_console",
+        "failure_domain": "a",
+        "bgp_asn": 65111,
+        "bgp_asn_raw": {
+          "id": 3,
+          "url": "http://localhost:8000/api/ipam/asns/3/",
+          "display": "AS65111",
+          "asn": 65111,
+          "description": "BRK-B01 ToR ASN - dub-b01-r03-tor-a"
+        },
+        "loopback0": [
+          "10.60.254.11/32"
+        ],
+        "primary_ip4": null,
+        "oob_ip": null,
+        "mgmt_interfaces": [
+          {
+            "name": "mgmt0",
+            "type": "1000base-t",
+            "mgmt_only": true,
+            "ips": [],
+            "cable": null
+          }
+        ],
+        "serial": "",
+        "asset_tag": null,
+        "tags": [
+          "brick",
+          "canary",
+          "fabric-a",
+          "managed-python",
+          "replacement-controlled"
+        ],
+        "interfaces_total": 56,
+        "interfaces_by_type": {
+          "25gbase-x-sfp28": 48,
+          "100gbase-x-qsfp28": 6,
+          "virtual": 1,
+          "1000base-t": 1
+        },
+        "interfaces_cabled": 2,
+        "connected_interfaces": [
+          {
+            "interface": "Ethernet1/49",
+            "cable": 1,
+            "link_peers": [
+              "dub-b01-spine-a:Ethernet1/1"
+            ],
+            "connected_endpoints": [
+              "dub-b01-spine-a:Ethernet1/1"
+            ]
+          },
+          {
+            "interface": "Ethernet1/50",
+            "cable": 2,
+            "link_peers": [
+              "dub-b01-spine-b:Ethernet1/1"
+            ],
+            "connected_endpoints": [
+              "dub-b01-spine-b:Ethernet1/1"
+            ]
+          }
+        ],
+        "console_ports": [
+          {
+            "name": "Console",
+            "type": "rj-45",
+            "cable": null,
+            "link_peers": [],
+            "connected_endpoints": [],
+            "mark_connected": false,
+            "speed": null
+          }
+        ],
+        "console_server_ports": [],
+        "power_ports": [
+          {
+            "name": "PSU1",
+            "type": "iec-60320-c14",
+            "cable": null,
+            "link_peers": [],
+            "connected_endpoints": [],
+            "mark_connected": false,
+            "maximum_draw": null,
+            "allocated_draw": null
+          },
+          {
+            "name": "PSU2",
+            "type": "iec-60320-c14",
+            "cable": null,
+            "link_peers": [],
+            "connected_endpoints": [],
+            "mark_connected": false,
+            "maximum_draw": null,
+            "allocated_draw": null
+          }
+        ],
+        "power_outlets": []
+      },
+      {
+        "id": 11,
+        "name": "dub-b01-r03-tor-b",
+        "role": "ToR Switch",
+        "device_type": "Nexus 93180YC-FX3",
+        "manufacturer": "Cisco",
+        "platform": "Cisco NX-OS",
+        "status": "active",
+        "brick_id": "BRK-B01",
+        "fabric_domain": "fabric_b",
+        "site": "Dublin Private Data Centre",
+        "location": "Data Hall B",
+        "rack": "DUB-B01-R03",
+        "position": 41.0,
+        "u_height": 1.0,
+        "face": "front",
+        "airflow_device": null,
+        "airflow_device_type": null,
+        "cooling_method": null,
+        "owner": "Network Engineering",
+        "operational_owner": "network",
+        "lifecycle_state": "active",
+        "commissioning_state": "complete",
+        "console_required": true,
+        "power_redundancy_class": null,
+        "management_method": "network_console",
+        "failure_domain": "b",
+        "bgp_asn": 65112,
+        "bgp_asn_raw": {
+          "id": 4,
+          "url": "http://localhost:8000/api/ipam/asns/4/",
+          "display": "AS65112",
+          "asn": 65112,
+          "description": "BRK-B01 ToR ASN - dub-b01-r03-tor-b"
+        },
+        "loopback0": [
+          "10.60.254.12/32"
+        ],
+        "primary_ip4": null,
+        "oob_ip": null,
+        "mgmt_interfaces": [
+          {
+            "name": "mgmt0",
+            "type": "1000base-t",
+            "mgmt_only": true,
+            "ips": [],
+            "cable": null
+          }
+        ],
+        "serial": "",
+        "asset_tag": null,
+        "tags": [
+          "brick",
+          "canary",
+          "fabric-b",
+          "managed-python",
+          "replacement-controlled"
+        ],
+        "interfaces_total": 56,
+        "interfaces_by_type": {
+          "25gbase-x-sfp28": 48,
+          "100gbase-x-qsfp28": 6,
+          "virtual": 1,
+          "1000base-t": 1
+        },
+        "interfaces_cabled": 2,
+        "connected_interfaces": [
+          {
+            "interface": "Ethernet1/49",
+            "cable": 3,
+            "link_peers": [
+              "dub-b01-spine-a:Ethernet1/2"
+            ],
+            "connected_endpoints": [
+              "dub-b01-spine-a:Ethernet1/2"
+            ]
+          },
+          {
+            "interface": "Ethernet1/50",
+            "cable": 4,
+            "link_peers": [
+              "dub-b01-spine-b:Ethernet1/2"
+            ],
+            "connected_endpoints": [
+              "dub-b01-spine-b:Ethernet1/2"
+            ]
+          }
+        ],
+        "console_ports": [
+          {
+            "name": "Console",
+            "type": "rj-45",
+            "cable": null,
+            "link_peers": [],
+            "connected_endpoints": [],
+            "mark_connected": false,
+            "speed": null
+          }
+        ],
+        "console_server_ports": [],
+        "power_ports": [
+          {
+            "name": "PSU1",
+            "type": "iec-60320-c14",
+            "cable": null,
+            "link_peers": [],
+            "connected_endpoints": [],
+            "mark_connected": false,
+            "maximum_draw": null,
+            "allocated_draw": null
+          },
+          {
+            "name": "PSU2",
+            "type": "iec-60320-c14",
+            "cable": null,
+            "link_peers": [],
+            "connected_endpoints": [],
+            "mark_connected": false,
+            "maximum_draw": null,
+            "allocated_draw": null
+          }
+        ],
+        "power_outlets": []
+      },
+      {
+        "id": 12,
+        "name": "dub-b01-r04-tor-a",
+        "role": "ToR Switch",
+        "device_type": "Nexus 93180YC-FX3",
+        "manufacturer": "Cisco",
+        "platform": "Cisco NX-OS",
+        "status": "active",
+        "brick_id": "BRK-B01",
+        "fabric_domain": "fabric_a",
+        "site": "Dublin Private Data Centre",
+        "location": "Data Hall B",
+        "rack": "DUB-B01-R04",
+        "position": 42.0,
+        "u_height": 1.0,
+        "face": "front",
+        "airflow_device": null,
+        "airflow_device_type": null,
+        "cooling_method": null,
+        "owner": "Network Engineering",
+        "operational_owner": "network",
+        "lifecycle_state": "active",
+        "commissioning_state": "complete",
+        "console_required": true,
+        "power_redundancy_class": null,
+        "management_method": "network_console",
+        "failure_domain": "a",
+        "bgp_asn": 65113,
+        "bgp_asn_raw": {
+          "id": 5,
+          "url": "http://localhost:8000/api/ipam/asns/5/",
+          "display": "AS65113",
+          "asn": 65113,
+          "description": "BRK-B01 ToR ASN - dub-b01-r04-tor-a"
+        },
+        "loopback0": [
+          "10.60.254.13/32"
+        ],
+        "primary_ip4": null,
+        "oob_ip": null,
+        "mgmt_interfaces": [
+          {
+            "name": "mgmt0",
+            "type": "1000base-t",
+            "mgmt_only": true,
+            "ips": [],
+            "cable": null
+          }
+        ],
+        "serial": "",
+        "asset_tag": null,
+        "tags": [
+          "brick",
+          "canary",
+          "fabric-a",
+          "managed-python",
+          "replacement-controlled"
+        ],
+        "interfaces_total": 56,
+        "interfaces_by_type": {
+          "25gbase-x-sfp28": 48,
+          "100gbase-x-qsfp28": 6,
+          "virtual": 1,
+          "1000base-t": 1
+        },
+        "interfaces_cabled": 2,
+        "connected_interfaces": [
+          {
+            "interface": "Ethernet1/49",
+            "cable": 5,
+            "link_peers": [
+              "dub-b01-spine-a:Ethernet1/3"
+            ],
+            "connected_endpoints": [
+              "dub-b01-spine-a:Ethernet1/3"
+            ]
+          },
+          {
+            "interface": "Ethernet1/50",
+            "cable": 6,
+            "link_peers": [
+              "dub-b01-spine-b:Ethernet1/3"
+            ],
+            "connected_endpoints": [
+              "dub-b01-spine-b:Ethernet1/3"
+            ]
+          }
+        ],
+        "console_ports": [
+          {
+            "name": "Console",
+            "type": "rj-45",
+            "cable": null,
+            "link_peers": [],
+            "connected_endpoints": [],
+            "mark_connected": false,
+            "speed": null
+          }
+        ],
+        "console_server_ports": [],
+        "power_ports": [
+          {
+            "name": "PSU1",
+            "type": "iec-60320-c14",
+            "cable": null,
+            "link_peers": [],
+            "connected_endpoints": [],
+            "mark_connected": false,
+            "maximum_draw": null,
+            "allocated_draw": null
+          },
+          {
+            "name": "PSU2",
+            "type": "iec-60320-c14",
+            "cable": null,
+            "link_peers": [],
+            "connected_endpoints": [],
+            "mark_connected": false,
+            "maximum_draw": null,
+            "allocated_draw": null
+          }
+        ],
+        "power_outlets": []
+      },
+      {
+        "id": 13,
+        "name": "dub-b01-r04-tor-b",
+        "role": "ToR Switch",
+        "device_type": "Nexus 93180YC-FX3",
+        "manufacturer": "Cisco",
+        "platform": "Cisco NX-OS",
+        "status": "active",
+        "brick_id": "BRK-B01",
+        "fabric_domain": "fabric_b",
+        "site": "Dublin Private Data Centre",
+        "location": "Data Hall B",
+        "rack": "DUB-B01-R04",
+        "position": 41.0,
+        "u_height": 1.0,
+        "face": "front",
+        "airflow_device": null,
+        "airflow_device_type": null,
+        "cooling_method": null,
+        "owner": "Network Engineering",
+        "operational_owner": "network",
+        "lifecycle_state": "active",
+        "commissioning_state": "complete",
+        "console_required": true,
+        "power_redundancy_class": null,
+        "management_method": "network_console",
+        "failure_domain": "b",
+        "bgp_asn": 65114,
+        "bgp_asn_raw": {
+          "id": 6,
+          "url": "http://localhost:8000/api/ipam/asns/6/",
+          "display": "AS65114",
+          "asn": 65114,
+          "description": "BRK-B01 ToR ASN - dub-b01-r04-tor-b"
+        },
+        "loopback0": [
+          "10.60.254.14/32"
+        ],
+        "primary_ip4": null,
+        "oob_ip": null,
+        "mgmt_interfaces": [
+          {
+            "name": "mgmt0",
+            "type": "1000base-t",
+            "mgmt_only": true,
+            "ips": [],
+            "cable": null
+          }
+        ],
+        "serial": "",
+        "asset_tag": null,
+        "tags": [
+          "brick",
+          "canary",
+          "fabric-b",
+          "managed-python",
+          "replacement-controlled"
+        ],
+        "interfaces_total": 56,
+        "interfaces_by_type": {
+          "25gbase-x-sfp28": 48,
+          "100gbase-x-qsfp28": 6,
+          "virtual": 1,
+          "1000base-t": 1
+        },
+        "interfaces_cabled": 2,
+        "connected_interfaces": [
+          {
+            "interface": "Ethernet1/49",
+            "cable": 7,
+            "link_peers": [
+              "dub-b01-spine-a:Ethernet1/4"
+            ],
+            "connected_endpoints": [
+              "dub-b01-spine-a:Ethernet1/4"
+            ]
+          },
+          {
+            "interface": "Ethernet1/50",
+            "cable": 8,
+            "link_peers": [
+              "dub-b01-spine-b:Ethernet1/4"
+            ],
+            "connected_endpoints": [
+              "dub-b01-spine-b:Ethernet1/4"
+            ]
+          }
+        ],
+        "console_ports": [
+          {
+            "name": "Console",
+            "type": "rj-45",
+            "cable": null,
+            "link_peers": [],
+            "connected_endpoints": [],
+            "mark_connected": false,
+            "speed": null
+          }
+        ],
+        "console_server_ports": [],
+        "power_ports": [
+          {
+            "name": "PSU1",
+            "type": "iec-60320-c14",
+            "cable": null,
+            "link_peers": [],
+            "connected_endpoints": [],
+            "mark_connected": false,
+            "maximum_draw": null,
+            "allocated_draw": null
+          },
+          {
+            "name": "PSU2",
+            "type": "iec-60320-c14",
+            "cable": null,
+            "link_peers": [],
+            "connected_endpoints": [],
+            "mark_connected": false,
+            "maximum_draw": null,
+            "allocated_draw": null
+          }
+        ],
+        "power_outlets": []
+      },
+      {
+        "id": 14,
+        "name": "dub-b01-r05-tor-a",
+        "role": "ToR Switch",
+        "device_type": "Nexus 93180YC-FX3",
+        "manufacturer": "Cisco",
+        "platform": "Cisco NX-OS",
+        "status": "active",
+        "brick_id": "BRK-B01",
+        "fabric_domain": "fabric_a",
+        "site": "Dublin Private Data Centre",
+        "location": "Data Hall B",
+        "rack": "DUB-B01-R05",
+        "position": 42.0,
+        "u_height": 1.0,
+        "face": "front",
+        "airflow_device": null,
+        "airflow_device_type": null,
+        "cooling_method": null,
+        "owner": "Network Engineering",
+        "operational_owner": "network",
+        "lifecycle_state": "active",
+        "commissioning_state": "complete",
+        "console_required": true,
+        "power_redundancy_class": null,
+        "management_method": "network_console",
+        "failure_domain": "a",
+        "bgp_asn": 65115,
+        "bgp_asn_raw": {
+          "id": 7,
+          "url": "http://localhost:8000/api/ipam/asns/7/",
+          "display": "AS65115",
+          "asn": 65115,
+          "description": "BRK-B01 ToR ASN - dub-b01-r05-tor-a"
+        },
+        "loopback0": [
+          "10.60.254.15/32"
+        ],
+        "primary_ip4": null,
+        "oob_ip": null,
+        "mgmt_interfaces": [
+          {
+            "name": "mgmt0",
+            "type": "1000base-t",
+            "mgmt_only": true,
+            "ips": [],
+            "cable": null
+          }
+        ],
+        "serial": "",
+        "asset_tag": null,
+        "tags": [
+          "brick",
+          "canary",
+          "fabric-a",
+          "managed-python",
+          "replacement-controlled"
+        ],
+        "interfaces_total": 56,
+        "interfaces_by_type": {
+          "25gbase-x-sfp28": 48,
+          "100gbase-x-qsfp28": 6,
+          "virtual": 1,
+          "1000base-t": 1
+        },
+        "interfaces_cabled": 2,
+        "connected_interfaces": [
+          {
+            "interface": "Ethernet1/49",
+            "cable": 9,
+            "link_peers": [
+              "dub-b01-spine-a:Ethernet1/5"
+            ],
+            "connected_endpoints": [
+              "dub-b01-spine-a:Ethernet1/5"
+            ]
+          },
+          {
+            "interface": "Ethernet1/50",
+            "cable": 10,
+            "link_peers": [
+              "dub-b01-spine-b:Ethernet1/5"
+            ],
+            "connected_endpoints": [
+              "dub-b01-spine-b:Ethernet1/5"
+            ]
+          }
+        ],
+        "console_ports": [
+          {
+            "name": "Console",
+            "type": "rj-45",
+            "cable": null,
+            "link_peers": [],
+            "connected_endpoints": [],
+            "mark_connected": false,
+            "speed": null
+          }
+        ],
+        "console_server_ports": [],
+        "power_ports": [
+          {
+            "name": "PSU1",
+            "type": "iec-60320-c14",
+            "cable": null,
+            "link_peers": [],
+            "connected_endpoints": [],
+            "mark_connected": false,
+            "maximum_draw": null,
+            "allocated_draw": null
+          },
+          {
+            "name": "PSU2",
+            "type": "iec-60320-c14",
+            "cable": null,
+            "link_peers": [],
+            "connected_endpoints": [],
+            "mark_connected": false,
+            "maximum_draw": null,
+            "allocated_draw": null
+          }
+        ],
+        "power_outlets": []
+      },
+      {
+        "id": 15,
+        "name": "dub-b01-r05-tor-b",
+        "role": "ToR Switch",
+        "device_type": "Nexus 93180YC-FX3",
+        "manufacturer": "Cisco",
+        "platform": "Cisco NX-OS",
+        "status": "active",
+        "brick_id": "BRK-B01",
+        "fabric_domain": "fabric_b",
+        "site": "Dublin Private Data Centre",
+        "location": "Data Hall B",
+        "rack": "DUB-B01-R05",
+        "position": 41.0,
+        "u_height": 1.0,
+        "face": "front",
+        "airflow_device": null,
+        "airflow_device_type": null,
+        "cooling_method": null,
+        "owner": "Network Engineering",
+        "operational_owner": "network",
+        "lifecycle_state": "active",
+        "commissioning_state": "complete",
+        "console_required": true,
+        "power_redundancy_class": null,
+        "management_method": "network_console",
+        "failure_domain": "b",
+        "bgp_asn": 65116,
+        "bgp_asn_raw": {
+          "id": 8,
+          "url": "http://localhost:8000/api/ipam/asns/8/",
+          "display": "AS65116",
+          "asn": 65116,
+          "description": "BRK-B01 ToR ASN - dub-b01-r05-tor-b"
+        },
+        "loopback0": [
+          "10.60.254.16/32"
+        ],
+        "primary_ip4": null,
+        "oob_ip": null,
+        "mgmt_interfaces": [
+          {
+            "name": "mgmt0",
+            "type": "1000base-t",
+            "mgmt_only": true,
+            "ips": [],
+            "cable": null
+          }
+        ],
+        "serial": "",
+        "asset_tag": null,
+        "tags": [
+          "brick",
+          "canary",
+          "fabric-b",
+          "managed-python",
+          "replacement-controlled"
+        ],
+        "interfaces_total": 56,
+        "interfaces_by_type": {
+          "25gbase-x-sfp28": 48,
+          "100gbase-x-qsfp28": 6,
+          "virtual": 1,
+          "1000base-t": 1
+        },
+        "interfaces_cabled": 2,
+        "connected_interfaces": [
+          {
+            "interface": "Ethernet1/49",
+            "cable": 11,
+            "link_peers": [
+              "dub-b01-spine-a:Ethernet1/6"
+            ],
+            "connected_endpoints": [
+              "dub-b01-spine-a:Ethernet1/6"
+            ]
+          },
+          {
+            "interface": "Ethernet1/50",
+            "cable": 12,
+            "link_peers": [
+              "dub-b01-spine-b:Ethernet1/6"
+            ],
+            "connected_endpoints": [
+              "dub-b01-spine-b:Ethernet1/6"
+            ]
+          }
+        ],
+        "console_ports": [
+          {
+            "name": "Console",
+            "type": "rj-45",
+            "cable": null,
+            "link_peers": [],
+            "connected_endpoints": [],
+            "mark_connected": false,
+            "speed": null
+          }
+        ],
+        "console_server_ports": [],
+        "power_ports": [
+          {
+            "name": "PSU1",
+            "type": "iec-60320-c14",
+            "cable": null,
+            "link_peers": [],
+            "connected_endpoints": [],
+            "mark_connected": false,
+            "maximum_draw": null,
+            "allocated_draw": null
+          },
+          {
+            "name": "PSU2",
+            "type": "iec-60320-c14",
+            "cable": null,
+            "link_peers": [],
+            "connected_endpoints": [],
+            "mark_connected": false,
+            "maximum_draw": null,
+            "allocated_draw": null
+          }
+        ],
+        "power_outlets": []
+      },
+      {
+        "id": 16,
+        "name": "dub-b01-r06-tor-a",
+        "role": "ToR Switch",
+        "device_type": "Nexus 93180YC-FX3",
+        "manufacturer": "Cisco",
+        "platform": "Cisco NX-OS",
+        "status": "active",
+        "brick_id": "BRK-B01",
+        "fabric_domain": "fabric_a",
+        "site": "Dublin Private Data Centre",
+        "location": "Data Hall B",
+        "rack": "DUB-B01-R06",
+        "position": 42.0,
+        "u_height": 1.0,
+        "face": "front",
+        "airflow_device": null,
+        "airflow_device_type": null,
+        "cooling_method": null,
+        "owner": "Network Engineering",
+        "operational_owner": "network",
+        "lifecycle_state": "active",
+        "commissioning_state": "complete",
+        "console_required": true,
+        "power_redundancy_class": null,
+        "management_method": "network_console",
+        "failure_domain": "a",
+        "bgp_asn": 65117,
+        "bgp_asn_raw": {
+          "id": 9,
+          "url": "http://localhost:8000/api/ipam/asns/9/",
+          "display": "AS65117",
+          "asn": 65117,
+          "description": "BRK-B01 ToR ASN - dub-b01-r06-tor-a"
+        },
+        "loopback0": [
+          "10.60.254.17/32"
+        ],
+        "primary_ip4": null,
+        "oob_ip": null,
+        "mgmt_interfaces": [
+          {
+            "name": "mgmt0",
+            "type": "1000base-t",
+            "mgmt_only": true,
+            "ips": [],
+            "cable": null
+          }
+        ],
+        "serial": "",
+        "asset_tag": null,
+        "tags": [
+          "brick",
+          "canary",
+          "fabric-a",
+          "managed-python",
+          "replacement-controlled"
+        ],
+        "interfaces_total": 56,
+        "interfaces_by_type": {
+          "25gbase-x-sfp28": 48,
+          "100gbase-x-qsfp28": 6,
+          "virtual": 1,
+          "1000base-t": 1
+        },
+        "interfaces_cabled": 2,
+        "connected_interfaces": [
+          {
+            "interface": "Ethernet1/49",
+            "cable": 13,
+            "link_peers": [
+              "dub-b01-spine-a:Ethernet1/7"
+            ],
+            "connected_endpoints": [
+              "dub-b01-spine-a:Ethernet1/7"
+            ]
+          },
+          {
+            "interface": "Ethernet1/50",
+            "cable": 14,
+            "link_peers": [
+              "dub-b01-spine-b:Ethernet1/7"
+            ],
+            "connected_endpoints": [
+              "dub-b01-spine-b:Ethernet1/7"
+            ]
+          }
+        ],
+        "console_ports": [
+          {
+            "name": "Console",
+            "type": "rj-45",
+            "cable": null,
+            "link_peers": [],
+            "connected_endpoints": [],
+            "mark_connected": false,
+            "speed": null
+          }
+        ],
+        "console_server_ports": [],
+        "power_ports": [
+          {
+            "name": "PSU1",
+            "type": "iec-60320-c14",
+            "cable": null,
+            "link_peers": [],
+            "connected_endpoints": [],
+            "mark_connected": false,
+            "maximum_draw": null,
+            "allocated_draw": null
+          },
+          {
+            "name": "PSU2",
+            "type": "iec-60320-c14",
+            "cable": null,
+            "link_peers": [],
+            "connected_endpoints": [],
+            "mark_connected": false,
+            "maximum_draw": null,
+            "allocated_draw": null
+          }
+        ],
+        "power_outlets": []
+      },
+      {
+        "id": 17,
+        "name": "dub-b01-r06-tor-b",
+        "role": "ToR Switch",
+        "device_type": "Nexus 93180YC-FX3",
+        "manufacturer": "Cisco",
+        "platform": "Cisco NX-OS",
+        "status": "active",
+        "brick_id": "BRK-B01",
+        "fabric_domain": "fabric_b",
+        "site": "Dublin Private Data Centre",
+        "location": "Data Hall B",
+        "rack": "DUB-B01-R06",
+        "position": 41.0,
+        "u_height": 1.0,
+        "face": "front",
+        "airflow_device": null,
+        "airflow_device_type": null,
+        "cooling_method": null,
+        "owner": "Network Engineering",
+        "operational_owner": "network",
+        "lifecycle_state": "active",
+        "commissioning_state": "complete",
+        "console_required": true,
+        "power_redundancy_class": null,
+        "management_method": "network_console",
+        "failure_domain": "b",
+        "bgp_asn": 65118,
+        "bgp_asn_raw": {
+          "id": 10,
+          "url": "http://localhost:8000/api/ipam/asns/10/",
+          "display": "AS65118",
+          "asn": 65118,
+          "description": "BRK-B01 ToR ASN - dub-b01-r06-tor-b"
+        },
+        "loopback0": [
+          "10.60.254.18/32"
+        ],
+        "primary_ip4": null,
+        "oob_ip": null,
+        "mgmt_interfaces": [
+          {
+            "name": "mgmt0",
+            "type": "1000base-t",
+            "mgmt_only": true,
+            "ips": [],
+            "cable": null
+          }
+        ],
+        "serial": "",
+        "asset_tag": null,
+        "tags": [
+          "brick",
+          "canary",
+          "fabric-b",
+          "managed-python",
+          "replacement-controlled"
+        ],
+        "interfaces_total": 56,
+        "interfaces_by_type": {
+          "25gbase-x-sfp28": 48,
+          "100gbase-x-qsfp28": 6,
+          "virtual": 1,
+          "1000base-t": 1
+        },
+        "interfaces_cabled": 2,
+        "connected_interfaces": [
+          {
+            "interface": "Ethernet1/49",
+            "cable": 15,
+            "link_peers": [
+              "dub-b01-spine-a:Ethernet1/8"
+            ],
+            "connected_endpoints": [
+              "dub-b01-spine-a:Ethernet1/8"
+            ]
+          },
+          {
+            "interface": "Ethernet1/50",
+            "cable": 16,
+            "link_peers": [
+              "dub-b01-spine-b:Ethernet1/8"
+            ],
+            "connected_endpoints": [
+              "dub-b01-spine-b:Ethernet1/8"
+            ]
+          }
+        ],
+        "console_ports": [
+          {
+            "name": "Console",
+            "type": "rj-45",
+            "cable": null,
+            "link_peers": [],
+            "connected_endpoints": [],
+            "mark_connected": false,
+            "speed": null
+          }
+        ],
+        "console_server_ports": [],
+        "power_ports": [
+          {
+            "name": "PSU1",
+            "type": "iec-60320-c14",
+            "cable": null,
+            "link_peers": [],
+            "connected_endpoints": [],
+            "mark_connected": false,
+            "maximum_draw": null,
+            "allocated_draw": null
+          },
+          {
+            "name": "PSU2",
+            "type": "iec-60320-c14",
+            "cable": null,
+            "link_peers": [],
+            "connected_endpoints": [],
+            "mark_connected": false,
+            "maximum_draw": null,
+            "allocated_draw": null
+          }
+        ],
+        "power_outlets": []
+      },
+      {
+        "id": 18,
+        "name": "dub-b01-r07-tor-a",
+        "role": "ToR Switch",
+        "device_type": "Nexus 93180YC-FX3",
+        "manufacturer": "Cisco",
+        "platform": "Cisco NX-OS",
+        "status": "active",
+        "brick_id": "BRK-B01",
+        "fabric_domain": "fabric_a",
+        "site": "Dublin Private Data Centre",
+        "location": "Data Hall B",
+        "rack": "DUB-B01-R07",
+        "position": 42.0,
+        "u_height": 1.0,
+        "face": "front",
+        "airflow_device": null,
+        "airflow_device_type": null,
+        "cooling_method": null,
+        "owner": "Network Engineering",
+        "operational_owner": "network",
+        "lifecycle_state": "active",
+        "commissioning_state": "complete",
+        "console_required": true,
+        "power_redundancy_class": null,
+        "management_method": "network_console",
+        "failure_domain": "a",
+        "bgp_asn": 65119,
+        "bgp_asn_raw": {
+          "id": 11,
+          "url": "http://localhost:8000/api/ipam/asns/11/",
+          "display": "AS65119",
+          "asn": 65119,
+          "description": "BRK-B01 ToR ASN - dub-b01-r07-tor-a"
+        },
+        "loopback0": [
+          "10.60.254.19/32"
+        ],
+        "primary_ip4": null,
+        "oob_ip": null,
+        "mgmt_interfaces": [
+          {
+            "name": "mgmt0",
+            "type": "1000base-t",
+            "mgmt_only": true,
+            "ips": [],
+            "cable": null
+          }
+        ],
+        "serial": "",
+        "asset_tag": null,
+        "tags": [
+          "brick",
+          "canary",
+          "fabric-a",
+          "managed-python",
+          "replacement-controlled"
+        ],
+        "interfaces_total": 56,
+        "interfaces_by_type": {
+          "25gbase-x-sfp28": 48,
+          "100gbase-x-qsfp28": 6,
+          "virtual": 1,
+          "1000base-t": 1
+        },
+        "interfaces_cabled": 2,
+        "connected_interfaces": [
+          {
+            "interface": "Ethernet1/49",
+            "cable": 17,
+            "link_peers": [
+              "dub-b01-spine-a:Ethernet1/9"
+            ],
+            "connected_endpoints": [
+              "dub-b01-spine-a:Ethernet1/9"
+            ]
+          },
+          {
+            "interface": "Ethernet1/50",
+            "cable": 18,
+            "link_peers": [
+              "dub-b01-spine-b:Ethernet1/9"
+            ],
+            "connected_endpoints": [
+              "dub-b01-spine-b:Ethernet1/9"
+            ]
+          }
+        ],
+        "console_ports": [
+          {
+            "name": "Console",
+            "type": "rj-45",
+            "cable": null,
+            "link_peers": [],
+            "connected_endpoints": [],
+            "mark_connected": false,
+            "speed": null
+          }
+        ],
+        "console_server_ports": [],
+        "power_ports": [
+          {
+            "name": "PSU1",
+            "type": "iec-60320-c14",
+            "cable": null,
+            "link_peers": [],
+            "connected_endpoints": [],
+            "mark_connected": false,
+            "maximum_draw": null,
+            "allocated_draw": null
+          },
+          {
+            "name": "PSU2",
+            "type": "iec-60320-c14",
+            "cable": null,
+            "link_peers": [],
+            "connected_endpoints": [],
+            "mark_connected": false,
+            "maximum_draw": null,
+            "allocated_draw": null
+          }
+        ],
+        "power_outlets": []
+      },
+      {
+        "id": 19,
+        "name": "dub-b01-r07-tor-b",
+        "role": "ToR Switch",
+        "device_type": "Nexus 93180YC-FX3",
+        "manufacturer": "Cisco",
+        "platform": "Cisco NX-OS",
+        "status": "active",
+        "brick_id": "BRK-B01",
+        "fabric_domain": "fabric_b",
+        "site": "Dublin Private Data Centre",
+        "location": "Data Hall B",
+        "rack": "DUB-B01-R07",
+        "position": 41.0,
+        "u_height": 1.0,
+        "face": "front",
+        "airflow_device": null,
+        "airflow_device_type": null,
+        "cooling_method": null,
+        "owner": "Network Engineering",
+        "operational_owner": "network",
+        "lifecycle_state": "active",
+        "commissioning_state": "complete",
+        "console_required": true,
+        "power_redundancy_class": null,
+        "management_method": "network_console",
+        "failure_domain": "b",
+        "bgp_asn": 65120,
+        "bgp_asn_raw": {
+          "id": 12,
+          "url": "http://localhost:8000/api/ipam/asns/12/",
+          "display": "AS65120",
+          "asn": 65120,
+          "description": "BRK-B01 ToR ASN - dub-b01-r07-tor-b"
+        },
+        "loopback0": [
+          "10.60.254.20/32"
+        ],
+        "primary_ip4": null,
+        "oob_ip": null,
+        "mgmt_interfaces": [
+          {
+            "name": "mgmt0",
+            "type": "1000base-t",
+            "mgmt_only": true,
+            "ips": [],
+            "cable": null
+          }
+        ],
+        "serial": "",
+        "asset_tag": null,
+        "tags": [
+          "brick",
+          "canary",
+          "fabric-b",
+          "managed-python",
+          "replacement-controlled"
+        ],
+        "interfaces_total": 56,
+        "interfaces_by_type": {
+          "25gbase-x-sfp28": 48,
+          "100gbase-x-qsfp28": 6,
+          "virtual": 1,
+          "1000base-t": 1
+        },
+        "interfaces_cabled": 2,
+        "connected_interfaces": [
+          {
+            "interface": "Ethernet1/49",
+            "cable": 19,
+            "link_peers": [
+              "dub-b01-spine-a:Ethernet1/10"
+            ],
+            "connected_endpoints": [
+              "dub-b01-spine-a:Ethernet1/10"
+            ]
+          },
+          {
+            "interface": "Ethernet1/50",
+            "cable": 20,
+            "link_peers": [
+              "dub-b01-spine-b:Ethernet1/10"
+            ],
+            "connected_endpoints": [
+              "dub-b01-spine-b:Ethernet1/10"
+            ]
+          }
+        ],
+        "console_ports": [
+          {
+            "name": "Console",
+            "type": "rj-45",
+            "cable": null,
+            "link_peers": [],
+            "connected_endpoints": [],
+            "mark_connected": false,
+            "speed": null
+          }
+        ],
+        "console_server_ports": [],
+        "power_ports": [
+          {
+            "name": "PSU1",
+            "type": "iec-60320-c14",
+            "cable": null,
+            "link_peers": [],
+            "connected_endpoints": [],
+            "mark_connected": false,
+            "maximum_draw": null,
+            "allocated_draw": null
+          },
+          {
+            "name": "PSU2",
+            "type": "iec-60320-c14",
+            "cable": null,
+            "link_peers": [],
+            "connected_endpoints": [],
+            "mark_connected": false,
+            "maximum_draw": null,
+            "allocated_draw": null
+          }
+        ],
+        "power_outlets": []
+      },
+      {
+        "id": 20,
+        "name": "dub-b01-r08-tor-a",
+        "role": "ToR Switch",
+        "device_type": "Nexus 93180YC-FX3",
+        "manufacturer": "Cisco",
+        "platform": "Cisco NX-OS",
+        "status": "active",
+        "brick_id": "BRK-B01",
+        "fabric_domain": "fabric_a",
+        "site": "Dublin Private Data Centre",
+        "location": "Data Hall B",
+        "rack": "DUB-B01-R08",
+        "position": 42.0,
+        "u_height": 1.0,
+        "face": "front",
+        "airflow_device": null,
+        "airflow_device_type": null,
+        "cooling_method": null,
+        "owner": "Network Engineering",
+        "operational_owner": "network",
+        "lifecycle_state": "active",
+        "commissioning_state": "complete",
+        "console_required": true,
+        "power_redundancy_class": null,
+        "management_method": "network_console",
+        "failure_domain": "a",
+        "bgp_asn": 65121,
+        "bgp_asn_raw": {
+          "id": 13,
+          "url": "http://localhost:8000/api/ipam/asns/13/",
+          "display": "AS65121",
+          "asn": 65121,
+          "description": "BRK-B01 ToR ASN - dub-b01-r08-tor-a"
+        },
+        "loopback0": [
+          "10.60.254.21/32"
+        ],
+        "primary_ip4": null,
+        "oob_ip": null,
+        "mgmt_interfaces": [
+          {
+            "name": "mgmt0",
+            "type": "1000base-t",
+            "mgmt_only": true,
+            "ips": [],
+            "cable": null
+          }
+        ],
+        "serial": "",
+        "asset_tag": null,
+        "tags": [
+          "brick",
+          "canary",
+          "fabric-a",
+          "managed-python",
+          "replacement-controlled"
+        ],
+        "interfaces_total": 56,
+        "interfaces_by_type": {
+          "25gbase-x-sfp28": 48,
+          "100gbase-x-qsfp28": 6,
+          "virtual": 1,
+          "1000base-t": 1
+        },
+        "interfaces_cabled": 2,
+        "connected_interfaces": [
+          {
+            "interface": "Ethernet1/49",
+            "cable": 21,
+            "link_peers": [
+              "dub-b01-spine-a:Ethernet1/11"
+            ],
+            "connected_endpoints": [
+              "dub-b01-spine-a:Ethernet1/11"
+            ]
+          },
+          {
+            "interface": "Ethernet1/50",
+            "cable": 22,
+            "link_peers": [
+              "dub-b01-spine-b:Ethernet1/11"
+            ],
+            "connected_endpoints": [
+              "dub-b01-spine-b:Ethernet1/11"
+            ]
+          }
+        ],
+        "console_ports": [
+          {
+            "name": "Console",
+            "type": "rj-45",
+            "cable": null,
+            "link_peers": [],
+            "connected_endpoints": [],
+            "mark_connected": false,
+            "speed": null
+          }
+        ],
+        "console_server_ports": [],
+        "power_ports": [
+          {
+            "name": "PSU1",
+            "type": "iec-60320-c14",
+            "cable": null,
+            "link_peers": [],
+            "connected_endpoints": [],
+            "mark_connected": false,
+            "maximum_draw": null,
+            "allocated_draw": null
+          },
+          {
+            "name": "PSU2",
+            "type": "iec-60320-c14",
+            "cable": null,
+            "link_peers": [],
+            "connected_endpoints": [],
+            "mark_connected": false,
+            "maximum_draw": null,
+            "allocated_draw": null
+          }
+        ],
+        "power_outlets": []
+      },
+      {
+        "id": 21,
+        "name": "dub-b01-r08-tor-b",
+        "role": "ToR Switch",
+        "device_type": "Nexus 93180YC-FX3",
+        "manufacturer": "Cisco",
+        "platform": "Cisco NX-OS",
+        "status": "active",
+        "brick_id": "BRK-B01",
+        "fabric_domain": "fabric_b",
+        "site": "Dublin Private Data Centre",
+        "location": "Data Hall B",
+        "rack": "DUB-B01-R08",
+        "position": 41.0,
+        "u_height": 1.0,
+        "face": "front",
+        "airflow_device": null,
+        "airflow_device_type": null,
+        "cooling_method": null,
+        "owner": "Network Engineering",
+        "operational_owner": "network",
+        "lifecycle_state": "active",
+        "commissioning_state": "complete",
+        "console_required": true,
+        "power_redundancy_class": null,
+        "management_method": "network_console",
+        "failure_domain": "b",
+        "bgp_asn": 65122,
+        "bgp_asn_raw": {
+          "id": 14,
+          "url": "http://localhost:8000/api/ipam/asns/14/",
+          "display": "AS65122",
+          "asn": 65122,
+          "description": "BRK-B01 ToR ASN - dub-b01-r08-tor-b"
+        },
+        "loopback0": [
+          "10.60.254.22/32"
+        ],
+        "primary_ip4": null,
+        "oob_ip": null,
+        "mgmt_interfaces": [
+          {
+            "name": "mgmt0",
+            "type": "1000base-t",
+            "mgmt_only": true,
+            "ips": [],
+            "cable": null
+          }
+        ],
+        "serial": "",
+        "asset_tag": null,
+        "tags": [
+          "brick",
+          "canary",
+          "fabric-b",
+          "managed-python",
+          "replacement-controlled"
+        ],
+        "interfaces_total": 56,
+        "interfaces_by_type": {
+          "25gbase-x-sfp28": 48,
+          "100gbase-x-qsfp28": 6,
+          "virtual": 1,
+          "1000base-t": 1
+        },
+        "interfaces_cabled": 2,
+        "connected_interfaces": [
+          {
+            "interface": "Ethernet1/49",
+            "cable": 23,
+            "link_peers": [
+              "dub-b01-spine-a:Ethernet1/12"
+            ],
+            "connected_endpoints": [
+              "dub-b01-spine-a:Ethernet1/12"
+            ]
+          },
+          {
+            "interface": "Ethernet1/50",
+            "cable": 24,
+            "link_peers": [
+              "dub-b01-spine-b:Ethernet1/12"
+            ],
+            "connected_endpoints": [
+              "dub-b01-spine-b:Ethernet1/12"
+            ]
+          }
+        ],
+        "console_ports": [
+          {
+            "name": "Console",
+            "type": "rj-45",
+            "cable": null,
+            "link_peers": [],
+            "connected_endpoints": [],
+            "mark_connected": false,
+            "speed": null
+          }
+        ],
+        "console_server_ports": [],
+        "power_ports": [
+          {
+            "name": "PSU1",
+            "type": "iec-60320-c14",
+            "cable": null,
+            "link_peers": [],
+            "connected_endpoints": [],
+            "mark_connected": false,
+            "maximum_draw": null,
+            "allocated_draw": null
+          },
+          {
+            "name": "PSU2",
+            "type": "iec-60320-c14",
+            "cable": null,
+            "link_peers": [],
+            "connected_endpoints": [],
+            "mark_connected": false,
+            "maximum_draw": null,
+            "allocated_draw": null
+          }
+        ],
+        "power_outlets": []
+      },
+      {
+        "id": 22,
+        "name": "dub-b01-r09-tor-a",
+        "role": "ToR Switch",
+        "device_type": "Nexus 93180YC-FX3",
+        "manufacturer": "Cisco",
+        "platform": "Cisco NX-OS",
+        "status": "active",
+        "brick_id": "BRK-B01",
+        "fabric_domain": "fabric_a",
+        "site": "Dublin Private Data Centre",
+        "location": "Data Hall B",
+        "rack": "DUB-B01-R09",
+        "position": 42.0,
+        "u_height": 1.0,
+        "face": "front",
+        "airflow_device": null,
+        "airflow_device_type": null,
+        "cooling_method": null,
+        "owner": "Network Engineering",
+        "operational_owner": "network",
+        "lifecycle_state": "active",
+        "commissioning_state": "complete",
+        "console_required": true,
+        "power_redundancy_class": null,
+        "management_method": "network_console",
+        "failure_domain": "a",
+        "bgp_asn": 65123,
+        "bgp_asn_raw": {
+          "id": 15,
+          "url": "http://localhost:8000/api/ipam/asns/15/",
+          "display": "AS65123",
+          "asn": 65123,
+          "description": "BRK-B01 ToR ASN - dub-b01-r09-tor-a"
+        },
+        "loopback0": [
+          "10.60.254.23/32"
+        ],
+        "primary_ip4": null,
+        "oob_ip": null,
+        "mgmt_interfaces": [
+          {
+            "name": "mgmt0",
+            "type": "1000base-t",
+            "mgmt_only": true,
+            "ips": [],
+            "cable": null
+          }
+        ],
+        "serial": "",
+        "asset_tag": null,
+        "tags": [
+          "brick",
+          "canary",
+          "fabric-a",
+          "managed-python",
+          "replacement-controlled"
+        ],
+        "interfaces_total": 56,
+        "interfaces_by_type": {
+          "25gbase-x-sfp28": 48,
+          "100gbase-x-qsfp28": 6,
+          "virtual": 1,
+          "1000base-t": 1
+        },
+        "interfaces_cabled": 2,
+        "connected_interfaces": [
+          {
+            "interface": "Ethernet1/49",
+            "cable": 25,
+            "link_peers": [
+              "dub-b01-spine-a:Ethernet1/13"
+            ],
+            "connected_endpoints": [
+              "dub-b01-spine-a:Ethernet1/13"
+            ]
+          },
+          {
+            "interface": "Ethernet1/50",
+            "cable": 26,
+            "link_peers": [
+              "dub-b01-spine-b:Ethernet1/13"
+            ],
+            "connected_endpoints": [
+              "dub-b01-spine-b:Ethernet1/13"
+            ]
+          }
+        ],
+        "console_ports": [
+          {
+            "name": "Console",
+            "type": "rj-45",
+            "cable": null,
+            "link_peers": [],
+            "connected_endpoints": [],
+            "mark_connected": false,
+            "speed": null
+          }
+        ],
+        "console_server_ports": [],
+        "power_ports": [
+          {
+            "name": "PSU1",
+            "type": "iec-60320-c14",
+            "cable": null,
+            "link_peers": [],
+            "connected_endpoints": [],
+            "mark_connected": false,
+            "maximum_draw": null,
+            "allocated_draw": null
+          },
+          {
+            "name": "PSU2",
+            "type": "iec-60320-c14",
+            "cable": null,
+            "link_peers": [],
+            "connected_endpoints": [],
+            "mark_connected": false,
+            "maximum_draw": null,
+            "allocated_draw": null
+          }
+        ],
+        "power_outlets": []
+      },
+      {
+        "id": 23,
+        "name": "dub-b01-r09-tor-b",
+        "role": "ToR Switch",
+        "device_type": "Nexus 93180YC-FX3",
+        "manufacturer": "Cisco",
+        "platform": "Cisco NX-OS",
+        "status": "active",
+        "brick_id": "BRK-B01",
+        "fabric_domain": "fabric_b",
+        "site": "Dublin Private Data Centre",
+        "location": "Data Hall B",
+        "rack": "DUB-B01-R09",
+        "position": 41.0,
+        "u_height": 1.0,
+        "face": "front",
+        "airflow_device": null,
+        "airflow_device_type": null,
+        "cooling_method": null,
+        "owner": "Network Engineering",
+        "operational_owner": "network",
+        "lifecycle_state": "active",
+        "commissioning_state": "complete",
+        "console_required": true,
+        "power_redundancy_class": null,
+        "management_method": "network_console",
+        "failure_domain": "b",
+        "bgp_asn": 65124,
+        "bgp_asn_raw": {
+          "id": 16,
+          "url": "http://localhost:8000/api/ipam/asns/16/",
+          "display": "AS65124",
+          "asn": 65124,
+          "description": "BRK-B01 ToR ASN - dub-b01-r09-tor-b"
+        },
+        "loopback0": [
+          "10.60.254.24/32"
+        ],
+        "primary_ip4": null,
+        "oob_ip": null,
+        "mgmt_interfaces": [
+          {
+            "name": "mgmt0",
+            "type": "1000base-t",
+            "mgmt_only": true,
+            "ips": [],
+            "cable": null
+          }
+        ],
+        "serial": "",
+        "asset_tag": null,
+        "tags": [
+          "brick",
+          "canary",
+          "fabric-b",
+          "managed-python",
+          "replacement-controlled"
+        ],
+        "interfaces_total": 56,
+        "interfaces_by_type": {
+          "25gbase-x-sfp28": 48,
+          "100gbase-x-qsfp28": 6,
+          "virtual": 1,
+          "1000base-t": 1
+        },
+        "interfaces_cabled": 2,
+        "connected_interfaces": [
+          {
+            "interface": "Ethernet1/49",
+            "cable": 27,
+            "link_peers": [
+              "dub-b01-spine-a:Ethernet1/14"
+            ],
+            "connected_endpoints": [
+              "dub-b01-spine-a:Ethernet1/14"
+            ]
+          },
+          {
+            "interface": "Ethernet1/50",
+            "cable": 28,
+            "link_peers": [
+              "dub-b01-spine-b:Ethernet1/14"
+            ],
+            "connected_endpoints": [
+              "dub-b01-spine-b:Ethernet1/14"
+            ]
+          }
+        ],
+        "console_ports": [
+          {
+            "name": "Console",
+            "type": "rj-45",
+            "cable": null,
+            "link_peers": [],
+            "connected_endpoints": [],
+            "mark_connected": false,
+            "speed": null
+          }
+        ],
+        "console_server_ports": [],
+        "power_ports": [
+          {
+            "name": "PSU1",
+            "type": "iec-60320-c14",
+            "cable": null,
+            "link_peers": [],
+            "connected_endpoints": [],
+            "mark_connected": false,
+            "maximum_draw": null,
+            "allocated_draw": null
+          },
+          {
+            "name": "PSU2",
+            "type": "iec-60320-c14",
+            "cable": null,
+            "link_peers": [],
+            "connected_endpoints": [],
+            "mark_connected": false,
+            "maximum_draw": null,
+            "allocated_draw": null
+          }
+        ],
+        "power_outlets": []
+      },
+      {
+        "id": 8,
+        "name": "dub-b01-spine-a",
+        "role": "Spine Switch",
+        "device_type": "Nexus 9364C",
+        "manufacturer": "Cisco",
+        "platform": "Cisco NX-OS",
+        "status": "active",
+        "brick_id": "BRK-B01",
+        "fabric_domain": "fabric_a",
+        "site": "Dublin Private Data Centre",
+        "location": "Data Hall B",
+        "rack": "DUB-B01-R01",
+        "position": 41.0,
+        "u_height": 2.0,
+        "face": "front",
+        "airflow_device": "front-to-rear",
+        "airflow_device_type": "front-to-rear",
+        "cooling_method": null,
+        "owner": "Network Engineering",
+        "operational_owner": "network",
+        "lifecycle_state": "active",
+        "commissioning_state": "complete",
+        "console_required": true,
+        "power_redundancy_class": null,
+        "management_method": "network_console",
+        "failure_domain": "a",
+        "bgp_asn": 65001,
+        "bgp_asn_raw": {
+          "id": 1,
+          "url": "http://localhost:8000/api/ipam/asns/1/",
+          "display": "AS65001",
+          "asn": 65001,
+          "description": "Fabric-A Spine"
+        },
+        "loopback0": [
+          "10.60.254.1/32"
+        ],
+        "primary_ip4": null,
+        "oob_ip": null,
+        "mgmt_interfaces": [
+          {
+            "name": "mgmt0",
+            "type": "1000base-t",
+            "mgmt_only": true,
+            "ips": [],
+            "cable": null
+          }
+        ],
+        "serial": "",
+        "asset_tag": null,
+        "tags": [
+          "brick",
+          "canary",
+          "critical",
+          "fabric-a",
+          "managed-python",
+          "replacement-controlled"
+        ],
+        "interfaces_total": 68,
+        "interfaces_by_type": {
+          "100gbase-x-qsfp28": 64,
+          "10gbase-x-sfpp": 2,
+          "virtual": 1,
+          "1000base-t": 1
+        },
+        "interfaces_cabled": 14,
+        "connected_interfaces": [
+          {
+            "interface": "Ethernet1/1",
+            "cable": 1,
+            "link_peers": [
+              "dub-b01-r03-tor-a:Ethernet1/49"
+            ],
+            "connected_endpoints": [
+              "dub-b01-r03-tor-a:Ethernet1/49"
+            ]
+          },
+          {
+            "interface": "Ethernet1/10",
+            "cable": 19,
+            "link_peers": [
+              "dub-b01-r07-tor-b:Ethernet1/49"
+            ],
+            "connected_endpoints": [
+              "dub-b01-r07-tor-b:Ethernet1/49"
+            ]
+          },
+          {
+            "interface": "Ethernet1/11",
+            "cable": 21,
+            "link_peers": [
+              "dub-b01-r08-tor-a:Ethernet1/49"
+            ],
+            "connected_endpoints": [
+              "dub-b01-r08-tor-a:Ethernet1/49"
+            ]
+          },
+          {
+            "interface": "Ethernet1/12",
+            "cable": 23,
+            "link_peers": [
+              "dub-b01-r08-tor-b:Ethernet1/49"
+            ],
+            "connected_endpoints": [
+              "dub-b01-r08-tor-b:Ethernet1/49"
+            ]
+          },
+          {
+            "interface": "Ethernet1/13",
+            "cable": 25,
+            "link_peers": [
+              "dub-b01-r09-tor-a:Ethernet1/49"
+            ],
+            "connected_endpoints": [
+              "dub-b01-r09-tor-a:Ethernet1/49"
+            ]
+          },
+          {
+            "interface": "Ethernet1/14",
+            "cable": 27,
+            "link_peers": [
+              "dub-b01-r09-tor-b:Ethernet1/49"
+            ],
+            "connected_endpoints": [
+              "dub-b01-r09-tor-b:Ethernet1/49"
+            ]
+          },
+          {
+            "interface": "Ethernet1/2",
+            "cable": 3,
+            "link_peers": [
+              "dub-b01-r03-tor-b:Ethernet1/49"
+            ],
+            "connected_endpoints": [
+              "dub-b01-r03-tor-b:Ethernet1/49"
+            ]
+          },
+          {
+            "interface": "Ethernet1/3",
+            "cable": 5,
+            "link_peers": [
+              "dub-b01-r04-tor-a:Ethernet1/49"
+            ],
+            "connected_endpoints": [
+              "dub-b01-r04-tor-a:Ethernet1/49"
+            ]
+          },
+          {
+            "interface": "Ethernet1/4",
+            "cable": 7,
+            "link_peers": [
+              "dub-b01-r04-tor-b:Ethernet1/49"
+            ],
+            "connected_endpoints": [
+              "dub-b01-r04-tor-b:Ethernet1/49"
+            ]
+          },
+          {
+            "interface": "Ethernet1/5",
+            "cable": 9,
+            "link_peers": [
+              "dub-b01-r05-tor-a:Ethernet1/49"
+            ],
+            "connected_endpoints": [
+              "dub-b01-r05-tor-a:Ethernet1/49"
+            ]
+          },
+          {
+            "interface": "Ethernet1/6",
+            "cable": 11,
+            "link_peers": [
+              "dub-b01-r05-tor-b:Ethernet1/49"
+            ],
+            "connected_endpoints": [
+              "dub-b01-r05-tor-b:Ethernet1/49"
+            ]
+          },
+          {
+            "interface": "Ethernet1/7",
+            "cable": 13,
+            "link_peers": [
+              "dub-b01-r06-tor-a:Ethernet1/49"
+            ],
+            "connected_endpoints": [
+              "dub-b01-r06-tor-a:Ethernet1/49"
+            ]
+          },
+          {
+            "interface": "Ethernet1/8",
+            "cable": 15,
+            "link_peers": [
+              "dub-b01-r06-tor-b:Ethernet1/49"
+            ],
+            "connected_endpoints": [
+              "dub-b01-r06-tor-b:Ethernet1/49"
+            ]
+          },
+          {
+            "interface": "Ethernet1/9",
+            "cable": 17,
+            "link_peers": [
+              "dub-b01-r07-tor-a:Ethernet1/49"
+            ],
+            "connected_endpoints": [
+              "dub-b01-r07-tor-a:Ethernet1/49"
+            ]
+          }
+        ],
+        "console_ports": [
+          {
+            "name": "Console",
+            "type": "rj-45",
+            "cable": null,
+            "link_peers": [],
+            "connected_endpoints": [],
+            "mark_connected": false,
+            "speed": null
+          }
+        ],
+        "console_server_ports": [],
+        "power_ports": [
+          {
+            "name": "PSU1",
+            "type": "iec-60320-c14",
+            "cable": null,
+            "link_peers": [],
+            "connected_endpoints": [],
+            "mark_connected": false,
+            "maximum_draw": null,
+            "allocated_draw": null
+          },
+          {
+            "name": "PSU2",
+            "type": "iec-60320-c14",
+            "cable": null,
+            "link_peers": [],
+            "connected_endpoints": [],
+            "mark_connected": false,
+            "maximum_draw": null,
+            "allocated_draw": null
+          }
+        ],
+        "power_outlets": []
+      },
+      {
+        "id": 9,
+        "name": "dub-b01-spine-b",
+        "role": "Spine Switch",
+        "device_type": "Nexus 9364C",
+        "manufacturer": "Cisco",
+        "platform": "Cisco NX-OS",
+        "status": "active",
+        "brick_id": "BRK-B01",
+        "fabric_domain": "fabric_b",
+        "site": "Dublin Private Data Centre",
+        "location": "Data Hall B",
+        "rack": "DUB-B01-R02",
+        "position": 41.0,
+        "u_height": 2.0,
+        "face": "front",
+        "airflow_device": "front-to-rear",
+        "airflow_device_type": "front-to-rear",
+        "cooling_method": null,
+        "owner": "Network Engineering",
+        "operational_owner": "network",
+        "lifecycle_state": "active",
+        "commissioning_state": "complete",
+        "console_required": true,
+        "power_redundancy_class": null,
+        "management_method": "network_console",
+        "failure_domain": "b",
+        "bgp_asn": 65002,
+        "bgp_asn_raw": {
+          "id": 2,
+          "url": "http://localhost:8000/api/ipam/asns/2/",
+          "display": "AS65002",
+          "asn": 65002,
+          "description": "Fabric-B Spine"
+        },
+        "loopback0": [
+          "10.60.254.2/32"
+        ],
+        "primary_ip4": null,
+        "oob_ip": null,
+        "mgmt_interfaces": [
+          {
+            "name": "mgmt0",
+            "type": "1000base-t",
+            "mgmt_only": true,
+            "ips": [],
+            "cable": null
+          }
+        ],
+        "serial": "",
+        "asset_tag": null,
+        "tags": [
+          "brick",
+          "canary",
+          "critical",
+          "fabric-b",
+          "managed-python",
+          "replacement-controlled"
+        ],
+        "interfaces_total": 68,
+        "interfaces_by_type": {
+          "100gbase-x-qsfp28": 64,
+          "10gbase-x-sfpp": 2,
+          "virtual": 1,
+          "1000base-t": 1
+        },
+        "interfaces_cabled": 14,
+        "connected_interfaces": [
+          {
+            "interface": "Ethernet1/1",
+            "cable": 2,
+            "link_peers": [
+              "dub-b01-r03-tor-a:Ethernet1/50"
+            ],
+            "connected_endpoints": [
+              "dub-b01-r03-tor-a:Ethernet1/50"
+            ]
+          },
+          {
+            "interface": "Ethernet1/10",
+            "cable": 20,
+            "link_peers": [
+              "dub-b01-r07-tor-b:Ethernet1/50"
+            ],
+            "connected_endpoints": [
+              "dub-b01-r07-tor-b:Ethernet1/50"
+            ]
+          },
+          {
+            "interface": "Ethernet1/11",
+            "cable": 22,
+            "link_peers": [
+              "dub-b01-r08-tor-a:Ethernet1/50"
+            ],
+            "connected_endpoints": [
+              "dub-b01-r08-tor-a:Ethernet1/50"
+            ]
+          },
+          {
+            "interface": "Ethernet1/12",
+            "cable": 24,
+            "link_peers": [
+              "dub-b01-r08-tor-b:Ethernet1/50"
+            ],
+            "connected_endpoints": [
+              "dub-b01-r08-tor-b:Ethernet1/50"
+            ]
+          },
+          {
+            "interface": "Ethernet1/13",
+            "cable": 26,
+            "link_peers": [
+              "dub-b01-r09-tor-a:Ethernet1/50"
+            ],
+            "connected_endpoints": [
+              "dub-b01-r09-tor-a:Ethernet1/50"
+            ]
+          },
+          {
+            "interface": "Ethernet1/14",
+            "cable": 28,
+            "link_peers": [
+              "dub-b01-r09-tor-b:Ethernet1/50"
+            ],
+            "connected_endpoints": [
+              "dub-b01-r09-tor-b:Ethernet1/50"
+            ]
+          },
+          {
+            "interface": "Ethernet1/2",
+            "cable": 4,
+            "link_peers": [
+              "dub-b01-r03-tor-b:Ethernet1/50"
+            ],
+            "connected_endpoints": [
+              "dub-b01-r03-tor-b:Ethernet1/50"
+            ]
+          },
+          {
+            "interface": "Ethernet1/3",
+            "cable": 6,
+            "link_peers": [
+              "dub-b01-r04-tor-a:Ethernet1/50"
+            ],
+            "connected_endpoints": [
+              "dub-b01-r04-tor-a:Ethernet1/50"
+            ]
+          },
+          {
+            "interface": "Ethernet1/4",
+            "cable": 8,
+            "link_peers": [
+              "dub-b01-r04-tor-b:Ethernet1/50"
+            ],
+            "connected_endpoints": [
+              "dub-b01-r04-tor-b:Ethernet1/50"
+            ]
+          },
+          {
+            "interface": "Ethernet1/5",
+            "cable": 10,
+            "link_peers": [
+              "dub-b01-r05-tor-a:Ethernet1/50"
+            ],
+            "connected_endpoints": [
+              "dub-b01-r05-tor-a:Ethernet1/50"
+            ]
+          },
+          {
+            "interface": "Ethernet1/6",
+            "cable": 12,
+            "link_peers": [
+              "dub-b01-r05-tor-b:Ethernet1/50"
+            ],
+            "connected_endpoints": [
+              "dub-b01-r05-tor-b:Ethernet1/50"
+            ]
+          },
+          {
+            "interface": "Ethernet1/7",
+            "cable": 14,
+            "link_peers": [
+              "dub-b01-r06-tor-a:Ethernet1/50"
+            ],
+            "connected_endpoints": [
+              "dub-b01-r06-tor-a:Ethernet1/50"
+            ]
+          },
+          {
+            "interface": "Ethernet1/8",
+            "cable": 16,
+            "link_peers": [
+              "dub-b01-r06-tor-b:Ethernet1/50"
+            ],
+            "connected_endpoints": [
+              "dub-b01-r06-tor-b:Ethernet1/50"
+            ]
+          },
+          {
+            "interface": "Ethernet1/9",
+            "cable": 18,
+            "link_peers": [
+              "dub-b01-r07-tor-a:Ethernet1/50"
+            ],
+            "connected_endpoints": [
+              "dub-b01-r07-tor-a:Ethernet1/50"
+            ]
+          }
+        ],
+        "console_ports": [
+          {
+            "name": "Console",
+            "type": "rj-45",
+            "cable": null,
+            "link_peers": [],
+            "connected_endpoints": [],
+            "mark_connected": false,
+            "speed": null
+          }
+        ],
+        "console_server_ports": [],
+        "power_ports": [
+          {
+            "name": "PSU1",
+            "type": "iec-60320-c14",
+            "cable": null,
+            "link_peers": [],
+            "connected_endpoints": [],
+            "mark_connected": false,
+            "maximum_draw": null,
+            "allocated_draw": null
+          },
+          {
+            "name": "PSU2",
+            "type": "iec-60320-c14",
+            "cable": null,
+            "link_peers": [],
+            "connected_endpoints": [],
+            "mark_connected": false,
+            "maximum_draw": null,
+            "allocated_draw": null
+          }
+        ],
+        "power_outlets": []
+      }
+    ]
+  },
+  "all_devices": [
+    {
+      "id": 1,
+      "name": "dc-core-01",
+      "role": "Core Switch",
+      "device_type": "Nexus 93180YC-FX3",
+      "manufacturer": "Cisco",
+      "platform": null,
+      "status": "active",
+      "brick_id": null,
+      "fabric_domain": null,
+      "site": "Dublin Private Data Centre",
+      "location": "Data Hall A",
+      "rack": "DUB-A01-R01",
+      "position": 42.0,
+      "u_height": 1.0,
+      "face": "front",
+      "airflow_device": null,
+      "airflow_device_type": null,
+      "cooling_method": null,
+      "owner": "Network Engineering",
+      "operational_owner": "network",
+      "lifecycle_state": "active",
+      "commissioning_state": "complete",
+      "console_required": null,
+      "power_redundancy_class": null,
+      "management_method": null,
+      "failure_domain": null,
+      "bgp_asn": null,
+      "bgp_asn_raw": null,
+      "loopback0": [],
+      "primary_ip4": "10.10.30.10/24",
+      "oob_ip": null,
+      "mgmt_interfaces": [
+        {
+          "name": "mgmt0",
+          "type": "1000base-t",
+          "mgmt_only": false,
+          "ips": [
+            "10.10.30.10/24"
+          ],
+          "cable": null
+        }
+      ],
+      "serial": "",
+      "asset_tag": null,
+      "tags": [
+        "brownfield"
+      ],
+      "interfaces_total": 1,
+      "interfaces_by_type": {
+        "1000base-t": 1
+      },
+      "interfaces_cabled": 0,
+      "connected_interfaces": [],
+      "console_ports": [],
+      "console_server_ports": [],
+      "power_ports": [],
+      "power_outlets": []
+    },
+    {
+      "id": 2,
+      "name": "dc-core-02",
+      "role": "Core Switch",
+      "device_type": "Nexus 93180YC-FX3",
+      "manufacturer": "Cisco",
+      "platform": null,
+      "status": "active",
+      "brick_id": null,
+      "fabric_domain": null,
+      "site": "Dublin Private Data Centre",
+      "location": "Data Hall A",
+      "rack": "DUB-A01-R01",
+      "position": 41.0,
+      "u_height": 1.0,
+      "face": "front",
+      "airflow_device": null,
+      "airflow_device_type": null,
+      "cooling_method": null,
+      "owner": "Network Engineering",
+      "operational_owner": "network",
+      "lifecycle_state": "active",
+      "commissioning_state": "complete",
+      "console_required": null,
+      "power_redundancy_class": null,
+      "management_method": null,
+      "failure_domain": null,
+      "bgp_asn": null,
+      "bgp_asn_raw": null,
+      "loopback0": [],
+      "primary_ip4": "10.10.30.11/24",
+      "oob_ip": null,
+      "mgmt_interfaces": [
+        {
+          "name": "mgmt0",
+          "type": "1000base-t",
+          "mgmt_only": false,
+          "ips": [
+            "10.10.30.11/24"
+          ],
+          "cable": null
+        }
+      ],
+      "serial": "",
+      "asset_tag": null,
+      "tags": [
+        "brownfield"
+      ],
+      "interfaces_total": 1,
+      "interfaces_by_type": {
+        "1000base-t": 1
+      },
+      "interfaces_cabled": 0,
+      "connected_interfaces": [],
+      "console_ports": [],
+      "console_server_ports": [],
+      "power_ports": [],
+      "power_outlets": []
+    },
+    {
+      "id": 10,
+      "name": "dub-b01-r03-tor-a",
+      "role": "ToR Switch",
+      "device_type": "Nexus 93180YC-FX3",
+      "manufacturer": "Cisco",
+      "platform": "Cisco NX-OS",
+      "status": "active",
+      "brick_id": "BRK-B01",
+      "fabric_domain": "fabric_a",
+      "site": "Dublin Private Data Centre",
+      "location": "Data Hall B",
+      "rack": "DUB-B01-R03",
+      "position": 42.0,
+      "u_height": 1.0,
+      "face": "front",
+      "airflow_device": null,
+      "airflow_device_type": null,
+      "cooling_method": null,
+      "owner": "Network Engineering",
+      "operational_owner": "network",
+      "lifecycle_state": "active",
+      "commissioning_state": "complete",
+      "console_required": true,
+      "power_redundancy_class": null,
+      "management_method": "network_console",
+      "failure_domain": "a",
+      "bgp_asn": 65111,
+      "bgp_asn_raw": {
+        "id": 3,
+        "url": "http://localhost:8000/api/ipam/asns/3/",
+        "display": "AS65111",
+        "asn": 65111,
+        "description": "BRK-B01 ToR ASN - dub-b01-r03-tor-a"
+      },
+      "loopback0": [
+        "10.60.254.11/32"
+      ],
+      "primary_ip4": null,
+      "oob_ip": null,
+      "mgmt_interfaces": [
+        {
+          "name": "mgmt0",
+          "type": "1000base-t",
+          "mgmt_only": true,
+          "ips": [],
+          "cable": null
+        }
+      ],
+      "serial": "",
+      "asset_tag": null,
+      "tags": [
+        "brick",
+        "canary",
+        "fabric-a",
+        "managed-python",
+        "replacement-controlled"
+      ],
+      "interfaces_total": 56,
+      "interfaces_by_type": {
+        "25gbase-x-sfp28": 48,
+        "100gbase-x-qsfp28": 6,
+        "virtual": 1,
+        "1000base-t": 1
+      },
+      "interfaces_cabled": 2,
+      "connected_interfaces": [
+        {
+          "interface": "Ethernet1/49",
+          "cable": 1,
+          "link_peers": [
+            "dub-b01-spine-a:Ethernet1/1"
+          ],
+          "connected_endpoints": [
+            "dub-b01-spine-a:Ethernet1/1"
+          ]
+        },
+        {
+          "interface": "Ethernet1/50",
+          "cable": 2,
+          "link_peers": [
+            "dub-b01-spine-b:Ethernet1/1"
+          ],
+          "connected_endpoints": [
+            "dub-b01-spine-b:Ethernet1/1"
+          ]
+        }
+      ],
+      "console_ports": [
+        {
+          "name": "Console",
+          "type": "rj-45",
+          "cable": null,
+          "link_peers": [],
+          "connected_endpoints": [],
+          "mark_connected": false,
+          "speed": null
+        }
+      ],
+      "console_server_ports": [],
+      "power_ports": [
+        {
+          "name": "PSU1",
+          "type": "iec-60320-c14",
+          "cable": null,
+          "link_peers": [],
+          "connected_endpoints": [],
+          "mark_connected": false,
+          "maximum_draw": null,
+          "allocated_draw": null
+        },
+        {
+          "name": "PSU2",
+          "type": "iec-60320-c14",
+          "cable": null,
+          "link_peers": [],
+          "connected_endpoints": [],
+          "mark_connected": false,
+          "maximum_draw": null,
+          "allocated_draw": null
+        }
+      ],
+      "power_outlets": []
+    },
+    {
+      "id": 11,
+      "name": "dub-b01-r03-tor-b",
+      "role": "ToR Switch",
+      "device_type": "Nexus 93180YC-FX3",
+      "manufacturer": "Cisco",
+      "platform": "Cisco NX-OS",
+      "status": "active",
+      "brick_id": "BRK-B01",
+      "fabric_domain": "fabric_b",
+      "site": "Dublin Private Data Centre",
+      "location": "Data Hall B",
+      "rack": "DUB-B01-R03",
+      "position": 41.0,
+      "u_height": 1.0,
+      "face": "front",
+      "airflow_device": null,
+      "airflow_device_type": null,
+      "cooling_method": null,
+      "owner": "Network Engineering",
+      "operational_owner": "network",
+      "lifecycle_state": "active",
+      "commissioning_state": "complete",
+      "console_required": true,
+      "power_redundancy_class": null,
+      "management_method": "network_console",
+      "failure_domain": "b",
+      "bgp_asn": 65112,
+      "bgp_asn_raw": {
+        "id": 4,
+        "url": "http://localhost:8000/api/ipam/asns/4/",
+        "display": "AS65112",
+        "asn": 65112,
+        "description": "BRK-B01 ToR ASN - dub-b01-r03-tor-b"
+      },
+      "loopback0": [
+        "10.60.254.12/32"
+      ],
+      "primary_ip4": null,
+      "oob_ip": null,
+      "mgmt_interfaces": [
+        {
+          "name": "mgmt0",
+          "type": "1000base-t",
+          "mgmt_only": true,
+          "ips": [],
+          "cable": null
+        }
+      ],
+      "serial": "",
+      "asset_tag": null,
+      "tags": [
+        "brick",
+        "canary",
+        "fabric-b",
+        "managed-python",
+        "replacement-controlled"
+      ],
+      "interfaces_total": 56,
+      "interfaces_by_type": {
+        "25gbase-x-sfp28": 48,
+        "100gbase-x-qsfp28": 6,
+        "virtual": 1,
+        "1000base-t": 1
+      },
+      "interfaces_cabled": 2,
+      "connected_interfaces": [
+        {
+          "interface": "Ethernet1/49",
+          "cable": 3,
+          "link_peers": [
+            "dub-b01-spine-a:Ethernet1/2"
+          ],
+          "connected_endpoints": [
+            "dub-b01-spine-a:Ethernet1/2"
+          ]
+        },
+        {
+          "interface": "Ethernet1/50",
+          "cable": 4,
+          "link_peers": [
+            "dub-b01-spine-b:Ethernet1/2"
+          ],
+          "connected_endpoints": [
+            "dub-b01-spine-b:Ethernet1/2"
+          ]
+        }
+      ],
+      "console_ports": [
+        {
+          "name": "Console",
+          "type": "rj-45",
+          "cable": null,
+          "link_peers": [],
+          "connected_endpoints": [],
+          "mark_connected": false,
+          "speed": null
+        }
+      ],
+      "console_server_ports": [],
+      "power_ports": [
+        {
+          "name": "PSU1",
+          "type": "iec-60320-c14",
+          "cable": null,
+          "link_peers": [],
+          "connected_endpoints": [],
+          "mark_connected": false,
+          "maximum_draw": null,
+          "allocated_draw": null
+        },
+        {
+          "name": "PSU2",
+          "type": "iec-60320-c14",
+          "cable": null,
+          "link_peers": [],
+          "connected_endpoints": [],
+          "mark_connected": false,
+          "maximum_draw": null,
+          "allocated_draw": null
+        }
+      ],
+      "power_outlets": []
+    },
+    {
+      "id": 12,
+      "name": "dub-b01-r04-tor-a",
+      "role": "ToR Switch",
+      "device_type": "Nexus 93180YC-FX3",
+      "manufacturer": "Cisco",
+      "platform": "Cisco NX-OS",
+      "status": "active",
+      "brick_id": "BRK-B01",
+      "fabric_domain": "fabric_a",
+      "site": "Dublin Private Data Centre",
+      "location": "Data Hall B",
+      "rack": "DUB-B01-R04",
+      "position": 42.0,
+      "u_height": 1.0,
+      "face": "front",
+      "airflow_device": null,
+      "airflow_device_type": null,
+      "cooling_method": null,
+      "owner": "Network Engineering",
+      "operational_owner": "network",
+      "lifecycle_state": "active",
+      "commissioning_state": "complete",
+      "console_required": true,
+      "power_redundancy_class": null,
+      "management_method": "network_console",
+      "failure_domain": "a",
+      "bgp_asn": 65113,
+      "bgp_asn_raw": {
+        "id": 5,
+        "url": "http://localhost:8000/api/ipam/asns/5/",
+        "display": "AS65113",
+        "asn": 65113,
+        "description": "BRK-B01 ToR ASN - dub-b01-r04-tor-a"
+      },
+      "loopback0": [
+        "10.60.254.13/32"
+      ],
+      "primary_ip4": null,
+      "oob_ip": null,
+      "mgmt_interfaces": [
+        {
+          "name": "mgmt0",
+          "type": "1000base-t",
+          "mgmt_only": true,
+          "ips": [],
+          "cable": null
+        }
+      ],
+      "serial": "",
+      "asset_tag": null,
+      "tags": [
+        "brick",
+        "canary",
+        "fabric-a",
+        "managed-python",
+        "replacement-controlled"
+      ],
+      "interfaces_total": 56,
+      "interfaces_by_type": {
+        "25gbase-x-sfp28": 48,
+        "100gbase-x-qsfp28": 6,
+        "virtual": 1,
+        "1000base-t": 1
+      },
+      "interfaces_cabled": 2,
+      "connected_interfaces": [
+        {
+          "interface": "Ethernet1/49",
+          "cable": 5,
+          "link_peers": [
+            "dub-b01-spine-a:Ethernet1/3"
+          ],
+          "connected_endpoints": [
+            "dub-b01-spine-a:Ethernet1/3"
+          ]
+        },
+        {
+          "interface": "Ethernet1/50",
+          "cable": 6,
+          "link_peers": [
+            "dub-b01-spine-b:Ethernet1/3"
+          ],
+          "connected_endpoints": [
+            "dub-b01-spine-b:Ethernet1/3"
+          ]
+        }
+      ],
+      "console_ports": [
+        {
+          "name": "Console",
+          "type": "rj-45",
+          "cable": null,
+          "link_peers": [],
+          "connected_endpoints": [],
+          "mark_connected": false,
+          "speed": null
+        }
+      ],
+      "console_server_ports": [],
+      "power_ports": [
+        {
+          "name": "PSU1",
+          "type": "iec-60320-c14",
+          "cable": null,
+          "link_peers": [],
+          "connected_endpoints": [],
+          "mark_connected": false,
+          "maximum_draw": null,
+          "allocated_draw": null
+        },
+        {
+          "name": "PSU2",
+          "type": "iec-60320-c14",
+          "cable": null,
+          "link_peers": [],
+          "connected_endpoints": [],
+          "mark_connected": false,
+          "maximum_draw": null,
+          "allocated_draw": null
+        }
+      ],
+      "power_outlets": []
+    },
+    {
+      "id": 13,
+      "name": "dub-b01-r04-tor-b",
+      "role": "ToR Switch",
+      "device_type": "Nexus 93180YC-FX3",
+      "manufacturer": "Cisco",
+      "platform": "Cisco NX-OS",
+      "status": "active",
+      "brick_id": "BRK-B01",
+      "fabric_domain": "fabric_b",
+      "site": "Dublin Private Data Centre",
+      "location": "Data Hall B",
+      "rack": "DUB-B01-R04",
+      "position": 41.0,
+      "u_height": 1.0,
+      "face": "front",
+      "airflow_device": null,
+      "airflow_device_type": null,
+      "cooling_method": null,
+      "owner": "Network Engineering",
+      "operational_owner": "network",
+      "lifecycle_state": "active",
+      "commissioning_state": "complete",
+      "console_required": true,
+      "power_redundancy_class": null,
+      "management_method": "network_console",
+      "failure_domain": "b",
+      "bgp_asn": 65114,
+      "bgp_asn_raw": {
+        "id": 6,
+        "url": "http://localhost:8000/api/ipam/asns/6/",
+        "display": "AS65114",
+        "asn": 65114,
+        "description": "BRK-B01 ToR ASN - dub-b01-r04-tor-b"
+      },
+      "loopback0": [
+        "10.60.254.14/32"
+      ],
+      "primary_ip4": null,
+      "oob_ip": null,
+      "mgmt_interfaces": [
+        {
+          "name": "mgmt0",
+          "type": "1000base-t",
+          "mgmt_only": true,
+          "ips": [],
+          "cable": null
+        }
+      ],
+      "serial": "",
+      "asset_tag": null,
+      "tags": [
+        "brick",
+        "canary",
+        "fabric-b",
+        "managed-python",
+        "replacement-controlled"
+      ],
+      "interfaces_total": 56,
+      "interfaces_by_type": {
+        "25gbase-x-sfp28": 48,
+        "100gbase-x-qsfp28": 6,
+        "virtual": 1,
+        "1000base-t": 1
+      },
+      "interfaces_cabled": 2,
+      "connected_interfaces": [
+        {
+          "interface": "Ethernet1/49",
+          "cable": 7,
+          "link_peers": [
+            "dub-b01-spine-a:Ethernet1/4"
+          ],
+          "connected_endpoints": [
+            "dub-b01-spine-a:Ethernet1/4"
+          ]
+        },
+        {
+          "interface": "Ethernet1/50",
+          "cable": 8,
+          "link_peers": [
+            "dub-b01-spine-b:Ethernet1/4"
+          ],
+          "connected_endpoints": [
+            "dub-b01-spine-b:Ethernet1/4"
+          ]
+        }
+      ],
+      "console_ports": [
+        {
+          "name": "Console",
+          "type": "rj-45",
+          "cable": null,
+          "link_peers": [],
+          "connected_endpoints": [],
+          "mark_connected": false,
+          "speed": null
+        }
+      ],
+      "console_server_ports": [],
+      "power_ports": [
+        {
+          "name": "PSU1",
+          "type": "iec-60320-c14",
+          "cable": null,
+          "link_peers": [],
+          "connected_endpoints": [],
+          "mark_connected": false,
+          "maximum_draw": null,
+          "allocated_draw": null
+        },
+        {
+          "name": "PSU2",
+          "type": "iec-60320-c14",
+          "cable": null,
+          "link_peers": [],
+          "connected_endpoints": [],
+          "mark_connected": false,
+          "maximum_draw": null,
+          "allocated_draw": null
+        }
+      ],
+      "power_outlets": []
+    },
+    {
+      "id": 14,
+      "name": "dub-b01-r05-tor-a",
+      "role": "ToR Switch",
+      "device_type": "Nexus 93180YC-FX3",
+      "manufacturer": "Cisco",
+      "platform": "Cisco NX-OS",
+      "status": "active",
+      "brick_id": "BRK-B01",
+      "fabric_domain": "fabric_a",
+      "site": "Dublin Private Data Centre",
+      "location": "Data Hall B",
+      "rack": "DUB-B01-R05",
+      "position": 42.0,
+      "u_height": 1.0,
+      "face": "front",
+      "airflow_device": null,
+      "airflow_device_type": null,
+      "cooling_method": null,
+      "owner": "Network Engineering",
+      "operational_owner": "network",
+      "lifecycle_state": "active",
+      "commissioning_state": "complete",
+      "console_required": true,
+      "power_redundancy_class": null,
+      "management_method": "network_console",
+      "failure_domain": "a",
+      "bgp_asn": 65115,
+      "bgp_asn_raw": {
+        "id": 7,
+        "url": "http://localhost:8000/api/ipam/asns/7/",
+        "display": "AS65115",
+        "asn": 65115,
+        "description": "BRK-B01 ToR ASN - dub-b01-r05-tor-a"
+      },
+      "loopback0": [
+        "10.60.254.15/32"
+      ],
+      "primary_ip4": null,
+      "oob_ip": null,
+      "mgmt_interfaces": [
+        {
+          "name": "mgmt0",
+          "type": "1000base-t",
+          "mgmt_only": true,
+          "ips": [],
+          "cable": null
+        }
+      ],
+      "serial": "",
+      "asset_tag": null,
+      "tags": [
+        "brick",
+        "canary",
+        "fabric-a",
+        "managed-python",
+        "replacement-controlled"
+      ],
+      "interfaces_total": 56,
+      "interfaces_by_type": {
+        "25gbase-x-sfp28": 48,
+        "100gbase-x-qsfp28": 6,
+        "virtual": 1,
+        "1000base-t": 1
+      },
+      "interfaces_cabled": 2,
+      "connected_interfaces": [
+        {
+          "interface": "Ethernet1/49",
+          "cable": 9,
+          "link_peers": [
+            "dub-b01-spine-a:Ethernet1/5"
+          ],
+          "connected_endpoints": [
+            "dub-b01-spine-a:Ethernet1/5"
+          ]
+        },
+        {
+          "interface": "Ethernet1/50",
+          "cable": 10,
+          "link_peers": [
+            "dub-b01-spine-b:Ethernet1/5"
+          ],
+          "connected_endpoints": [
+            "dub-b01-spine-b:Ethernet1/5"
+          ]
+        }
+      ],
+      "console_ports": [
+        {
+          "name": "Console",
+          "type": "rj-45",
+          "cable": null,
+          "link_peers": [],
+          "connected_endpoints": [],
+          "mark_connected": false,
+          "speed": null
+        }
+      ],
+      "console_server_ports": [],
+      "power_ports": [
+        {
+          "name": "PSU1",
+          "type": "iec-60320-c14",
+          "cable": null,
+          "link_peers": [],
+          "connected_endpoints": [],
+          "mark_connected": false,
+          "maximum_draw": null,
+          "allocated_draw": null
+        },
+        {
+          "name": "PSU2",
+          "type": "iec-60320-c14",
+          "cable": null,
+          "link_peers": [],
+          "connected_endpoints": [],
+          "mark_connected": false,
+          "maximum_draw": null,
+          "allocated_draw": null
+        }
+      ],
+      "power_outlets": []
+    },
+    {
+      "id": 15,
+      "name": "dub-b01-r05-tor-b",
+      "role": "ToR Switch",
+      "device_type": "Nexus 93180YC-FX3",
+      "manufacturer": "Cisco",
+      "platform": "Cisco NX-OS",
+      "status": "active",
+      "brick_id": "BRK-B01",
+      "fabric_domain": "fabric_b",
+      "site": "Dublin Private Data Centre",
+      "location": "Data Hall B",
+      "rack": "DUB-B01-R05",
+      "position": 41.0,
+      "u_height": 1.0,
+      "face": "front",
+      "airflow_device": null,
+      "airflow_device_type": null,
+      "cooling_method": null,
+      "owner": "Network Engineering",
+      "operational_owner": "network",
+      "lifecycle_state": "active",
+      "commissioning_state": "complete",
+      "console_required": true,
+      "power_redundancy_class": null,
+      "management_method": "network_console",
+      "failure_domain": "b",
+      "bgp_asn": 65116,
+      "bgp_asn_raw": {
+        "id": 8,
+        "url": "http://localhost:8000/api/ipam/asns/8/",
+        "display": "AS65116",
+        "asn": 65116,
+        "description": "BRK-B01 ToR ASN - dub-b01-r05-tor-b"
+      },
+      "loopback0": [
+        "10.60.254.16/32"
+      ],
+      "primary_ip4": null,
+      "oob_ip": null,
+      "mgmt_interfaces": [
+        {
+          "name": "mgmt0",
+          "type": "1000base-t",
+          "mgmt_only": true,
+          "ips": [],
+          "cable": null
+        }
+      ],
+      "serial": "",
+      "asset_tag": null,
+      "tags": [
+        "brick",
+        "canary",
+        "fabric-b",
+        "managed-python",
+        "replacement-controlled"
+      ],
+      "interfaces_total": 56,
+      "interfaces_by_type": {
+        "25gbase-x-sfp28": 48,
+        "100gbase-x-qsfp28": 6,
+        "virtual": 1,
+        "1000base-t": 1
+      },
+      "interfaces_cabled": 2,
+      "connected_interfaces": [
+        {
+          "interface": "Ethernet1/49",
+          "cable": 11,
+          "link_peers": [
+            "dub-b01-spine-a:Ethernet1/6"
+          ],
+          "connected_endpoints": [
+            "dub-b01-spine-a:Ethernet1/6"
+          ]
+        },
+        {
+          "interface": "Ethernet1/50",
+          "cable": 12,
+          "link_peers": [
+            "dub-b01-spine-b:Ethernet1/6"
+          ],
+          "connected_endpoints": [
+            "dub-b01-spine-b:Ethernet1/6"
+          ]
+        }
+      ],
+      "console_ports": [
+        {
+          "name": "Console",
+          "type": "rj-45",
+          "cable": null,
+          "link_peers": [],
+          "connected_endpoints": [],
+          "mark_connected": false,
+          "speed": null
+        }
+      ],
+      "console_server_ports": [],
+      "power_ports": [
+        {
+          "name": "PSU1",
+          "type": "iec-60320-c14",
+          "cable": null,
+          "link_peers": [],
+          "connected_endpoints": [],
+          "mark_connected": false,
+          "maximum_draw": null,
+          "allocated_draw": null
+        },
+        {
+          "name": "PSU2",
+          "type": "iec-60320-c14",
+          "cable": null,
+          "link_peers": [],
+          "connected_endpoints": [],
+          "mark_connected": false,
+          "maximum_draw": null,
+          "allocated_draw": null
+        }
+      ],
+      "power_outlets": []
+    },
+    {
+      "id": 16,
+      "name": "dub-b01-r06-tor-a",
+      "role": "ToR Switch",
+      "device_type": "Nexus 93180YC-FX3",
+      "manufacturer": "Cisco",
+      "platform": "Cisco NX-OS",
+      "status": "active",
+      "brick_id": "BRK-B01",
+      "fabric_domain": "fabric_a",
+      "site": "Dublin Private Data Centre",
+      "location": "Data Hall B",
+      "rack": "DUB-B01-R06",
+      "position": 42.0,
+      "u_height": 1.0,
+      "face": "front",
+      "airflow_device": null,
+      "airflow_device_type": null,
+      "cooling_method": null,
+      "owner": "Network Engineering",
+      "operational_owner": "network",
+      "lifecycle_state": "active",
+      "commissioning_state": "complete",
+      "console_required": true,
+      "power_redundancy_class": null,
+      "management_method": "network_console",
+      "failure_domain": "a",
+      "bgp_asn": 65117,
+      "bgp_asn_raw": {
+        "id": 9,
+        "url": "http://localhost:8000/api/ipam/asns/9/",
+        "display": "AS65117",
+        "asn": 65117,
+        "description": "BRK-B01 ToR ASN - dub-b01-r06-tor-a"
+      },
+      "loopback0": [
+        "10.60.254.17/32"
+      ],
+      "primary_ip4": null,
+      "oob_ip": null,
+      "mgmt_interfaces": [
+        {
+          "name": "mgmt0",
+          "type": "1000base-t",
+          "mgmt_only": true,
+          "ips": [],
+          "cable": null
+        }
+      ],
+      "serial": "",
+      "asset_tag": null,
+      "tags": [
+        "brick",
+        "canary",
+        "fabric-a",
+        "managed-python",
+        "replacement-controlled"
+      ],
+      "interfaces_total": 56,
+      "interfaces_by_type": {
+        "25gbase-x-sfp28": 48,
+        "100gbase-x-qsfp28": 6,
+        "virtual": 1,
+        "1000base-t": 1
+      },
+      "interfaces_cabled": 2,
+      "connected_interfaces": [
+        {
+          "interface": "Ethernet1/49",
+          "cable": 13,
+          "link_peers": [
+            "dub-b01-spine-a:Ethernet1/7"
+          ],
+          "connected_endpoints": [
+            "dub-b01-spine-a:Ethernet1/7"
+          ]
+        },
+        {
+          "interface": "Ethernet1/50",
+          "cable": 14,
+          "link_peers": [
+            "dub-b01-spine-b:Ethernet1/7"
+          ],
+          "connected_endpoints": [
+            "dub-b01-spine-b:Ethernet1/7"
+          ]
+        }
+      ],
+      "console_ports": [
+        {
+          "name": "Console",
+          "type": "rj-45",
+          "cable": null,
+          "link_peers": [],
+          "connected_endpoints": [],
+          "mark_connected": false,
+          "speed": null
+        }
+      ],
+      "console_server_ports": [],
+      "power_ports": [
+        {
+          "name": "PSU1",
+          "type": "iec-60320-c14",
+          "cable": null,
+          "link_peers": [],
+          "connected_endpoints": [],
+          "mark_connected": false,
+          "maximum_draw": null,
+          "allocated_draw": null
+        },
+        {
+          "name": "PSU2",
+          "type": "iec-60320-c14",
+          "cable": null,
+          "link_peers": [],
+          "connected_endpoints": [],
+          "mark_connected": false,
+          "maximum_draw": null,
+          "allocated_draw": null
+        }
+      ],
+      "power_outlets": []
+    },
+    {
+      "id": 17,
+      "name": "dub-b01-r06-tor-b",
+      "role": "ToR Switch",
+      "device_type": "Nexus 93180YC-FX3",
+      "manufacturer": "Cisco",
+      "platform": "Cisco NX-OS",
+      "status": "active",
+      "brick_id": "BRK-B01",
+      "fabric_domain": "fabric_b",
+      "site": "Dublin Private Data Centre",
+      "location": "Data Hall B",
+      "rack": "DUB-B01-R06",
+      "position": 41.0,
+      "u_height": 1.0,
+      "face": "front",
+      "airflow_device": null,
+      "airflow_device_type": null,
+      "cooling_method": null,
+      "owner": "Network Engineering",
+      "operational_owner": "network",
+      "lifecycle_state": "active",
+      "commissioning_state": "complete",
+      "console_required": true,
+      "power_redundancy_class": null,
+      "management_method": "network_console",
+      "failure_domain": "b",
+      "bgp_asn": 65118,
+      "bgp_asn_raw": {
+        "id": 10,
+        "url": "http://localhost:8000/api/ipam/asns/10/",
+        "display": "AS65118",
+        "asn": 65118,
+        "description": "BRK-B01 ToR ASN - dub-b01-r06-tor-b"
+      },
+      "loopback0": [
+        "10.60.254.18/32"
+      ],
+      "primary_ip4": null,
+      "oob_ip": null,
+      "mgmt_interfaces": [
+        {
+          "name": "mgmt0",
+          "type": "1000base-t",
+          "mgmt_only": true,
+          "ips": [],
+          "cable": null
+        }
+      ],
+      "serial": "",
+      "asset_tag": null,
+      "tags": [
+        "brick",
+        "canary",
+        "fabric-b",
+        "managed-python",
+        "replacement-controlled"
+      ],
+      "interfaces_total": 56,
+      "interfaces_by_type": {
+        "25gbase-x-sfp28": 48,
+        "100gbase-x-qsfp28": 6,
+        "virtual": 1,
+        "1000base-t": 1
+      },
+      "interfaces_cabled": 2,
+      "connected_interfaces": [
+        {
+          "interface": "Ethernet1/49",
+          "cable": 15,
+          "link_peers": [
+            "dub-b01-spine-a:Ethernet1/8"
+          ],
+          "connected_endpoints": [
+            "dub-b01-spine-a:Ethernet1/8"
+          ]
+        },
+        {
+          "interface": "Ethernet1/50",
+          "cable": 16,
+          "link_peers": [
+            "dub-b01-spine-b:Ethernet1/8"
+          ],
+          "connected_endpoints": [
+            "dub-b01-spine-b:Ethernet1/8"
+          ]
+        }
+      ],
+      "console_ports": [
+        {
+          "name": "Console",
+          "type": "rj-45",
+          "cable": null,
+          "link_peers": [],
+          "connected_endpoints": [],
+          "mark_connected": false,
+          "speed": null
+        }
+      ],
+      "console_server_ports": [],
+      "power_ports": [
+        {
+          "name": "PSU1",
+          "type": "iec-60320-c14",
+          "cable": null,
+          "link_peers": [],
+          "connected_endpoints": [],
+          "mark_connected": false,
+          "maximum_draw": null,
+          "allocated_draw": null
+        },
+        {
+          "name": "PSU2",
+          "type": "iec-60320-c14",
+          "cable": null,
+          "link_peers": [],
+          "connected_endpoints": [],
+          "mark_connected": false,
+          "maximum_draw": null,
+          "allocated_draw": null
+        }
+      ],
+      "power_outlets": []
+    },
+    {
+      "id": 18,
+      "name": "dub-b01-r07-tor-a",
+      "role": "ToR Switch",
+      "device_type": "Nexus 93180YC-FX3",
+      "manufacturer": "Cisco",
+      "platform": "Cisco NX-OS",
+      "status": "active",
+      "brick_id": "BRK-B01",
+      "fabric_domain": "fabric_a",
+      "site": "Dublin Private Data Centre",
+      "location": "Data Hall B",
+      "rack": "DUB-B01-R07",
+      "position": 42.0,
+      "u_height": 1.0,
+      "face": "front",
+      "airflow_device": null,
+      "airflow_device_type": null,
+      "cooling_method": null,
+      "owner": "Network Engineering",
+      "operational_owner": "network",
+      "lifecycle_state": "active",
+      "commissioning_state": "complete",
+      "console_required": true,
+      "power_redundancy_class": null,
+      "management_method": "network_console",
+      "failure_domain": "a",
+      "bgp_asn": 65119,
+      "bgp_asn_raw": {
+        "id": 11,
+        "url": "http://localhost:8000/api/ipam/asns/11/",
+        "display": "AS65119",
+        "asn": 65119,
+        "description": "BRK-B01 ToR ASN - dub-b01-r07-tor-a"
+      },
+      "loopback0": [
+        "10.60.254.19/32"
+      ],
+      "primary_ip4": null,
+      "oob_ip": null,
+      "mgmt_interfaces": [
+        {
+          "name": "mgmt0",
+          "type": "1000base-t",
+          "mgmt_only": true,
+          "ips": [],
+          "cable": null
+        }
+      ],
+      "serial": "",
+      "asset_tag": null,
+      "tags": [
+        "brick",
+        "canary",
+        "fabric-a",
+        "managed-python",
+        "replacement-controlled"
+      ],
+      "interfaces_total": 56,
+      "interfaces_by_type": {
+        "25gbase-x-sfp28": 48,
+        "100gbase-x-qsfp28": 6,
+        "virtual": 1,
+        "1000base-t": 1
+      },
+      "interfaces_cabled": 2,
+      "connected_interfaces": [
+        {
+          "interface": "Ethernet1/49",
+          "cable": 17,
+          "link_peers": [
+            "dub-b01-spine-a:Ethernet1/9"
+          ],
+          "connected_endpoints": [
+            "dub-b01-spine-a:Ethernet1/9"
+          ]
+        },
+        {
+          "interface": "Ethernet1/50",
+          "cable": 18,
+          "link_peers": [
+            "dub-b01-spine-b:Ethernet1/9"
+          ],
+          "connected_endpoints": [
+            "dub-b01-spine-b:Ethernet1/9"
+          ]
+        }
+      ],
+      "console_ports": [
+        {
+          "name": "Console",
+          "type": "rj-45",
+          "cable": null,
+          "link_peers": [],
+          "connected_endpoints": [],
+          "mark_connected": false,
+          "speed": null
+        }
+      ],
+      "console_server_ports": [],
+      "power_ports": [
+        {
+          "name": "PSU1",
+          "type": "iec-60320-c14",
+          "cable": null,
+          "link_peers": [],
+          "connected_endpoints": [],
+          "mark_connected": false,
+          "maximum_draw": null,
+          "allocated_draw": null
+        },
+        {
+          "name": "PSU2",
+          "type": "iec-60320-c14",
+          "cable": null,
+          "link_peers": [],
+          "connected_endpoints": [],
+          "mark_connected": false,
+          "maximum_draw": null,
+          "allocated_draw": null
+        }
+      ],
+      "power_outlets": []
+    },
+    {
+      "id": 19,
+      "name": "dub-b01-r07-tor-b",
+      "role": "ToR Switch",
+      "device_type": "Nexus 93180YC-FX3",
+      "manufacturer": "Cisco",
+      "platform": "Cisco NX-OS",
+      "status": "active",
+      "brick_id": "BRK-B01",
+      "fabric_domain": "fabric_b",
+      "site": "Dublin Private Data Centre",
+      "location": "Data Hall B",
+      "rack": "DUB-B01-R07",
+      "position": 41.0,
+      "u_height": 1.0,
+      "face": "front",
+      "airflow_device": null,
+      "airflow_device_type": null,
+      "cooling_method": null,
+      "owner": "Network Engineering",
+      "operational_owner": "network",
+      "lifecycle_state": "active",
+      "commissioning_state": "complete",
+      "console_required": true,
+      "power_redundancy_class": null,
+      "management_method": "network_console",
+      "failure_domain": "b",
+      "bgp_asn": 65120,
+      "bgp_asn_raw": {
+        "id": 12,
+        "url": "http://localhost:8000/api/ipam/asns/12/",
+        "display": "AS65120",
+        "asn": 65120,
+        "description": "BRK-B01 ToR ASN - dub-b01-r07-tor-b"
+      },
+      "loopback0": [
+        "10.60.254.20/32"
+      ],
+      "primary_ip4": null,
+      "oob_ip": null,
+      "mgmt_interfaces": [
+        {
+          "name": "mgmt0",
+          "type": "1000base-t",
+          "mgmt_only": true,
+          "ips": [],
+          "cable": null
+        }
+      ],
+      "serial": "",
+      "asset_tag": null,
+      "tags": [
+        "brick",
+        "canary",
+        "fabric-b",
+        "managed-python",
+        "replacement-controlled"
+      ],
+      "interfaces_total": 56,
+      "interfaces_by_type": {
+        "25gbase-x-sfp28": 48,
+        "100gbase-x-qsfp28": 6,
+        "virtual": 1,
+        "1000base-t": 1
+      },
+      "interfaces_cabled": 2,
+      "connected_interfaces": [
+        {
+          "interface": "Ethernet1/49",
+          "cable": 19,
+          "link_peers": [
+            "dub-b01-spine-a:Ethernet1/10"
+          ],
+          "connected_endpoints": [
+            "dub-b01-spine-a:Ethernet1/10"
+          ]
+        },
+        {
+          "interface": "Ethernet1/50",
+          "cable": 20,
+          "link_peers": [
+            "dub-b01-spine-b:Ethernet1/10"
+          ],
+          "connected_endpoints": [
+            "dub-b01-spine-b:Ethernet1/10"
+          ]
+        }
+      ],
+      "console_ports": [
+        {
+          "name": "Console",
+          "type": "rj-45",
+          "cable": null,
+          "link_peers": [],
+          "connected_endpoints": [],
+          "mark_connected": false,
+          "speed": null
+        }
+      ],
+      "console_server_ports": [],
+      "power_ports": [
+        {
+          "name": "PSU1",
+          "type": "iec-60320-c14",
+          "cable": null,
+          "link_peers": [],
+          "connected_endpoints": [],
+          "mark_connected": false,
+          "maximum_draw": null,
+          "allocated_draw": null
+        },
+        {
+          "name": "PSU2",
+          "type": "iec-60320-c14",
+          "cable": null,
+          "link_peers": [],
+          "connected_endpoints": [],
+          "mark_connected": false,
+          "maximum_draw": null,
+          "allocated_draw": null
+        }
+      ],
+      "power_outlets": []
+    },
+    {
+      "id": 20,
+      "name": "dub-b01-r08-tor-a",
+      "role": "ToR Switch",
+      "device_type": "Nexus 93180YC-FX3",
+      "manufacturer": "Cisco",
+      "platform": "Cisco NX-OS",
+      "status": "active",
+      "brick_id": "BRK-B01",
+      "fabric_domain": "fabric_a",
+      "site": "Dublin Private Data Centre",
+      "location": "Data Hall B",
+      "rack": "DUB-B01-R08",
+      "position": 42.0,
+      "u_height": 1.0,
+      "face": "front",
+      "airflow_device": null,
+      "airflow_device_type": null,
+      "cooling_method": null,
+      "owner": "Network Engineering",
+      "operational_owner": "network",
+      "lifecycle_state": "active",
+      "commissioning_state": "complete",
+      "console_required": true,
+      "power_redundancy_class": null,
+      "management_method": "network_console",
+      "failure_domain": "a",
+      "bgp_asn": 65121,
+      "bgp_asn_raw": {
+        "id": 13,
+        "url": "http://localhost:8000/api/ipam/asns/13/",
+        "display": "AS65121",
+        "asn": 65121,
+        "description": "BRK-B01 ToR ASN - dub-b01-r08-tor-a"
+      },
+      "loopback0": [
+        "10.60.254.21/32"
+      ],
+      "primary_ip4": null,
+      "oob_ip": null,
+      "mgmt_interfaces": [
+        {
+          "name": "mgmt0",
+          "type": "1000base-t",
+          "mgmt_only": true,
+          "ips": [],
+          "cable": null
+        }
+      ],
+      "serial": "",
+      "asset_tag": null,
+      "tags": [
+        "brick",
+        "canary",
+        "fabric-a",
+        "managed-python",
+        "replacement-controlled"
+      ],
+      "interfaces_total": 56,
+      "interfaces_by_type": {
+        "25gbase-x-sfp28": 48,
+        "100gbase-x-qsfp28": 6,
+        "virtual": 1,
+        "1000base-t": 1
+      },
+      "interfaces_cabled": 2,
+      "connected_interfaces": [
+        {
+          "interface": "Ethernet1/49",
+          "cable": 21,
+          "link_peers": [
+            "dub-b01-spine-a:Ethernet1/11"
+          ],
+          "connected_endpoints": [
+            "dub-b01-spine-a:Ethernet1/11"
+          ]
+        },
+        {
+          "interface": "Ethernet1/50",
+          "cable": 22,
+          "link_peers": [
+            "dub-b01-spine-b:Ethernet1/11"
+          ],
+          "connected_endpoints": [
+            "dub-b01-spine-b:Ethernet1/11"
+          ]
+        }
+      ],
+      "console_ports": [
+        {
+          "name": "Console",
+          "type": "rj-45",
+          "cable": null,
+          "link_peers": [],
+          "connected_endpoints": [],
+          "mark_connected": false,
+          "speed": null
+        }
+      ],
+      "console_server_ports": [],
+      "power_ports": [
+        {
+          "name": "PSU1",
+          "type": "iec-60320-c14",
+          "cable": null,
+          "link_peers": [],
+          "connected_endpoints": [],
+          "mark_connected": false,
+          "maximum_draw": null,
+          "allocated_draw": null
+        },
+        {
+          "name": "PSU2",
+          "type": "iec-60320-c14",
+          "cable": null,
+          "link_peers": [],
+          "connected_endpoints": [],
+          "mark_connected": false,
+          "maximum_draw": null,
+          "allocated_draw": null
+        }
+      ],
+      "power_outlets": []
+    },
+    {
+      "id": 21,
+      "name": "dub-b01-r08-tor-b",
+      "role": "ToR Switch",
+      "device_type": "Nexus 93180YC-FX3",
+      "manufacturer": "Cisco",
+      "platform": "Cisco NX-OS",
+      "status": "active",
+      "brick_id": "BRK-B01",
+      "fabric_domain": "fabric_b",
+      "site": "Dublin Private Data Centre",
+      "location": "Data Hall B",
+      "rack": "DUB-B01-R08",
+      "position": 41.0,
+      "u_height": 1.0,
+      "face": "front",
+      "airflow_device": null,
+      "airflow_device_type": null,
+      "cooling_method": null,
+      "owner": "Network Engineering",
+      "operational_owner": "network",
+      "lifecycle_state": "active",
+      "commissioning_state": "complete",
+      "console_required": true,
+      "power_redundancy_class": null,
+      "management_method": "network_console",
+      "failure_domain": "b",
+      "bgp_asn": 65122,
+      "bgp_asn_raw": {
+        "id": 14,
+        "url": "http://localhost:8000/api/ipam/asns/14/",
+        "display": "AS65122",
+        "asn": 65122,
+        "description": "BRK-B01 ToR ASN - dub-b01-r08-tor-b"
+      },
+      "loopback0": [
+        "10.60.254.22/32"
+      ],
+      "primary_ip4": null,
+      "oob_ip": null,
+      "mgmt_interfaces": [
+        {
+          "name": "mgmt0",
+          "type": "1000base-t",
+          "mgmt_only": true,
+          "ips": [],
+          "cable": null
+        }
+      ],
+      "serial": "",
+      "asset_tag": null,
+      "tags": [
+        "brick",
+        "canary",
+        "fabric-b",
+        "managed-python",
+        "replacement-controlled"
+      ],
+      "interfaces_total": 56,
+      "interfaces_by_type": {
+        "25gbase-x-sfp28": 48,
+        "100gbase-x-qsfp28": 6,
+        "virtual": 1,
+        "1000base-t": 1
+      },
+      "interfaces_cabled": 2,
+      "connected_interfaces": [
+        {
+          "interface": "Ethernet1/49",
+          "cable": 23,
+          "link_peers": [
+            "dub-b01-spine-a:Ethernet1/12"
+          ],
+          "connected_endpoints": [
+            "dub-b01-spine-a:Ethernet1/12"
+          ]
+        },
+        {
+          "interface": "Ethernet1/50",
+          "cable": 24,
+          "link_peers": [
+            "dub-b01-spine-b:Ethernet1/12"
+          ],
+          "connected_endpoints": [
+            "dub-b01-spine-b:Ethernet1/12"
+          ]
+        }
+      ],
+      "console_ports": [
+        {
+          "name": "Console",
+          "type": "rj-45",
+          "cable": null,
+          "link_peers": [],
+          "connected_endpoints": [],
+          "mark_connected": false,
+          "speed": null
+        }
+      ],
+      "console_server_ports": [],
+      "power_ports": [
+        {
+          "name": "PSU1",
+          "type": "iec-60320-c14",
+          "cable": null,
+          "link_peers": [],
+          "connected_endpoints": [],
+          "mark_connected": false,
+          "maximum_draw": null,
+          "allocated_draw": null
+        },
+        {
+          "name": "PSU2",
+          "type": "iec-60320-c14",
+          "cable": null,
+          "link_peers": [],
+          "connected_endpoints": [],
+          "mark_connected": false,
+          "maximum_draw": null,
+          "allocated_draw": null
+        }
+      ],
+      "power_outlets": []
+    },
+    {
+      "id": 22,
+      "name": "dub-b01-r09-tor-a",
+      "role": "ToR Switch",
+      "device_type": "Nexus 93180YC-FX3",
+      "manufacturer": "Cisco",
+      "platform": "Cisco NX-OS",
+      "status": "active",
+      "brick_id": "BRK-B01",
+      "fabric_domain": "fabric_a",
+      "site": "Dublin Private Data Centre",
+      "location": "Data Hall B",
+      "rack": "DUB-B01-R09",
+      "position": 42.0,
+      "u_height": 1.0,
+      "face": "front",
+      "airflow_device": null,
+      "airflow_device_type": null,
+      "cooling_method": null,
+      "owner": "Network Engineering",
+      "operational_owner": "network",
+      "lifecycle_state": "active",
+      "commissioning_state": "complete",
+      "console_required": true,
+      "power_redundancy_class": null,
+      "management_method": "network_console",
+      "failure_domain": "a",
+      "bgp_asn": 65123,
+      "bgp_asn_raw": {
+        "id": 15,
+        "url": "http://localhost:8000/api/ipam/asns/15/",
+        "display": "AS65123",
+        "asn": 65123,
+        "description": "BRK-B01 ToR ASN - dub-b01-r09-tor-a"
+      },
+      "loopback0": [
+        "10.60.254.23/32"
+      ],
+      "primary_ip4": null,
+      "oob_ip": null,
+      "mgmt_interfaces": [
+        {
+          "name": "mgmt0",
+          "type": "1000base-t",
+          "mgmt_only": true,
+          "ips": [],
+          "cable": null
+        }
+      ],
+      "serial": "",
+      "asset_tag": null,
+      "tags": [
+        "brick",
+        "canary",
+        "fabric-a",
+        "managed-python",
+        "replacement-controlled"
+      ],
+      "interfaces_total": 56,
+      "interfaces_by_type": {
+        "25gbase-x-sfp28": 48,
+        "100gbase-x-qsfp28": 6,
+        "virtual": 1,
+        "1000base-t": 1
+      },
+      "interfaces_cabled": 2,
+      "connected_interfaces": [
+        {
+          "interface": "Ethernet1/49",
+          "cable": 25,
+          "link_peers": [
+            "dub-b01-spine-a:Ethernet1/13"
+          ],
+          "connected_endpoints": [
+            "dub-b01-spine-a:Ethernet1/13"
+          ]
+        },
+        {
+          "interface": "Ethernet1/50",
+          "cable": 26,
+          "link_peers": [
+            "dub-b01-spine-b:Ethernet1/13"
+          ],
+          "connected_endpoints": [
+            "dub-b01-spine-b:Ethernet1/13"
+          ]
+        }
+      ],
+      "console_ports": [
+        {
+          "name": "Console",
+          "type": "rj-45",
+          "cable": null,
+          "link_peers": [],
+          "connected_endpoints": [],
+          "mark_connected": false,
+          "speed": null
+        }
+      ],
+      "console_server_ports": [],
+      "power_ports": [
+        {
+          "name": "PSU1",
+          "type": "iec-60320-c14",
+          "cable": null,
+          "link_peers": [],
+          "connected_endpoints": [],
+          "mark_connected": false,
+          "maximum_draw": null,
+          "allocated_draw": null
+        },
+        {
+          "name": "PSU2",
+          "type": "iec-60320-c14",
+          "cable": null,
+          "link_peers": [],
+          "connected_endpoints": [],
+          "mark_connected": false,
+          "maximum_draw": null,
+          "allocated_draw": null
+        }
+      ],
+      "power_outlets": []
+    },
+    {
+      "id": 23,
+      "name": "dub-b01-r09-tor-b",
+      "role": "ToR Switch",
+      "device_type": "Nexus 93180YC-FX3",
+      "manufacturer": "Cisco",
+      "platform": "Cisco NX-OS",
+      "status": "active",
+      "brick_id": "BRK-B01",
+      "fabric_domain": "fabric_b",
+      "site": "Dublin Private Data Centre",
+      "location": "Data Hall B",
+      "rack": "DUB-B01-R09",
+      "position": 41.0,
+      "u_height": 1.0,
+      "face": "front",
+      "airflow_device": null,
+      "airflow_device_type": null,
+      "cooling_method": null,
+      "owner": "Network Engineering",
+      "operational_owner": "network",
+      "lifecycle_state": "active",
+      "commissioning_state": "complete",
+      "console_required": true,
+      "power_redundancy_class": null,
+      "management_method": "network_console",
+      "failure_domain": "b",
+      "bgp_asn": 65124,
+      "bgp_asn_raw": {
+        "id": 16,
+        "url": "http://localhost:8000/api/ipam/asns/16/",
+        "display": "AS65124",
+        "asn": 65124,
+        "description": "BRK-B01 ToR ASN - dub-b01-r09-tor-b"
+      },
+      "loopback0": [
+        "10.60.254.24/32"
+      ],
+      "primary_ip4": null,
+      "oob_ip": null,
+      "mgmt_interfaces": [
+        {
+          "name": "mgmt0",
+          "type": "1000base-t",
+          "mgmt_only": true,
+          "ips": [],
+          "cable": null
+        }
+      ],
+      "serial": "",
+      "asset_tag": null,
+      "tags": [
+        "brick",
+        "canary",
+        "fabric-b",
+        "managed-python",
+        "replacement-controlled"
+      ],
+      "interfaces_total": 56,
+      "interfaces_by_type": {
+        "25gbase-x-sfp28": 48,
+        "100gbase-x-qsfp28": 6,
+        "virtual": 1,
+        "1000base-t": 1
+      },
+      "interfaces_cabled": 2,
+      "connected_interfaces": [
+        {
+          "interface": "Ethernet1/49",
+          "cable": 27,
+          "link_peers": [
+            "dub-b01-spine-a:Ethernet1/14"
+          ],
+          "connected_endpoints": [
+            "dub-b01-spine-a:Ethernet1/14"
+          ]
+        },
+        {
+          "interface": "Ethernet1/50",
+          "cable": 28,
+          "link_peers": [
+            "dub-b01-spine-b:Ethernet1/14"
+          ],
+          "connected_endpoints": [
+            "dub-b01-spine-b:Ethernet1/14"
+          ]
+        }
+      ],
+      "console_ports": [
+        {
+          "name": "Console",
+          "type": "rj-45",
+          "cable": null,
+          "link_peers": [],
+          "connected_endpoints": [],
+          "mark_connected": false,
+          "speed": null
+        }
+      ],
+      "console_server_ports": [],
+      "power_ports": [
+        {
+          "name": "PSU1",
+          "type": "iec-60320-c14",
+          "cable": null,
+          "link_peers": [],
+          "connected_endpoints": [],
+          "mark_connected": false,
+          "maximum_draw": null,
+          "allocated_draw": null
+        },
+        {
+          "name": "PSU2",
+          "type": "iec-60320-c14",
+          "cable": null,
+          "link_peers": [],
+          "connected_endpoints": [],
+          "mark_connected": false,
+          "maximum_draw": null,
+          "allocated_draw": null
+        }
+      ],
+      "power_outlets": []
+    },
+    {
+      "id": 8,
+      "name": "dub-b01-spine-a",
+      "role": "Spine Switch",
+      "device_type": "Nexus 9364C",
+      "manufacturer": "Cisco",
+      "platform": "Cisco NX-OS",
+      "status": "active",
+      "brick_id": "BRK-B01",
+      "fabric_domain": "fabric_a",
+      "site": "Dublin Private Data Centre",
+      "location": "Data Hall B",
+      "rack": "DUB-B01-R01",
+      "position": 41.0,
+      "u_height": 2.0,
+      "face": "front",
+      "airflow_device": "front-to-rear",
+      "airflow_device_type": "front-to-rear",
+      "cooling_method": null,
+      "owner": "Network Engineering",
+      "operational_owner": "network",
+      "lifecycle_state": "active",
+      "commissioning_state": "complete",
+      "console_required": true,
+      "power_redundancy_class": null,
+      "management_method": "network_console",
+      "failure_domain": "a",
+      "bgp_asn": 65001,
+      "bgp_asn_raw": {
+        "id": 1,
+        "url": "http://localhost:8000/api/ipam/asns/1/",
+        "display": "AS65001",
+        "asn": 65001,
+        "description": "Fabric-A Spine"
+      },
+      "loopback0": [
+        "10.60.254.1/32"
+      ],
+      "primary_ip4": null,
+      "oob_ip": null,
+      "mgmt_interfaces": [
+        {
+          "name": "mgmt0",
+          "type": "1000base-t",
+          "mgmt_only": true,
+          "ips": [],
+          "cable": null
+        }
+      ],
+      "serial": "",
+      "asset_tag": null,
+      "tags": [
+        "brick",
+        "canary",
+        "critical",
+        "fabric-a",
+        "managed-python",
+        "replacement-controlled"
+      ],
+      "interfaces_total": 68,
+      "interfaces_by_type": {
+        "100gbase-x-qsfp28": 64,
+        "10gbase-x-sfpp": 2,
+        "virtual": 1,
+        "1000base-t": 1
+      },
+      "interfaces_cabled": 14,
+      "connected_interfaces": [
+        {
+          "interface": "Ethernet1/1",
+          "cable": 1,
+          "link_peers": [
+            "dub-b01-r03-tor-a:Ethernet1/49"
+          ],
+          "connected_endpoints": [
+            "dub-b01-r03-tor-a:Ethernet1/49"
+          ]
+        },
+        {
+          "interface": "Ethernet1/10",
+          "cable": 19,
+          "link_peers": [
+            "dub-b01-r07-tor-b:Ethernet1/49"
+          ],
+          "connected_endpoints": [
+            "dub-b01-r07-tor-b:Ethernet1/49"
+          ]
+        },
+        {
+          "interface": "Ethernet1/11",
+          "cable": 21,
+          "link_peers": [
+            "dub-b01-r08-tor-a:Ethernet1/49"
+          ],
+          "connected_endpoints": [
+            "dub-b01-r08-tor-a:Ethernet1/49"
+          ]
+        },
+        {
+          "interface": "Ethernet1/12",
+          "cable": 23,
+          "link_peers": [
+            "dub-b01-r08-tor-b:Ethernet1/49"
+          ],
+          "connected_endpoints": [
+            "dub-b01-r08-tor-b:Ethernet1/49"
+          ]
+        },
+        {
+          "interface": "Ethernet1/13",
+          "cable": 25,
+          "link_peers": [
+            "dub-b01-r09-tor-a:Ethernet1/49"
+          ],
+          "connected_endpoints": [
+            "dub-b01-r09-tor-a:Ethernet1/49"
+          ]
+        },
+        {
+          "interface": "Ethernet1/14",
+          "cable": 27,
+          "link_peers": [
+            "dub-b01-r09-tor-b:Ethernet1/49"
+          ],
+          "connected_endpoints": [
+            "dub-b01-r09-tor-b:Ethernet1/49"
+          ]
+        },
+        {
+          "interface": "Ethernet1/2",
+          "cable": 3,
+          "link_peers": [
+            "dub-b01-r03-tor-b:Ethernet1/49"
+          ],
+          "connected_endpoints": [
+            "dub-b01-r03-tor-b:Ethernet1/49"
+          ]
+        },
+        {
+          "interface": "Ethernet1/3",
+          "cable": 5,
+          "link_peers": [
+            "dub-b01-r04-tor-a:Ethernet1/49"
+          ],
+          "connected_endpoints": [
+            "dub-b01-r04-tor-a:Ethernet1/49"
+          ]
+        },
+        {
+          "interface": "Ethernet1/4",
+          "cable": 7,
+          "link_peers": [
+            "dub-b01-r04-tor-b:Ethernet1/49"
+          ],
+          "connected_endpoints": [
+            "dub-b01-r04-tor-b:Ethernet1/49"
+          ]
+        },
+        {
+          "interface": "Ethernet1/5",
+          "cable": 9,
+          "link_peers": [
+            "dub-b01-r05-tor-a:Ethernet1/49"
+          ],
+          "connected_endpoints": [
+            "dub-b01-r05-tor-a:Ethernet1/49"
+          ]
+        },
+        {
+          "interface": "Ethernet1/6",
+          "cable": 11,
+          "link_peers": [
+            "dub-b01-r05-tor-b:Ethernet1/49"
+          ],
+          "connected_endpoints": [
+            "dub-b01-r05-tor-b:Ethernet1/49"
+          ]
+        },
+        {
+          "interface": "Ethernet1/7",
+          "cable": 13,
+          "link_peers": [
+            "dub-b01-r06-tor-a:Ethernet1/49"
+          ],
+          "connected_endpoints": [
+            "dub-b01-r06-tor-a:Ethernet1/49"
+          ]
+        },
+        {
+          "interface": "Ethernet1/8",
+          "cable": 15,
+          "link_peers": [
+            "dub-b01-r06-tor-b:Ethernet1/49"
+          ],
+          "connected_endpoints": [
+            "dub-b01-r06-tor-b:Ethernet1/49"
+          ]
+        },
+        {
+          "interface": "Ethernet1/9",
+          "cable": 17,
+          "link_peers": [
+            "dub-b01-r07-tor-a:Ethernet1/49"
+          ],
+          "connected_endpoints": [
+            "dub-b01-r07-tor-a:Ethernet1/49"
+          ]
+        }
+      ],
+      "console_ports": [
+        {
+          "name": "Console",
+          "type": "rj-45",
+          "cable": null,
+          "link_peers": [],
+          "connected_endpoints": [],
+          "mark_connected": false,
+          "speed": null
+        }
+      ],
+      "console_server_ports": [],
+      "power_ports": [
+        {
+          "name": "PSU1",
+          "type": "iec-60320-c14",
+          "cable": null,
+          "link_peers": [],
+          "connected_endpoints": [],
+          "mark_connected": false,
+          "maximum_draw": null,
+          "allocated_draw": null
+        },
+        {
+          "name": "PSU2",
+          "type": "iec-60320-c14",
+          "cable": null,
+          "link_peers": [],
+          "connected_endpoints": [],
+          "mark_connected": false,
+          "maximum_draw": null,
+          "allocated_draw": null
+        }
+      ],
+      "power_outlets": []
+    },
+    {
+      "id": 9,
+      "name": "dub-b01-spine-b",
+      "role": "Spine Switch",
+      "device_type": "Nexus 9364C",
+      "manufacturer": "Cisco",
+      "platform": "Cisco NX-OS",
+      "status": "active",
+      "brick_id": "BRK-B01",
+      "fabric_domain": "fabric_b",
+      "site": "Dublin Private Data Centre",
+      "location": "Data Hall B",
+      "rack": "DUB-B01-R02",
+      "position": 41.0,
+      "u_height": 2.0,
+      "face": "front",
+      "airflow_device": "front-to-rear",
+      "airflow_device_type": "front-to-rear",
+      "cooling_method": null,
+      "owner": "Network Engineering",
+      "operational_owner": "network",
+      "lifecycle_state": "active",
+      "commissioning_state": "complete",
+      "console_required": true,
+      "power_redundancy_class": null,
+      "management_method": "network_console",
+      "failure_domain": "b",
+      "bgp_asn": 65002,
+      "bgp_asn_raw": {
+        "id": 2,
+        "url": "http://localhost:8000/api/ipam/asns/2/",
+        "display": "AS65002",
+        "asn": 65002,
+        "description": "Fabric-B Spine"
+      },
+      "loopback0": [
+        "10.60.254.2/32"
+      ],
+      "primary_ip4": null,
+      "oob_ip": null,
+      "mgmt_interfaces": [
+        {
+          "name": "mgmt0",
+          "type": "1000base-t",
+          "mgmt_only": true,
+          "ips": [],
+          "cable": null
+        }
+      ],
+      "serial": "",
+      "asset_tag": null,
+      "tags": [
+        "brick",
+        "canary",
+        "critical",
+        "fabric-b",
+        "managed-python",
+        "replacement-controlled"
+      ],
+      "interfaces_total": 68,
+      "interfaces_by_type": {
+        "100gbase-x-qsfp28": 64,
+        "10gbase-x-sfpp": 2,
+        "virtual": 1,
+        "1000base-t": 1
+      },
+      "interfaces_cabled": 14,
+      "connected_interfaces": [
+        {
+          "interface": "Ethernet1/1",
+          "cable": 2,
+          "link_peers": [
+            "dub-b01-r03-tor-a:Ethernet1/50"
+          ],
+          "connected_endpoints": [
+            "dub-b01-r03-tor-a:Ethernet1/50"
+          ]
+        },
+        {
+          "interface": "Ethernet1/10",
+          "cable": 20,
+          "link_peers": [
+            "dub-b01-r07-tor-b:Ethernet1/50"
+          ],
+          "connected_endpoints": [
+            "dub-b01-r07-tor-b:Ethernet1/50"
+          ]
+        },
+        {
+          "interface": "Ethernet1/11",
+          "cable": 22,
+          "link_peers": [
+            "dub-b01-r08-tor-a:Ethernet1/50"
+          ],
+          "connected_endpoints": [
+            "dub-b01-r08-tor-a:Ethernet1/50"
+          ]
+        },
+        {
+          "interface": "Ethernet1/12",
+          "cable": 24,
+          "link_peers": [
+            "dub-b01-r08-tor-b:Ethernet1/50"
+          ],
+          "connected_endpoints": [
+            "dub-b01-r08-tor-b:Ethernet1/50"
+          ]
+        },
+        {
+          "interface": "Ethernet1/13",
+          "cable": 26,
+          "link_peers": [
+            "dub-b01-r09-tor-a:Ethernet1/50"
+          ],
+          "connected_endpoints": [
+            "dub-b01-r09-tor-a:Ethernet1/50"
+          ]
+        },
+        {
+          "interface": "Ethernet1/14",
+          "cable": 28,
+          "link_peers": [
+            "dub-b01-r09-tor-b:Ethernet1/50"
+          ],
+          "connected_endpoints": [
+            "dub-b01-r09-tor-b:Ethernet1/50"
+          ]
+        },
+        {
+          "interface": "Ethernet1/2",
+          "cable": 4,
+          "link_peers": [
+            "dub-b01-r03-tor-b:Ethernet1/50"
+          ],
+          "connected_endpoints": [
+            "dub-b01-r03-tor-b:Ethernet1/50"
+          ]
+        },
+        {
+          "interface": "Ethernet1/3",
+          "cable": 6,
+          "link_peers": [
+            "dub-b01-r04-tor-a:Ethernet1/50"
+          ],
+          "connected_endpoints": [
+            "dub-b01-r04-tor-a:Ethernet1/50"
+          ]
+        },
+        {
+          "interface": "Ethernet1/4",
+          "cable": 8,
+          "link_peers": [
+            "dub-b01-r04-tor-b:Ethernet1/50"
+          ],
+          "connected_endpoints": [
+            "dub-b01-r04-tor-b:Ethernet1/50"
+          ]
+        },
+        {
+          "interface": "Ethernet1/5",
+          "cable": 10,
+          "link_peers": [
+            "dub-b01-r05-tor-a:Ethernet1/50"
+          ],
+          "connected_endpoints": [
+            "dub-b01-r05-tor-a:Ethernet1/50"
+          ]
+        },
+        {
+          "interface": "Ethernet1/6",
+          "cable": 12,
+          "link_peers": [
+            "dub-b01-r05-tor-b:Ethernet1/50"
+          ],
+          "connected_endpoints": [
+            "dub-b01-r05-tor-b:Ethernet1/50"
+          ]
+        },
+        {
+          "interface": "Ethernet1/7",
+          "cable": 14,
+          "link_peers": [
+            "dub-b01-r06-tor-a:Ethernet1/50"
+          ],
+          "connected_endpoints": [
+            "dub-b01-r06-tor-a:Ethernet1/50"
+          ]
+        },
+        {
+          "interface": "Ethernet1/8",
+          "cable": 16,
+          "link_peers": [
+            "dub-b01-r06-tor-b:Ethernet1/50"
+          ],
+          "connected_endpoints": [
+            "dub-b01-r06-tor-b:Ethernet1/50"
+          ]
+        },
+        {
+          "interface": "Ethernet1/9",
+          "cable": 18,
+          "link_peers": [
+            "dub-b01-r07-tor-a:Ethernet1/50"
+          ],
+          "connected_endpoints": [
+            "dub-b01-r07-tor-a:Ethernet1/50"
+          ]
+        }
+      ],
+      "console_ports": [
+        {
+          "name": "Console",
+          "type": "rj-45",
+          "cable": null,
+          "link_peers": [],
+          "connected_endpoints": [],
+          "mark_connected": false,
+          "speed": null
+        }
+      ],
+      "console_server_ports": [],
+      "power_ports": [
+        {
+          "name": "PSU1",
+          "type": "iec-60320-c14",
+          "cable": null,
+          "link_peers": [],
+          "connected_endpoints": [],
+          "mark_connected": false,
+          "maximum_draw": null,
+          "allocated_draw": null
+        },
+        {
+          "name": "PSU2",
+          "type": "iec-60320-c14",
+          "cable": null,
+          "link_peers": [],
+          "connected_endpoints": [],
+          "mark_connected": false,
+          "maximum_draw": null,
+          "allocated_draw": null
+        }
+      ],
+      "power_outlets": []
+    },
+    {
+      "id": 3,
+      "name": "hypervisor-01",
+      "role": "Hypervisor",
+      "device_type": "PowerEdge R650",
+      "manufacturer": "Dell Technologies",
+      "platform": null,
+      "status": "active",
+      "brick_id": null,
+      "fabric_domain": null,
+      "site": "Dublin Private Data Centre",
+      "location": "Data Hall A",
+      "rack": "DUB-A01-R01",
+      "position": 20.0,
+      "u_height": 1.0,
+      "face": "front",
+      "airflow_device": null,
+      "airflow_device_type": null,
+      "cooling_method": null,
+      "owner": "DCO Operations",
+      "operational_owner": "dco",
+      "lifecycle_state": "active",
+      "commissioning_state": "complete",
+      "console_required": null,
+      "power_redundancy_class": null,
+      "management_method": null,
+      "failure_domain": null,
+      "bgp_asn": null,
+      "bgp_asn_raw": null,
+      "loopback0": [],
+      "primary_ip4": "10.10.20.10/24",
+      "oob_ip": null,
+      "mgmt_interfaces": [
+        {
+          "name": "mgmt0",
+          "type": "1000base-t",
+          "mgmt_only": false,
+          "ips": [
+            "10.10.20.10/24"
+          ],
+          "cable": null
+        }
+      ],
+      "serial": "",
+      "asset_tag": null,
+      "tags": [
+        "brownfield"
+      ],
+      "interfaces_total": 1,
+      "interfaces_by_type": {
+        "1000base-t": 1
+      },
+      "interfaces_cabled": 0,
+      "connected_interfaces": [],
+      "console_ports": [],
+      "console_server_ports": [],
+      "power_ports": [],
+      "power_outlets": []
+    },
+    {
+      "id": 4,
+      "name": "hypervisor-02",
+      "role": "Hypervisor",
+      "device_type": "PowerEdge R650",
+      "manufacturer": "Dell Technologies",
+      "platform": null,
+      "status": "active",
+      "brick_id": null,
+      "fabric_domain": null,
+      "site": "Dublin Private Data Centre",
+      "location": "Data Hall A",
+      "rack": "DUB-A01-R01",
+      "position": 18.0,
+      "u_height": 1.0,
+      "face": "front",
+      "airflow_device": null,
+      "airflow_device_type": null,
+      "cooling_method": null,
+      "owner": "DCO Operations",
+      "operational_owner": "dco",
+      "lifecycle_state": "active",
+      "commissioning_state": "complete",
+      "console_required": null,
+      "power_redundancy_class": null,
+      "management_method": null,
+      "failure_domain": null,
+      "bgp_asn": null,
+      "bgp_asn_raw": null,
+      "loopback0": [],
+      "primary_ip4": "10.10.20.11/24",
+      "oob_ip": null,
+      "mgmt_interfaces": [
+        {
+          "name": "mgmt0",
+          "type": "1000base-t",
+          "mgmt_only": false,
+          "ips": [
+            "10.10.20.11/24"
+          ],
+          "cable": null
+        }
+      ],
+      "serial": "",
+      "asset_tag": null,
+      "tags": [
+        "brownfield"
+      ],
+      "interfaces_total": 1,
+      "interfaces_by_type": {
+        "1000base-t": 1
+      },
+      "interfaces_cabled": 0,
+      "connected_interfaces": [],
+      "console_ports": [],
+      "console_server_ports": [],
+      "power_ports": [],
+      "power_outlets": []
+    },
+    {
+      "id": 5,
+      "name": "hypervisor-03",
+      "role": "Hypervisor",
+      "device_type": "PowerEdge R650",
+      "manufacturer": "Dell Technologies",
+      "platform": null,
+      "status": "active",
+      "brick_id": null,
+      "fabric_domain": null,
+      "site": "Dublin Private Data Centre",
+      "location": "Data Hall A",
+      "rack": "DUB-A01-R08",
+      "position": 20.0,
+      "u_height": 1.0,
+      "face": "front",
+      "airflow_device": null,
+      "airflow_device_type": null,
+      "cooling_method": null,
+      "owner": "DCO Operations",
+      "operational_owner": "dco",
+      "lifecycle_state": "active",
+      "commissioning_state": "complete",
+      "console_required": null,
+      "power_redundancy_class": null,
+      "management_method": null,
+      "failure_domain": null,
+      "bgp_asn": null,
+      "bgp_asn_raw": null,
+      "loopback0": [],
+      "primary_ip4": "10.10.20.12/24",
+      "oob_ip": null,
+      "mgmt_interfaces": [
+        {
+          "name": "mgmt0",
+          "type": "1000base-t",
+          "mgmt_only": false,
+          "ips": [
+            "10.10.20.12/24"
+          ],
+          "cable": null
+        }
+      ],
+      "serial": "",
+      "asset_tag": null,
+      "tags": [
+        "brownfield"
+      ],
+      "interfaces_total": 1,
+      "interfaces_by_type": {
+        "1000base-t": 1
+      },
+      "interfaces_cabled": 0,
+      "connected_interfaces": [],
+      "console_ports": [],
+      "console_server_ports": [],
+      "power_ports": [],
+      "power_outlets": []
+    },
+    {
+      "id": 6,
+      "name": "storage-01",
+      "role": "Storage",
+      "device_type": "PowerVault ME5024",
+      "manufacturer": "Dell Technologies",
+      "platform": null,
+      "status": "active",
+      "brick_id": null,
+      "fabric_domain": null,
+      "site": "Dublin Private Data Centre",
+      "location": "Data Hall A",
+      "rack": "DUB-A01-R08",
+      "position": 12.0,
+      "u_height": 2.0,
+      "face": "front",
+      "airflow_device": null,
+      "airflow_device_type": null,
+      "cooling_method": null,
+      "owner": "DCO Operations",
+      "operational_owner": "dco",
+      "lifecycle_state": "active",
+      "commissioning_state": "complete",
+      "console_required": null,
+      "power_redundancy_class": null,
+      "management_method": null,
+      "failure_domain": null,
+      "bgp_asn": null,
+      "bgp_asn_raw": null,
+      "loopback0": [],
+      "primary_ip4": "10.10.10.20/24",
+      "oob_ip": "10.10.10.20/24",
+      "mgmt_interfaces": [
+        {
+          "name": "mgmt0",
+          "type": "1000base-t",
+          "mgmt_only": false,
+          "ips": [
+            "10.10.10.20/24"
+          ],
+          "cable": null
+        }
+      ],
+      "serial": "",
+      "asset_tag": null,
+      "tags": [
+        "brownfield"
+      ],
+      "interfaces_total": 1,
+      "interfaces_by_type": {
+        "1000base-t": 1
+      },
+      "interfaces_cabled": 0,
+      "connected_interfaces": [],
+      "console_ports": [],
+      "console_server_ports": [],
+      "power_ports": [],
+      "power_outlets": []
+    },
+    {
+      "id": 7,
+      "name": "storage-02",
+      "role": "Storage",
+      "device_type": "PowerVault ME5024",
+      "manufacturer": "Dell Technologies",
+      "platform": null,
+      "status": "active",
+      "brick_id": null,
+      "fabric_domain": null,
+      "site": "Dublin Private Data Centre",
+      "location": "Data Hall A",
+      "rack": "DUB-A01-R08",
+      "position": 8.0,
+      "u_height": 2.0,
+      "face": "front",
+      "airflow_device": null,
+      "airflow_device_type": null,
+      "cooling_method": null,
+      "owner": "DCO Operations",
+      "operational_owner": "dco",
+      "lifecycle_state": "active",
+      "commissioning_state": "complete",
+      "console_required": null,
+      "power_redundancy_class": null,
+      "management_method": null,
+      "failure_domain": null,
+      "bgp_asn": null,
+      "bgp_asn_raw": null,
+      "loopback0": [],
+      "primary_ip4": "10.10.10.21/24",
+      "oob_ip": "10.10.10.21/24",
+      "mgmt_interfaces": [
+        {
+          "name": "mgmt0",
+          "type": "1000base-t",
+          "mgmt_only": false,
+          "ips": [
+            "10.10.10.21/24"
+          ],
+          "cable": null
+        }
+      ],
+      "serial": "",
+      "asset_tag": null,
+      "tags": [
+        "brownfield"
+      ],
+      "interfaces_total": 1,
+      "interfaces_by_type": {
+        "1000base-t": 1
+      },
+      "interfaces_cabled": 0,
+      "connected_interfaces": [],
+      "console_ports": [],
+      "console_server_ports": [],
+      "power_ports": [],
+      "power_outlets": []
+    }
+  ],
+  "racks": [
+    {
+      "id": 1,
+      "name": "DUB-A01-R01",
+      "role": "Network",
+      "group": "Row A01",
+      "location": "Data Hall A",
+      "status": "active",
+      "u_height": 42,
+      "starting_unit": 1,
+      "desc_units": false,
+      "rack_type": "Standard 42U 19-inch",
+      "form_factor": "4-post-frame",
+      "airflow": "front-to-rear",
+      "cooling_capability": null,
+      "cooling_capacity": null,
+      "max_weight": null,
+      "brick_id": null,
+      "owner": "DCO Operations",
+      "operational_owner": null,
+      "commissioning_state": null,
+      "failure_domain": null,
+      "is_brk_b01": false,
+      "devices": [
+        {
+          "name": "dc-core-01",
+          "role": "Core Switch",
+          "position": 42.0,
+          "u_height": 1.0,
+          "face": "front",
+          "brick_id": null
+        },
+        {
+          "name": "dc-core-02",
+          "role": "Core Switch",
+          "position": 41.0,
+          "u_height": 1.0,
+          "face": "front",
+          "brick_id": null
+        },
+        {
+          "name": "hypervisor-01",
+          "role": "Hypervisor",
+          "position": 20.0,
+          "u_height": 1.0,
+          "face": "front",
+          "brick_id": null
+        },
+        {
+          "name": "hypervisor-02",
+          "role": "Hypervisor",
+          "position": 18.0,
+          "u_height": 1.0,
+          "face": "front",
+          "brick_id": null
+        }
+      ],
+      "occupied_units": [
+        18,
+        20,
+        41,
+        42
+      ],
+      "occupied_count": 4,
+      "free_count": 38,
+      "free_units_top10": [
+        40,
+        39,
+        38,
+        37,
+        36,
+        35,
+        34,
+        33,
+        32,
+        31
+      ],
+      "reservations": [],
+      "power_feeds": [],
+      "cooling_feeds": []
+    },
+    {
+      "id": 2,
+      "name": "DUB-A01-R08",
+      "role": "Storage",
+      "group": "Row A01",
+      "location": "Data Hall A",
+      "status": "active",
+      "u_height": 42,
+      "starting_unit": 1,
+      "desc_units": false,
+      "rack_type": "Standard 42U 19-inch",
+      "form_factor": "4-post-frame",
+      "airflow": "front-to-rear",
+      "cooling_capability": null,
+      "cooling_capacity": null,
+      "max_weight": null,
+      "brick_id": null,
+      "owner": "DCO Operations",
+      "operational_owner": null,
+      "commissioning_state": null,
+      "failure_domain": null,
+      "is_brk_b01": false,
+      "devices": [
+        {
+          "name": "hypervisor-03",
+          "role": "Hypervisor",
+          "position": 20.0,
+          "u_height": 1.0,
+          "face": "front",
+          "brick_id": null
+        },
+        {
+          "name": "storage-01",
+          "role": "Storage",
+          "position": 12.0,
+          "u_height": 2.0,
+          "face": "front",
+          "brick_id": null
+        },
+        {
+          "name": "storage-02",
+          "role": "Storage",
+          "position": 8.0,
+          "u_height": 2.0,
+          "face": "front",
+          "brick_id": null
+        }
+      ],
+      "occupied_units": [
+        8,
+        9,
+        12,
+        13,
+        20
+      ],
+      "occupied_count": 5,
+      "free_count": 37,
+      "free_units_top10": [
+        42,
+        41,
+        40,
+        39,
+        38,
+        37,
+        36,
+        35,
+        34,
+        33
+      ],
+      "reservations": [],
+      "power_feeds": [],
+      "cooling_feeds": []
+    },
+    {
+      "id": 101,
+      "name": "DUB-B01-R01",
+      "role": "Network",
+      "group": "Row B01",
+      "location": "Data Hall B",
+      "status": "active",
+      "u_height": 42,
+      "starting_unit": 1,
+      "desc_units": false,
+      "rack_type": "Standard 42U 19-inch",
+      "form_factor": "4-post-frame",
+      "airflow": "front-to-rear",
+      "cooling_capability": null,
+      "cooling_capacity": null,
+      "max_weight": null,
+      "brick_id": "BRK-B01",
+      "owner": "DCO Operations",
+      "operational_owner": "dco",
+      "commissioning_state": "complete",
+      "failure_domain": "a",
+      "is_brk_b01": true,
+      "devices": [
+        {
+          "name": "dub-b01-spine-a",
+          "role": "Spine Switch",
+          "position": 41.0,
+          "u_height": 2.0,
+          "face": "front",
+          "brick_id": "BRK-B01"
+        }
+      ],
+      "occupied_units": [
+        41,
+        42
+      ],
+      "occupied_count": 2,
+      "free_count": 40,
+      "free_units_top10": [
+        40,
+        39,
+        38,
+        37,
+        36,
+        35,
+        34,
+        33,
+        32,
+        31
+      ],
+      "reservations": [],
+      "power_feeds": [],
+      "cooling_feeds": []
+    },
+    {
+      "id": 102,
+      "name": "DUB-B01-R02",
+      "role": "Network",
+      "group": "Row B01",
+      "location": "Data Hall B",
+      "status": "active",
+      "u_height": 42,
+      "starting_unit": 1,
+      "desc_units": false,
+      "rack_type": "Standard 42U 19-inch",
+      "form_factor": "4-post-frame",
+      "airflow": "front-to-rear",
+      "cooling_capability": null,
+      "cooling_capacity": null,
+      "max_weight": null,
+      "brick_id": "BRK-B01",
+      "owner": "DCO Operations",
+      "operational_owner": "dco",
+      "commissioning_state": "complete",
+      "failure_domain": "b",
+      "is_brk_b01": true,
+      "devices": [
+        {
+          "name": "dub-b01-spine-b",
+          "role": "Spine Switch",
+          "position": 41.0,
+          "u_height": 2.0,
+          "face": "front",
+          "brick_id": "BRK-B01"
+        }
+      ],
+      "occupied_units": [
+        41,
+        42
+      ],
+      "occupied_count": 2,
+      "free_count": 40,
+      "free_units_top10": [
+        40,
+        39,
+        38,
+        37,
+        36,
+        35,
+        34,
+        33,
+        32,
+        31
+      ],
+      "reservations": [],
+      "power_feeds": [],
+      "cooling_feeds": []
+    },
+    {
+      "id": 103,
+      "name": "DUB-B01-R03",
+      "role": "Compute",
+      "group": "Row B01",
+      "location": "Data Hall B",
+      "status": "active",
+      "u_height": 42,
+      "starting_unit": 1,
+      "desc_units": false,
+      "rack_type": "Standard 42U 19-inch",
+      "form_factor": "4-post-frame",
+      "airflow": "front-to-rear",
+      "cooling_capability": null,
+      "cooling_capacity": null,
+      "max_weight": null,
+      "brick_id": "BRK-B01",
+      "owner": "DCO Operations",
+      "operational_owner": "dco",
+      "commissioning_state": "complete",
+      "failure_domain": "shared",
+      "is_brk_b01": true,
+      "devices": [
+        {
+          "name": "dub-b01-r03-tor-a",
+          "role": "ToR Switch",
+          "position": 42.0,
+          "u_height": 1.0,
+          "face": "front",
+          "brick_id": "BRK-B01"
+        },
+        {
+          "name": "dub-b01-r03-tor-b",
+          "role": "ToR Switch",
+          "position": 41.0,
+          "u_height": 1.0,
+          "face": "front",
+          "brick_id": "BRK-B01"
+        }
+      ],
+      "occupied_units": [
+        41,
+        42
+      ],
+      "occupied_count": 2,
+      "free_count": 40,
+      "free_units_top10": [
+        40,
+        39,
+        38,
+        37,
+        36,
+        35,
+        34,
+        33,
+        32,
+        31
+      ],
+      "reservations": [],
+      "power_feeds": [],
+      "cooling_feeds": []
+    },
+    {
+      "id": 104,
+      "name": "DUB-B01-R04",
+      "role": "Compute",
+      "group": "Row B01",
+      "location": "Data Hall B",
+      "status": "active",
+      "u_height": 42,
+      "starting_unit": 1,
+      "desc_units": false,
+      "rack_type": "Standard 42U 19-inch",
+      "form_factor": "4-post-frame",
+      "airflow": "front-to-rear",
+      "cooling_capability": null,
+      "cooling_capacity": null,
+      "max_weight": null,
+      "brick_id": "BRK-B01",
+      "owner": "DCO Operations",
+      "operational_owner": "dco",
+      "commissioning_state": "complete",
+      "failure_domain": "shared",
+      "is_brk_b01": true,
+      "devices": [
+        {
+          "name": "dub-b01-r04-tor-a",
+          "role": "ToR Switch",
+          "position": 42.0,
+          "u_height": 1.0,
+          "face": "front",
+          "brick_id": "BRK-B01"
+        },
+        {
+          "name": "dub-b01-r04-tor-b",
+          "role": "ToR Switch",
+          "position": 41.0,
+          "u_height": 1.0,
+          "face": "front",
+          "brick_id": "BRK-B01"
+        }
+      ],
+      "occupied_units": [
+        41,
+        42
+      ],
+      "occupied_count": 2,
+      "free_count": 40,
+      "free_units_top10": [
+        40,
+        39,
+        38,
+        37,
+        36,
+        35,
+        34,
+        33,
+        32,
+        31
+      ],
+      "reservations": [],
+      "power_feeds": [],
+      "cooling_feeds": []
+    },
+    {
+      "id": 105,
+      "name": "DUB-B01-R05",
+      "role": "Compute",
+      "group": "Row B01",
+      "location": "Data Hall B",
+      "status": "active",
+      "u_height": 42,
+      "starting_unit": 1,
+      "desc_units": false,
+      "rack_type": "Standard 42U 19-inch",
+      "form_factor": "4-post-frame",
+      "airflow": "front-to-rear",
+      "cooling_capability": null,
+      "cooling_capacity": null,
+      "max_weight": null,
+      "brick_id": "BRK-B01",
+      "owner": "DCO Operations",
+      "operational_owner": "dco",
+      "commissioning_state": "complete",
+      "failure_domain": "shared",
+      "is_brk_b01": true,
+      "devices": [
+        {
+          "name": "dub-b01-r05-tor-a",
+          "role": "ToR Switch",
+          "position": 42.0,
+          "u_height": 1.0,
+          "face": "front",
+          "brick_id": "BRK-B01"
+        },
+        {
+          "name": "dub-b01-r05-tor-b",
+          "role": "ToR Switch",
+          "position": 41.0,
+          "u_height": 1.0,
+          "face": "front",
+          "brick_id": "BRK-B01"
+        }
+      ],
+      "occupied_units": [
+        41,
+        42
+      ],
+      "occupied_count": 2,
+      "free_count": 40,
+      "free_units_top10": [
+        40,
+        39,
+        38,
+        37,
+        36,
+        35,
+        34,
+        33,
+        32,
+        31
+      ],
+      "reservations": [],
+      "power_feeds": [],
+      "cooling_feeds": []
+    },
+    {
+      "id": 106,
+      "name": "DUB-B01-R06",
+      "role": "Compute",
+      "group": "Row B01",
+      "location": "Data Hall B",
+      "status": "active",
+      "u_height": 42,
+      "starting_unit": 1,
+      "desc_units": false,
+      "rack_type": "Standard 42U 19-inch",
+      "form_factor": "4-post-frame",
+      "airflow": "front-to-rear",
+      "cooling_capability": null,
+      "cooling_capacity": null,
+      "max_weight": null,
+      "brick_id": "BRK-B01",
+      "owner": "DCO Operations",
+      "operational_owner": "dco",
+      "commissioning_state": "complete",
+      "failure_domain": "shared",
+      "is_brk_b01": true,
+      "devices": [
+        {
+          "name": "dub-b01-r06-tor-a",
+          "role": "ToR Switch",
+          "position": 42.0,
+          "u_height": 1.0,
+          "face": "front",
+          "brick_id": "BRK-B01"
+        },
+        {
+          "name": "dub-b01-r06-tor-b",
+          "role": "ToR Switch",
+          "position": 41.0,
+          "u_height": 1.0,
+          "face": "front",
+          "brick_id": "BRK-B01"
+        }
+      ],
+      "occupied_units": [
+        41,
+        42
+      ],
+      "occupied_count": 2,
+      "free_count": 40,
+      "free_units_top10": [
+        40,
+        39,
+        38,
+        37,
+        36,
+        35,
+        34,
+        33,
+        32,
+        31
+      ],
+      "reservations": [],
+      "power_feeds": [],
+      "cooling_feeds": []
+    },
+    {
+      "id": 107,
+      "name": "DUB-B01-R07",
+      "role": "Compute",
+      "group": "Row B01",
+      "location": "Data Hall B",
+      "status": "active",
+      "u_height": 42,
+      "starting_unit": 1,
+      "desc_units": false,
+      "rack_type": "Standard 42U 19-inch",
+      "form_factor": "4-post-frame",
+      "airflow": "front-to-rear",
+      "cooling_capability": null,
+      "cooling_capacity": null,
+      "max_weight": null,
+      "brick_id": "BRK-B01",
+      "owner": "DCO Operations",
+      "operational_owner": "dco",
+      "commissioning_state": "complete",
+      "failure_domain": "shared",
+      "is_brk_b01": true,
+      "devices": [
+        {
+          "name": "dub-b01-r07-tor-a",
+          "role": "ToR Switch",
+          "position": 42.0,
+          "u_height": 1.0,
+          "face": "front",
+          "brick_id": "BRK-B01"
+        },
+        {
+          "name": "dub-b01-r07-tor-b",
+          "role": "ToR Switch",
+          "position": 41.0,
+          "u_height": 1.0,
+          "face": "front",
+          "brick_id": "BRK-B01"
+        }
+      ],
+      "occupied_units": [
+        41,
+        42
+      ],
+      "occupied_count": 2,
+      "free_count": 40,
+      "free_units_top10": [
+        40,
+        39,
+        38,
+        37,
+        36,
+        35,
+        34,
+        33,
+        32,
+        31
+      ],
+      "reservations": [],
+      "power_feeds": [],
+      "cooling_feeds": []
+    },
+    {
+      "id": 108,
+      "name": "DUB-B01-R08",
+      "role": "Storage",
+      "group": "Row B01",
+      "location": "Data Hall B",
+      "status": "active",
+      "u_height": 42,
+      "starting_unit": 1,
+      "desc_units": false,
+      "rack_type": "Standard 42U 19-inch",
+      "form_factor": "4-post-frame",
+      "airflow": "front-to-rear",
+      "cooling_capability": null,
+      "cooling_capacity": null,
+      "max_weight": null,
+      "brick_id": "BRK-B01",
+      "owner": "DCO Operations",
+      "operational_owner": "dco",
+      "commissioning_state": "complete",
+      "failure_domain": "shared",
+      "is_brk_b01": true,
+      "devices": [
+        {
+          "name": "dub-b01-r08-tor-a",
+          "role": "ToR Switch",
+          "position": 42.0,
+          "u_height": 1.0,
+          "face": "front",
+          "brick_id": "BRK-B01"
+        },
+        {
+          "name": "dub-b01-r08-tor-b",
+          "role": "ToR Switch",
+          "position": 41.0,
+          "u_height": 1.0,
+          "face": "front",
+          "brick_id": "BRK-B01"
+        }
+      ],
+      "occupied_units": [
+        41,
+        42
+      ],
+      "occupied_count": 2,
+      "free_count": 40,
+      "free_units_top10": [
+        40,
+        39,
+        38,
+        37,
+        36,
+        35,
+        34,
+        33,
+        32,
+        31
+      ],
+      "reservations": [],
+      "power_feeds": [],
+      "cooling_feeds": []
+    },
+    {
+      "id": 109,
+      "name": "DUB-B01-R09",
+      "role": "Storage",
+      "group": "Row B01",
+      "location": "Data Hall B",
+      "status": "active",
+      "u_height": 42,
+      "starting_unit": 1,
+      "desc_units": false,
+      "rack_type": "Standard 42U 19-inch",
+      "form_factor": "4-post-frame",
+      "airflow": "front-to-rear",
+      "cooling_capability": null,
+      "cooling_capacity": null,
+      "max_weight": null,
+      "brick_id": "BRK-B01",
+      "owner": "DCO Operations",
+      "operational_owner": "dco",
+      "commissioning_state": "complete",
+      "failure_domain": "shared",
+      "is_brk_b01": true,
+      "devices": [
+        {
+          "name": "dub-b01-r09-tor-a",
+          "role": "ToR Switch",
+          "position": 42.0,
+          "u_height": 1.0,
+          "face": "front",
+          "brick_id": "BRK-B01"
+        },
+        {
+          "name": "dub-b01-r09-tor-b",
+          "role": "ToR Switch",
+          "position": 41.0,
+          "u_height": 1.0,
+          "face": "front",
+          "brick_id": "BRK-B01"
+        }
+      ],
+      "occupied_units": [
+        41,
+        42
+      ],
+      "occupied_count": 2,
+      "free_count": 40,
+      "free_units_top10": [
+        40,
+        39,
+        38,
+        37,
+        36,
+        35,
+        34,
+        33,
+        32,
+        31
+      ],
+      "reservations": [],
+      "power_feeds": [],
+      "cooling_feeds": []
+    },
+    {
+      "id": 110,
+      "name": "DUB-B01-R10",
+      "role": "Reserved",
+      "group": "Row B01",
+      "location": "Data Hall B",
+      "status": "active",
+      "u_height": 42,
+      "starting_unit": 1,
+      "desc_units": false,
+      "rack_type": "Standard 42U 19-inch",
+      "form_factor": "4-post-frame",
+      "airflow": "front-to-rear",
+      "cooling_capability": null,
+      "cooling_capacity": null,
+      "max_weight": null,
+      "brick_id": "BRK-B01",
+      "owner": "DCO Operations",
+      "operational_owner": "dco",
+      "commissioning_state": "not_started",
+      "failure_domain": null,
+      "is_brk_b01": true,
+      "devices": [],
+      "occupied_units": [],
+      "occupied_count": 0,
+      "free_count": 42,
+      "free_units_top10": [
+        42,
+        41,
+        40,
+        39,
+        38,
+        37,
+        36,
+        35,
+        34,
+        33
+      ],
+      "reservations": [],
+      "power_feeds": [],
+      "cooling_feeds": []
+    }
+  ],
+  "console_server_position_candidates": {
+    "DUB-B01-R01": {
+      "free_1u_highest": [
+        40,
+        39,
+        38,
+        37,
+        36,
+        35
+      ],
+      "adjacent_below_network": [
+        40
+      ]
+    },
+    "DUB-B01-R02": {
+      "free_1u_highest": [
+        40,
+        39,
+        38,
+        37,
+        36,
+        35
+      ],
+      "adjacent_below_network": [
+        40
+      ]
+    },
+    "DUB-B01-R03": {
+      "free_1u_highest": [
+        40,
+        39,
+        38,
+        37,
+        36,
+        35
+      ],
+      "adjacent_below_network": [
+        40
+      ]
+    },
+    "DUB-B01-R04": {
+      "free_1u_highest": [
+        40,
+        39,
+        38,
+        37,
+        36,
+        35
+      ],
+      "adjacent_below_network": [
+        40
+      ]
+    },
+    "DUB-B01-R05": {
+      "free_1u_highest": [
+        40,
+        39,
+        38,
+        37,
+        36,
+        35
+      ],
+      "adjacent_below_network": [
+        40
+      ]
+    },
+    "DUB-B01-R06": {
+      "free_1u_highest": [
+        40,
+        39,
+        38,
+        37,
+        36,
+        35
+      ],
+      "adjacent_below_network": [
+        40
+      ]
+    },
+    "DUB-B01-R07": {
+      "free_1u_highest": [
+        40,
+        39,
+        38,
+        37,
+        36,
+        35
+      ],
+      "adjacent_below_network": [
+        40
+      ]
+    },
+    "DUB-B01-R08": {
+      "free_1u_highest": [
+        40,
+        39,
+        38,
+        37,
+        36,
+        35
+      ],
+      "adjacent_below_network": [
+        40
+      ]
+    },
+    "DUB-B01-R09": {
+      "free_1u_highest": [
+        40,
+        39,
+        38,
+        37,
+        36,
+        35
+      ],
+      "adjacent_below_network": [
+        40
+      ]
+    },
+    "DUB-B01-R10": {
+      "free_1u_highest": [
+        42,
+        41,
+        40,
+        39,
+        38,
+        37
+      ],
+      "adjacent_below_network": []
+    }
+  },
+  "cables": {
+    "total": 28,
+    "by_type": {
+      "smf-os2": 28
+    },
+    "by_status": {
+      "connected": 28
+    },
+    "labelled": 28,
+    "termination_object_types": {
+      "dcim.interface": 56
+    },
+    "brk_b01_cables": 28,
+    "sample": [
+      {
+        "id": 1,
+        "label": "BRK-B01-A-01",
+        "type": "smf-os2",
+        "a": [
+          {
+            "object_type": "dcim.interface",
+            "object": "dub-b01-spine-a:Ethernet1/1"
+          }
+        ],
+        "b": [
+          {
+            "object_type": "dcim.interface",
+            "object": "dub-b01-r03-tor-a:Ethernet1/49"
+          }
+        ]
+      },
+      {
+        "id": 2,
+        "label": "BRK-B01-B-02",
+        "type": "smf-os2",
+        "a": [
+          {
+            "object_type": "dcim.interface",
+            "object": "dub-b01-spine-b:Ethernet1/1"
+          }
+        ],
+        "b": [
+          {
+            "object_type": "dcim.interface",
+            "object": "dub-b01-r03-tor-a:Ethernet1/50"
+          }
+        ]
+      },
+      {
+        "id": 3,
+        "label": "BRK-B01-A-03",
+        "type": "smf-os2",
+        "a": [
+          {
+            "object_type": "dcim.interface",
+            "object": "dub-b01-spine-a:Ethernet1/2"
+          }
+        ],
+        "b": [
+          {
+            "object_type": "dcim.interface",
+            "object": "dub-b01-r03-tor-b:Ethernet1/49"
+          }
+        ]
+      }
+    ]
+  },
+  "trace_sample": {
+    "interface": "dub-b01-r03-tor-a:Ethernet1/49",
+    "segments": 1,
+    "far_end": [
+      "dub-b01-spine-a:Ethernet1/1"
+    ]
+  },
+  "console": {
+    "console_ports_total": 16,
+    "console_ports_cabled": 0,
+    "console_ports_by_type": {
+      "rj-45": 16
+    },
+    "console_ports_by_device_role": {
+      "ToR Switch": 14,
+      "Spine Switch": 2
+    },
+    "console_server_ports_total": 0,
+    "console_server_role": {
+      "name": "Console Server",
+      "slug": "console-server",
+      "device_count": 0
+    },
+    "console_server_devices": [],
+    "device_types_with_console_server_templates": [],
+    "console_port_templates": {
+      "Nexus 93180YC-FX3": [
+        {
+          "name": "Console",
+          "type": "rj-45"
+        }
+      ],
+      "Nexus 9364C": [
+        {
+          "name": "Console",
+          "type": "rj-45"
+        }
+      ]
+    },
+    "console_server_port_templates": {}
+  },
+  "power": {
+    "power_ports_total": 32,
+    "power_ports_cabled": 0,
+    "power_ports_by_type": {
+      "iec-60320-c14": 32
+    },
+    "power_ports_draw_set": 0,
+    "power_ports_by_device": {
+      "dub-b01-r03-tor-a": [
+        "PSU1",
+        "PSU2"
+      ],
+      "dub-b01-r03-tor-b": [
+        "PSU1",
+        "PSU2"
+      ],
+      "dub-b01-r04-tor-a": [
+        "PSU1",
+        "PSU2"
+      ],
+      "dub-b01-r04-tor-b": [
+        "PSU1",
+        "PSU2"
+      ],
+      "dub-b01-r05-tor-a": [
+        "PSU1",
+        "PSU2"
+      ],
+      "dub-b01-r05-tor-b": [
+        "PSU1",
+        "PSU2"
+      ],
+      "dub-b01-r06-tor-a": [
+        "PSU1",
+        "PSU2"
+      ],
+      "dub-b01-r06-tor-b": [
+        "PSU1",
+        "PSU2"
+      ],
+      "dub-b01-r07-tor-a": [
+        "PSU1",
+        "PSU2"
+      ],
+      "dub-b01-r07-tor-b": [
+        "PSU1",
+        "PSU2"
+      ],
+      "dub-b01-r08-tor-a": [
+        "PSU1",
+        "PSU2"
+      ],
+      "dub-b01-r08-tor-b": [
+        "PSU1",
+        "PSU2"
+      ],
+      "dub-b01-r09-tor-a": [
+        "PSU1",
+        "PSU2"
+      ],
+      "dub-b01-r09-tor-b": [
+        "PSU1",
+        "PSU2"
+      ],
+      "dub-b01-spine-a": [
+        "PSU1",
+        "PSU2"
+      ],
+      "dub-b01-spine-b": [
+        "PSU1",
+        "PSU2"
+      ]
+    },
+    "devices_without_power_ports": [
+      "dc-core-01",
+      "dc-core-02",
+      "hypervisor-01",
+      "hypervisor-02",
+      "hypervisor-03",
+      "storage-01",
+      "storage-02"
+    ],
+    "power_outlets_total": 0,
+    "power_panels": [],
+    "power_feeds": [],
+    "pdu_like_devices": [],
+    "pdu_role_exists": false,
+    "power_port_templates": {
+      "Nexus 93180YC-FX3": [
+        {
+          "name": "PSU1",
+          "type": "iec-60320-c14",
+          "maximum_draw": null,
+          "allocated_draw": null
+        },
+        {
+          "name": "PSU2",
+          "type": "iec-60320-c14",
+          "maximum_draw": null,
+          "allocated_draw": null
+        }
+      ],
+      "Nexus 9364C": [
+        {
+          "name": "PSU1",
+          "type": "iec-60320-c14",
+          "maximum_draw": null,
+          "allocated_draw": null
+        },
+        {
+          "name": "PSU2",
+          "type": "iec-60320-c14",
+          "maximum_draw": null,
+          "allocated_draw": null
+        }
+      ]
+    },
+    "power_outlet_templates": {},
+    "power_redundancy_class_fill": {
+      "None": 23
+    }
+  },
+  "cooling": {
+    "native_endpoints": [
+      "/api/dcim/cooling-feeds/",
+      "/api/dcim/cooling-intake-templates/",
+      "/api/dcim/cooling-intakes/",
+      "/api/dcim/cooling-outflow-templates/",
+      "/api/dcim/cooling-outflows/",
+      "/api/dcim/cooling-sources/"
+    ],
+    "object_counts": {
+      "dcim/cooling-sources": 0,
+      "dcim/cooling-feeds": 0,
+      "dcim/cooling-intakes": 0,
+      "dcim/cooling-outflows": 0,
+      "dcim/cooling-intake-templates": 0,
+      "dcim/cooling-outflow-templates": 0
+    },
+    "rack_fields_fill": {
+      "airflow": {
+        "front-to-rear": 200
+      },
+      "cooling_capability": {
+        "None": 200
+      },
+      "cooling_capacity": {
+        "None": 200
+      }
+    },
+    "device_fields_fill": {
+      "airflow": {
+        "None": 21,
+        "front-to-rear": 2
+      },
+      "cooling_method": {
+        "None": 23
+      }
+    },
+    "device_type_fields_fill": {
+      "airflow": {
+        "Nexus 93180YC-FX3": null,
+        "Nexus 9364C": "front-to-rear",
+        "PowerEdge R650": null,
+        "PowerVault ME5024": null
+      },
+      "cooling_method": {
+        "Nexus 93180YC-FX3": null,
+        "Nexus 9364C": null,
+        "PowerEdge R650": null,
+        "PowerVault ME5024": null
+      }
+    },
+    "cooling_custom_fields": []
+  },
+  "wireless": {
+    "wireless_lan_groups": [],
+    "wireless_lans": [],
+    "wireless_links": 0,
+    "wireless_interfaces": [],
+    "ap_roles": [],
+    "ap_device_types": []
+  },
+  "management_addressing": {
+    "prefixes": [
+      {
+        "prefix": "10.10.0.0/16",
+        "vrf": null,
+        "status": "container",
+        "role": "Management",
+        "vlan": null,
+        "description": "Management address space"
+      },
+      {
+        "prefix": "10.10.10.0/24",
+        "vrf": null,
+        "status": "active",
+        "role": "Management",
+        "vlan": 110,
+        "description": "Out-of-band management network"
+      },
+      {
+        "prefix": "10.10.20.0/24",
+        "vrf": null,
+        "status": "active",
+        "role": "Management",
+        "vlan": 120,
+        "description": "Hypervisor management network"
+      },
+      {
+        "prefix": "10.10.30.0/24",
+        "vrf": null,
+        "status": "active",
+        "role": "Management",
+        "vlan": 130,
+        "description": "Network infrastructure management network"
+      }
+    ],
+    "vlans": [
+      {
+        "vid": 110,
+        "name": "OOB-MGMT",
+        "role": "Management"
+      },
+      {
+        "vid": 120,
+        "name": "HYPERVISOR-MGMT",
+        "role": "Management"
+      },
+      {
+        "vid": 130,
+        "name": "NETWORK-MGMT",
+        "role": "Management"
+      }
+    ]
+  },
+  "custom_fields": {
+    "fabric_domain": {
+      "type": "select",
+      "object_types": [
+        "dcim.interface",
+        "dcim.device",
+        "ipam.prefix"
+      ],
+      "choices": [
+        "fabric_a",
+        "fabric_b",
+        "dual_fabric",
+        "shared",
+        "not_applicable"
+      ]
+    },
+    "failure_domain": {
+      "type": "select",
+      "object_types": [
+        "dcim.device",
+        "dcim.rack",
+        "dcim.powerfeed"
+      ],
+      "choices": [
+        "a",
+        "b",
+        "shared",
+        "independent",
+        "not_applicable"
+      ]
+    },
+    "commissioning_state": {
+      "type": "select",
+      "object_types": [
+        "dcim.device",
+        "dcim.rack"
+      ],
+      "choices": [
+        "not_started",
+        "precheck",
+        "deployment",
+        "validation",
+        "complete",
+        "failed"
+      ]
+    },
+    "lifecycle_state": {
+      "type": "select",
+      "object_types": [
+        "dcim.device",
+        "virtualization.virtualmachine"
+      ],
+      "choices": [
+        "planned",
+        "staging",
+        "active",
+        "maintenance",
+        "degraded",
+        "decommissioning",
+        "decommissioned"
+      ]
+    },
+    "operational_owner": {
+      "type": "select",
+      "object_types": [
+        "dcim.device",
+        "dcim.rack",
+        "circuits.circuit"
+      ],
+      "choices": [
+        "network",
+        "dco",
+        "dceo",
+        "sre",
+        "cloud",
+        "security"
+      ]
+    },
+    "power_redundancy_class": {
+      "type": "select",
+      "object_types": [
+        "dcim.device"
+      ],
+      "choices": [
+        "none",
+        "n",
+        "n_plus_1",
+        "dual_a_b",
+        "two_n"
+      ]
+    },
+    "console_required": {
+      "type": "boolean",
+      "object_types": [
+        "dcim.device"
+      ],
+      "choices": null
+    },
+    "management_method": {
+      "type": "select",
+      "object_types": [
+        "dcim.device"
+      ],
+      "choices": [
+        "none",
+        "network",
+        "console",
+        "bmc",
+        "network_console",
+        "bmc_os",
+        "multiple"
+      ]
+    }
+  },
+  "schema": {
+    "total_list_paths": 150,
+    "dcim_list_paths": [
+      "/api/dcim/cable-bundles/",
+      "/api/dcim/cable-terminations/",
+      "/api/dcim/cables/",
+      "/api/dcim/connected-device/",
+      "/api/dcim/console-port-templates/",
+      "/api/dcim/console-ports/",
+      "/api/dcim/console-server-port-templates/",
+      "/api/dcim/console-server-ports/",
+      "/api/dcim/cooling-feeds/",
+      "/api/dcim/cooling-intake-templates/",
+      "/api/dcim/cooling-intakes/",
+      "/api/dcim/cooling-outflow-templates/",
+      "/api/dcim/cooling-outflows/",
+      "/api/dcim/cooling-sources/",
+      "/api/dcim/device-bay-templates/",
+      "/api/dcim/device-bays/",
+      "/api/dcim/device-roles/",
+      "/api/dcim/device-types/",
+      "/api/dcim/devices/",
+      "/api/dcim/front-port-templates/",
+      "/api/dcim/front-ports/",
+      "/api/dcim/interface-templates/",
+      "/api/dcim/interfaces/",
+      "/api/dcim/inventory-item-roles/",
+      "/api/dcim/inventory-item-templates/",
+      "/api/dcim/inventory-items/",
+      "/api/dcim/locations/",
+      "/api/dcim/mac-addresses/",
+      "/api/dcim/manufacturers/",
+      "/api/dcim/module-bay-templates/",
+      "/api/dcim/module-bay-types/",
+      "/api/dcim/module-bays/",
+      "/api/dcim/module-type-profiles/",
+      "/api/dcim/module-types/",
+      "/api/dcim/modules/",
+      "/api/dcim/platforms/",
+      "/api/dcim/power-feeds/",
+      "/api/dcim/power-outlet-templates/",
+      "/api/dcim/power-outlets/",
+      "/api/dcim/power-panels/",
+      "/api/dcim/power-port-templates/",
+      "/api/dcim/power-ports/",
+      "/api/dcim/rack-groups/",
+      "/api/dcim/rack-reservations/",
+      "/api/dcim/rack-roles/",
+      "/api/dcim/rack-types/",
+      "/api/dcim/racks/",
+      "/api/dcim/rear-port-templates/",
+      "/api/dcim/rear-ports/",
+      "/api/dcim/regions/",
+      "/api/dcim/site-groups/",
+      "/api/dcim/sites/",
+      "/api/dcim/virtual-chassis/",
+      "/api/dcim/virtual-device-contexts/"
+    ],
+    "wireless_list_paths": [
+      "/api/wireless/wireless-lan-groups/",
+      "/api/wireless/wireless-lans/",
+      "/api/wireless/wireless-links/"
+    ],
+    "cooling_paths": [
+      "/api/dcim/cooling-feeds/",
+      "/api/dcim/cooling-intake-templates/",
+      "/api/dcim/cooling-intakes/",
+      "/api/dcim/cooling-outflow-templates/",
+      "/api/dcim/cooling-outflows/",
+      "/api/dcim/cooling-sources/"
+    ],
+    "request_models": {
+      "ConsolePortRequest": {
+        "fields": [
+          "custom_fields",
+          "description",
+          "device",
+          "label",
+          "mark_connected",
+          "module",
+          "name",
+          "owner",
+          "speed",
+          "tags",
+          "type"
+        ],
+        "required": [
+          "device",
+          "name"
+        ]
+      },
+      "ConsoleServerPortRequest": {
+        "fields": [
+          "custom_fields",
+          "description",
+          "device",
+          "label",
+          "mark_connected",
+          "module",
+          "name",
+          "owner",
+          "speed",
+          "tags",
+          "type"
+        ],
+        "required": [
+          "device",
+          "name"
+        ]
+      },
+      "ConsoleServerPortTemplateRequest": {
+        "fields": [
+          "description",
+          "device_type",
+          "label",
+          "module_type",
+          "name",
+          "type"
+        ],
+        "required": [
+          "name"
+        ]
+      },
+      "PowerPortRequest": {
+        "fields": [
+          "allocated_draw",
+          "custom_fields",
+          "description",
+          "device",
+          "label",
+          "mark_connected",
+          "maximum_draw",
+          "module",
+          "name",
+          "owner",
+          "tags",
+          "type"
+        ],
+        "required": [
+          "device",
+          "name"
+        ]
+      },
+      "PowerOutletRequest": {
+        "fields": [
+          "color",
+          "custom_fields",
+          "description",
+          "device",
+          "feed_leg",
+          "label",
+          "mark_connected",
+          "module",
+          "name",
+          "owner",
+          "power_port",
+          "status",
+          "tags",
+          "type"
+        ],
+        "required": [
+          "device",
+          "name"
+        ]
+      },
+      "PowerOutletTemplateRequest": {
+        "fields": [
+          "color",
+          "description",
+          "device_type",
+          "feed_leg",
+          "label",
+          "module_type",
+          "name",
+          "power_port",
+          "type"
+        ],
+        "required": [
+          "name"
+        ]
+      },
+      "PowerPanelRequest": {
+        "fields": [
+          "comments",
+          "custom_fields",
+          "description",
+          "location",
+          "name",
+          "owner",
+          "site",
+          "tags"
+        ],
+        "required": [
+          "name",
+          "site"
+        ]
+      },
+      "PowerFeedRequest": {
+        "fields": [
+          "amperage",
+          "comments",
+          "custom_fields",
+          "description",
+          "mark_connected",
+          "max_utilization",
+          "name",
+          "owner",
+          "phase",
+          "power_panel",
+          "rack",
+          "status",
+          "supply",
+          "tags",
+          "tenant",
+          "type",
+          "voltage"
+        ],
+        "required": [
+          "name",
+          "power_panel"
+        ]
+      },
+      "CableRequest": {
+        "fields": [
+          "a_terminations",
+          "b_terminations",
+          "bundle",
+          "color",
+          "comments",
+          "custom_fields",
+          "description",
+          "label",
+          "length",
+          "length_unit",
+          "owner",
+          "profile",
+          "status",
+          "tags",
+          "tenant",
+          "type"
+        ],
+        "required": []
+      },
+      "RackReservationRequest": {
+        "fields": [
+          "comments",
+          "custom_fields",
+          "description",
+          "owner",
+          "rack",
+          "status",
+          "tags",
+          "tenant",
+          "units",
+          "user"
+        ],
+        "required": [
+          "description",
+          "rack",
+          "units",
+          "user"
+        ]
+      },
+      "CoolingSourceRequest": {
+        "fields": [
+          "comments",
+          "cooling_capacity",
+          "custom_fields",
+          "description",
+          "fluid_type",
+          "location",
+          "name",
+          "owner",
+          "site",
+          "status",
+          "tags",
+          "type"
+        ],
+        "required": [
+          "name",
+          "site",
+          "type"
+        ]
+      },
+      "CoolingFeedRequest": {
+        "fields": [
+          "comments",
+          "cooling_capacity",
+          "cooling_source",
+          "custom_fields",
+          "description",
+          "max_flow",
+          "max_flow_unit",
+          "name",
+          "owner",
+          "rack",
+          "status",
+          "tags",
+          "tenant"
+        ],
+        "required": [
+          "cooling_source",
+          "name"
+        ]
+      },
+      "CoolingIntakeRequest": {
+        "fields": [
+          "cooling_outflow",
+          "custom_fields",
+          "description",
+          "device",
+          "diameter",
+          "diameter_unit",
+          "label",
+          "max_flow",
+          "max_flow_unit",
+          "module",
+          "name",
+          "owner",
+          "tags",
+          "type"
+        ],
+        "required": [
+          "device",
+          "name"
+        ]
+      },
+      "CoolingOutflowRequest": {
+        "fields": [
+          "cooling_intake",
+          "custom_fields",
+          "description",
+          "device",
+          "diameter",
+          "diameter_unit",
+          "label",
+          "module",
+          "name",
+          "owner",
+          "tags",
+          "type"
+        ],
+        "required": [
+          "device",
+          "name"
+        ]
+      },
+      "CoolingIntakeTemplateRequest": {
+        "fields": [
+          "description",
+          "device_type",
+          "diameter",
+          "diameter_unit",
+          "label",
+          "max_flow",
+          "max_flow_unit",
+          "module_type",
+          "name",
+          "type"
+        ],
+        "required": [
+          "name"
+        ]
+      },
+      "CoolingOutflowTemplateRequest": {
+        "fields": [
+          "cooling_intake",
+          "description",
+          "device_type",
+          "diameter",
+          "diameter_unit",
+          "label",
+          "module_type",
+          "name",
+          "type"
+        ],
+        "required": [
+          "name"
+        ]
+      },
+      "WirelessLANGroupRequest": {
+        "fields": [
+          "comments",
+          "custom_fields",
+          "description",
+          "name",
+          "owner",
+          "parent",
+          "slug",
+          "tags"
+        ],
+        "required": [
+          "name",
+          "slug"
+        ]
+      },
+      "WirelessLANRequest": {
+        "fields": [
+          "auth_cipher",
+          "auth_psk",
+          "auth_type",
+          "comments",
+          "custom_fields",
+          "description",
+          "group",
+          "owner",
+          "scope_id",
+          "scope_type",
+          "ssid",
+          "status",
+          "tags",
+          "tenant",
+          "vlan"
+        ],
+        "required": [
+          "ssid"
+        ]
+      },
+      "WirelessLinkRequest": {
+        "fields": [
+          "auth_cipher",
+          "auth_psk",
+          "auth_type",
+          "comments",
+          "custom_fields",
+          "description",
+          "distance",
+          "distance_unit",
+          "interface_a",
+          "interface_b",
+          "owner",
+          "ssid",
+          "status",
+          "tags",
+          "tenant"
+        ],
+        "required": [
+          "interface_a",
+          "interface_b"
+        ]
+      }
+    },
+    "enums": {
+      "console_port.type": [
+        "de-9",
+        "db-25",
+        "rj-11",
+        "rj-12",
+        "rj-45",
+        "mini-din-8",
+        "usb-a",
+        "usb-b",
+        "usb-c",
+        "usb-mini-a",
+        "usb-mini-b",
+        "usb-micro-a",
+        "usb-micro-b",
+        "usb-micro-ab",
+        "other"
+      ],
+      "console_port.speed": [
+        1200,
+        2400,
+        4800,
+        9600,
+        19200,
+        38400,
+        57600,
+        115200
+      ],
+      "console_server_port.type": [
+        "de-9",
+        "db-25",
+        "rj-11",
+        "rj-12",
+        "rj-45",
+        "mini-din-8",
+        "usb-a",
+        "usb-b",
+        "usb-c",
+        "usb-mini-a",
+        "usb-mini-b",
+        "usb-micro-a",
+        "usb-micro-b",
+        "usb-micro-ab",
+        "other"
+      ],
+      "power_port.type": [
+        "iec-60320-c6",
+        "iec-60320-c8",
+        "iec-60320-c14",
+        "iec-60320-c16",
+        "iec-60320-c18",
+        "iec-60320-c20",
+        "iec-60320-c22",
+        "iec-60309-p-n-e-4h",
+        "iec-60309-p-n-e-6h",
+        "iec-60309-p-n-e-9h",
+        "iec-60309-2p-e-4h",
+        "iec-60309-2p-e-6h",
+        "iec-60309-2p-e-9h",
+        "iec-60309-3p-e-4h",
+        "iec-60309-3p-e-6h",
+        "iec-60309-3p-e-9h",
+        "iec-60309-3p-n-e-4h",
+        "iec-60309-3p-n-e-6h",
+        "iec-60309-3p-n-e-9h",
+        "iec-60906-1",
+        "nbr-14136-10a",
+        "nbr-14136-20a",
+        "nema-1-15p",
+        "nema-5-15p",
+        "nema-5-20p",
+        "nema-5-30p",
+        "nema-5-50p",
+        "nema-6-15p",
+        "nema-6-20p",
+        "nema-6-30p",
+        "nema-6-50p",
+        "nema-10-30p",
+        "nema-10-50p",
+        "nema-14-20p",
+        "nema-14-30p",
+        "nema-14-50p",
+        "nema-14-60p",
+        "nema-15-15p",
+        "nema-15-20p",
+        "nema-15-30p",
+        "nema-15-50p",
+        "nema-15-60p",
+        "nema-l1-15p",
+        "nema-l5-15p",
+        "nema-l5-20p",
+        "nema-l5-30p",
+        "nema-l5-50p",
+        "nema-l6-15p",
+        "nema-l6-20p",
+        "nema-l6-30p",
+        "nema-l6-50p",
+        "nema-l10-30p",
+        "nema-l14-20p",
+        "nema-l14-30p",
+        "nema-l14-50p",
+        "nema-l14-60p",
+        "nema-l15-20p",
+        "nema-l15-30p",
+        "nema-l15-50p",
+        "nema-l15-60p",
+        "nema-l21-20p",
+        "nema-l21-30p",
+        "nema-l22-20p",
+        "nema-l22-30p",
+        "cs6361c",
+        "cs6365c",
+        "cs8165c",
+        "cs8265c",
+        "cs8365c",
+        "cs8465c",
+        "ita-c",
+        "ita-e",
+        "ita-f",
+        "ita-ef",
+        "ita-g",
+        "ita-h",
+        "ita-i",
+        "ita-j",
+        "ita-k",
+        "ita-l",
+        "ita-m",
+        "ita-n",
+        "ita-o",
+        "usb-a",
+        "usb-b",
+        "usb-c",
+        "usb-mini-a",
+        "usb-mini-b",
+        "usb-micro-a",
+        "usb-micro-b",
+        "usb-micro-ab",
+        "usb-3-b",
+        "usb-3-micro-b",
+        "molex-micro-fit-1x2",
+        "molex-micro-fit-2x2",
+        "molex-micro-fit-2x3",
+        "molex-micro-fit-2x4",
+        "dc-terminal",
+        "saf-d-grid",
+        "neutrik-powercon-20",
+        "neutrik-powercon-32",
+        "neutrik-powercon-true1",
+        "neutrik-powercon-true1-top",
+        "ubiquiti-smartpower",
+        "hardwired",
+        "other"
+      ],
+      "power_outlet.type": [
+        "iec-60320-c5",
+        "iec-60320-c7",
+        "iec-60320-c13",
+        "iec-60320-c15",
+        "iec-60320-c17",
+        "iec-60320-c19",
+        "iec-60320-c21",
+        "iec-60309-p-n-e-4h",
+        "iec-60309-p-n-e-6h",
+        "iec-60309-p-n-e-9h",
+        "iec-60309-2p-e-4h",
+        "iec-60309-2p-e-6h",
+        "iec-60309-2p-e-9h",
+        "iec-60309-3p-e-4h",
+        "iec-60309-3p-e-6h",
+        "iec-60309-3p-e-9h",
+        "iec-60309-3p-n-e-4h",
+        "iec-60309-3p-n-e-6h",
+        "iec-60309-3p-n-e-9h",
+        "iec-60906-1",
+        "nbr-14136-10a",
+        "nbr-14136-20a",
+        "nema-1-15r",
+        "nema-5-15r",
+        "nema-5-20r",
+        "nema-5-30r",
+        "nema-5-50r",
+        "nema-6-15r",
+        "nema-6-20r",
+        "nema-6-30r",
+        "nema-6-50r",
+        "nema-10-30r",
+        "nema-10-50r",
+        "nema-14-20r",
+        "nema-14-30r",
+        "nema-14-50r",
+        "nema-14-60r",
+        "nema-15-15r",
+        "nema-15-20r",
+        "nema-15-30r",
+        "nema-15-50r",
+        "nema-15-60r",
+        "nema-l1-15r",
+        "nema-l5-15r",
+        "nema-l5-20r",
+        "nema-l5-30r",
+        "nema-l5-50r",
+        "nema-l6-15r",
+        "nema-l6-20r",
+        "nema-l6-30r",
+        "nema-l6-50r",
+        "nema-l10-30r",
+        "nema-l14-20r",
+        "nema-l14-30r",
+        "nema-l14-50r",
+        "nema-l14-60r",
+        "nema-l15-20r",
+        "nema-l15-30r",
+        "nema-l15-50r",
+        "nema-l15-60r",
+        "nema-l21-20r",
+        "nema-l21-30r",
+        "nema-l22-20r",
+        "nema-l22-30r",
+        "CS6360C",
+        "CS6364C",
+        "CS8164C",
+        "CS8264C",
+        "CS8364C",
+        "CS8464C",
+        "ita-e",
+        "ita-f",
+        "ita-g",
+        "ita-h",
+        "ita-i",
+        "ita-j",
+        "ita-k",
+        "ita-l",
+        "ita-m",
+        "ita-n",
+        "ita-o",
+        "ita-multistandard",
+        "usb-a",
+        "usb-micro-b",
+        "usb-c",
+        "molex-micro-fit-1x2",
+        "molex-micro-fit-2x2",
+        "molex-micro-fit-2x3",
+        "molex-micro-fit-2x4",
+        "dc-terminal",
+        "eaton-c39",
+        "hdot-cx",
+        "saf-d-grid",
+        "neutrik-powercon-20a",
+        "neutrik-powercon-32a",
+        "neutrik-powercon-true1",
+        "neutrik-powercon-true1-top",
+        "ubiquiti-smartpower",
+        "hardwired",
+        "other"
+      ],
+      "power_outlet.feed_leg": [
+        "A",
+        "B",
+        "C"
+      ],
+      "power_feed.type": [
+        "primary",
+        "redundant"
+      ],
+      "power_feed.supply": [
+        "ac",
+        "dc"
+      ],
+      "power_feed.phase": [
+        "single-phase",
+        "three-phase"
+      ],
+      "power_feed.status": [
+        "offline",
+        "active",
+        "planned",
+        "failed"
+      ],
+      "cable.type": [
+        "cat3",
+        "cat5",
+        "cat5e",
+        "cat6",
+        "cat6a",
+        "cat7",
+        "cat7a",
+        "cat8",
+        "mrj21-trunk",
+        "dac-active",
+        "dac-passive",
+        "coaxial",
+        "rg-6",
+        "rg-8",
+        "rg-11",
+        "rg-59",
+        "rg-62",
+        "rg-213",
+        "lmr-100",
+        "lmr-200",
+        "lmr-400",
+        "mmf",
+        "mmf-om1",
+        "mmf-om2",
+        "mmf-om3",
+        "mmf-om4",
+        "mmf-om5",
+        "smf",
+        "smf-os1",
+        "smf-os2",
+        "aoc",
+        "power",
+        "usb"
+      ],
+      "cable.status": [
+        "connected",
+        "planned",
+        "decommissioning"
+      ],
+      "cooling_source.type": [
+        "chiller",
+        "cooling-tower",
+        "dry-cooler",
+        "crac",
+        "crah"
+      ],
+      "cooling_source.status": [
+        "offline",
+        "active",
+        "planned",
+        "failed"
+      ],
+      "cooling_source.fluid_type": [
+        "water",
+        "water-glycol",
+        "dielectric",
+        "refrigerant"
+      ],
+      "cooling_feed.status": [
+        "offline",
+        "active",
+        "planned",
+        "failed"
+      ],
+      "cooling_feed.max_flow_unit": [
+        "lpm",
+        "m3ph",
+        "gpm"
+      ],
+      "cooling_intake.type": [
+        "uqd",
+        "uqdb",
+        "qdc",
+        "camlock",
+        "npt",
+        "bsp",
+        "proprietary"
+      ],
+      "cooling_outflow.type": [
+        "uqd",
+        "uqdb",
+        "qdc",
+        "camlock",
+        "npt",
+        "bsp",
+        "proprietary"
+      ],
+      "rack.airflow": [
+        "front-to-rear",
+        "rear-to-front"
+      ],
+      "rack.cooling_capability": [
+        "air-only",
+        "hybrid",
+        "liquid-only"
+      ],
+      "device.airflow": [
+        "front-to-rear",
+        "rear-to-front",
+        "left-to-right",
+        "right-to-left",
+        "side-to-rear",
+        "rear-to-side",
+        "bottom-to-top",
+        "top-to-bottom",
+        "passive",
+        "mixed"
+      ],
+      "device.cooling_method": [
+        "air",
+        "liquid",
+        "hybrid",
+        "immersion"
+      ],
+      "wireless_lan.status": [
+        "active",
+        "reserved",
+        "disabled",
+        "deprecated"
+      ],
+      "wireless_lan.auth_type": [
+        "open",
+        "wep",
+        "wpa-personal",
+        "wpa-enterprise"
+      ]
+    },
+    "rack_cooling_power_fields": [
+      "airflow",
+      "cooling_capability",
+      "cooling_capacity",
+      "max_weight",
+      "powerfeed_count",
+      "weight",
+      "weight_unit"
+    ],
+    "device_cooling_fields": [
+      "airflow",
+      "cooling_intake_count",
+      "cooling_method",
+      "cooling_outflow_count"
+    ]
+  },
+  "brownfield_risk_facts": {
+    "devices_without_brick": [
+      "dc-core-01",
+      "dc-core-02",
+      "hypervisor-01",
+      "hypervisor-02",
+      "hypervisor-03",
+      "storage-01",
+      "storage-02"
+    ],
+    "brk_devices_in_racks_without_brick_id": [],
+    "existing_console_or_power_cables": 0,
+    "name_collisions_console_server": [],
+    "name_collisions_pdu": [],
+    "rack_reservations": 0,
+    "brownfield_racks_mixed": [
+      "DUB-A01-R01",
+      "DUB-A01-R08"
+    ],
+    "power_ports_without_draw": 32,
+    "console_ports_mark_connected": 0,
+    "power_ports_mark_connected": 0
+  }
+}

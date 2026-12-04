@@ -1,0 +1,106 @@
+# Stage 18C-2 - OOB management plane (2A) + console infrastructure (2B): declarative desired state.
+# Consumed by 05-automation/56-stage18c2-oob-console.py (create-missing / fill-empty only; no deletes).
+# All hardware below is SIMULATED / GENERIC lab infrastructure. No real or proprietary product is claimed.
+
+site: Dublin Private Data Centre
+location: Data Hall B
+brick: BRK-B01
+
+order: [P, A1, A2, A3, A4, A5, B1, B2, B3, B4]
+
+change_references:
+  A1: CHG-18C-2A-1-DEFINITIONS
+  A2: CHG-18C-2A-2-OOB-SWITCHES
+  A3: CHG-18C-2A-3-OOB-CABLING
+  A4: CHG-18C-2A-4-OOB-IPAM
+  A5: CHG-18C-2A-5-PRIMARY-IP
+  B1: CHG-18C-2B-1-CONSOLE-SERVERS
+  B2: CHG-18C-2B-2-CONSOLE-CABLING
+  B3: CHG-18C-2B-3-CS-MANAGEMENT
+  B4: CHG-18C-2B-4-COMMISSION
+
+# Required by NetBox: every device type needs a manufacturer.
+manufacturer:
+  name: Simulated Infrastructure
+  slug: simulated-infrastructure
+  description: "SIMULATED generic vendor for lab-only device types. Not a real manufacturer; no proprietary hardware is represented."
+
+device_types:
+  oob_switch:
+    model: Simulated OOB Management Switch 24P
+    slug: simulated-oob-mgmt-switch-24p
+    u_height: 1
+    description: "SIMULATED generic 1U out-of-band management switch, 24 x 1G access ports + mgmt0, PSU1/PSU2. Lab model, not a real product."
+    interfaces: {prefix: "GigabitEthernet1/0/", count: 24, type: 1000base-t}
+    console_server_ports: null
+  console_server:
+    model: Simulated Console Server 16P
+    slug: simulated-console-server-16p
+    u_height: 1
+    description: "SIMULATED generic 1U console server, 16 x RJ-45 console server ports + mgmt0, PSU1/PSU2. Lab model, not a real product."
+    interfaces: null
+    console_server_ports: {prefix: "Port ", count: 16, type: rj-45}
+
+# Common to both types. Connector type only; no electrical rating (draw) is set or invented.
+type_common:
+  mgmt_interface: {name: mgmt0, type: 1000base-t, mgmt_only: true}
+  power_ports: [PSU1, PSU2]
+  power_port_type: iec-60320-c14
+
+# Change references must be recordable on the new object types (additive extension of existing fields).
+custom_field_extensions:
+  change_ticket: [ipam.ipaddress, dcim.cable]
+  automation_owner: [ipam.ipaddress]
+
+oob_switches:
+  a: {name: dub-b01-r01-oob-sw-a, rack: DUB-B01-R01, position: 40}
+  b: {name: dub-b01-r02-oob-sw-b, rack: DUB-B01-R02, position: 40}
+console_servers:
+  a: {name: dub-b01-r01-cs-a, rack: DUB-B01-R01, position: 39}
+  b: {name: dub-b01-r02-cs-b, rack: DUB-B01-R02, position: 39}
+
+# Applied to the 4 new infrastructure devices. commissioning_state moves deployment -> complete in B4
+# only after the full 16/16 validation passes.
+device_common:
+  face: front
+  status: active
+  owner: Network Engineering
+  role: {oob_switch: management-switch, console_server: console-server}
+  tags: [brick, oob, managed-python]   # never `canary`: that tag scopes the BRK-B01 routing config context
+  custom_fields:
+    brick_id: BRK-B01
+    fabric_domain: not_applicable
+    operational_owner: network
+    lifecycle_state: active
+    commissioning_state: deployment
+    automation_owner: python
+    desired_state: present
+    management_method: network
+
+# Same pattern as the 16 BRK devices (18B), plus DCO Operations as escalation / physical remote hands.
+contacts:
+  - {contact: Network Engineering Desk, role: operational-owner, priority: primary}
+  - {contact: Network Deployment (GND) Desk, role: deployment-owner, priority: secondary}
+  - {contact: DCO Operations Desk, role: escalation, priority: tertiary}
+
+oob:
+  prefix: 10.10.10.0/24
+  vlan_vid: 110
+  vlan_name: OOB-MGMT
+  # Switch access-port numbering: ports 1-8 = the 8 same-side network devices in canonical order
+  # (spine first, then ToR by rack); port 9 = same-side console server mgmt0; ports 10-24 spare.
+  console_server_switch_port: 9
+  cable_type: cat6
+  cable_label: "BRK-B01-OOB-{side}-{n:02d}"
+  ip_status: active
+  ip_owner: Network Engineering
+  ip_automation_owner: python
+  # Deterministic allocation policy: lowest address returned by the native available-ips endpoint
+  # of the prefix (which already excludes the reserved .1-.9 infra range and existing IPs), assigned
+  # in canonical target order: OOB switch A, OOB switch B, then the 16 network devices ordered by
+  # (role: spine before ToR, device name); console servers A, B are allocated in B3 with the same rule.
+
+console:
+  cable_type: cat6
+  cable_label: "BRK-B01-CON-{side}-{n:02d}"
+  ports_used: 8          # ports 1-8; 9-16 remain available capacity

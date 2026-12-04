@@ -1,0 +1,376 @@
+{
+  "stage": "18C-2",
+  "substage": "P",
+  "mode": "precheck",
+  "timestamp_utc": "20261204T175037Z",
+  "result": "PASS",
+  "precheck": {
+    "checks": {
+      "brk_16_devices": true,
+      "mapping_8_8_from_metadata": true,
+      "mgmt0_present_mgmt_only_uncabled_no_ip": true,
+      "one_console_port_uncabled_each": true,
+      "u39_u40_free_and_unreserved": true,
+      "new_device_names_unused": true,
+      "roles_exist": true,
+      "owner_and_contacts_exist": true,
+      "shared_types_untouched_by_design": true,
+      "manufacturer_slug_free_or_simulated": true,
+      "oob_prefix_active_vlan110": true,
+      "oob_available_ge_20": true,
+      "no_duplicate_global_ips": true
+    },
+    "facts": {
+      "mapping": {
+        "a": [
+          {
+            "port": 1,
+            "device": "dub-b01-spine-a",
+            "role": "spine-switch",
+            "rack": "DUB-B01-R01",
+            "fabric_domain": "fabric_a",
+            "failure_domain": "a"
+          },
+          {
+            "port": 2,
+            "device": "dub-b01-r03-tor-a",
+            "role": "tor-switch",
+            "rack": "DUB-B01-R03",
+            "fabric_domain": "fabric_a",
+            "failure_domain": "a"
+          },
+          {
+            "port": 3,
+            "device": "dub-b01-r04-tor-a",
+            "role": "tor-switch",
+            "rack": "DUB-B01-R04",
+            "fabric_domain": "fabric_a",
+            "failure_domain": "a"
+          },
+          {
+            "port": 4,
+            "device": "dub-b01-r05-tor-a",
+            "role": "tor-switch",
+            "rack": "DUB-B01-R05",
+            "fabric_domain": "fabric_a",
+            "failure_domain": "a"
+          },
+          {
+            "port": 5,
+            "device": "dub-b01-r06-tor-a",
+            "role": "tor-switch",
+            "rack": "DUB-B01-R06",
+            "fabric_domain": "fabric_a",
+            "failure_domain": "a"
+          },
+          {
+            "port": 6,
+            "device": "dub-b01-r07-tor-a",
+            "role": "tor-switch",
+            "rack": "DUB-B01-R07",
+            "fabric_domain": "fabric_a",
+            "failure_domain": "a"
+          },
+          {
+            "port": 7,
+            "device": "dub-b01-r08-tor-a",
+            "role": "tor-switch",
+            "rack": "DUB-B01-R08",
+            "fabric_domain": "fabric_a",
+            "failure_domain": "a"
+          },
+          {
+            "port": 8,
+            "device": "dub-b01-r09-tor-a",
+            "role": "tor-switch",
+            "rack": "DUB-B01-R09",
+            "fabric_domain": "fabric_a",
+            "failure_domain": "a"
+          }
+        ],
+        "b": [
+          {
+            "port": 1,
+            "device": "dub-b01-spine-b",
+            "role": "spine-switch",
+            "rack": "DUB-B01-R02",
+            "fabric_domain": "fabric_b",
+            "failure_domain": "b"
+          },
+          {
+            "port": 2,
+            "device": "dub-b01-r03-tor-b",
+            "role": "tor-switch",
+            "rack": "DUB-B01-R03",
+            "fabric_domain": "fabric_b",
+            "failure_domain": "b"
+          },
+          {
+            "port": 3,
+            "device": "dub-b01-r04-tor-b",
+            "role": "tor-switch",
+            "rack": "DUB-B01-R04",
+            "fabric_domain": "fabric_b",
+            "failure_domain": "b"
+          },
+          {
+            "port": 4,
+            "device": "dub-b01-r05-tor-b",
+            "role": "tor-switch",
+            "rack": "DUB-B01-R05",
+            "fabric_domain": "fabric_b",
+            "failure_domain": "b"
+          },
+          {
+            "port": 5,
+            "device": "dub-b01-r06-tor-b",
+            "role": "tor-switch",
+            "rack": "DUB-B01-R06",
+            "fabric_domain": "fabric_b",
+            "failure_domain": "b"
+          },
+          {
+            "port": 6,
+            "device": "dub-b01-r07-tor-b",
+            "role": "tor-switch",
+            "rack": "DUB-B01-R07",
+            "fabric_domain": "fabric_b",
+            "failure_domain": "b"
+          },
+          {
+            "port": 7,
+            "device": "dub-b01-r08-tor-b",
+            "role": "tor-switch",
+            "rack": "DUB-B01-R08",
+            "fabric_domain": "fabric_b",
+            "failure_domain": "b"
+          },
+          {
+            "port": 8,
+            "device": "dub-b01-r09-tor-b",
+            "role": "tor-switch",
+            "rack": "DUB-B01-R09",
+            "fabric_domain": "fabric_b",
+            "failure_domain": "b"
+          }
+        ]
+      },
+      "mapping_problems": [],
+      "primary_ip4_before": "0/16",
+      "placement": {
+        "DUB-B01-R01 U40 (dub-b01-r01-oob-sw-a)": {
+          "free_front_rear": true,
+          "elevation": {
+            "front": [
+              [
+                40.5,
+                false,
+                null
+              ],
+              [
+                40.0,
+                false,
+                null
+              ]
+            ],
+            "rear": [
+              [
+                40.5,
+                false,
+                null
+              ],
+              [
+                40.0,
+                false,
+                null
+              ]
+            ]
+          },
+          "reservations": [],
+          "existing_name": false
+        },
+        "DUB-B01-R02 U40 (dub-b01-r02-oob-sw-b)": {
+          "free_front_rear": true,
+          "elevation": {
+            "front": [
+              [
+                40.5,
+                false,
+                null
+              ],
+              [
+                40.0,
+                false,
+                null
+              ]
+            ],
+            "rear": [
+              [
+                40.5,
+                false,
+                null
+              ],
+              [
+                40.0,
+                false,
+                null
+              ]
+            ]
+          },
+          "reservations": [],
+          "existing_name": false
+        },
+        "DUB-B01-R01 U39 (dub-b01-r01-cs-a)": {
+          "free_front_rear": true,
+          "elevation": {
+            "front": [
+              [
+                39.5,
+                false,
+                null
+              ],
+              [
+                39.0,
+                false,
+                null
+              ]
+            ],
+            "rear": [
+              [
+                39.5,
+                false,
+                null
+              ],
+              [
+                39.0,
+                false,
+                null
+              ]
+            ]
+          },
+          "reservations": [],
+          "existing_name": false
+        },
+        "DUB-B01-R02 U39 (dub-b01-r02-cs-b)": {
+          "free_front_rear": true,
+          "elevation": {
+            "front": [
+              [
+                39.5,
+                false,
+                null
+              ],
+              [
+                39.0,
+                false,
+                null
+              ]
+            ],
+            "rear": [
+              [
+                39.5,
+                false,
+                null
+              ],
+              [
+                39.0,
+                false,
+                null
+              ]
+            ]
+          },
+          "reservations": [],
+          "existing_name": false
+        }
+      },
+      "oob_prefix": {
+        "prefix": "10.10.10.0/24",
+        "status": "active",
+        "vlan": 110,
+        "role": "Management",
+        "owner": "Network Engineering",
+        "description": "Out-of-band management network",
+        "available": 243
+      },
+      "oob_vlan": {
+        "vid": 110,
+        "name": "OOB-MGMT",
+        "group": "DUB Private DC VLANs"
+      },
+      "existing_ips_in_prefix": [
+        [
+          "10.10.10.20/24",
+          "storage-01"
+        ],
+        [
+          "10.10.10.21/24",
+          "storage-02"
+        ]
+      ],
+      "reserved_ranges_in_prefix": [
+        [
+          "10.10.10.1/24",
+          "10.10.10.9/24",
+          true
+        ]
+      ],
+      "predicted_allocation_policy_preview": {
+        "dub-b01-r01-oob-sw-a": "10.10.10.10",
+        "dub-b01-r02-oob-sw-b": "10.10.10.11",
+        "dub-b01-spine-a": "10.10.10.12",
+        "dub-b01-spine-b": "10.10.10.13",
+        "dub-b01-r03-tor-a": "10.10.10.14",
+        "dub-b01-r03-tor-b": "10.10.10.15",
+        "dub-b01-r04-tor-a": "10.10.10.16",
+        "dub-b01-r04-tor-b": "10.10.10.17",
+        "dub-b01-r05-tor-a": "10.10.10.18",
+        "dub-b01-r05-tor-b": "10.10.10.19",
+        "dub-b01-r06-tor-a": "10.10.10.22",
+        "dub-b01-r06-tor-b": "10.10.10.23",
+        "dub-b01-r07-tor-a": "10.10.10.24",
+        "dub-b01-r07-tor-b": "10.10.10.25",
+        "dub-b01-r08-tor-a": "10.10.10.26",
+        "dub-b01-r08-tor-b": "10.10.10.27",
+        "dub-b01-r09-tor-a": "10.10.10.28",
+        "dub-b01-r09-tor-b": "10.10.10.29",
+        "dub-b01-r01-cs-a": "10.10.10.30",
+        "dub-b01-r02-cs-b": "10.10.10.31"
+      },
+      "predicted_note": "preview only; each address is re-derived from the live available-ips set at allocation time"
+    },
+    "pass": true
+  },
+  "invariants": {
+    "canonical_address_set_sha256": "c01f9570e4ad805d681322294f5d35b0c0a4df6afbcf3b37b584559db9c1a286",
+    "canonical_matches_baseline": true,
+    "canonical_count": 120,
+    "canonical_csv_sha256_ok": true,
+    "prefix14_utilisation": 47.2441,
+    "ip_address_count": 199,
+    "cable_count": 28,
+    "changelog_total": 4155,
+    "changelog_deletes": 291,
+    "brownfield_sha256": "4f7ac1e4f19c2a7ddb1a4eb1b347a5b7a4a668f84d78d172d7435ba074a8ac55",
+    "protected_sha256": "36191e48c244d8f6b34e02156cc96fded05e92a23368bde7b175eb6151f3a6d2",
+    "brownfield_counts": {
+      "devices": 7,
+      "interfaces": 7,
+      "console_ports": 0,
+      "power_ports": 0,
+      "ips": 7
+    },
+    "protected_counts": {
+      "fabric_cables": 28,
+      "brk_non_mgmt_interfaces": 904,
+      "brk_devices_except_primary": 16,
+      "underlay_and_loopback_ips": 72,
+      "asns": 16,
+      "config_contexts": 1,
+      "prefixes": 53,
+      "vlans": 10,
+      "ip_ranges": 10,
+      "cisco_dell_device_types": 4,
+      "cisco_dell_templates": 128
+    }
+  }
+}
