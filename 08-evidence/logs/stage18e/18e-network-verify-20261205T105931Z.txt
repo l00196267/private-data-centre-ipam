@@ -1,0 +1,23 @@
+====================================================================================================
+Stage 18E | scenario=network | mode=verify | 20261205T105931Z | TT TT-18E-0003 | change reference CHG-18E-3-NETWORK
+====================================================================================================
+  step 02 DUPLICATE_EVENT_DEDUPLICATED               PENDING
+Steps total=13 already_done=12 executed_writes=0 remaining=[] stop=None
+Final state      : {"health_state": "healthy", "readiness_state": "ready", "tt_state": "closed", "incident_ticket": "TT-18E-0003", "replacement_state": "none", "replacement_authorized": false, "lifecycle_state": "active", "commissioning_state": "complete"}
+Inventory        : {}
+Invariant checks : {"t01_t10": true, "no_deletes": true, "preexisting_ips_unchanged": true, "brownfield_unchanged": true, "protected_unchanged": true, "protected_equals_r2_baseline": true}
+  Q WHAT failed?                         interface_oper_down on Ethernet1/49 (SIMULATED: uplink Ethernet1/49 operationally down, CRC errors before loss of signal; source SIMULATED_MONITORING)
+  Q WHERE is it?                         Dublin Private Data Centre / DUB-B01-R03 U42.0 / device dub-b01-r03-tor-a (ToR Switch, Nexus 93180YC-FX3)
+  Q WHO owns it?                         Network Engineering (operational_owner=network, criticality=high, tier=tier_1)
+  Q WHAT service/fabric is affected?     brick BRK-B01, fabric fabric_a, ASN 65111, loopback 10.60.254.11/32; link BRK-B01-A-01 -> peer ('dub-b01-spine-a', 'Ethernet1/1') (ASN 65001), /31 10.60.1.64/31 local ['10.60.1.65/31']
+  Q WHAT is its management IP?           10.10.10.14/24 on mgmt0 via ('dub-b01-r01-oob-sw-a', 'GigabitEthernet1/0/2')
+  Q HOW do I reach console?              Console -> dub-b01-r01-cs-a:Port 2
+  Q HOW is it powered?                   PSU1->dub-b01-r03-pdu-a/DUB-B01-R03-FEED-A (a); PSU2->dub-b01-r03-pdu-b/DUB-B01-R03-FEED-B (b) (class dual_a_b)
+  Q WHAT ticket exists?                  TT-18E-0003 priority p1 state closed (simulated J5-style TT; 12 journal transitions)
+  Q WHAT is its current health?          healthy
+  Q IS replacement authorized?           not required (no replacement in this scenario; replacement_state none)
+  Q HAS remediation occurred?            yes - SIMULATED_REMEDIATION (no physical hardware action)
+  Q HAS validation passed?               yes - health checks step 12; clear event EVT-18E-0022
+  Q CAN it return to service?            yes - readiness gate ready=True reasons=[]; readiness_state=ready
+RESULT: PASS
+Evidence: 07-testing/raw/stage18e/18e-network-verify-20261205T105931Z.json

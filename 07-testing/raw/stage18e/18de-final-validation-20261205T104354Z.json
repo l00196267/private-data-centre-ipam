@@ -1,0 +1,1336 @@
+{
+  "result": "FAIL",
+  "checks": {
+    "t01_t10_canonical_120_unchanged": true,
+    "brownfield_unchanged": true,
+    "protected_18d_r2_definition_unchanged": true,
+    "preexisting_ips_unchanged": true,
+    "delete_count_unchanged_291": true,
+    "18c_fabric_cables_unchanged": true,
+    "18c_underlay_and_loopback_ips_unchanged": true,
+    "18c_asns_unchanged": true,
+    "18c_config_contexts_unchanged": true,
+    "18c_cisco_dell_device_types_unchanged": true,
+    "18c_cisco_dell_templates_unchanged": true,
+    "18c_oob_console_cables_unchanged": true,
+    "18c_primary_ip4_unchanged": true,
+    "18c_brk_non_mgmt_interfaces_unchanged": true,
+    "18c_vlans_unchanged": true,
+    "18c_ip_ranges_unchanged": true,
+    "prefixes_semantic_unchanged (CIDR/VRF/status/role/scope)": true,
+    "power_topology_unchanged": true,
+    "cooling_topology_unchanged": true,
+    "18c4_physical_validation_pass_20_20": true,
+    "no_device_config_push_code": true,
+    "p0_gaps_zero": true,
+    "asset_identity_22_synthetic_serial_empty": true,
+    "readiness_22_ready_and_consistent": true,
+    "health_22_healthy": true,
+    "no_open_tt": true,
+    "scenario_dimm_verify_pass": false,
+    "scenario_dimm_second_apply_zero_writes": false,
+    "scenario_dimm_transitions_complete": false,
+    "scenario_dimm_unauthorised_replacement_blocked": false,
+    "scenario_dimm_original_component_retained": false,
+    "scenario_media_verify_pass": false,
+    "scenario_media_second_apply_zero_writes": false,
+    "scenario_media_transitions_complete": false,
+    "scenario_media_unauthorised_replacement_blocked": false,
+    "scenario_media_original_component_retained": false,
+    "scenario_network_verify_pass": false,
+    "scenario_network_second_apply_zero_writes": false,
+    "scenario_network_transitions_complete": false,
+    "scenario_psu_verify_pass": false,
+    "scenario_psu_second_apply_zero_writes": false,
+    "scenario_psu_transitions_complete": false,
+    "scenario_dimm_duplicate_event_deduplicated": false,
+    "read_only_changelog_unchanged": true
+  },
+  "invariants": {
+    "canonical_address_set_sha256": "c01f9570e4ad805d681322294f5d35b0c0a4df6afbcf3b37b584559db9c1a286",
+    "canonical_matches_baseline": true,
+    "canonical_count": 120,
+    "canonical_csv_sha256_ok": true,
+    "prefix14_utilisation": 47.2441,
+    "ip_address_count": 221,
+    "cable_count": 126,
+    "changelog_total": 5990,
+    "changelog_deletes": 291,
+    "brownfield_sha256": "4f7ac1e4f19c2a7ddb1a4eb1b347a5b7a4a668f84d78d172d7435ba074a8ac55",
+    "protected_sha256": "8d8ba2474aa23ca79db66769b2fcbf71ca0ac690dfa10f875ca314ce2e139fd5",
+    "protected_component_sha256": {
+      "fabric_cables": "333e7957810fe197",
+      "brk_non_mgmt_interfaces": "9b3469a25a55c02c",
+      "brk_devices_identity": "21aff6c9c1793f8a",
+      "underlay_and_loopback_ips": "6928b3033c6b3fba",
+      "asns": "e86b1fd6bcfde136",
+      "config_contexts": "8689e70c6a463020",
+      "prefixes_semantic": "5486a647e2e03bb6",
+      "vlans": "d06f1b25d0a938b9",
+      "ip_ranges": "7072950bc3af617e",
+      "cisco_dell_device_types": "322a6b75d9b0fb00",
+      "cisco_dell_templates": "a6cc464f33ce97d6",
+      "oob_console_cables": "100d3f4e09282e9b",
+      "oob_ips": "8033e5893aac15c8",
+      "primary_ip4": "7ae6a815b95bcd8a",
+      "power_topology": "c8238f1564825305",
+      "cooling_topology": "6173647fc531a618"
+    },
+    "brownfield_counts": {
+      "devices": 7,
+      "interfaces": 7,
+      "console_ports": 0,
+      "power_ports": 0,
+      "ips": 7
+    },
+    "protected_counts": {
+      "fabric_cables": 28,
+      "brk_non_mgmt_interfaces": 904,
+      "brk_devices_identity": 16,
+      "underlay_and_loopback_ips": 72,
+      "asns": 16,
+      "config_contexts": 1,
+      "prefixes_semantic": 53,
+      "vlans": 10,
+      "ip_ranges": 10,
+      "cisco_dell_device_types": 4,
+      "cisco_dell_templates": 128,
+      "oob_console_cables": 34,
+      "oob_ips": 22,
+      "primary_ip4": 20,
+      "power_topology": 118,
+      "cooling_topology": 40
+    },
+    "preexisting_ips_sha256": "00c889e31ab767d76b6318a8523df7ed98a01c494408c58e850213297ff02397",
+    "preexisting_ip_count": 219,
+    "simulated_asset_ips": [
+      "10.10.10.40/24",
+      "10.10.10.41/24"
+    ],
+    "legacy_18c_protected_sha256": "603b6411833f9d7f264a574bf2ddb7f50da37f9a991ea0a4a75bbdb019eccdda",
+    "legacy_18c_protected_component_sha256": {
+      "fabric_cables": "5fe9f66a2e2d38cc",
+      "brk_non_mgmt_interfaces": "9b3469a25a55c02c",
+      "brk_devices_identity": "8559fcc66207187d",
+      "underlay_and_loopback_ips": "6928b3033c6b3fba",
+      "asns": "e86b1fd6bcfde136",
+      "config_contexts": "8689e70c6a463020",
+      "prefixes": "a14ac67ab2ca63a9",
+      "vlans": "d06f1b25d0a938b9",
+      "ip_ranges": "7072950bc3af617e",
+      "cisco_dell_device_types": "322a6b75d9b0fb00",
+      "cisco_dell_templates": "a6cc464f33ce97d6",
+      "oob_console_cables": "f8351299d3228c24",
+      "oob_ips": "875d551519bf8cdf",
+      "primary_ip4": "7ae6a815b95bcd8a"
+    },
+    "legacy_18c_protected_component_sha256_display_reverted": {
+      "fabric_cables": "d8b8f100ae573626",
+      "brk_non_mgmt_interfaces": "9b3469a25a55c02c",
+      "brk_devices_identity": "8559fcc66207187d",
+      "underlay_and_loopback_ips": "6928b3033c6b3fba",
+      "asns": "e86b1fd6bcfde136",
+      "config_contexts": "8689e70c6a463020",
+      "prefixes": "a14ac67ab2ca63a9",
+      "vlans": "d06f1b25d0a938b9",
+      "ip_ranges": "7072950bc3af617e",
+      "cisco_dell_device_types": "322a6b75d9b0fb00",
+      "cisco_dell_templates": "a6cc464f33ce97d6",
+      "oob_console_cables": "540d6867f616b6f2",
+      "oob_ips": "875d551519bf8cdf",
+      "primary_ip4": "7ae6a815b95bcd8a"
+    },
+    "protected_definition": "18D-r2 (see stage18d_engine.py docstring)"
+  },
+  "baseline": "18d0-P-precheck (first) for T01-T10/brownfield/deletes/IPs; 18D-r2 baseline 18d-r2-baseline-20261205T101559Z.json for the protected set",
+  "legacy_18c_expected": {
+    "fabric_cables": "d8b8f100ae573626",
+    "underlay_and_loopback_ips": "6928b3033c6b3fba",
+    "asns": "e86b1fd6bcfde136",
+    "config_contexts": "8689e70c6a463020",
+    "cisco_dell_device_types": "322a6b75d9b0fb00",
+    "cisco_dell_templates": "a6cc464f33ce97d6",
+    "oob_console_cables": "540d6867f616b6f2",
+    "primary_ip4": "7ae6a815b95bcd8a",
+    "brk_non_mgmt_interfaces": "9b3469a25a55c02c",
+    "vlans": "d06f1b25d0a938b9",
+    "ip_ranges": "7072950bc3af617e"
+  },
+  "changelog_before": 5990,
+  "changelog_after": 5990,
+  "stage18d": {
+    "stage": "18D",
+    "timestamp_utc": "20261205T104354Z",
+    "result": "FAIL",
+    "p0": {
+      "prefixes": 53,
+      "environment": "53/53",
+      "owner": "53/53",
+      "change_reference": "53/53",
+      "audit52_open_p0": []
+    },
+    "asset_identity": [
+      {
+        "device": "dub-b01-spine-a",
+        "asset_tag": "SIM-AT-BRK-B01-0001",
+        "serial": null,
+        "asset_identity_source": "simulated",
+        "rack": "DUB-B01-R01",
+        "position": 41.0,
+        "role": "spine-switch",
+        "owner": "Network Engineering",
+        "fabric_domain": "fabric_a",
+        "lifecycle_state": "active",
+        "health_state": "healthy",
+        "readiness_state": "ready",
+        "ticket": null,
+        "tt_state": null,
+        "simulated_test_asset": false
+      },
+      {
+        "device": "dub-b01-r01-oob-sw-a",
+        "asset_tag": "SIM-AT-BRK-B01-0002",
+        "serial": null,
+        "asset_identity_source": "simulated",
+        "rack": "DUB-B01-R01",
+        "position": 40.0,
+        "role": "management-switch",
+        "owner": "Network Engineering",
+        "fabric_domain": "not_applicable",
+        "lifecycle_state": "active",
+        "health_state": "healthy",
+        "readiness_state": "ready",
+        "ticket": null,
+        "tt_state": null,
+        "simulated_test_asset": false
+      },
+      {
+        "device": "dub-b01-r01-cs-a",
+        "asset_tag": "SIM-AT-BRK-B01-0003",
+        "serial": null,
+        "asset_identity_source": "simulated",
+        "rack": "DUB-B01-R01",
+        "position": 39.0,
+        "role": "console-server",
+        "owner": "Network Engineering",
+        "fabric_domain": "not_applicable",
+        "lifecycle_state": "active",
+        "health_state": "healthy",
+        "readiness_state": "ready",
+        "ticket": null,
+        "tt_state": null,
+        "simulated_test_asset": false
+      },
+      {
+        "device": "dub-b01-spine-b",
+        "asset_tag": "SIM-AT-BRK-B01-0004",
+        "serial": null,
+        "asset_identity_source": "simulated",
+        "rack": "DUB-B01-R02",
+        "position": 41.0,
+        "role": "spine-switch",
+        "owner": "Network Engineering",
+        "fabric_domain": "fabric_b",
+        "lifecycle_state": "active",
+        "health_state": "healthy",
+        "readiness_state": "ready",
+        "ticket": null,
+        "tt_state": null,
+        "simulated_test_asset": false
+      },
+      {
+        "device": "dub-b01-r02-oob-sw-b",
+        "asset_tag": "SIM-AT-BRK-B01-0005",
+        "serial": null,
+        "asset_identity_source": "simulated",
+        "rack": "DUB-B01-R02",
+        "position": 40.0,
+        "role": "management-switch",
+        "owner": "Network Engineering",
+        "fabric_domain": "not_applicable",
+        "lifecycle_state": "active",
+        "health_state": "healthy",
+        "readiness_state": "ready",
+        "ticket": null,
+        "tt_state": null,
+        "simulated_test_asset": false
+      },
+      {
+        "device": "dub-b01-r02-cs-b",
+        "asset_tag": "SIM-AT-BRK-B01-0006",
+        "serial": null,
+        "asset_identity_source": "simulated",
+        "rack": "DUB-B01-R02",
+        "position": 39.0,
+        "role": "console-server",
+        "owner": "Network Engineering",
+        "fabric_domain": "not_applicable",
+        "lifecycle_state": "active",
+        "health_state": "healthy",
+        "readiness_state": "ready",
+        "ticket": null,
+        "tt_state": null,
+        "simulated_test_asset": false
+      },
+      {
+        "device": "dub-b01-r03-tor-a",
+        "asset_tag": "SIM-AT-BRK-B01-0007",
+        "serial": null,
+        "asset_identity_source": "simulated",
+        "rack": "DUB-B01-R03",
+        "position": 42.0,
+        "role": "tor-switch",
+        "owner": "Network Engineering",
+        "fabric_domain": "fabric_a",
+        "lifecycle_state": "active",
+        "health_state": "healthy",
+        "readiness_state": "ready",
+        "ticket": null,
+        "tt_state": null,
+        "simulated_test_asset": false
+      },
+      {
+        "device": "dub-b01-r03-tor-b",
+        "asset_tag": "SIM-AT-BRK-B01-0008",
+        "serial": null,
+        "asset_identity_source": "simulated",
+        "rack": "DUB-B01-R03",
+        "position": 41.0,
+        "role": "tor-switch",
+        "owner": "Network Engineering",
+        "fabric_domain": "fabric_b",
+        "lifecycle_state": "active",
+        "health_state": "healthy",
+        "readiness_state": "ready",
+        "ticket": null,
+        "tt_state": null,
+        "simulated_test_asset": false
+      },
+      {
+        "device": "dub-b01-r04-tor-a",
+        "asset_tag": "SIM-AT-BRK-B01-0009",
+        "serial": null,
+        "asset_identity_source": "simulated",
+        "rack": "DUB-B01-R04",
+        "position": 42.0,
+        "role": "tor-switch",
+        "owner": "Network Engineering",
+        "fabric_domain": "fabric_a",
+        "lifecycle_state": "active",
+        "health_state": "healthy",
+        "readiness_state": "ready",
+        "ticket": null,
+        "tt_state": null,
+        "simulated_test_asset": false
+      },
+      {
+        "device": "dub-b01-r04-tor-b",
+        "asset_tag": "SIM-AT-BRK-B01-0010",
+        "serial": null,
+        "asset_identity_source": "simulated",
+        "rack": "DUB-B01-R04",
+        "position": 41.0,
+        "role": "tor-switch",
+        "owner": "Network Engineering",
+        "fabric_domain": "fabric_b",
+        "lifecycle_state": "active",
+        "health_state": "healthy",
+        "readiness_state": "ready",
+        "ticket": null,
+        "tt_state": null,
+        "simulated_test_asset": false
+      },
+      {
+        "device": "dub-b01-r05-tor-a",
+        "asset_tag": "SIM-AT-BRK-B01-0011",
+        "serial": null,
+        "asset_identity_source": "simulated",
+        "rack": "DUB-B01-R05",
+        "position": 42.0,
+        "role": "tor-switch",
+        "owner": "Network Engineering",
+        "fabric_domain": "fabric_a",
+        "lifecycle_state": "active",
+        "health_state": "healthy",
+        "readiness_state": "ready",
+        "ticket": null,
+        "tt_state": null,
+        "simulated_test_asset": false
+      },
+      {
+        "device": "dub-b01-r05-tor-b",
+        "asset_tag": "SIM-AT-BRK-B01-0012",
+        "serial": null,
+        "asset_identity_source": "simulated",
+        "rack": "DUB-B01-R05",
+        "position": 41.0,
+        "role": "tor-switch",
+        "owner": "Network Engineering",
+        "fabric_domain": "fabric_b",
+        "lifecycle_state": "active",
+        "health_state": "healthy",
+        "readiness_state": "ready",
+        "ticket": null,
+        "tt_state": null,
+        "simulated_test_asset": false
+      },
+      {
+        "device": "dub-b01-r06-tor-a",
+        "asset_tag": "SIM-AT-BRK-B01-0013",
+        "serial": null,
+        "asset_identity_source": "simulated",
+        "rack": "DUB-B01-R06",
+        "position": 42.0,
+        "role": "tor-switch",
+        "owner": "Network Engineering",
+        "fabric_domain": "fabric_a",
+        "lifecycle_state": "active",
+        "health_state": "healthy",
+        "readiness_state": "ready",
+        "ticket": null,
+        "tt_state": null,
+        "simulated_test_asset": false
+      },
+      {
+        "device": "dub-b01-r06-tor-b",
+        "asset_tag": "SIM-AT-BRK-B01-0014",
+        "serial": null,
+        "asset_identity_source": "simulated",
+        "rack": "DUB-B01-R06",
+        "position": 41.0,
+        "role": "tor-switch",
+        "owner": "Network Engineering",
+        "fabric_domain": "fabric_b",
+        "lifecycle_state": "active",
+        "health_state": "healthy",
+        "readiness_state": "ready",
+        "ticket": null,
+        "tt_state": null,
+        "simulated_test_asset": false
+      },
+      {
+        "device": "dub-b01-r07-tor-a",
+        "asset_tag": "SIM-AT-BRK-B01-0015",
+        "serial": null,
+        "asset_identity_source": "simulated",
+        "rack": "DUB-B01-R07",
+        "position": 42.0,
+        "role": "tor-switch",
+        "owner": "Network Engineering",
+        "fabric_domain": "fabric_a",
+        "lifecycle_state": "active",
+        "health_state": "healthy",
+        "readiness_state": "ready",
+        "ticket": null,
+        "tt_state": null,
+        "simulated_test_asset": false
+      },
+      {
+        "device": "dub-b01-r07-tor-b",
+        "asset_tag": "SIM-AT-BRK-B01-0016",
+        "serial": null,
+        "asset_identity_source": "simulated",
+        "rack": "DUB-B01-R07",
+        "position": 41.0,
+        "role": "tor-switch",
+        "owner": "Network Engineering",
+        "fabric_domain": "fabric_b",
+        "lifecycle_state": "active",
+        "health_state": "healthy",
+        "readiness_state": "ready",
+        "ticket": null,
+        "tt_state": null,
+        "simulated_test_asset": false
+      },
+      {
+        "device": "dub-b01-r08-tor-a",
+        "asset_tag": "SIM-AT-BRK-B01-0017",
+        "serial": null,
+        "asset_identity_source": "simulated",
+        "rack": "DUB-B01-R08",
+        "position": 42.0,
+        "role": "tor-switch",
+        "owner": "Network Engineering",
+        "fabric_domain": "fabric_a",
+        "lifecycle_state": "active",
+        "health_state": "healthy",
+        "readiness_state": "ready",
+        "ticket": null,
+        "tt_state": null,
+        "simulated_test_asset": false
+      },
+      {
+        "device": "dub-b01-r08-tor-b",
+        "asset_tag": "SIM-AT-BRK-B01-0018",
+        "serial": null,
+        "asset_identity_source": "simulated",
+        "rack": "DUB-B01-R08",
+        "position": 41.0,
+        "role": "tor-switch",
+        "owner": "Network Engineering",
+        "fabric_domain": "fabric_b",
+        "lifecycle_state": "active",
+        "health_state": "healthy",
+        "readiness_state": "ready",
+        "ticket": null,
+        "tt_state": null,
+        "simulated_test_asset": false
+      },
+      {
+        "device": "dub-b01-r09-tor-a",
+        "asset_tag": "SIM-AT-BRK-B01-0019",
+        "serial": null,
+        "asset_identity_source": "simulated",
+        "rack": "DUB-B01-R09",
+        "position": 42.0,
+        "role": "tor-switch",
+        "owner": "Network Engineering",
+        "fabric_domain": "fabric_a",
+        "lifecycle_state": "active",
+        "health_state": "healthy",
+        "readiness_state": "ready",
+        "ticket": null,
+        "tt_state": null,
+        "simulated_test_asset": false
+      },
+      {
+        "device": "dub-b01-r09-tor-b",
+        "asset_tag": "SIM-AT-BRK-B01-0020",
+        "serial": null,
+        "asset_identity_source": "simulated",
+        "rack": "DUB-B01-R09",
+        "position": 41.0,
+        "role": "tor-switch",
+        "owner": "Network Engineering",
+        "fabric_domain": "fabric_b",
+        "lifecycle_state": "active",
+        "health_state": "healthy",
+        "readiness_state": "ready",
+        "ticket": null,
+        "tt_state": null,
+        "simulated_test_asset": false
+      },
+      {
+        "device": "dub-b01-r03-sim-cmp-01",
+        "asset_tag": "SIM-AT-BRK-B01-0021",
+        "serial": null,
+        "asset_identity_source": "simulated",
+        "rack": "DUB-B01-R03",
+        "position": 20.0,
+        "role": "hypervisor",
+        "owner": "DCO Operations",
+        "fabric_domain": "not_applicable",
+        "lifecycle_state": "active",
+        "health_state": "healthy",
+        "readiness_state": "ready",
+        "ticket": null,
+        "tt_state": null,
+        "simulated_test_asset": true
+      },
+      {
+        "device": "dub-b01-r04-sim-sto-01",
+        "asset_tag": "SIM-AT-BRK-B01-0022",
+        "serial": null,
+        "asset_identity_source": "simulated",
+        "rack": "DUB-B01-R04",
+        "position": 20.0,
+        "role": "storage",
+        "owner": "DCO Operations",
+        "fabric_domain": "not_applicable",
+        "lifecycle_state": "active",
+        "health_state": "healthy",
+        "readiness_state": "ready",
+        "ticket": null,
+        "tt_state": null,
+        "simulated_test_asset": true
+      }
+    ],
+    "readiness": {
+      "dub-b01-spine-a": {
+        "ready": true,
+        "reasons": [],
+        "checks": {
+          "asset_identity_known": true,
+          "ownership_known": true,
+          "lifecycle_valid": true,
+          "health_healthy": true,
+          "no_open_critical_tt": true,
+          "management_modelled": true,
+          "management_path": true,
+          "console_path": true,
+          "power_a_b": true,
+          "physical_validation": true,
+          "network_metadata_intact": true,
+          "protected_routing_fabric_intact": true
+        }
+      },
+      "dub-b01-r01-oob-sw-a": {
+        "ready": true,
+        "reasons": [],
+        "checks": {
+          "asset_identity_known": true,
+          "ownership_known": true,
+          "lifecycle_valid": true,
+          "health_healthy": true,
+          "no_open_critical_tt": true,
+          "management_modelled": true,
+          "management_path": "N/A",
+          "console_path": "N/A",
+          "power_a_b": true,
+          "physical_validation": true,
+          "network_metadata_intact": "N/A",
+          "protected_routing_fabric_intact": true
+        }
+      },
+      "dub-b01-r01-cs-a": {
+        "ready": true,
+        "reasons": [],
+        "checks": {
+          "asset_identity_known": true,
+          "ownership_known": true,
+          "lifecycle_valid": true,
+          "health_healthy": true,
+          "no_open_critical_tt": true,
+          "management_modelled": true,
+          "management_path": true,
+          "console_path": "N/A",
+          "power_a_b": true,
+          "physical_validation": true,
+          "network_metadata_intact": "N/A",
+          "protected_routing_fabric_intact": true
+        }
+      },
+      "dub-b01-spine-b": {
+        "ready": true,
+        "reasons": [],
+        "checks": {
+          "asset_identity_known": true,
+          "ownership_known": true,
+          "lifecycle_valid": true,
+          "health_healthy": true,
+          "no_open_critical_tt": true,
+          "management_modelled": true,
+          "management_path": true,
+          "console_path": true,
+          "power_a_b": true,
+          "physical_validation": true,
+          "network_metadata_intact": true,
+          "protected_routing_fabric_intact": true
+        }
+      },
+      "dub-b01-r02-oob-sw-b": {
+        "ready": true,
+        "reasons": [],
+        "checks": {
+          "asset_identity_known": true,
+          "ownership_known": true,
+          "lifecycle_valid": true,
+          "health_healthy": true,
+          "no_open_critical_tt": true,
+          "management_modelled": true,
+          "management_path": "N/A",
+          "console_path": "N/A",
+          "power_a_b": true,
+          "physical_validation": true,
+          "network_metadata_intact": "N/A",
+          "protected_routing_fabric_intact": true
+        }
+      },
+      "dub-b01-r02-cs-b": {
+        "ready": true,
+        "reasons": [],
+        "checks": {
+          "asset_identity_known": true,
+          "ownership_known": true,
+          "lifecycle_valid": true,
+          "health_healthy": true,
+          "no_open_critical_tt": true,
+          "management_modelled": true,
+          "management_path": true,
+          "console_path": "N/A",
+          "power_a_b": true,
+          "physical_validation": true,
+          "network_metadata_intact": "N/A",
+          "protected_routing_fabric_intact": true
+        }
+      },
+      "dub-b01-r03-tor-a": {
+        "ready": true,
+        "reasons": [],
+        "checks": {
+          "asset_identity_known": true,
+          "ownership_known": true,
+          "lifecycle_valid": true,
+          "health_healthy": true,
+          "no_open_critical_tt": true,
+          "management_modelled": true,
+          "management_path": true,
+          "console_path": true,
+          "power_a_b": true,
+          "physical_validation": true,
+          "network_metadata_intact": true,
+          "protected_routing_fabric_intact": true
+        }
+      },
+      "dub-b01-r03-tor-b": {
+        "ready": true,
+        "reasons": [],
+        "checks": {
+          "asset_identity_known": true,
+          "ownership_known": true,
+          "lifecycle_valid": true,
+          "health_healthy": true,
+          "no_open_critical_tt": true,
+          "management_modelled": true,
+          "management_path": true,
+          "console_path": true,
+          "power_a_b": true,
+          "physical_validation": true,
+          "network_metadata_intact": true,
+          "protected_routing_fabric_intact": true
+        }
+      },
+      "dub-b01-r04-tor-a": {
+        "ready": true,
+        "reasons": [],
+        "checks": {
+          "asset_identity_known": true,
+          "ownership_known": true,
+          "lifecycle_valid": true,
+          "health_healthy": true,
+          "no_open_critical_tt": true,
+          "management_modelled": true,
+          "management_path": true,
+          "console_path": true,
+          "power_a_b": true,
+          "physical_validation": true,
+          "network_metadata_intact": true,
+          "protected_routing_fabric_intact": true
+        }
+      },
+      "dub-b01-r04-tor-b": {
+        "ready": true,
+        "reasons": [],
+        "checks": {
+          "asset_identity_known": true,
+          "ownership_known": true,
+          "lifecycle_valid": true,
+          "health_healthy": true,
+          "no_open_critical_tt": true,
+          "management_modelled": true,
+          "management_path": true,
+          "console_path": true,
+          "power_a_b": true,
+          "physical_validation": true,
+          "network_metadata_intact": true,
+          "protected_routing_fabric_intact": true
+        }
+      },
+      "dub-b01-r05-tor-a": {
+        "ready": true,
+        "reasons": [],
+        "checks": {
+          "asset_identity_known": true,
+          "ownership_known": true,
+          "lifecycle_valid": true,
+          "health_healthy": true,
+          "no_open_critical_tt": true,
+          "management_modelled": true,
+          "management_path": true,
+          "console_path": true,
+          "power_a_b": true,
+          "physical_validation": true,
+          "network_metadata_intact": true,
+          "protected_routing_fabric_intact": true
+        }
+      },
+      "dub-b01-r05-tor-b": {
+        "ready": true,
+        "reasons": [],
+        "checks": {
+          "asset_identity_known": true,
+          "ownership_known": true,
+          "lifecycle_valid": true,
+          "health_healthy": true,
+          "no_open_critical_tt": true,
+          "management_modelled": true,
+          "management_path": true,
+          "console_path": true,
+          "power_a_b": true,
+          "physical_validation": true,
+          "network_metadata_intact": true,
+          "protected_routing_fabric_intact": true
+        }
+      },
+      "dub-b01-r06-tor-a": {
+        "ready": true,
+        "reasons": [],
+        "checks": {
+          "asset_identity_known": true,
+          "ownership_known": true,
+          "lifecycle_valid": true,
+          "health_healthy": true,
+          "no_open_critical_tt": true,
+          "management_modelled": true,
+          "management_path": true,
+          "console_path": true,
+          "power_a_b": true,
+          "physical_validation": true,
+          "network_metadata_intact": true,
+          "protected_routing_fabric_intact": true
+        }
+      },
+      "dub-b01-r06-tor-b": {
+        "ready": true,
+        "reasons": [],
+        "checks": {
+          "asset_identity_known": true,
+          "ownership_known": true,
+          "lifecycle_valid": true,
+          "health_healthy": true,
+          "no_open_critical_tt": true,
+          "management_modelled": true,
+          "management_path": true,
+          "console_path": true,
+          "power_a_b": true,
+          "physical_validation": true,
+          "network_metadata_intact": true,
+          "protected_routing_fabric_intact": true
+        }
+      },
+      "dub-b01-r07-tor-a": {
+        "ready": true,
+        "reasons": [],
+        "checks": {
+          "asset_identity_known": true,
+          "ownership_known": true,
+          "lifecycle_valid": true,
+          "health_healthy": true,
+          "no_open_critical_tt": true,
+          "management_modelled": true,
+          "management_path": true,
+          "console_path": true,
+          "power_a_b": true,
+          "physical_validation": true,
+          "network_metadata_intact": true,
+          "protected_routing_fabric_intact": true
+        }
+      },
+      "dub-b01-r07-tor-b": {
+        "ready": true,
+        "reasons": [],
+        "checks": {
+          "asset_identity_known": true,
+          "ownership_known": true,
+          "lifecycle_valid": true,
+          "health_healthy": true,
+          "no_open_critical_tt": true,
+          "management_modelled": true,
+          "management_path": true,
+          "console_path": true,
+          "power_a_b": true,
+          "physical_validation": true,
+          "network_metadata_intact": true,
+          "protected_routing_fabric_intact": true
+        }
+      },
+      "dub-b01-r08-tor-a": {
+        "ready": true,
+        "reasons": [],
+        "checks": {
+          "asset_identity_known": true,
+          "ownership_known": true,
+          "lifecycle_valid": true,
+          "health_healthy": true,
+          "no_open_critical_tt": true,
+          "management_modelled": true,
+          "management_path": true,
+          "console_path": true,
+          "power_a_b": true,
+          "physical_validation": true,
+          "network_metadata_intact": true,
+          "protected_routing_fabric_intact": true
+        }
+      },
+      "dub-b01-r08-tor-b": {
+        "ready": true,
+        "reasons": [],
+        "checks": {
+          "asset_identity_known": true,
+          "ownership_known": true,
+          "lifecycle_valid": true,
+          "health_healthy": true,
+          "no_open_critical_tt": true,
+          "management_modelled": true,
+          "management_path": true,
+          "console_path": true,
+          "power_a_b": true,
+          "physical_validation": true,
+          "network_metadata_intact": true,
+          "protected_routing_fabric_intact": true
+        }
+      },
+      "dub-b01-r09-tor-a": {
+        "ready": true,
+        "reasons": [],
+        "checks": {
+          "asset_identity_known": true,
+          "ownership_known": true,
+          "lifecycle_valid": true,
+          "health_healthy": true,
+          "no_open_critical_tt": true,
+          "management_modelled": true,
+          "management_path": true,
+          "console_path": true,
+          "power_a_b": true,
+          "physical_validation": true,
+          "network_metadata_intact": true,
+          "protected_routing_fabric_intact": true
+        }
+      },
+      "dub-b01-r09-tor-b": {
+        "ready": true,
+        "reasons": [],
+        "checks": {
+          "asset_identity_known": true,
+          "ownership_known": true,
+          "lifecycle_valid": true,
+          "health_healthy": true,
+          "no_open_critical_tt": true,
+          "management_modelled": true,
+          "management_path": true,
+          "console_path": true,
+          "power_a_b": true,
+          "physical_validation": true,
+          "network_metadata_intact": true,
+          "protected_routing_fabric_intact": true
+        }
+      },
+      "dub-b01-r03-sim-cmp-01": {
+        "ready": true,
+        "reasons": [],
+        "checks": {
+          "asset_identity_known": true,
+          "ownership_known": true,
+          "lifecycle_valid": true,
+          "health_healthy": true,
+          "no_open_critical_tt": true,
+          "management_modelled": true,
+          "management_path": true,
+          "console_path": "N/A",
+          "power_a_b": true,
+          "physical_validation": true,
+          "network_metadata_intact": "N/A",
+          "protected_routing_fabric_intact": true
+        }
+      },
+      "dub-b01-r04-sim-sto-01": {
+        "ready": true,
+        "reasons": [],
+        "checks": {
+          "asset_identity_known": true,
+          "ownership_known": true,
+          "lifecycle_valid": true,
+          "health_healthy": true,
+          "no_open_critical_tt": true,
+          "management_modelled": true,
+          "management_path": true,
+          "console_path": "N/A",
+          "power_a_b": true,
+          "physical_validation": true,
+          "network_metadata_intact": "N/A",
+          "protected_routing_fabric_intact": true
+        }
+      }
+    },
+    "schema": {
+      "custom_fields": [
+        "asset_identity_source",
+        "health_state",
+        "last_health_event",
+        "readiness_state",
+        "replacement_state",
+        "tt_priority",
+        "tt_state"
+      ],
+      "choice_sets": {
+        "Health State": [
+          [
+            "healthy",
+            "Healthy"
+          ],
+          [
+            "degraded",
+            "Degraded"
+          ],
+          [
+            "failed",
+            "Failed"
+          ],
+          [
+            "under_repair",
+            "Under Repair"
+          ],
+          [
+            "validating",
+            "Validating"
+          ]
+        ],
+        "Readiness State": [
+          [
+            "ready",
+            "Ready"
+          ],
+          [
+            "not_ready",
+            "Not Ready"
+          ]
+        ],
+        "TT State": [
+          [
+            "open",
+            "Open"
+          ],
+          [
+            "triaged",
+            "Triaged"
+          ],
+          [
+            "assigned",
+            "Assigned"
+          ],
+          [
+            "in_progress",
+            "In Progress"
+          ],
+          [
+            "validating",
+            "Validating"
+          ],
+          [
+            "resolved",
+            "Resolved"
+          ],
+          [
+            "closed",
+            "Closed"
+          ]
+        ],
+        "TT Priority": [
+          [
+            "p1",
+            "P1 - Critical"
+          ],
+          [
+            "p2",
+            "P2 - High"
+          ],
+          [
+            "p3",
+            "P3 - Medium"
+          ],
+          [
+            "p4",
+            "P4 - Low"
+          ]
+        ],
+        "Replacement State": [
+          [
+            "none",
+            "None"
+          ],
+          [
+            "replacement_requested",
+            "Replacement Requested"
+          ],
+          [
+            "replacement_authorized",
+            "Replacement Authorized"
+          ],
+          [
+            "repair_or_replacement",
+            "Repair Or Replacement"
+          ],
+          [
+            "validating",
+            "Validating"
+          ],
+          [
+            "return_to_service",
+            "Return To Service"
+          ]
+        ],
+        "Asset Identity Source": [
+          [
+            "simulated",
+            "Simulated (synthetic lab identifier)"
+          ],
+          [
+            "vendor_serial",
+            "Vendor serial (verified)"
+          ]
+        ]
+      },
+      "concept_separation": {
+        "lifecycle_state": "asset lifecycle (unchanged by workflows)",
+        "commissioning_state": "deployment readiness (unchanged by workflows)",
+        "health_state": "operational condition",
+        "readiness_state": "readiness gate result"
+      }
+    },
+    "monitoring_event_model": {
+      "fixture": "05-automation/config/stage18e-monitoring-events.json",
+      "source": "SIMULATED_MONITORING",
+      "fields": [
+        "event_id",
+        "timestamp",
+        "device",
+        "component",
+        "event_type",
+        "severity",
+        "observed_state",
+        "source",
+        "correlation_key"
+      ],
+      "events": 9
+    },
+    "priority_matrix": {
+      "critical": {
+        "critical": "p1",
+        "high": "p1",
+        "medium": "p2",
+        "low": "p3"
+      },
+      "major": {
+        "critical": "p1",
+        "high": "p2",
+        "medium": "p2",
+        "low": "p3"
+      },
+      "minor": {
+        "critical": "p2",
+        "high": "p3",
+        "medium": "p3",
+        "low": "p4"
+      },
+      "warning": {
+        "critical": "p3",
+        "high": "p3",
+        "medium": "p4",
+        "low": "p4"
+      }
+    },
+    "checks": {
+      "t01_t10_canonical_120_unchanged": true,
+      "brownfield_unchanged": true,
+      "protected_18d_r2_definition_unchanged": true,
+      "preexisting_ips_unchanged": true,
+      "delete_count_unchanged_291": true,
+      "18c_fabric_cables_unchanged": true,
+      "18c_underlay_and_loopback_ips_unchanged": true,
+      "18c_asns_unchanged": true,
+      "18c_config_contexts_unchanged": true,
+      "18c_cisco_dell_device_types_unchanged": true,
+      "18c_cisco_dell_templates_unchanged": true,
+      "18c_oob_console_cables_unchanged": true,
+      "18c_primary_ip4_unchanged": true,
+      "18c_brk_non_mgmt_interfaces_unchanged": true,
+      "18c_vlans_unchanged": true,
+      "18c_ip_ranges_unchanged": true,
+      "prefixes_semantic_unchanged (CIDR/VRF/status/role/scope)": true,
+      "power_topology_unchanged": true,
+      "cooling_topology_unchanged": true,
+      "18c4_physical_validation_pass_20_20": true,
+      "no_device_config_push_code": true,
+      "p0_gaps_zero": true,
+      "asset_identity_22_synthetic_serial_empty": true,
+      "readiness_22_ready_and_consistent": true,
+      "health_22_healthy": true,
+      "no_open_tt": true,
+      "read_only_changelog_unchanged": true
+    }
+  },
+  "stage18e": {
+    "stage": "18E",
+    "timestamp_utc": "20261205T104354Z",
+    "result": "FAIL",
+    "scenarios": {
+      "dimm": {
+        "device": "dub-b01-r03-sim-cmp-01",
+        "ticket": "TT-18E-0001",
+        "replacement_ticket": "RPL-18E-0001",
+        "verify": {
+          "result": null,
+          "evidence": null
+        },
+        "last_apply": {
+          "result": null,
+          "evidence": null,
+          "executed_writes": 0
+        },
+        "journal_transitions": 0,
+        "transition_names": [],
+        "policy_blocks": [],
+        "deduplication": [],
+        "questions_at_failure": null,
+        "questions_now": {
+          "WHAT failed?": "memory_ecc_uncorrectable on DIMM-A1 (SIMULATED: uncorrectable ECC error threshold exceeded on DIMM-A1; source SIMULATED_MONITORING)",
+          "WHERE is it?": "Dublin Private Data Centre / DUB-B01-R03 U20.0 / device dub-b01-r03-sim-cmp-01 (Hypervisor, Simulated Compute Server 1U)",
+          "WHO owns it?": "DCO Operations (operational_owner=dco, criticality=medium, tier=tier_2)",
+          "WHAT service/fabric is affected?": "brick BRK-B01, Hypervisor service tier tier_2 (fabric not_applicable); component DIMM-A1 role Memory Module",
+          "WHAT is its management IP?": "10.10.10.40/24 on bmc0 via ('dub-b01-r01-oob-sw-a', 'GigabitEthernet1/0/20')",
+          "HOW do I reach console?": "N/A (console_required is not true)",
+          "HOW is it powered?": "PSU1->dub-b01-r03-pdu-a/DUB-B01-R03-FEED-A (a); PSU2->dub-b01-r03-pdu-b/DUB-B01-R03-FEED-B (b) (class dual_a_b)",
+          "WHAT ticket exists?": "None priority None state None (simulated J5-style TT; 0 journal transitions)",
+          "WHAT is its current health?": "healthy",
+          "IS replacement authorized?": "yes - None authorized=False (state none; authorisation step recorded: False)",
+          "HAS remediation occurred?": "no - SIMULATED_REMEDIATION (no physical hardware action)",
+          "HAS validation passed?": "no - health checks step 12; clear event EVT-18E-0003",
+          "CAN it return to service?": "no - readiness gate ready=True reasons=[]; readiness_state=ready"
+        },
+        "inventory_items": {
+          "DIMM-A1": "active",
+          "DIMM-A2": "active",
+          "DIMM-B1": "active",
+          "DIMM-B2": "active"
+        }
+      },
+      "media": {
+        "device": "dub-b01-r04-sim-sto-01",
+        "ticket": "TT-18E-0002",
+        "replacement_ticket": "RPL-18E-0002",
+        "verify": {
+          "result": null,
+          "evidence": null
+        },
+        "last_apply": {
+          "result": null,
+          "evidence": null,
+          "executed_writes": 0
+        },
+        "journal_transitions": 0,
+        "transition_names": [],
+        "policy_blocks": [],
+        "deduplication": [],
+        "questions_at_failure": null,
+        "questions_now": {
+          "WHAT failed?": "media_error_predictive_failure on DISK-02 (SIMULATED: SMART predictive failure and media errors on DISK-02; source SIMULATED_MONITORING)",
+          "WHERE is it?": "Dublin Private Data Centre / DUB-B01-R04 U20.0 / device dub-b01-r04-sim-sto-01 (Storage, Simulated Storage Server 2U)",
+          "WHO owns it?": "DCO Operations (operational_owner=dco, criticality=medium, tier=tier_2)",
+          "WHAT service/fabric is affected?": "brick BRK-B01, Storage service tier tier_2 (fabric not_applicable); component DISK-02 role Storage Media",
+          "WHAT is its management IP?": "10.10.10.41/24 on bmc0 via ('dub-b01-r02-oob-sw-b', 'GigabitEthernet1/0/20')",
+          "HOW do I reach console?": "N/A (console_required is not true)",
+          "HOW is it powered?": "PSU1->dub-b01-r04-pdu-a/DUB-B01-R04-FEED-A (a); PSU2->dub-b01-r04-pdu-b/DUB-B01-R04-FEED-B (b) (class dual_a_b)",
+          "WHAT ticket exists?": "None priority None state None (simulated J5-style TT; 0 journal transitions)",
+          "WHAT is its current health?": "healthy",
+          "IS replacement authorized?": "yes - None authorized=False (state none; authorisation step recorded: False)",
+          "HAS remediation occurred?": "no - SIMULATED_REMEDIATION (no physical hardware action)",
+          "HAS validation passed?": "no - health checks step 12; clear event EVT-18E-0012",
+          "CAN it return to service?": "no - readiness gate ready=True reasons=[]; readiness_state=ready"
+        },
+        "inventory_items": {
+          "DISK-00": "active",
+          "DISK-01": "active",
+          "DISK-02": "active",
+          "DISK-03": "active"
+        }
+      },
+      "network": {
+        "device": "dub-b01-r03-tor-a",
+        "ticket": "TT-18E-0003",
+        "replacement_ticket": null,
+        "verify": {
+          "result": null,
+          "evidence": null
+        },
+        "last_apply": {
+          "result": null,
+          "evidence": null,
+          "executed_writes": 0
+        },
+        "journal_transitions": 0,
+        "transition_names": [],
+        "policy_blocks": [],
+        "deduplication": [],
+        "questions_at_failure": null,
+        "questions_now": {
+          "WHAT failed?": "interface_oper_down on Ethernet1/49 (SIMULATED: uplink Ethernet1/49 operationally down, CRC errors before loss of signal; source SIMULATED_MONITORING)",
+          "WHERE is it?": "Dublin Private Data Centre / DUB-B01-R03 U42.0 / device dub-b01-r03-tor-a (ToR Switch, Nexus 93180YC-FX3)",
+          "WHO owns it?": "Network Engineering (operational_owner=network, criticality=high, tier=tier_1)",
+          "WHAT service/fabric is affected?": "brick BRK-B01, fabric fabric_a, ASN 65111, loopback 10.60.254.11/32; link BRK-B01-A-01 -> peer ('dub-b01-spine-a', 'Ethernet1/1') (ASN 65001), /31 10.60.1.64/31 local ['10.60.1.65/31']",
+          "WHAT is its management IP?": "10.10.10.14/24 on mgmt0 via ('dub-b01-r01-oob-sw-a', 'GigabitEthernet1/0/2')",
+          "HOW do I reach console?": "Console -> dub-b01-r01-cs-a:Port 2",
+          "HOW is it powered?": "PSU1->dub-b01-r03-pdu-a/DUB-B01-R03-FEED-A (a); PSU2->dub-b01-r03-pdu-b/DUB-B01-R03-FEED-B (b) (class dual_a_b)",
+          "WHAT ticket exists?": "None priority None state None (simulated J5-style TT; 0 journal transitions)",
+          "WHAT is its current health?": "healthy",
+          "IS replacement authorized?": "not required (no replacement in this scenario; replacement_state none)",
+          "HAS remediation occurred?": "no - SIMULATED_REMEDIATION (no physical hardware action)",
+          "HAS validation passed?": "no - health checks step 12; clear event EVT-18E-0022",
+          "CAN it return to service?": "no - readiness gate ready=True reasons=[]; readiness_state=ready"
+        },
+        "inventory_items": {}
+      },
+      "psu": {
+        "device": "dub-b01-r02-cs-b",
+        "ticket": "TT-18E-0004",
+        "replacement_ticket": null,
+        "verify": {
+          "result": null,
+          "evidence": null
+        },
+        "last_apply": {
+          "result": null,
+          "evidence": null,
+          "executed_writes": 0
+        },
+        "journal_transitions": 0,
+        "transition_names": [],
+        "policy_blocks": [],
+        "deduplication": [],
+        "questions_at_failure": null,
+        "questions_now": {
+          "WHAT failed?": "psu_input_lost on PSU1 (SIMULATED: PSU1 (A-side) input power lost; device running on PSU2 (B-side) - redundancy lost; source SIMULATED_MONITORING)",
+          "WHERE is it?": "Dublin Private Data Centre / DUB-B01-R02 U39.0 / device dub-b01-r02-cs-b (Console Server, Simulated Console Server 16P)",
+          "WHO owns it?": "Network Engineering (operational_owner=network, criticality=None, tier=None)",
+          "WHAT service/fabric is affected?": "brick BRK-B01, Console Server (OOB/console service for the B-side devices); failure domain A power path {'outlet': ('dub-b01-r02-pdu-a', 'Outlet 3'), 'pdu': 'dub-b01-r02-pdu-a', 'feed': 'DUB-B01-R02-FEED-A', 'panel': 'DUB-DHB-PP-A', 'failure_domain': 'a'}; serviceable via {'outlet': ('dub-b01-r02-pdu-b', 'Outlet 3'), 'pdu': 'dub-b01-r02-pdu-b', 'feed': 'DUB-B01-R02-FEED-B', 'panel': 'DUB-DHB-PP-B', 'failure_domain': 'b'}",
+          "WHAT is its management IP?": "10.10.10.31/24 on mgmt0 via ('dub-b01-r02-oob-sw-b', 'GigabitEthernet1/0/9')",
+          "HOW do I reach console?": "N/A (console_required is not true)",
+          "HOW is it powered?": "PSU1->dub-b01-r02-pdu-a/DUB-B01-R02-FEED-A (a); PSU2->dub-b01-r02-pdu-b/DUB-B01-R02-FEED-B (b) (class dual_a_b)",
+          "WHAT ticket exists?": "None priority None state None (simulated J5-style TT; 0 journal transitions)",
+          "WHAT is its current health?": "healthy",
+          "IS replacement authorized?": "not required (no replacement in this scenario; replacement_state none)",
+          "HAS remediation occurred?": "no - SIMULATED_REMEDIATION (no physical hardware action)",
+          "HAS validation passed?": "no - health checks step 12; clear event EVT-18E-0032",
+          "CAN it return to service?": "no - readiness gate ready=True reasons=[]; readiness_state=ready"
+        },
+        "inventory_items": {}
+      }
+    },
+    "checks": {
+      "scenario_dimm_verify_pass": false,
+      "scenario_dimm_second_apply_zero_writes": false,
+      "scenario_dimm_transitions_complete": false,
+      "scenario_dimm_unauthorised_replacement_blocked": false,
+      "scenario_dimm_original_component_retained": false,
+      "scenario_media_verify_pass": false,
+      "scenario_media_second_apply_zero_writes": false,
+      "scenario_media_transitions_complete": false,
+      "scenario_media_unauthorised_replacement_blocked": false,
+      "scenario_media_original_component_retained": false,
+      "scenario_network_verify_pass": false,
+      "scenario_network_second_apply_zero_writes": false,
+      "scenario_network_transitions_complete": false,
+      "scenario_psu_verify_pass": false,
+      "scenario_psu_second_apply_zero_writes": false,
+      "scenario_psu_transitions_complete": false,
+      "scenario_dimm_duplicate_event_deduplicated": false
+    },
+    "labels": {
+      "monitoring": "SIMULATED_MONITORING",
+      "remediation": "SIMULATED_REMEDIATION",
+      "ticketing": "simulated J5-style priority TT represented in the Source of Truth; no external ITSM",
+      "readiness": "generic Morpheus-style readiness concept (project-defined), not AWS Morpheus"
+    }
+  },
+  "physical_validation_evidence": "18c4-physical-validation-20261204T232948Z.json"
+}

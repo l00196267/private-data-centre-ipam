@@ -1,0 +1,143 @@
+{
+  "fixture": "stage18e-monitoring-events",
+  "version": 1,
+  "source_label": "SIMULATED_MONITORING",
+  "disclaimer": "Deterministic synthetic monitoring events for research reproducibility. No live telemetry, SNMP, gNMI, Prometheus or vendor log is involved. Timestamps are fixed fixture values, not observation times.",
+  "events": [
+    {
+      "event_id": "EVT-18E-0001",
+      "timestamp": "2026-12-05T10:00:00Z",
+      "device": "dub-b01-r03-sim-cmp-01",
+      "component": {
+        "kind": "inventory_item",
+        "name": "DIMM-A1"
+      },
+      "event_type": "memory_ecc_uncorrectable",
+      "severity": "major",
+      "observed_state": "failed",
+      "source": "SIMULATED_MONITORING",
+      "correlation_key": "dub-b01-r03-sim-cmp-01|DIMM-A1|memory_ecc",
+      "message": "SIMULATED: uncorrectable ECC error threshold exceeded on DIMM-A1"
+    },
+    {
+      "event_id": "EVT-18E-0002",
+      "timestamp": "2026-12-05T10:00:30Z",
+      "device": "dub-b01-r03-sim-cmp-01",
+      "component": {
+        "kind": "inventory_item",
+        "name": "DIMM-A1"
+      },
+      "event_type": "memory_ecc_uncorrectable",
+      "severity": "major",
+      "observed_state": "failed",
+      "source": "SIMULATED_MONITORING",
+      "correlation_key": "dub-b01-r03-sim-cmp-01|DIMM-A1|memory_ecc",
+      "message": "SIMULATED: repeat of EVT-18E-0001 (same correlation key) - must be de-duplicated, no second TT"
+    },
+    {
+      "event_id": "EVT-18E-0003",
+      "timestamp": "2026-12-05T11:30:00Z",
+      "device": "dub-b01-r03-sim-cmp-01",
+      "component": {
+        "kind": "inventory_item",
+        "name": "DIMM-A1-R1"
+      },
+      "event_type": "memory_ecc_cleared",
+      "severity": "info",
+      "observed_state": "healthy",
+      "source": "SIMULATED_MONITORING",
+      "correlation_key": "dub-b01-r03-sim-cmp-01|DIMM-A1|memory_ecc",
+      "message": "SIMULATED: no ECC errors on replacement DIMM-A1-R1 during validation window"
+    },
+    {
+      "event_id": "EVT-18E-0011",
+      "timestamp": "2026-12-05T12:00:00Z",
+      "device": "dub-b01-r04-sim-sto-01",
+      "component": {
+        "kind": "inventory_item",
+        "name": "DISK-02"
+      },
+      "event_type": "media_error_predictive_failure",
+      "severity": "major",
+      "observed_state": "failed",
+      "source": "SIMULATED_MONITORING",
+      "correlation_key": "dub-b01-r04-sim-sto-01|DISK-02|media",
+      "message": "SIMULATED: SMART predictive failure and media errors on DISK-02"
+    },
+    {
+      "event_id": "EVT-18E-0012",
+      "timestamp": "2026-12-05T13:30:00Z",
+      "device": "dub-b01-r04-sim-sto-01",
+      "component": {
+        "kind": "inventory_item",
+        "name": "DISK-02-R1"
+      },
+      "event_type": "media_rebuild_complete",
+      "severity": "info",
+      "observed_state": "healthy",
+      "source": "SIMULATED_MONITORING",
+      "correlation_key": "dub-b01-r04-sim-sto-01|DISK-02|media",
+      "message": "SIMULATED: array rebuild onto DISK-02-R1 complete, no media errors"
+    },
+    {
+      "event_id": "EVT-18E-0021",
+      "timestamp": "2026-12-05T14:00:00Z",
+      "device": "dub-b01-r03-tor-a",
+      "component": {
+        "kind": "interface",
+        "name": "Ethernet1/49"
+      },
+      "event_type": "interface_oper_down",
+      "severity": "critical",
+      "observed_state": "degraded",
+      "source": "SIMULATED_MONITORING",
+      "correlation_key": "dub-b01-r03-tor-a|Ethernet1/49|link",
+      "message": "SIMULATED: uplink Ethernet1/49 operationally down, CRC errors before loss of signal"
+    },
+    {
+      "event_id": "EVT-18E-0022",
+      "timestamp": "2026-12-05T14:45:00Z",
+      "device": "dub-b01-r03-tor-a",
+      "component": {
+        "kind": "interface",
+        "name": "Ethernet1/49"
+      },
+      "event_type": "interface_oper_up",
+      "severity": "info",
+      "observed_state": "healthy",
+      "source": "SIMULATED_MONITORING",
+      "correlation_key": "dub-b01-r03-tor-a|Ethernet1/49|link",
+      "message": "SIMULATED: Ethernet1/49 up, error counters stable during validation window"
+    },
+    {
+      "event_id": "EVT-18E-0031",
+      "timestamp": "2026-12-05T15:00:00Z",
+      "device": "dub-b01-r02-cs-b",
+      "component": {
+        "kind": "power_port",
+        "name": "PSU1"
+      },
+      "event_type": "psu_input_lost",
+      "severity": "major",
+      "observed_state": "degraded",
+      "source": "SIMULATED_MONITORING",
+      "correlation_key": "dub-b01-r02-cs-b|PSU1|power",
+      "message": "SIMULATED: PSU1 (A-side) input power lost; device running on PSU2 (B-side) - redundancy lost"
+    },
+    {
+      "event_id": "EVT-18E-0032",
+      "timestamp": "2026-12-05T15:40:00Z",
+      "device": "dub-b01-r02-cs-b",
+      "component": {
+        "kind": "power_port",
+        "name": "PSU1"
+      },
+      "event_type": "psu_input_restored",
+      "severity": "info",
+      "observed_state": "healthy",
+      "source": "SIMULATED_MONITORING",
+      "correlation_key": "dub-b01-r02-cs-b|PSU1|power",
+      "message": "SIMULATED: PSU1 input restored, both PSUs reporting OK during validation window - A/B redundancy restored"
+    }
+  ]
+}

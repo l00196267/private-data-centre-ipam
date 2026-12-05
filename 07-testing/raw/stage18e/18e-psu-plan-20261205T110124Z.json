@@ -1,0 +1,373 @@
+{
+  "stage": "18E",
+  "scenario": "psu",
+  "mode": "plan",
+  "timestamp_utc": "20261205T110124Z",
+  "result": "PLANNED",
+  "ticket": "TT-18E-0004",
+  "replacement_ticket": null,
+  "change_reference": "CHG-18E-4-PSU",
+  "device": "dub-b01-r02-cs-b",
+  "events": {
+    "failure": {
+      "event_id": "EVT-18E-0031",
+      "timestamp": "2026-12-05T15:00:00Z",
+      "device": "dub-b01-r02-cs-b",
+      "component": {
+        "kind": "power_port",
+        "name": "PSU1"
+      },
+      "event_type": "psu_input_lost",
+      "severity": "major",
+      "observed_state": "degraded",
+      "source": "SIMULATED_MONITORING",
+      "correlation_key": "dub-b01-r02-cs-b|PSU1|power",
+      "message": "SIMULATED: PSU1 (A-side) input power lost; device running on PSU2 (B-side) - redundancy lost"
+    },
+    "duplicate": null,
+    "clear": {
+      "event_id": "EVT-18E-0032",
+      "timestamp": "2026-12-05T15:40:00Z",
+      "device": "dub-b01-r02-cs-b",
+      "component": {
+        "kind": "power_port",
+        "name": "PSU1"
+      },
+      "event_type": "psu_input_restored",
+      "severity": "info",
+      "observed_state": "healthy",
+      "source": "SIMULATED_MONITORING",
+      "correlation_key": "dub-b01-r02-cs-b|PSU1|power",
+      "message": "SIMULATED: PSU1 input restored, both PSUs reporting OK during validation window - A/B redundancy restored"
+    }
+  },
+  "labels": {
+    "monitoring": "SIMULATED_MONITORING",
+    "remediation": "SIMULATED_REMEDIATION",
+    "ticketing": "simulated J5-style priority TT represented in the Source of Truth (no external ITSM)"
+  },
+  "steps_already_done": [],
+  "records": [
+    {
+      "step": 1,
+      "name": "EVENT_INGESTED_HEALTH_DEGRADED",
+      "status": "PENDING"
+    },
+    {
+      "step": 2,
+      "name": "DUPLICATE_EVENT_DEDUPLICATED",
+      "status": "PENDING"
+    },
+    {
+      "step": 3,
+      "name": "TT_OPEN",
+      "status": "PENDING"
+    },
+    {
+      "step": 4,
+      "name": "TT_TRIAGED",
+      "status": "PENDING"
+    },
+    {
+      "step": 5,
+      "name": "TT_ASSIGNED",
+      "status": "PENDING"
+    },
+    {
+      "step": 6,
+      "name": "BREAK_FIX_OPENED_IN_PROGRESS",
+      "status": "PENDING"
+    },
+    {
+      "step": 10,
+      "name": "REPAIR_OR_REPLACEMENT",
+      "status": "PENDING"
+    },
+    {
+      "step": 11,
+      "name": "VALIDATING",
+      "status": "PENDING"
+    },
+    {
+      "step": 12,
+      "name": "HEALTH_CHECKS_PASS_HEALTHY",
+      "status": "PENDING"
+    },
+    {
+      "step": 13,
+      "name": "READINESS_GATE_PASS_READY",
+      "status": "PENDING"
+    },
+    {
+      "step": 14,
+      "name": "RETURN_TO_SERVICE",
+      "status": "PENDING"
+    },
+    {
+      "step": 15,
+      "name": "TT_RESOLVED",
+      "status": "PENDING"
+    },
+    {
+      "step": 16,
+      "name": "TT_CLOSED",
+      "status": "PENDING"
+    }
+  ],
+  "policy_blocks": [],
+  "deduplication": [],
+  "blocked": [],
+  "stop": null,
+  "remaining_steps": [
+    1,
+    3,
+    4,
+    5,
+    6,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16
+  ],
+  "final_state": {
+    "health_state": "healthy",
+    "readiness_state": "ready",
+    "tt_state": null,
+    "incident_ticket": null,
+    "replacement_state": "none",
+    "replacement_authorized": false,
+    "lifecycle_state": "active",
+    "commissioning_state": "complete"
+  },
+  "expected_final_state": {
+    "health_state": "healthy",
+    "readiness_state": "ready",
+    "tt_state": "closed",
+    "incident_ticket": "TT-18E-0004",
+    "replacement_state": "none",
+    "lifecycle_state": "active"
+  },
+  "final_state_ok": false,
+  "inventory_items": {},
+  "snapshots": {},
+  "questions": {
+    "WHAT failed?": "psu_input_lost on PSU1 (SIMULATED: PSU1 (A-side) input power lost; device running on PSU2 (B-side) - redundancy lost; source SIMULATED_MONITORING)",
+    "WHERE is it?": "Dublin Private Data Centre / DUB-B01-R02 U39.0 / device dub-b01-r02-cs-b (Console Server, Simulated Console Server 16P)",
+    "WHO owns it?": "Network Engineering (operational_owner=network, criticality=None, tier=None)",
+    "WHAT service/fabric is affected?": "brick BRK-B01, Console Server (OOB/console service for the B-side devices); failure domain A power path {'outlet': ('dub-b01-r02-pdu-a', 'Outlet 3'), 'pdu': 'dub-b01-r02-pdu-a', 'feed': 'DUB-B01-R02-FEED-A', 'panel': 'DUB-DHB-PP-A', 'failure_domain': 'a'}; serviceable via {'outlet': ('dub-b01-r02-pdu-b', 'Outlet 3'), 'pdu': 'dub-b01-r02-pdu-b', 'feed': 'DUB-B01-R02-FEED-B', 'panel': 'DUB-DHB-PP-B', 'failure_domain': 'b'}",
+    "WHAT is its management IP?": "10.10.10.31/24 on mgmt0 via ('dub-b01-r02-oob-sw-b', 'GigabitEthernet1/0/9')",
+    "HOW do I reach console?": "N/A (console_required is not true)",
+    "HOW is it powered?": "PSU1->dub-b01-r02-pdu-a/DUB-B01-R02-FEED-A (a); PSU2->dub-b01-r02-pdu-b/DUB-B01-R02-FEED-B (b) (class dual_a_b)",
+    "WHAT ticket exists?": "None priority None state None (simulated J5-style TT; 0 journal transitions)",
+    "WHAT is its current health?": "healthy",
+    "IS replacement authorized?": "not required (no replacement in this scenario; replacement_state none)",
+    "HAS remediation occurred?": "no - SIMULATED_REMEDIATION (no physical hardware action)",
+    "HAS validation passed?": "no - health checks step 12; clear event EVT-18E-0032",
+    "CAN it return to service?": "no - readiness gate ready=True reasons=[]; readiness_state=ready"
+  },
+  "journal_transitions": [],
+  "invariants_before": {
+    "canonical_address_set_sha256": "c01f9570e4ad805d681322294f5d35b0c0a4df6afbcf3b37b584559db9c1a286",
+    "canonical_matches_baseline": true,
+    "canonical_count": 120,
+    "canonical_csv_sha256_ok": true,
+    "prefix14_utilisation": 47.2441,
+    "ip_address_count": 221,
+    "cable_count": 126,
+    "changelog_total": 6075,
+    "changelog_deletes": 291,
+    "brownfield_sha256": "4f7ac1e4f19c2a7ddb1a4eb1b347a5b7a4a668f84d78d172d7435ba074a8ac55",
+    "protected_sha256": "8d8ba2474aa23ca79db66769b2fcbf71ca0ac690dfa10f875ca314ce2e139fd5",
+    "protected_component_sha256": {
+      "fabric_cables": "333e7957810fe197",
+      "brk_non_mgmt_interfaces": "9b3469a25a55c02c",
+      "brk_devices_identity": "21aff6c9c1793f8a",
+      "underlay_and_loopback_ips": "6928b3033c6b3fba",
+      "asns": "e86b1fd6bcfde136",
+      "config_contexts": "8689e70c6a463020",
+      "prefixes_semantic": "5486a647e2e03bb6",
+      "vlans": "d06f1b25d0a938b9",
+      "ip_ranges": "7072950bc3af617e",
+      "cisco_dell_device_types": "322a6b75d9b0fb00",
+      "cisco_dell_templates": "a6cc464f33ce97d6",
+      "oob_console_cables": "100d3f4e09282e9b",
+      "oob_ips": "8033e5893aac15c8",
+      "primary_ip4": "7ae6a815b95bcd8a",
+      "power_topology": "c8238f1564825305",
+      "cooling_topology": "6173647fc531a618"
+    },
+    "brownfield_counts": {
+      "devices": 7,
+      "interfaces": 7,
+      "console_ports": 0,
+      "power_ports": 0,
+      "ips": 7
+    },
+    "protected_counts": {
+      "fabric_cables": 28,
+      "brk_non_mgmt_interfaces": 904,
+      "brk_devices_identity": 16,
+      "underlay_and_loopback_ips": 72,
+      "asns": 16,
+      "config_contexts": 1,
+      "prefixes_semantic": 53,
+      "vlans": 10,
+      "ip_ranges": 10,
+      "cisco_dell_device_types": 4,
+      "cisco_dell_templates": 128,
+      "oob_console_cables": 34,
+      "oob_ips": 22,
+      "primary_ip4": 20,
+      "power_topology": 118,
+      "cooling_topology": 40
+    },
+    "preexisting_ips_sha256": "00c889e31ab767d76b6318a8523df7ed98a01c494408c58e850213297ff02397",
+    "preexisting_ip_count": 219,
+    "simulated_asset_ips": [
+      "10.10.10.40/24",
+      "10.10.10.41/24"
+    ],
+    "legacy_18c_protected_sha256": "6a21baf3c0b4b76038ce478e1682c7a013b704ee474f7927226c9b0aa08bfdac",
+    "legacy_18c_protected_component_sha256": {
+      "fabric_cables": "5fe9f66a2e2d38cc",
+      "brk_non_mgmt_interfaces": "9b3469a25a55c02c",
+      "brk_devices_identity": "be72376d823d0a8d",
+      "underlay_and_loopback_ips": "6928b3033c6b3fba",
+      "asns": "e86b1fd6bcfde136",
+      "config_contexts": "8689e70c6a463020",
+      "prefixes": "a14ac67ab2ca63a9",
+      "vlans": "d06f1b25d0a938b9",
+      "ip_ranges": "7072950bc3af617e",
+      "cisco_dell_device_types": "322a6b75d9b0fb00",
+      "cisco_dell_templates": "a6cc464f33ce97d6",
+      "oob_console_cables": "f8351299d3228c24",
+      "oob_ips": "875d551519bf8cdf",
+      "primary_ip4": "7ae6a815b95bcd8a"
+    },
+    "legacy_18c_protected_component_sha256_display_reverted": {
+      "fabric_cables": "d8b8f100ae573626",
+      "brk_non_mgmt_interfaces": "9b3469a25a55c02c",
+      "brk_devices_identity": "be72376d823d0a8d",
+      "underlay_and_loopback_ips": "6928b3033c6b3fba",
+      "asns": "e86b1fd6bcfde136",
+      "config_contexts": "8689e70c6a463020",
+      "prefixes": "a14ac67ab2ca63a9",
+      "vlans": "d06f1b25d0a938b9",
+      "ip_ranges": "7072950bc3af617e",
+      "cisco_dell_device_types": "322a6b75d9b0fb00",
+      "cisco_dell_templates": "a6cc464f33ce97d6",
+      "oob_console_cables": "540d6867f616b6f2",
+      "oob_ips": "875d551519bf8cdf",
+      "primary_ip4": "7ae6a815b95bcd8a"
+    },
+    "protected_definition": "18D-r2 (see stage18d_engine.py docstring)"
+  },
+  "invariants_after": {
+    "canonical_address_set_sha256": "c01f9570e4ad805d681322294f5d35b0c0a4df6afbcf3b37b584559db9c1a286",
+    "canonical_matches_baseline": true,
+    "canonical_count": 120,
+    "canonical_csv_sha256_ok": true,
+    "prefix14_utilisation": 47.2441,
+    "ip_address_count": 221,
+    "cable_count": 126,
+    "changelog_total": 6075,
+    "changelog_deletes": 291,
+    "brownfield_sha256": "4f7ac1e4f19c2a7ddb1a4eb1b347a5b7a4a668f84d78d172d7435ba074a8ac55",
+    "protected_sha256": "8d8ba2474aa23ca79db66769b2fcbf71ca0ac690dfa10f875ca314ce2e139fd5",
+    "protected_component_sha256": {
+      "fabric_cables": "333e7957810fe197",
+      "brk_non_mgmt_interfaces": "9b3469a25a55c02c",
+      "brk_devices_identity": "21aff6c9c1793f8a",
+      "underlay_and_loopback_ips": "6928b3033c6b3fba",
+      "asns": "e86b1fd6bcfde136",
+      "config_contexts": "8689e70c6a463020",
+      "prefixes_semantic": "5486a647e2e03bb6",
+      "vlans": "d06f1b25d0a938b9",
+      "ip_ranges": "7072950bc3af617e",
+      "cisco_dell_device_types": "322a6b75d9b0fb00",
+      "cisco_dell_templates": "a6cc464f33ce97d6",
+      "oob_console_cables": "100d3f4e09282e9b",
+      "oob_ips": "8033e5893aac15c8",
+      "primary_ip4": "7ae6a815b95bcd8a",
+      "power_topology": "c8238f1564825305",
+      "cooling_topology": "6173647fc531a618"
+    },
+    "brownfield_counts": {
+      "devices": 7,
+      "interfaces": 7,
+      "console_ports": 0,
+      "power_ports": 0,
+      "ips": 7
+    },
+    "protected_counts": {
+      "fabric_cables": 28,
+      "brk_non_mgmt_interfaces": 904,
+      "brk_devices_identity": 16,
+      "underlay_and_loopback_ips": 72,
+      "asns": 16,
+      "config_contexts": 1,
+      "prefixes_semantic": 53,
+      "vlans": 10,
+      "ip_ranges": 10,
+      "cisco_dell_device_types": 4,
+      "cisco_dell_templates": 128,
+      "oob_console_cables": 34,
+      "oob_ips": 22,
+      "primary_ip4": 20,
+      "power_topology": 118,
+      "cooling_topology": 40
+    },
+    "preexisting_ips_sha256": "00c889e31ab767d76b6318a8523df7ed98a01c494408c58e850213297ff02397",
+    "preexisting_ip_count": 219,
+    "simulated_asset_ips": [
+      "10.10.10.40/24",
+      "10.10.10.41/24"
+    ],
+    "legacy_18c_protected_sha256": "6a21baf3c0b4b76038ce478e1682c7a013b704ee474f7927226c9b0aa08bfdac",
+    "legacy_18c_protected_component_sha256": {
+      "fabric_cables": "5fe9f66a2e2d38cc",
+      "brk_non_mgmt_interfaces": "9b3469a25a55c02c",
+      "brk_devices_identity": "be72376d823d0a8d",
+      "underlay_and_loopback_ips": "6928b3033c6b3fba",
+      "asns": "e86b1fd6bcfde136",
+      "config_contexts": "8689e70c6a463020",
+      "prefixes": "a14ac67ab2ca63a9",
+      "vlans": "d06f1b25d0a938b9",
+      "ip_ranges": "7072950bc3af617e",
+      "cisco_dell_device_types": "322a6b75d9b0fb00",
+      "cisco_dell_templates": "a6cc464f33ce97d6",
+      "oob_console_cables": "f8351299d3228c24",
+      "oob_ips": "875d551519bf8cdf",
+      "primary_ip4": "7ae6a815b95bcd8a"
+    },
+    "legacy_18c_protected_component_sha256_display_reverted": {
+      "fabric_cables": "d8b8f100ae573626",
+      "brk_non_mgmt_interfaces": "9b3469a25a55c02c",
+      "brk_devices_identity": "be72376d823d0a8d",
+      "underlay_and_loopback_ips": "6928b3033c6b3fba",
+      "asns": "e86b1fd6bcfde136",
+      "config_contexts": "8689e70c6a463020",
+      "prefixes": "a14ac67ab2ca63a9",
+      "vlans": "d06f1b25d0a938b9",
+      "ip_ranges": "7072950bc3af617e",
+      "cisco_dell_device_types": "322a6b75d9b0fb00",
+      "cisco_dell_templates": "a6cc464f33ce97d6",
+      "oob_console_cables": "540d6867f616b6f2",
+      "oob_ips": "875d551519bf8cdf",
+      "primary_ip4": "7ae6a815b95bcd8a"
+    },
+    "protected_definition": "18D-r2 (see stage18d_engine.py docstring)"
+  },
+  "invariant_checks": {
+    "t01_t10": true,
+    "no_deletes": true,
+    "preexisting_ips_unchanged": true,
+    "brownfield_unchanged": true,
+    "protected_unchanged": true,
+    "protected_equals_r2_baseline": true
+  },
+  "max_attempts_per_target_action": 1
+}

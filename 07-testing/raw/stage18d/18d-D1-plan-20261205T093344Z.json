@@ -1,0 +1,1110 @@
+{
+  "stage": "18D",
+  "substage": "D1",
+  "mode": "plan",
+  "change_reference": "CHG-18D-1-OPERATIONAL-SCHEMA",
+  "timestamp_utc": "20261205T093344Z",
+  "result": "PLANNED",
+  "plan": {
+    "operations": [
+      {
+        "kind": "create",
+        "endpoint": "extras/custom-field-choice-sets/",
+        "target": "extras.customfieldchoiceset:Health State",
+        "payload": {
+          "name": "Health State",
+          "extra_choices": [
+            [
+              "healthy",
+              "Healthy"
+            ],
+            [
+              "degraded",
+              "Degraded"
+            ],
+            [
+              "failed",
+              "Failed"
+            ],
+            [
+              "under_repair",
+              "Under Repair"
+            ],
+            [
+              "validating",
+              "Validating"
+            ]
+          ],
+          "description": "Stage 18D operational model: Health State"
+        },
+        "reason": "choice set Health State",
+        "definitional": true
+      },
+      {
+        "kind": "create",
+        "endpoint": "extras/custom-field-choice-sets/",
+        "target": "extras.customfieldchoiceset:Readiness State",
+        "payload": {
+          "name": "Readiness State",
+          "extra_choices": [
+            [
+              "ready",
+              "Ready"
+            ],
+            [
+              "not_ready",
+              "Not Ready"
+            ]
+          ],
+          "description": "Stage 18D operational model: Readiness State"
+        },
+        "reason": "choice set Readiness State",
+        "definitional": true
+      },
+      {
+        "kind": "create",
+        "endpoint": "extras/custom-field-choice-sets/",
+        "target": "extras.customfieldchoiceset:TT State",
+        "payload": {
+          "name": "TT State",
+          "extra_choices": [
+            [
+              "open",
+              "Open"
+            ],
+            [
+              "triaged",
+              "Triaged"
+            ],
+            [
+              "assigned",
+              "Assigned"
+            ],
+            [
+              "in_progress",
+              "In Progress"
+            ],
+            [
+              "validating",
+              "Validating"
+            ],
+            [
+              "resolved",
+              "Resolved"
+            ],
+            [
+              "closed",
+              "Closed"
+            ]
+          ],
+          "description": "Stage 18D operational model: TT State"
+        },
+        "reason": "choice set TT State",
+        "definitional": true
+      },
+      {
+        "kind": "create",
+        "endpoint": "extras/custom-field-choice-sets/",
+        "target": "extras.customfieldchoiceset:TT Priority",
+        "payload": {
+          "name": "TT Priority",
+          "extra_choices": [
+            [
+              "p1",
+              "P1 - Critical"
+            ],
+            [
+              "p2",
+              "P2 - High"
+            ],
+            [
+              "p3",
+              "P3 - Medium"
+            ],
+            [
+              "p4",
+              "P4 - Low"
+            ]
+          ],
+          "description": "Stage 18D operational model: TT Priority"
+        },
+        "reason": "choice set TT Priority",
+        "definitional": true
+      },
+      {
+        "kind": "create",
+        "endpoint": "extras/custom-field-choice-sets/",
+        "target": "extras.customfieldchoiceset:Replacement State",
+        "payload": {
+          "name": "Replacement State",
+          "extra_choices": [
+            [
+              "none",
+              "None"
+            ],
+            [
+              "replacement_requested",
+              "Replacement Requested"
+            ],
+            [
+              "replacement_authorized",
+              "Replacement Authorized"
+            ],
+            [
+              "repair_or_replacement",
+              "Repair Or Replacement"
+            ],
+            [
+              "validating",
+              "Validating"
+            ],
+            [
+              "return_to_service",
+              "Return To Service"
+            ]
+          ],
+          "description": "Stage 18D operational model: Replacement State"
+        },
+        "reason": "choice set Replacement State",
+        "definitional": true
+      },
+      {
+        "kind": "create",
+        "endpoint": "extras/custom-field-choice-sets/",
+        "target": "extras.customfieldchoiceset:Asset Identity Source",
+        "payload": {
+          "name": "Asset Identity Source",
+          "extra_choices": [
+            [
+              "simulated",
+              "Simulated (synthetic lab identifier)"
+            ],
+            [
+              "vendor_serial",
+              "Vendor serial (verified)"
+            ]
+          ],
+          "description": "Stage 18D operational model: Asset Identity Source"
+        },
+        "reason": "choice set Asset Identity Source",
+        "definitional": true
+      },
+      {
+        "kind": "create",
+        "endpoint": "extras/custom-fields/",
+        "target": "extras.customfield:asset_identity_source",
+        "payload": {
+          "name": "asset_identity_source",
+          "label": "Asset Identity Source",
+          "type": "select",
+          "object_types": [
+            "dcim.device",
+            "dcim.inventoryitem"
+          ],
+          "description": "Origin of asset_tag. 'simulated' = synthetic SIM-* lab identifier, NOT a hardware serial (serial left empty).",
+          "required": false,
+          "group_name": "Operations",
+          "choice_set": "(new) choice_set:Asset Identity Source"
+        },
+        "reason": "custom field asset_identity_source",
+        "definitional": true
+      },
+      {
+        "kind": "create",
+        "endpoint": "extras/custom-fields/",
+        "target": "extras.customfield:health_state",
+        "payload": {
+          "name": "health_state",
+          "label": "Health State",
+          "type": "select",
+          "object_types": [
+            "dcim.device"
+          ],
+          "description": "Operational condition (monitoring/repair). Separate from lifecycle_state (asset) and commissioning_state (deployment).",
+          "required": false,
+          "group_name": "Operations",
+          "choice_set": "(new) choice_set:Health State"
+        },
+        "reason": "custom field health_state",
+        "definitional": true
+      },
+      {
+        "kind": "create",
+        "endpoint": "extras/custom-fields/",
+        "target": "extras.customfield:readiness_state",
+        "payload": {
+          "name": "readiness_state",
+          "label": "Readiness State",
+          "type": "select",
+          "object_types": [
+            "dcim.device"
+          ],
+          "description": "Result of the readiness gate (05-automation/63-stage18d-readiness-gate.py). Written by the gate only.",
+          "required": false,
+          "group_name": "Operations",
+          "choice_set": "(new) choice_set:Readiness State"
+        },
+        "reason": "custom field readiness_state",
+        "definitional": true
+      },
+      {
+        "kind": "create",
+        "endpoint": "extras/custom-fields/",
+        "target": "extras.customfield:tt_state",
+        "payload": {
+          "name": "tt_state",
+          "label": "TT State",
+          "type": "select",
+          "object_types": [
+            "dcim.device"
+          ],
+          "description": "State of the active J5-style priority TT (simulated ticket workflow, id in incident_ticket).",
+          "required": false,
+          "group_name": "Operations",
+          "choice_set": "(new) choice_set:TT State"
+        },
+        "reason": "custom field tt_state",
+        "definitional": true
+      },
+      {
+        "kind": "create",
+        "endpoint": "extras/custom-fields/",
+        "target": "extras.customfield:tt_priority",
+        "payload": {
+          "name": "tt_priority",
+          "label": "TT Priority",
+          "type": "select",
+          "object_types": [
+            "dcim.device"
+          ],
+          "description": "Priority of the active TT, from the priority matrix in config/stage18d-operational.yaml.",
+          "required": false,
+          "group_name": "Operations",
+          "choice_set": "(new) choice_set:TT Priority"
+        },
+        "reason": "custom field tt_priority",
+        "definitional": true
+      },
+      {
+        "kind": "create",
+        "endpoint": "extras/custom-fields/",
+        "target": "extras.customfield:replacement_state",
+        "payload": {
+          "name": "replacement_state",
+          "label": "Replacement State",
+          "type": "select",
+          "object_types": [
+            "dcim.device"
+          ],
+          "description": "Replacement lifecycle. Repair/replacement is BLOCKED unless replacement_authorized=true and state=replacement_authorized.",
+          "required": false,
+          "group_name": "Operations",
+          "choice_set": "(new) choice_set:Replacement State"
+        },
+        "reason": "custom field replacement_state",
+        "definitional": true
+      },
+      {
+        "kind": "create",
+        "endpoint": "extras/custom-fields/",
+        "target": "extras.customfield:last_health_event",
+        "payload": {
+          "name": "last_health_event",
+          "label": "Last Health Event",
+          "type": "text",
+          "object_types": [
+            "dcim.device"
+          ],
+          "description": "event_id of the last SIMULATED_MONITORING event applied to this asset.",
+          "required": false,
+          "group_name": "Operations"
+        },
+        "reason": "custom field last_health_event",
+        "definitional": true
+      },
+      {
+        "kind": "create",
+        "endpoint": "extras/tags/",
+        "target": "extras.tag:simulated-test-asset",
+        "payload": {
+          "name": "Simulated Test Asset",
+          "slug": "simulated-test-asset",
+          "color": "9e9e9e",
+          "description": "Synthetic asset created for Stage 18E failure scenarios; not real hardware"
+        },
+        "reason": "tag simulated-test-asset",
+        "definitional": true
+      },
+      {
+        "kind": "create",
+        "endpoint": "dcim/inventory-item-roles/",
+        "target": "dcim.inventoryitemrole:memory-module",
+        "payload": {
+          "name": "Memory Module",
+          "slug": "memory-module",
+          "color": "3f51b5",
+          "description": "Stage 18D component role (SIMULATED assets)"
+        },
+        "reason": "inventory role memory-module",
+        "definitional": true
+      },
+      {
+        "kind": "create",
+        "endpoint": "dcim/inventory-item-roles/",
+        "target": "dcim.inventoryitemrole:storage-media",
+        "payload": {
+          "name": "Storage Media",
+          "slug": "storage-media",
+          "color": 795548,
+          "description": "Stage 18D component role (SIMULATED assets)"
+        },
+        "reason": "inventory role storage-media",
+        "definitional": true
+      },
+      {
+        "kind": "create",
+        "endpoint": "dcim/device-types/",
+        "target": "dcim.devicetype:simulated-compute-server-1u",
+        "payload": {
+          "manufacturer": 3,
+          "model": "Simulated Compute Server 1U",
+          "slug": "simulated-compute-server-1u",
+          "u_height": 1,
+          "airflow": "front-to-rear",
+          "is_full_depth": true,
+          "comments": "SIMULATED device type for Stage 18E failure scenarios. Not a real product.",
+          "cooling_method": "air"
+        },
+        "reason": "SIMULATED device type simulated-compute-server-1u",
+        "definitional": true
+      },
+      {
+        "kind": "create",
+        "endpoint": "dcim/power-port-templates/",
+        "target": "dcim.devicetype:simulated-compute-server-1u|PSU1",
+        "payload": {
+          "device_type": "(new) dtype:simulated-compute-server-1u",
+          "name": "PSU1",
+          "type": "iec-60320-c14"
+        },
+        "reason": "power port template PSU1",
+        "definitional": true
+      },
+      {
+        "kind": "create",
+        "endpoint": "dcim/power-port-templates/",
+        "target": "dcim.devicetype:simulated-compute-server-1u|PSU2",
+        "payload": {
+          "device_type": "(new) dtype:simulated-compute-server-1u",
+          "name": "PSU2",
+          "type": "iec-60320-c14"
+        },
+        "reason": "power port template PSU2",
+        "definitional": true
+      },
+      {
+        "kind": "create",
+        "endpoint": "dcim/interface-templates/",
+        "target": "dcim.devicetype:simulated-compute-server-1u|bmc0",
+        "payload": {
+          "device_type": "(new) dtype:simulated-compute-server-1u",
+          "name": "bmc0",
+          "type": "1000base-t",
+          "mgmt_only": true
+        },
+        "reason": "interface template bmc0",
+        "definitional": true
+      },
+      {
+        "kind": "create",
+        "endpoint": "dcim/device-types/",
+        "target": "dcim.devicetype:simulated-storage-server-2u",
+        "payload": {
+          "manufacturer": 3,
+          "model": "Simulated Storage Server 2U",
+          "slug": "simulated-storage-server-2u",
+          "u_height": 2,
+          "airflow": "front-to-rear",
+          "is_full_depth": true,
+          "comments": "SIMULATED device type for Stage 18E failure scenarios. Not a real product.",
+          "cooling_method": "air"
+        },
+        "reason": "SIMULATED device type simulated-storage-server-2u",
+        "definitional": true
+      },
+      {
+        "kind": "create",
+        "endpoint": "dcim/power-port-templates/",
+        "target": "dcim.devicetype:simulated-storage-server-2u|PSU1",
+        "payload": {
+          "device_type": "(new) dtype:simulated-storage-server-2u",
+          "name": "PSU1",
+          "type": "iec-60320-c14"
+        },
+        "reason": "power port template PSU1",
+        "definitional": true
+      },
+      {
+        "kind": "create",
+        "endpoint": "dcim/power-port-templates/",
+        "target": "dcim.devicetype:simulated-storage-server-2u|PSU2",
+        "payload": {
+          "device_type": "(new) dtype:simulated-storage-server-2u",
+          "name": "PSU2",
+          "type": "iec-60320-c14"
+        },
+        "reason": "power port template PSU2",
+        "definitional": true
+      },
+      {
+        "kind": "create",
+        "endpoint": "dcim/interface-templates/",
+        "target": "dcim.devicetype:simulated-storage-server-2u|bmc0",
+        "payload": {
+          "device_type": "(new) dtype:simulated-storage-server-2u",
+          "name": "bmc0",
+          "type": "1000base-t",
+          "mgmt_only": true
+        },
+        "reason": "interface template bmc0",
+        "definitional": true
+      }
+    ],
+    "blocked": []
+  },
+  "executed": [],
+  "remaining_operations": [
+    {
+      "kind": "create",
+      "endpoint": "extras/custom-field-choice-sets/",
+      "target": "extras.customfieldchoiceset:Health State",
+      "payload": {
+        "name": "Health State",
+        "extra_choices": [
+          [
+            "healthy",
+            "Healthy"
+          ],
+          [
+            "degraded",
+            "Degraded"
+          ],
+          [
+            "failed",
+            "Failed"
+          ],
+          [
+            "under_repair",
+            "Under Repair"
+          ],
+          [
+            "validating",
+            "Validating"
+          ]
+        ],
+        "description": "Stage 18D operational model: Health State"
+      },
+      "reason": "choice set Health State",
+      "definitional": true
+    },
+    {
+      "kind": "create",
+      "endpoint": "extras/custom-field-choice-sets/",
+      "target": "extras.customfieldchoiceset:Readiness State",
+      "payload": {
+        "name": "Readiness State",
+        "extra_choices": [
+          [
+            "ready",
+            "Ready"
+          ],
+          [
+            "not_ready",
+            "Not Ready"
+          ]
+        ],
+        "description": "Stage 18D operational model: Readiness State"
+      },
+      "reason": "choice set Readiness State",
+      "definitional": true
+    },
+    {
+      "kind": "create",
+      "endpoint": "extras/custom-field-choice-sets/",
+      "target": "extras.customfieldchoiceset:TT State",
+      "payload": {
+        "name": "TT State",
+        "extra_choices": [
+          [
+            "open",
+            "Open"
+          ],
+          [
+            "triaged",
+            "Triaged"
+          ],
+          [
+            "assigned",
+            "Assigned"
+          ],
+          [
+            "in_progress",
+            "In Progress"
+          ],
+          [
+            "validating",
+            "Validating"
+          ],
+          [
+            "resolved",
+            "Resolved"
+          ],
+          [
+            "closed",
+            "Closed"
+          ]
+        ],
+        "description": "Stage 18D operational model: TT State"
+      },
+      "reason": "choice set TT State",
+      "definitional": true
+    },
+    {
+      "kind": "create",
+      "endpoint": "extras/custom-field-choice-sets/",
+      "target": "extras.customfieldchoiceset:TT Priority",
+      "payload": {
+        "name": "TT Priority",
+        "extra_choices": [
+          [
+            "p1",
+            "P1 - Critical"
+          ],
+          [
+            "p2",
+            "P2 - High"
+          ],
+          [
+            "p3",
+            "P3 - Medium"
+          ],
+          [
+            "p4",
+            "P4 - Low"
+          ]
+        ],
+        "description": "Stage 18D operational model: TT Priority"
+      },
+      "reason": "choice set TT Priority",
+      "definitional": true
+    },
+    {
+      "kind": "create",
+      "endpoint": "extras/custom-field-choice-sets/",
+      "target": "extras.customfieldchoiceset:Replacement State",
+      "payload": {
+        "name": "Replacement State",
+        "extra_choices": [
+          [
+            "none",
+            "None"
+          ],
+          [
+            "replacement_requested",
+            "Replacement Requested"
+          ],
+          [
+            "replacement_authorized",
+            "Replacement Authorized"
+          ],
+          [
+            "repair_or_replacement",
+            "Repair Or Replacement"
+          ],
+          [
+            "validating",
+            "Validating"
+          ],
+          [
+            "return_to_service",
+            "Return To Service"
+          ]
+        ],
+        "description": "Stage 18D operational model: Replacement State"
+      },
+      "reason": "choice set Replacement State",
+      "definitional": true
+    },
+    {
+      "kind": "create",
+      "endpoint": "extras/custom-field-choice-sets/",
+      "target": "extras.customfieldchoiceset:Asset Identity Source",
+      "payload": {
+        "name": "Asset Identity Source",
+        "extra_choices": [
+          [
+            "simulated",
+            "Simulated (synthetic lab identifier)"
+          ],
+          [
+            "vendor_serial",
+            "Vendor serial (verified)"
+          ]
+        ],
+        "description": "Stage 18D operational model: Asset Identity Source"
+      },
+      "reason": "choice set Asset Identity Source",
+      "definitional": true
+    },
+    {
+      "kind": "create",
+      "endpoint": "extras/custom-fields/",
+      "target": "extras.customfield:asset_identity_source",
+      "payload": {
+        "name": "asset_identity_source",
+        "label": "Asset Identity Source",
+        "type": "select",
+        "object_types": [
+          "dcim.device",
+          "dcim.inventoryitem"
+        ],
+        "description": "Origin of asset_tag. 'simulated' = synthetic SIM-* lab identifier, NOT a hardware serial (serial left empty).",
+        "required": false,
+        "group_name": "Operations",
+        "choice_set": "(new) choice_set:Asset Identity Source"
+      },
+      "reason": "custom field asset_identity_source",
+      "definitional": true
+    },
+    {
+      "kind": "create",
+      "endpoint": "extras/custom-fields/",
+      "target": "extras.customfield:health_state",
+      "payload": {
+        "name": "health_state",
+        "label": "Health State",
+        "type": "select",
+        "object_types": [
+          "dcim.device"
+        ],
+        "description": "Operational condition (monitoring/repair). Separate from lifecycle_state (asset) and commissioning_state (deployment).",
+        "required": false,
+        "group_name": "Operations",
+        "choice_set": "(new) choice_set:Health State"
+      },
+      "reason": "custom field health_state",
+      "definitional": true
+    },
+    {
+      "kind": "create",
+      "endpoint": "extras/custom-fields/",
+      "target": "extras.customfield:readiness_state",
+      "payload": {
+        "name": "readiness_state",
+        "label": "Readiness State",
+        "type": "select",
+        "object_types": [
+          "dcim.device"
+        ],
+        "description": "Result of the readiness gate (05-automation/63-stage18d-readiness-gate.py). Written by the gate only.",
+        "required": false,
+        "group_name": "Operations",
+        "choice_set": "(new) choice_set:Readiness State"
+      },
+      "reason": "custom field readiness_state",
+      "definitional": true
+    },
+    {
+      "kind": "create",
+      "endpoint": "extras/custom-fields/",
+      "target": "extras.customfield:tt_state",
+      "payload": {
+        "name": "tt_state",
+        "label": "TT State",
+        "type": "select",
+        "object_types": [
+          "dcim.device"
+        ],
+        "description": "State of the active J5-style priority TT (simulated ticket workflow, id in incident_ticket).",
+        "required": false,
+        "group_name": "Operations",
+        "choice_set": "(new) choice_set:TT State"
+      },
+      "reason": "custom field tt_state",
+      "definitional": true
+    },
+    {
+      "kind": "create",
+      "endpoint": "extras/custom-fields/",
+      "target": "extras.customfield:tt_priority",
+      "payload": {
+        "name": "tt_priority",
+        "label": "TT Priority",
+        "type": "select",
+        "object_types": [
+          "dcim.device"
+        ],
+        "description": "Priority of the active TT, from the priority matrix in config/stage18d-operational.yaml.",
+        "required": false,
+        "group_name": "Operations",
+        "choice_set": "(new) choice_set:TT Priority"
+      },
+      "reason": "custom field tt_priority",
+      "definitional": true
+    },
+    {
+      "kind": "create",
+      "endpoint": "extras/custom-fields/",
+      "target": "extras.customfield:replacement_state",
+      "payload": {
+        "name": "replacement_state",
+        "label": "Replacement State",
+        "type": "select",
+        "object_types": [
+          "dcim.device"
+        ],
+        "description": "Replacement lifecycle. Repair/replacement is BLOCKED unless replacement_authorized=true and state=replacement_authorized.",
+        "required": false,
+        "group_name": "Operations",
+        "choice_set": "(new) choice_set:Replacement State"
+      },
+      "reason": "custom field replacement_state",
+      "definitional": true
+    },
+    {
+      "kind": "create",
+      "endpoint": "extras/custom-fields/",
+      "target": "extras.customfield:last_health_event",
+      "payload": {
+        "name": "last_health_event",
+        "label": "Last Health Event",
+        "type": "text",
+        "object_types": [
+          "dcim.device"
+        ],
+        "description": "event_id of the last SIMULATED_MONITORING event applied to this asset.",
+        "required": false,
+        "group_name": "Operations"
+      },
+      "reason": "custom field last_health_event",
+      "definitional": true
+    },
+    {
+      "kind": "create",
+      "endpoint": "extras/tags/",
+      "target": "extras.tag:simulated-test-asset",
+      "payload": {
+        "name": "Simulated Test Asset",
+        "slug": "simulated-test-asset",
+        "color": "9e9e9e",
+        "description": "Synthetic asset created for Stage 18E failure scenarios; not real hardware"
+      },
+      "reason": "tag simulated-test-asset",
+      "definitional": true
+    },
+    {
+      "kind": "create",
+      "endpoint": "dcim/inventory-item-roles/",
+      "target": "dcim.inventoryitemrole:memory-module",
+      "payload": {
+        "name": "Memory Module",
+        "slug": "memory-module",
+        "color": "3f51b5",
+        "description": "Stage 18D component role (SIMULATED assets)"
+      },
+      "reason": "inventory role memory-module",
+      "definitional": true
+    },
+    {
+      "kind": "create",
+      "endpoint": "dcim/inventory-item-roles/",
+      "target": "dcim.inventoryitemrole:storage-media",
+      "payload": {
+        "name": "Storage Media",
+        "slug": "storage-media",
+        "color": 795548,
+        "description": "Stage 18D component role (SIMULATED assets)"
+      },
+      "reason": "inventory role storage-media",
+      "definitional": true
+    },
+    {
+      "kind": "create",
+      "endpoint": "dcim/device-types/",
+      "target": "dcim.devicetype:simulated-compute-server-1u",
+      "payload": {
+        "manufacturer": 3,
+        "model": "Simulated Compute Server 1U",
+        "slug": "simulated-compute-server-1u",
+        "u_height": 1,
+        "airflow": "front-to-rear",
+        "is_full_depth": true,
+        "comments": "SIMULATED device type for Stage 18E failure scenarios. Not a real product.",
+        "cooling_method": "air"
+      },
+      "reason": "SIMULATED device type simulated-compute-server-1u",
+      "definitional": true
+    },
+    {
+      "kind": "create",
+      "endpoint": "dcim/power-port-templates/",
+      "target": "dcim.devicetype:simulated-compute-server-1u|PSU1",
+      "payload": {
+        "device_type": "(new) dtype:simulated-compute-server-1u",
+        "name": "PSU1",
+        "type": "iec-60320-c14"
+      },
+      "reason": "power port template PSU1",
+      "definitional": true
+    },
+    {
+      "kind": "create",
+      "endpoint": "dcim/power-port-templates/",
+      "target": "dcim.devicetype:simulated-compute-server-1u|PSU2",
+      "payload": {
+        "device_type": "(new) dtype:simulated-compute-server-1u",
+        "name": "PSU2",
+        "type": "iec-60320-c14"
+      },
+      "reason": "power port template PSU2",
+      "definitional": true
+    },
+    {
+      "kind": "create",
+      "endpoint": "dcim/interface-templates/",
+      "target": "dcim.devicetype:simulated-compute-server-1u|bmc0",
+      "payload": {
+        "device_type": "(new) dtype:simulated-compute-server-1u",
+        "name": "bmc0",
+        "type": "1000base-t",
+        "mgmt_only": true
+      },
+      "reason": "interface template bmc0",
+      "definitional": true
+    },
+    {
+      "kind": "create",
+      "endpoint": "dcim/device-types/",
+      "target": "dcim.devicetype:simulated-storage-server-2u",
+      "payload": {
+        "manufacturer": 3,
+        "model": "Simulated Storage Server 2U",
+        "slug": "simulated-storage-server-2u",
+        "u_height": 2,
+        "airflow": "front-to-rear",
+        "is_full_depth": true,
+        "comments": "SIMULATED device type for Stage 18E failure scenarios. Not a real product.",
+        "cooling_method": "air"
+      },
+      "reason": "SIMULATED device type simulated-storage-server-2u",
+      "definitional": true
+    },
+    {
+      "kind": "create",
+      "endpoint": "dcim/power-port-templates/",
+      "target": "dcim.devicetype:simulated-storage-server-2u|PSU1",
+      "payload": {
+        "device_type": "(new) dtype:simulated-storage-server-2u",
+        "name": "PSU1",
+        "type": "iec-60320-c14"
+      },
+      "reason": "power port template PSU1",
+      "definitional": true
+    },
+    {
+      "kind": "create",
+      "endpoint": "dcim/power-port-templates/",
+      "target": "dcim.devicetype:simulated-storage-server-2u|PSU2",
+      "payload": {
+        "device_type": "(new) dtype:simulated-storage-server-2u",
+        "name": "PSU2",
+        "type": "iec-60320-c14"
+      },
+      "reason": "power port template PSU2",
+      "definitional": true
+    },
+    {
+      "kind": "create",
+      "endpoint": "dcim/interface-templates/",
+      "target": "dcim.devicetype:simulated-storage-server-2u|bmc0",
+      "payload": {
+        "device_type": "(new) dtype:simulated-storage-server-2u",
+        "name": "bmc0",
+        "type": "1000base-t",
+        "mgmt_only": true
+      },
+      "reason": "interface template bmc0",
+      "definitional": true
+    }
+  ],
+  "blocked": [],
+  "outcomes": {
+    "BLOCKED_BY_POLICY": 0
+  },
+  "constraints": [],
+  "retry_suppressed": [],
+  "max_attempts_per_target_action": 1,
+  "invariants_before": {
+    "canonical_address_set_sha256": "c01f9570e4ad805d681322294f5d35b0c0a4df6afbcf3b37b584559db9c1a286",
+    "canonical_matches_baseline": true,
+    "canonical_count": 120,
+    "canonical_csv_sha256_ok": true,
+    "prefix14_utilisation": 47.2441,
+    "ip_address_count": 219,
+    "cable_count": 120,
+    "changelog_total": 5744,
+    "changelog_deletes": 291,
+    "brownfield_sha256": "4f7ac1e4f19c2a7ddb1a4eb1b347a5b7a4a668f84d78d172d7435ba074a8ac55",
+    "protected_sha256": "0e6ce24ffed88d367505bbf6dced2a20cfe0264eb8fc9960a678140cf19ec558",
+    "protected_component_sha256": {
+      "fabric_cables": "d8b8f100ae573626",
+      "brk_non_mgmt_interfaces": "9b3469a25a55c02c",
+      "brk_devices_identity": "21aff6c9c1793f8a",
+      "underlay_and_loopback_ips": "6928b3033c6b3fba",
+      "asns": "e86b1fd6bcfde136",
+      "config_contexts": "8689e70c6a463020",
+      "prefixes_semantic": "5486a647e2e03bb6",
+      "vlans": "d06f1b25d0a938b9",
+      "ip_ranges": "7072950bc3af617e",
+      "cisco_dell_device_types": "322a6b75d9b0fb00",
+      "cisco_dell_templates": "a6cc464f33ce97d6",
+      "oob_console_cables": "540d6867f616b6f2",
+      "oob_ips": "8033e5893aac15c8",
+      "primary_ip4": "7ae6a815b95bcd8a",
+      "power_topology": "31f0ab03b225259e",
+      "cooling_topology": "6173647fc531a618"
+    },
+    "brownfield_counts": {
+      "devices": 7,
+      "interfaces": 7,
+      "console_ports": 0,
+      "power_ports": 0,
+      "ips": 7
+    },
+    "protected_counts": {
+      "fabric_cables": 28,
+      "brk_non_mgmt_interfaces": 904,
+      "brk_devices_identity": 16,
+      "underlay_and_loopback_ips": 72,
+      "asns": 16,
+      "config_contexts": 1,
+      "prefixes_semantic": 53,
+      "vlans": 10,
+      "ip_ranges": 10,
+      "cisco_dell_device_types": 4,
+      "cisco_dell_templates": 128,
+      "oob_console_cables": 34,
+      "oob_ips": 22,
+      "primary_ip4": 20,
+      "power_topology": 118,
+      "cooling_topology": 40
+    },
+    "preexisting_ips_sha256": "00c889e31ab767d76b6318a8523df7ed98a01c494408c58e850213297ff02397",
+    "preexisting_ip_count": 219,
+    "simulated_asset_ips": [],
+    "legacy_18c_protected_sha256": "c87dc9307a5d5b787f097df6a88412ae04a7cbc067b61b9c9674ab6f8765bb38",
+    "legacy_18c_protected_component_sha256": {
+      "fabric_cables": "d8b8f100ae573626",
+      "brk_non_mgmt_interfaces": "9b3469a25a55c02c",
+      "brk_devices_identity": "c4a038c4a34da494",
+      "underlay_and_loopback_ips": "6928b3033c6b3fba",
+      "asns": "e86b1fd6bcfde136",
+      "config_contexts": "8689e70c6a463020",
+      "prefixes": "a14ac67ab2ca63a9",
+      "vlans": "d06f1b25d0a938b9",
+      "ip_ranges": "7072950bc3af617e",
+      "cisco_dell_device_types": "322a6b75d9b0fb00",
+      "cisco_dell_templates": "a6cc464f33ce97d6",
+      "oob_console_cables": "540d6867f616b6f2",
+      "oob_ips": "8033e5893aac15c8",
+      "primary_ip4": "7ae6a815b95bcd8a"
+    },
+    "protected_definition": "18D (see stage18d_engine.py docstring)"
+  },
+  "invariants_after": {
+    "canonical_address_set_sha256": "c01f9570e4ad805d681322294f5d35b0c0a4df6afbcf3b37b584559db9c1a286",
+    "canonical_matches_baseline": true,
+    "canonical_count": 120,
+    "canonical_csv_sha256_ok": true,
+    "prefix14_utilisation": 47.2441,
+    "ip_address_count": 219,
+    "cable_count": 120,
+    "changelog_total": 5744,
+    "changelog_deletes": 291,
+    "brownfield_sha256": "4f7ac1e4f19c2a7ddb1a4eb1b347a5b7a4a668f84d78d172d7435ba074a8ac55",
+    "protected_sha256": "0e6ce24ffed88d367505bbf6dced2a20cfe0264eb8fc9960a678140cf19ec558",
+    "protected_component_sha256": {
+      "fabric_cables": "d8b8f100ae573626",
+      "brk_non_mgmt_interfaces": "9b3469a25a55c02c",
+      "brk_devices_identity": "21aff6c9c1793f8a",
+      "underlay_and_loopback_ips": "6928b3033c6b3fba",
+      "asns": "e86b1fd6bcfde136",
+      "config_contexts": "8689e70c6a463020",
+      "prefixes_semantic": "5486a647e2e03bb6",
+      "vlans": "d06f1b25d0a938b9",
+      "ip_ranges": "7072950bc3af617e",
+      "cisco_dell_device_types": "322a6b75d9b0fb00",
+      "cisco_dell_templates": "a6cc464f33ce97d6",
+      "oob_console_cables": "540d6867f616b6f2",
+      "oob_ips": "8033e5893aac15c8",
+      "primary_ip4": "7ae6a815b95bcd8a",
+      "power_topology": "31f0ab03b225259e",
+      "cooling_topology": "6173647fc531a618"
+    },
+    "brownfield_counts": {
+      "devices": 7,
+      "interfaces": 7,
+      "console_ports": 0,
+      "power_ports": 0,
+      "ips": 7
+    },
+    "protected_counts": {
+      "fabric_cables": 28,
+      "brk_non_mgmt_interfaces": 904,
+      "brk_devices_identity": 16,
+      "underlay_and_loopback_ips": 72,
+      "asns": 16,
+      "config_contexts": 1,
+      "prefixes_semantic": 53,
+      "vlans": 10,
+      "ip_ranges": 10,
+      "cisco_dell_device_types": 4,
+      "cisco_dell_templates": 128,
+      "oob_console_cables": 34,
+      "oob_ips": 22,
+      "primary_ip4": 20,
+      "power_topology": 118,
+      "cooling_topology": 40
+    },
+    "preexisting_ips_sha256": "00c889e31ab767d76b6318a8523df7ed98a01c494408c58e850213297ff02397",
+    "preexisting_ip_count": 219,
+    "simulated_asset_ips": [],
+    "legacy_18c_protected_sha256": "c87dc9307a5d5b787f097df6a88412ae04a7cbc067b61b9c9674ab6f8765bb38",
+    "legacy_18c_protected_component_sha256": {
+      "fabric_cables": "d8b8f100ae573626",
+      "brk_non_mgmt_interfaces": "9b3469a25a55c02c",
+      "brk_devices_identity": "c4a038c4a34da494",
+      "underlay_and_loopback_ips": "6928b3033c6b3fba",
+      "asns": "e86b1fd6bcfde136",
+      "config_contexts": "8689e70c6a463020",
+      "prefixes": "a14ac67ab2ca63a9",
+      "vlans": "d06f1b25d0a938b9",
+      "ip_ranges": "7072950bc3af617e",
+      "cisco_dell_device_types": "322a6b75d9b0fb00",
+      "cisco_dell_templates": "a6cc464f33ce97d6",
+      "oob_console_cables": "540d6867f616b6f2",
+      "oob_ips": "8033e5893aac15c8",
+      "primary_ip4": "7ae6a815b95bcd8a"
+    },
+    "protected_definition": "18D (see stage18d_engine.py docstring)"
+  },
+  "invariant_checks": {
+    "t01_t10": true,
+    "no_deletes": true,
+    "preexisting_ips_unchanged": true,
+    "brownfield_unchanged": true,
+    "protected_unchanged": true
+  },
+  "validation": {},
+  "canary_targets": []
+}

@@ -1,0 +1,1787 @@
+{
+  "stage": "18D-0",
+  "substage": "D0",
+  "mode": "canary",
+  "change_reference": "CHG-18D-0-PREFIX-ENVIRONMENT",
+  "timestamp_utc": "20261205T092111Z",
+  "result": "PASS",
+  "plan": {
+    "operations": [
+      {
+        "kind": "create",
+        "endpoint": "extras/custom-field-choice-sets/",
+        "target": "extras.customfieldchoiceset:Deployment Environment",
+        "payload": {
+          "name": "Deployment Environment",
+          "extra_choices": [
+            [
+              "simulated_lab",
+              "Simulated lab (research prototype)"
+            ],
+            [
+              "production",
+              "Production"
+            ],
+            [
+              "non_production",
+              "Non-production"
+            ]
+          ],
+          "description": "Deployment environment of address space (Stage 18D-0)"
+        },
+        "reason": "choice set Deployment Environment",
+        "definitional": true
+      },
+      {
+        "kind": "create",
+        "endpoint": "extras/custom-fields/",
+        "target": "extras.customfield:environment",
+        "payload": {
+          "name": "environment",
+          "label": "Environment",
+          "type": "select",
+          "object_types": [
+            "ipam.prefix"
+          ],
+          "description": "Deployment environment of the address space. This prototype has one environment (simulated_lab), from config/topology.yaml project.environment=simulated.",
+          "required": false,
+          "group_name": "",
+          "choice_set": "(new) choice_set:Deployment Environment"
+        },
+        "reason": "custom field environment",
+        "definitional": true
+      },
+      {
+        "kind": "update",
+        "endpoint": "ipam/prefixes/",
+        "object_id": 1,
+        "target": "10.0.0.0/8|global",
+        "payload": {
+          "custom_fields": {
+            "environment": "(new) cf:environment"
+          }
+        },
+        "current": {},
+        "reason": "environment (waits for custom field)",
+        "definitional": false
+      },
+      {
+        "kind": "update",
+        "endpoint": "ipam/prefixes/",
+        "object_id": 2,
+        "target": "10.10.0.0/16|global",
+        "payload": {
+          "custom_fields": {
+            "environment": "(new) cf:environment"
+          }
+        },
+        "current": {},
+        "reason": "environment (waits for custom field)",
+        "definitional": false
+      },
+      {
+        "kind": "update",
+        "endpoint": "ipam/prefixes/",
+        "object_id": 9,
+        "target": "10.10.10.0/24|global",
+        "payload": {
+          "custom_fields": {
+            "environment": "(new) cf:environment"
+          }
+        },
+        "current": {},
+        "reason": "environment (waits for custom field)",
+        "definitional": false
+      },
+      {
+        "kind": "update",
+        "endpoint": "ipam/prefixes/",
+        "object_id": 10,
+        "target": "10.10.20.0/24|global",
+        "payload": {
+          "custom_fields": {
+            "environment": "(new) cf:environment"
+          }
+        },
+        "current": {},
+        "reason": "environment (waits for custom field)",
+        "definitional": false
+      },
+      {
+        "kind": "update",
+        "endpoint": "ipam/prefixes/",
+        "object_id": 11,
+        "target": "10.10.30.0/24|global",
+        "payload": {
+          "custom_fields": {
+            "environment": "(new) cf:environment"
+          }
+        },
+        "current": {},
+        "reason": "environment (waits for custom field)",
+        "definitional": false
+      },
+      {
+        "kind": "update",
+        "endpoint": "ipam/prefixes/",
+        "object_id": 3,
+        "target": "10.20.0.0/16|global",
+        "payload": {
+          "custom_fields": {
+            "environment": "(new) cf:environment"
+          }
+        },
+        "current": {},
+        "reason": "environment (waits for custom field)",
+        "definitional": false
+      },
+      {
+        "kind": "update",
+        "endpoint": "ipam/prefixes/",
+        "object_id": 12,
+        "target": "10.20.10.0/24|global",
+        "payload": {
+          "custom_fields": {
+            "environment": "(new) cf:environment"
+          }
+        },
+        "current": {},
+        "reason": "environment (waits for custom field)",
+        "definitional": false
+      },
+      {
+        "kind": "update",
+        "endpoint": "ipam/prefixes/",
+        "object_id": 13,
+        "target": "10.20.20.0/24|global",
+        "payload": {
+          "custom_fields": {
+            "environment": "(new) cf:environment"
+          }
+        },
+        "current": {},
+        "reason": "environment (waits for custom field)",
+        "definitional": false
+      },
+      {
+        "kind": "update",
+        "endpoint": "ipam/prefixes/",
+        "object_id": 14,
+        "target": "10.20.30.0/24|global",
+        "payload": {
+          "custom_fields": {
+            "environment": "(new) cf:environment"
+          }
+        },
+        "current": {},
+        "reason": "environment (waits for custom field)",
+        "definitional": false
+      },
+      {
+        "kind": "update",
+        "endpoint": "ipam/prefixes/",
+        "object_id": 4,
+        "target": "10.30.0.0/16|global",
+        "payload": {
+          "custom_fields": {
+            "environment": "(new) cf:environment"
+          }
+        },
+        "current": {},
+        "reason": "environment (waits for custom field)",
+        "definitional": false
+      },
+      {
+        "kind": "update",
+        "endpoint": "ipam/prefixes/",
+        "object_id": 15,
+        "target": "10.30.10.0/24|global",
+        "payload": {
+          "custom_fields": {
+            "environment": "(new) cf:environment"
+          }
+        },
+        "current": {},
+        "reason": "environment (waits for custom field)",
+        "definitional": false
+      },
+      {
+        "kind": "update",
+        "endpoint": "ipam/prefixes/",
+        "object_id": 16,
+        "target": "10.30.20.0/24|global",
+        "payload": {
+          "custom_fields": {
+            "environment": "(new) cf:environment"
+          }
+        },
+        "current": {},
+        "reason": "environment (waits for custom field)",
+        "definitional": false
+      },
+      {
+        "kind": "update",
+        "endpoint": "ipam/prefixes/",
+        "object_id": 5,
+        "target": "10.40.0.0/16|global",
+        "payload": {
+          "custom_fields": {
+            "environment": "(new) cf:environment"
+          }
+        },
+        "current": {},
+        "reason": "environment (waits for custom field)",
+        "definitional": false
+      },
+      {
+        "kind": "update",
+        "endpoint": "ipam/prefixes/",
+        "object_id": 17,
+        "target": "10.40.10.0/24|global",
+        "payload": {
+          "custom_fields": {
+            "environment": "(new) cf:environment"
+          }
+        },
+        "current": {},
+        "reason": "environment (waits for custom field)",
+        "definitional": false
+      },
+      {
+        "kind": "update",
+        "endpoint": "ipam/prefixes/",
+        "object_id": 6,
+        "target": "10.50.0.0/16|global",
+        "payload": {
+          "custom_fields": {
+            "environment": "(new) cf:environment"
+          }
+        },
+        "current": {},
+        "reason": "environment (waits for custom field)",
+        "definitional": false
+      },
+      {
+        "kind": "update",
+        "endpoint": "ipam/prefixes/",
+        "object_id": 18,
+        "target": "10.50.10.0/24|global",
+        "payload": {
+          "custom_fields": {
+            "environment": "(new) cf:environment"
+          }
+        },
+        "current": {},
+        "reason": "environment (waits for custom field)",
+        "definitional": false
+      },
+      {
+        "kind": "update",
+        "endpoint": "ipam/prefixes/",
+        "object_id": 88,
+        "target": "10.60.0.0/16|global",
+        "payload": {
+          "custom_fields": {
+            "environment": "(new) cf:environment"
+          }
+        },
+        "current": {},
+        "reason": "environment (waits for custom field)",
+        "definitional": false
+      },
+      {
+        "kind": "update",
+        "endpoint": "ipam/prefixes/",
+        "object_id": 89,
+        "target": "10.70.0.0/16|global",
+        "payload": {
+          "custom_fields": {
+            "environment": "(new) cf:environment"
+          }
+        },
+        "current": {},
+        "reason": "environment (waits for custom field)",
+        "definitional": false
+      },
+      {
+        "kind": "update",
+        "endpoint": "ipam/prefixes/",
+        "object_id": 7,
+        "target": "10.100.0.0/16|global",
+        "payload": {
+          "custom_fields": {
+            "environment": "(new) cf:environment"
+          }
+        },
+        "current": {},
+        "reason": "environment (waits for custom field)",
+        "definitional": false
+      },
+      {
+        "kind": "update",
+        "endpoint": "ipam/prefixes/",
+        "object_id": 8,
+        "target": "10.110.0.0/16|global",
+        "payload": {
+          "custom_fields": {
+            "environment": "(new) cf:environment"
+          }
+        },
+        "current": {},
+        "reason": "environment (waits for custom field)",
+        "definitional": false
+      },
+      {
+        "kind": "update",
+        "endpoint": "ipam/prefixes/",
+        "object_id": 19,
+        "target": "10.60.0.0/16|DUB-FABRIC-UNDERLAY",
+        "payload": {
+          "custom_fields": {
+            "environment": "(new) cf:environment"
+          }
+        },
+        "current": {},
+        "reason": "environment (waits for custom field)",
+        "definitional": false
+      },
+      {
+        "kind": "update",
+        "endpoint": "ipam/prefixes/",
+        "object_id": 21,
+        "target": "10.60.1.64/27|DUB-FABRIC-UNDERLAY",
+        "payload": {
+          "custom_fields": {
+            "environment": "(new) cf:environment"
+          }
+        },
+        "current": {},
+        "reason": "environment (waits for custom field)",
+        "definitional": false
+      },
+      {
+        "kind": "update",
+        "endpoint": "ipam/prefixes/",
+        "object_id": 23,
+        "target": "10.60.1.64/31|DUB-FABRIC-UNDERLAY",
+        "payload": {
+          "custom_fields": {
+            "environment": "(new) cf:environment"
+          }
+        },
+        "current": {},
+        "reason": "environment (waits for custom field)",
+        "definitional": false
+      },
+      {
+        "kind": "update",
+        "endpoint": "ipam/prefixes/",
+        "object_id": 24,
+        "target": "10.60.1.66/31|DUB-FABRIC-UNDERLAY",
+        "payload": {
+          "custom_fields": {
+            "environment": "(new) cf:environment"
+          }
+        },
+        "current": {},
+        "reason": "environment (waits for custom field)",
+        "definitional": false
+      },
+      {
+        "kind": "update",
+        "endpoint": "ipam/prefixes/",
+        "object_id": 25,
+        "target": "10.60.1.68/31|DUB-FABRIC-UNDERLAY",
+        "payload": {
+          "custom_fields": {
+            "environment": "(new) cf:environment"
+          }
+        },
+        "current": {},
+        "reason": "environment (waits for custom field)",
+        "definitional": false
+      },
+      {
+        "kind": "update",
+        "endpoint": "ipam/prefixes/",
+        "object_id": 26,
+        "target": "10.60.1.70/31|DUB-FABRIC-UNDERLAY",
+        "payload": {
+          "custom_fields": {
+            "environment": "(new) cf:environment"
+          }
+        },
+        "current": {},
+        "reason": "environment (waits for custom field)",
+        "definitional": false
+      },
+      {
+        "kind": "update",
+        "endpoint": "ipam/prefixes/",
+        "object_id": 27,
+        "target": "10.60.1.72/31|DUB-FABRIC-UNDERLAY",
+        "payload": {
+          "custom_fields": {
+            "environment": "(new) cf:environment"
+          }
+        },
+        "current": {},
+        "reason": "environment (waits for custom field)",
+        "definitional": false
+      },
+      {
+        "kind": "update",
+        "endpoint": "ipam/prefixes/",
+        "object_id": 28,
+        "target": "10.60.1.74/31|DUB-FABRIC-UNDERLAY",
+        "payload": {
+          "custom_fields": {
+            "environment": "(new) cf:environment"
+          }
+        },
+        "current": {},
+        "reason": "environment (waits for custom field)",
+        "definitional": false
+      },
+      {
+        "kind": "update",
+        "endpoint": "ipam/prefixes/",
+        "object_id": 29,
+        "target": "10.60.1.76/31|DUB-FABRIC-UNDERLAY",
+        "payload": {
+          "custom_fields": {
+            "environment": "(new) cf:environment"
+          }
+        },
+        "current": {},
+        "reason": "environment (waits for custom field)",
+        "definitional": false
+      },
+      {
+        "kind": "update",
+        "endpoint": "ipam/prefixes/",
+        "object_id": 30,
+        "target": "10.60.1.78/31|DUB-FABRIC-UNDERLAY",
+        "payload": {
+          "custom_fields": {
+            "environment": "(new) cf:environment"
+          }
+        },
+        "current": {},
+        "reason": "environment (waits for custom field)",
+        "definitional": false
+      },
+      {
+        "kind": "update",
+        "endpoint": "ipam/prefixes/",
+        "object_id": 31,
+        "target": "10.60.1.80/31|DUB-FABRIC-UNDERLAY",
+        "payload": {
+          "custom_fields": {
+            "environment": "(new) cf:environment"
+          }
+        },
+        "current": {},
+        "reason": "environment (waits for custom field)",
+        "definitional": false
+      },
+      {
+        "kind": "update",
+        "endpoint": "ipam/prefixes/",
+        "object_id": 32,
+        "target": "10.60.1.82/31|DUB-FABRIC-UNDERLAY",
+        "payload": {
+          "custom_fields": {
+            "environment": "(new) cf:environment"
+          }
+        },
+        "current": {},
+        "reason": "environment (waits for custom field)",
+        "definitional": false
+      },
+      {
+        "kind": "update",
+        "endpoint": "ipam/prefixes/",
+        "object_id": 33,
+        "target": "10.60.1.84/31|DUB-FABRIC-UNDERLAY",
+        "payload": {
+          "custom_fields": {
+            "environment": "(new) cf:environment"
+          }
+        },
+        "current": {},
+        "reason": "environment (waits for custom field)",
+        "definitional": false
+      },
+      {
+        "kind": "update",
+        "endpoint": "ipam/prefixes/",
+        "object_id": 34,
+        "target": "10.60.1.86/31|DUB-FABRIC-UNDERLAY",
+        "payload": {
+          "custom_fields": {
+            "environment": "(new) cf:environment"
+          }
+        },
+        "current": {},
+        "reason": "environment (waits for custom field)",
+        "definitional": false
+      },
+      {
+        "kind": "update",
+        "endpoint": "ipam/prefixes/",
+        "object_id": 35,
+        "target": "10.60.1.88/31|DUB-FABRIC-UNDERLAY",
+        "payload": {
+          "custom_fields": {
+            "environment": "(new) cf:environment"
+          }
+        },
+        "current": {},
+        "reason": "environment (waits for custom field)",
+        "definitional": false
+      },
+      {
+        "kind": "update",
+        "endpoint": "ipam/prefixes/",
+        "object_id": 36,
+        "target": "10.60.1.90/31|DUB-FABRIC-UNDERLAY",
+        "payload": {
+          "custom_fields": {
+            "environment": "(new) cf:environment"
+          }
+        },
+        "current": {},
+        "reason": "environment (waits for custom field)",
+        "definitional": false
+      },
+      {
+        "kind": "update",
+        "endpoint": "ipam/prefixes/",
+        "object_id": 51,
+        "target": "10.60.254.0/23|DUB-FABRIC-UNDERLAY",
+        "payload": {
+          "custom_fields": {
+            "environment": "(new) cf:environment"
+          }
+        },
+        "current": {},
+        "reason": "environment (waits for custom field)",
+        "definitional": false
+      },
+      {
+        "kind": "update",
+        "endpoint": "ipam/prefixes/",
+        "object_id": 20,
+        "target": "10.70.0.0/16|DUB-FABRIC-UNDERLAY",
+        "payload": {
+          "custom_fields": {
+            "environment": "(new) cf:environment"
+          }
+        },
+        "current": {},
+        "reason": "environment (waits for custom field)",
+        "definitional": false
+      },
+      {
+        "kind": "update",
+        "endpoint": "ipam/prefixes/",
+        "object_id": 22,
+        "target": "10.70.1.64/27|DUB-FABRIC-UNDERLAY",
+        "payload": {
+          "custom_fields": {
+            "environment": "(new) cf:environment"
+          }
+        },
+        "current": {},
+        "reason": "environment (waits for custom field)",
+        "definitional": false
+      },
+      {
+        "kind": "update",
+        "endpoint": "ipam/prefixes/",
+        "object_id": 37,
+        "target": "10.70.1.64/31|DUB-FABRIC-UNDERLAY",
+        "payload": {
+          "custom_fields": {
+            "environment": "(new) cf:environment"
+          }
+        },
+        "current": {},
+        "reason": "environment (waits for custom field)",
+        "definitional": false
+      },
+      {
+        "kind": "update",
+        "endpoint": "ipam/prefixes/",
+        "object_id": 38,
+        "target": "10.70.1.66/31|DUB-FABRIC-UNDERLAY",
+        "payload": {
+          "custom_fields": {
+            "environment": "(new) cf:environment"
+          }
+        },
+        "current": {},
+        "reason": "environment (waits for custom field)",
+        "definitional": false
+      },
+      {
+        "kind": "update",
+        "endpoint": "ipam/prefixes/",
+        "object_id": 39,
+        "target": "10.70.1.68/31|DUB-FABRIC-UNDERLAY",
+        "payload": {
+          "custom_fields": {
+            "environment": "(new) cf:environment"
+          }
+        },
+        "current": {},
+        "reason": "environment (waits for custom field)",
+        "definitional": false
+      },
+      {
+        "kind": "update",
+        "endpoint": "ipam/prefixes/",
+        "object_id": 40,
+        "target": "10.70.1.70/31|DUB-FABRIC-UNDERLAY",
+        "payload": {
+          "custom_fields": {
+            "environment": "(new) cf:environment"
+          }
+        },
+        "current": {},
+        "reason": "environment (waits for custom field)",
+        "definitional": false
+      },
+      {
+        "kind": "update",
+        "endpoint": "ipam/prefixes/",
+        "object_id": 41,
+        "target": "10.70.1.72/31|DUB-FABRIC-UNDERLAY",
+        "payload": {
+          "custom_fields": {
+            "environment": "(new) cf:environment"
+          }
+        },
+        "current": {},
+        "reason": "environment (waits for custom field)",
+        "definitional": false
+      },
+      {
+        "kind": "update",
+        "endpoint": "ipam/prefixes/",
+        "object_id": 42,
+        "target": "10.70.1.74/31|DUB-FABRIC-UNDERLAY",
+        "payload": {
+          "custom_fields": {
+            "environment": "(new) cf:environment"
+          }
+        },
+        "current": {},
+        "reason": "environment (waits for custom field)",
+        "definitional": false
+      },
+      {
+        "kind": "update",
+        "endpoint": "ipam/prefixes/",
+        "object_id": 43,
+        "target": "10.70.1.76/31|DUB-FABRIC-UNDERLAY",
+        "payload": {
+          "custom_fields": {
+            "environment": "(new) cf:environment"
+          }
+        },
+        "current": {},
+        "reason": "environment (waits for custom field)",
+        "definitional": false
+      },
+      {
+        "kind": "update",
+        "endpoint": "ipam/prefixes/",
+        "object_id": 44,
+        "target": "10.70.1.78/31|DUB-FABRIC-UNDERLAY",
+        "payload": {
+          "custom_fields": {
+            "environment": "(new) cf:environment"
+          }
+        },
+        "current": {},
+        "reason": "environment (waits for custom field)",
+        "definitional": false
+      },
+      {
+        "kind": "update",
+        "endpoint": "ipam/prefixes/",
+        "object_id": 45,
+        "target": "10.70.1.80/31|DUB-FABRIC-UNDERLAY",
+        "payload": {
+          "custom_fields": {
+            "environment": "(new) cf:environment"
+          }
+        },
+        "current": {},
+        "reason": "environment (waits for custom field)",
+        "definitional": false
+      },
+      {
+        "kind": "update",
+        "endpoint": "ipam/prefixes/",
+        "object_id": 46,
+        "target": "10.70.1.82/31|DUB-FABRIC-UNDERLAY",
+        "payload": {
+          "custom_fields": {
+            "environment": "(new) cf:environment"
+          }
+        },
+        "current": {},
+        "reason": "environment (waits for custom field)",
+        "definitional": false
+      },
+      {
+        "kind": "update",
+        "endpoint": "ipam/prefixes/",
+        "object_id": 47,
+        "target": "10.70.1.84/31|DUB-FABRIC-UNDERLAY",
+        "payload": {
+          "custom_fields": {
+            "environment": "(new) cf:environment"
+          }
+        },
+        "current": {},
+        "reason": "environment (waits for custom field)",
+        "definitional": false
+      },
+      {
+        "kind": "update",
+        "endpoint": "ipam/prefixes/",
+        "object_id": 48,
+        "target": "10.70.1.86/31|DUB-FABRIC-UNDERLAY",
+        "payload": {
+          "custom_fields": {
+            "environment": "(new) cf:environment"
+          }
+        },
+        "current": {},
+        "reason": "environment (waits for custom field)",
+        "definitional": false
+      },
+      {
+        "kind": "update",
+        "endpoint": "ipam/prefixes/",
+        "object_id": 49,
+        "target": "10.70.1.88/31|DUB-FABRIC-UNDERLAY",
+        "payload": {
+          "custom_fields": {
+            "environment": "(new) cf:environment"
+          }
+        },
+        "current": {},
+        "reason": "environment (waits for custom field)",
+        "definitional": false
+      },
+      {
+        "kind": "update",
+        "endpoint": "ipam/prefixes/",
+        "object_id": 50,
+        "target": "10.70.1.90/31|DUB-FABRIC-UNDERLAY",
+        "payload": {
+          "custom_fields": {
+            "environment": "(new) cf:environment"
+          }
+        },
+        "current": {},
+        "reason": "environment (waits for custom field)",
+        "definitional": false
+      }
+    ],
+    "blocked": []
+  },
+  "executed": [
+    {
+      "kind": "create",
+      "endpoint": "extras/custom-field-choice-sets/",
+      "target": "extras.customfieldchoiceset:Deployment Environment",
+      "payload": {
+        "name": "Deployment Environment",
+        "extra_choices": [
+          [
+            "simulated_lab",
+            "Simulated lab (research prototype)"
+          ],
+          [
+            "production",
+            "Production"
+          ],
+          [
+            "non_production",
+            "Non-production"
+          ]
+        ],
+        "description": "Deployment environment of address space (Stage 18D-0)"
+      },
+      "previous": null,
+      "reason": "choice set Deployment Environment",
+      "http_status": 201,
+      "object_id": 15,
+      "http_response": {
+        "id": 15,
+        "url": "http://localhost:8000/api/extras/custom-field-choice-sets/15/",
+        "name": "Deployment Environment",
+        "description": "Deployment environment of address space (Stage 18D-0)",
+        "extra_choices": [
+          [
+            "simulated_lab",
+            "Simulated lab (research prototype)"
+          ],
+          [
+            "production",
+            "Production"
+          ],
+          [
+            "non_production",
+            "Non-production"
+          ]
+        ],
+        "last_updated": "2026-12-05T09:21:53.896749Z"
+      },
+      "read_back_http_status": 200,
+      "read_back": {
+        "id": 15,
+        "url": "http://localhost:8000/api/extras/custom-field-choice-sets/15/",
+        "name": "Deployment Environment",
+        "description": "Deployment environment of address space (Stage 18D-0)",
+        "extra_choices": [
+          [
+            "simulated_lab",
+            "Simulated lab (research prototype)"
+          ],
+          [
+            "production",
+            "Production"
+          ],
+          [
+            "non_production",
+            "Non-production"
+          ]
+        ],
+        "last_updated": "2026-12-05T09:21:53.896749Z"
+      },
+      "outcome": "HTTP_SUCCESS_AND_CONVERGED",
+      "object_type": "extras.customfieldchoiceset",
+      "journal_entry": null
+    },
+    {
+      "kind": "create",
+      "endpoint": "extras/custom-fields/",
+      "target": "extras.customfield:environment",
+      "payload": {
+        "name": "environment",
+        "label": "Environment",
+        "type": "select",
+        "object_types": [
+          "ipam.prefix"
+        ],
+        "description": "Deployment environment of the address space. This prototype has one environment (simulated_lab), from config/topology.yaml project.environment=simulated.",
+        "required": false,
+        "group_name": "",
+        "choice_set": 15
+      },
+      "previous": null,
+      "reason": "custom field environment",
+      "http_status": 201,
+      "object_id": 27,
+      "http_response": {
+        "id": 27,
+        "url": "http://localhost:8000/api/extras/custom-fields/27/",
+        "object_types": [
+          "ipam.prefix"
+        ],
+        "type": {
+          "value": "select",
+          "label": "Selection"
+        },
+        "name": "environment",
+        "label": "Environment",
+        "group_name": "",
+        "description": "Deployment environment of the address space. This prototype has one environment (simulated_lab), from config/topology.yaml project.environment=simulated.",
+        "required": false,
+        "choice_set": {
+          "id": 15,
+          "url": "http://localhost:8000/api/extras/custom-field-choice-sets/15/",
+          "display": "Deployment Environment",
+          "name": "Deployment Environment",
+          "description": "Deployment environment of address space (Stage 18D-0)",
+          "choices_count": 3
+        },
+        "last_updated": "2026-12-05T09:22:13.366795Z"
+      },
+      "read_back_http_status": 200,
+      "read_back": {
+        "id": 27,
+        "url": "http://localhost:8000/api/extras/custom-fields/27/",
+        "object_types": [
+          "ipam.prefix"
+        ],
+        "type": {
+          "value": "select",
+          "label": "Selection"
+        },
+        "name": "environment",
+        "label": "Environment",
+        "group_name": "",
+        "description": "Deployment environment of the address space. This prototype has one environment (simulated_lab), from config/topology.yaml project.environment=simulated.",
+        "required": false,
+        "choice_set": {
+          "id": 15,
+          "url": "http://localhost:8000/api/extras/custom-field-choice-sets/15/",
+          "display": "Deployment Environment",
+          "name": "Deployment Environment",
+          "description": "Deployment environment of address space (Stage 18D-0)",
+          "choices_count": 3
+        },
+        "last_updated": "2026-12-05T09:22:13.366795Z"
+      },
+      "outcome": "HTTP_SUCCESS_AND_CONVERGED",
+      "object_type": "extras.customfield",
+      "journal_entry": null
+    },
+    {
+      "kind": "update",
+      "endpoint": "ipam/prefixes/",
+      "target": "10.10.10.0/24|global",
+      "payload": {
+        "custom_fields": {
+          "environment": "simulated_lab"
+        }
+      },
+      "previous": {
+        "cf.environment": null
+      },
+      "reason": "environment simulated_lab (config/topology.yaml project.environment=simulated)",
+      "http_status": 200,
+      "object_id": 9,
+      "http_response": {
+        "id": 9,
+        "url": "http://localhost:8000/api/ipam/prefixes/9/",
+        "custom_fields": {
+          "environment": {
+            "value": "simulated_lab",
+            "label": "Simulated lab (research prototype)"
+          },
+          "automation_owner": {
+            "value": "manual",
+            "label": "Manual"
+          },
+          "terraform_managed": false,
+          "change_ticket": "CHG-18B-5-METADATA",
+          "brick_id": null,
+          "fabric_domain": null,
+          "aws_sync_state": null,
+          "research_dataset": null
+        },
+        "last_updated": "2026-12-05T09:22:34.494118Z"
+      },
+      "read_back_http_status": 200,
+      "read_back": {
+        "id": 9,
+        "url": "http://localhost:8000/api/ipam/prefixes/9/",
+        "custom_fields": {
+          "environment": {
+            "value": "simulated_lab",
+            "label": "Simulated lab (research prototype)"
+          },
+          "automation_owner": {
+            "value": "manual",
+            "label": "Manual"
+          },
+          "terraform_managed": false,
+          "change_ticket": "CHG-18B-5-METADATA",
+          "brick_id": null,
+          "fabric_domain": null,
+          "aws_sync_state": null,
+          "research_dataset": null
+        },
+        "last_updated": "2026-12-05T09:22:34.494118Z"
+      },
+      "outcome": "HTTP_SUCCESS_AND_CONVERGED",
+      "object_type": "ipam.prefix",
+      "journal_entry": 1083
+    }
+  ],
+  "remaining_operations": [],
+  "blocked": [],
+  "outcomes": {
+    "HTTP_SUCCESS_AND_CONVERGED": 3,
+    "BLOCKED_BY_POLICY": 0
+  },
+  "constraints": [],
+  "retry_suppressed": [],
+  "max_attempts_per_target_action": 1,
+  "invariants_before": {
+    "canonical_address_set_sha256": "c01f9570e4ad805d681322294f5d35b0c0a4df6afbcf3b37b584559db9c1a286",
+    "canonical_matches_baseline": true,
+    "canonical_count": 120,
+    "canonical_csv_sha256_ok": true,
+    "prefix14_utilisation": 47.2441,
+    "ip_address_count": 219,
+    "cable_count": 120,
+    "changelog_total": 5636,
+    "changelog_deletes": 291,
+    "brownfield_sha256": "4f7ac1e4f19c2a7ddb1a4eb1b347a5b7a4a668f84d78d172d7435ba074a8ac55",
+    "protected_sha256": "0e6ce24ffed88d367505bbf6dced2a20cfe0264eb8fc9960a678140cf19ec558",
+    "protected_component_sha256": {
+      "fabric_cables": "d8b8f100ae573626",
+      "brk_non_mgmt_interfaces": "9b3469a25a55c02c",
+      "brk_devices_identity": "21aff6c9c1793f8a",
+      "underlay_and_loopback_ips": "6928b3033c6b3fba",
+      "asns": "e86b1fd6bcfde136",
+      "config_contexts": "8689e70c6a463020",
+      "prefixes_semantic": "5486a647e2e03bb6",
+      "vlans": "d06f1b25d0a938b9",
+      "ip_ranges": "7072950bc3af617e",
+      "cisco_dell_device_types": "322a6b75d9b0fb00",
+      "cisco_dell_templates": "a6cc464f33ce97d6",
+      "oob_console_cables": "540d6867f616b6f2",
+      "oob_ips": "8033e5893aac15c8",
+      "primary_ip4": "7ae6a815b95bcd8a",
+      "power_topology": "31f0ab03b225259e",
+      "cooling_topology": "6173647fc531a618"
+    },
+    "brownfield_counts": {
+      "devices": 7,
+      "interfaces": 7,
+      "console_ports": 0,
+      "power_ports": 0,
+      "ips": 7
+    },
+    "protected_counts": {
+      "fabric_cables": 28,
+      "brk_non_mgmt_interfaces": 904,
+      "brk_devices_identity": 16,
+      "underlay_and_loopback_ips": 72,
+      "asns": 16,
+      "config_contexts": 1,
+      "prefixes_semantic": 53,
+      "vlans": 10,
+      "ip_ranges": 10,
+      "cisco_dell_device_types": 4,
+      "cisco_dell_templates": 128,
+      "oob_console_cables": 34,
+      "oob_ips": 22,
+      "primary_ip4": 20,
+      "power_topology": 118,
+      "cooling_topology": 40
+    },
+    "preexisting_ips_sha256": "00c889e31ab767d76b6318a8523df7ed98a01c494408c58e850213297ff02397",
+    "preexisting_ip_count": 219,
+    "simulated_asset_ips": [],
+    "legacy_18c_protected_sha256": "1f101059606bfba6aa2b2c0077edecdab8f3cc80dd52e31fc7c7a565a0915a24",
+    "legacy_18c_protected_component_sha256": {
+      "fabric_cables": "d8b8f100ae573626",
+      "brk_non_mgmt_interfaces": "9b3469a25a55c02c",
+      "brk_devices_identity": "c4a038c4a34da494",
+      "underlay_and_loopback_ips": "6928b3033c6b3fba",
+      "asns": "e86b1fd6bcfde136",
+      "config_contexts": "8689e70c6a463020",
+      "prefixes": "f646dd2320766c96",
+      "vlans": "d06f1b25d0a938b9",
+      "ip_ranges": "7072950bc3af617e",
+      "cisco_dell_device_types": "322a6b75d9b0fb00",
+      "cisco_dell_templates": "a6cc464f33ce97d6",
+      "oob_console_cables": "540d6867f616b6f2",
+      "oob_ips": "8033e5893aac15c8",
+      "primary_ip4": "7ae6a815b95bcd8a"
+    },
+    "protected_definition": "18D (see stage18d_engine.py docstring)"
+  },
+  "invariants_after": {
+    "canonical_address_set_sha256": "c01f9570e4ad805d681322294f5d35b0c0a4df6afbcf3b37b584559db9c1a286",
+    "canonical_matches_baseline": true,
+    "canonical_count": 120,
+    "canonical_csv_sha256_ok": true,
+    "prefix14_utilisation": 47.2441,
+    "ip_address_count": 219,
+    "cable_count": 120,
+    "changelog_total": 5640,
+    "changelog_deletes": 291,
+    "brownfield_sha256": "4f7ac1e4f19c2a7ddb1a4eb1b347a5b7a4a668f84d78d172d7435ba074a8ac55",
+    "protected_sha256": "0e6ce24ffed88d367505bbf6dced2a20cfe0264eb8fc9960a678140cf19ec558",
+    "protected_component_sha256": {
+      "fabric_cables": "d8b8f100ae573626",
+      "brk_non_mgmt_interfaces": "9b3469a25a55c02c",
+      "brk_devices_identity": "21aff6c9c1793f8a",
+      "underlay_and_loopback_ips": "6928b3033c6b3fba",
+      "asns": "e86b1fd6bcfde136",
+      "config_contexts": "8689e70c6a463020",
+      "prefixes_semantic": "5486a647e2e03bb6",
+      "vlans": "d06f1b25d0a938b9",
+      "ip_ranges": "7072950bc3af617e",
+      "cisco_dell_device_types": "322a6b75d9b0fb00",
+      "cisco_dell_templates": "a6cc464f33ce97d6",
+      "oob_console_cables": "540d6867f616b6f2",
+      "oob_ips": "8033e5893aac15c8",
+      "primary_ip4": "7ae6a815b95bcd8a",
+      "power_topology": "31f0ab03b225259e",
+      "cooling_topology": "6173647fc531a618"
+    },
+    "brownfield_counts": {
+      "devices": 7,
+      "interfaces": 7,
+      "console_ports": 0,
+      "power_ports": 0,
+      "ips": 7
+    },
+    "protected_counts": {
+      "fabric_cables": 28,
+      "brk_non_mgmt_interfaces": 904,
+      "brk_devices_identity": 16,
+      "underlay_and_loopback_ips": 72,
+      "asns": 16,
+      "config_contexts": 1,
+      "prefixes_semantic": 53,
+      "vlans": 10,
+      "ip_ranges": 10,
+      "cisco_dell_device_types": 4,
+      "cisco_dell_templates": 128,
+      "oob_console_cables": 34,
+      "oob_ips": 22,
+      "primary_ip4": 20,
+      "power_topology": 118,
+      "cooling_topology": 40
+    },
+    "preexisting_ips_sha256": "00c889e31ab767d76b6318a8523df7ed98a01c494408c58e850213297ff02397",
+    "preexisting_ip_count": 219,
+    "simulated_asset_ips": [],
+    "legacy_18c_protected_sha256": "7959ea82ea887a6ee769017239baf5c59ab843e6e163e9d87b9d3799a401da79",
+    "legacy_18c_protected_component_sha256": {
+      "fabric_cables": "d8b8f100ae573626",
+      "brk_non_mgmt_interfaces": "9b3469a25a55c02c",
+      "brk_devices_identity": "c4a038c4a34da494",
+      "underlay_and_loopback_ips": "6928b3033c6b3fba",
+      "asns": "e86b1fd6bcfde136",
+      "config_contexts": "8689e70c6a463020",
+      "prefixes": "79752e5b88ef9466",
+      "vlans": "d06f1b25d0a938b9",
+      "ip_ranges": "7072950bc3af617e",
+      "cisco_dell_device_types": "322a6b75d9b0fb00",
+      "cisco_dell_templates": "a6cc464f33ce97d6",
+      "oob_console_cables": "540d6867f616b6f2",
+      "oob_ips": "8033e5893aac15c8",
+      "primary_ip4": "7ae6a815b95bcd8a"
+    },
+    "protected_definition": "18D (see stage18d_engine.py docstring)"
+  },
+  "invariant_checks": {
+    "t01_t10": true,
+    "no_deletes": true,
+    "preexisting_ips_unchanged": true,
+    "brownfield_unchanged": true,
+    "protected_unchanged": true
+  },
+  "validation": {
+    "pass": false,
+    "summary": {
+      "prefixes": 53,
+      "with_owner": "53/53",
+      "with_administrative_domain": "53/53",
+      "with_environment": "1/53",
+      "with_role": "52/53",
+      "role_less": [
+        "10.0.0.0/8"
+      ],
+      "with_valid_lifecycle_status": "53/53",
+      "with_change_reference": "53/53",
+      "tenants": 0,
+      "tenancy_classification": "NOT REQUIRED - single administrative domain (native owner group); no tenants manufactured"
+    },
+    "detail": [
+      {
+        "prefix": "10.0.0.0/8",
+        "vrf": null,
+        "role": null,
+        "environment": null,
+        "owner": "Network Engineering",
+        "administrative_domain": "Dublin Private DC",
+        "tenant": null,
+        "lifecycle_status": "container",
+        "change_reference": "CHG-18B-5-METADATA"
+      },
+      {
+        "prefix": "10.10.0.0/16",
+        "vrf": null,
+        "role": "management",
+        "environment": null,
+        "owner": "Network Engineering",
+        "administrative_domain": "Dublin Private DC",
+        "tenant": null,
+        "lifecycle_status": "container",
+        "change_reference": "CHG-18B-5-METADATA"
+      },
+      {
+        "prefix": "10.10.10.0/24",
+        "vrf": null,
+        "role": "management",
+        "environment": "simulated_lab",
+        "owner": "Network Engineering",
+        "administrative_domain": "Dublin Private DC",
+        "tenant": null,
+        "lifecycle_status": "active",
+        "change_reference": "CHG-18B-5-METADATA"
+      },
+      {
+        "prefix": "10.10.20.0/24",
+        "vrf": null,
+        "role": "management",
+        "environment": null,
+        "owner": "Network Engineering",
+        "administrative_domain": "Dublin Private DC",
+        "tenant": null,
+        "lifecycle_status": "active",
+        "change_reference": "CHG-18B-5-METADATA"
+      },
+      {
+        "prefix": "10.10.30.0/24",
+        "vrf": null,
+        "role": "management",
+        "environment": null,
+        "owner": "Network Engineering",
+        "administrative_domain": "Dublin Private DC",
+        "tenant": null,
+        "lifecycle_status": "active",
+        "change_reference": "CHG-18B-5-METADATA"
+      },
+      {
+        "prefix": "10.20.0.0/16",
+        "vrf": null,
+        "role": "compute",
+        "environment": null,
+        "owner": "Network Engineering",
+        "administrative_domain": "Dublin Private DC",
+        "tenant": null,
+        "lifecycle_status": "container",
+        "change_reference": "CHG-18B-5-METADATA"
+      },
+      {
+        "prefix": "10.20.10.0/24",
+        "vrf": null,
+        "role": "compute",
+        "environment": null,
+        "owner": "Network Engineering",
+        "administrative_domain": "Dublin Private DC",
+        "tenant": null,
+        "lifecycle_status": "active",
+        "change_reference": "CHG-18B-5-METADATA"
+      },
+      {
+        "prefix": "10.20.20.0/24",
+        "vrf": null,
+        "role": "compute",
+        "environment": null,
+        "owner": "Network Engineering",
+        "administrative_domain": "Dublin Private DC",
+        "tenant": null,
+        "lifecycle_status": "active",
+        "change_reference": "CHG-18B-5-METADATA"
+      },
+      {
+        "prefix": "10.20.30.0/24",
+        "vrf": null,
+        "role": "compute",
+        "environment": null,
+        "owner": "Network Engineering",
+        "administrative_domain": "Dublin Private DC",
+        "tenant": null,
+        "lifecycle_status": "active",
+        "change_reference": "CHG-18B-5-METADATA"
+      },
+      {
+        "prefix": "10.30.0.0/16",
+        "vrf": null,
+        "role": "storage",
+        "environment": null,
+        "owner": "Network Engineering",
+        "administrative_domain": "Dublin Private DC",
+        "tenant": null,
+        "lifecycle_status": "container",
+        "change_reference": "CHG-18B-5-METADATA"
+      },
+      {
+        "prefix": "10.30.10.0/24",
+        "vrf": null,
+        "role": "storage",
+        "environment": null,
+        "owner": "Network Engineering",
+        "administrative_domain": "Dublin Private DC",
+        "tenant": null,
+        "lifecycle_status": "active",
+        "change_reference": "CHG-18B-5-METADATA"
+      },
+      {
+        "prefix": "10.30.20.0/24",
+        "vrf": null,
+        "role": "storage",
+        "environment": null,
+        "owner": "Network Engineering",
+        "administrative_domain": "Dublin Private DC",
+        "tenant": null,
+        "lifecycle_status": "active",
+        "change_reference": "CHG-18B-5-METADATA"
+      },
+      {
+        "prefix": "10.40.0.0/16",
+        "vrf": null,
+        "role": "backup",
+        "environment": null,
+        "owner": "Network Engineering",
+        "administrative_domain": "Dublin Private DC",
+        "tenant": null,
+        "lifecycle_status": "container",
+        "change_reference": "CHG-18B-5-METADATA"
+      },
+      {
+        "prefix": "10.40.10.0/24",
+        "vrf": null,
+        "role": "backup",
+        "environment": null,
+        "owner": "Network Engineering",
+        "administrative_domain": "Dublin Private DC",
+        "tenant": null,
+        "lifecycle_status": "active",
+        "change_reference": "CHG-18B-5-METADATA"
+      },
+      {
+        "prefix": "10.50.0.0/16",
+        "vrf": null,
+        "role": "dmz",
+        "environment": null,
+        "owner": "Network Engineering",
+        "administrative_domain": "Dublin Private DC",
+        "tenant": null,
+        "lifecycle_status": "container",
+        "change_reference": "CHG-18B-5-METADATA"
+      },
+      {
+        "prefix": "10.50.10.0/24",
+        "vrf": null,
+        "role": "dmz",
+        "environment": null,
+        "owner": "Network Engineering",
+        "administrative_domain": "Dublin Private DC",
+        "tenant": null,
+        "lifecycle_status": "active",
+        "change_reference": "CHG-18B-5-METADATA"
+      },
+      {
+        "prefix": "10.60.0.0/16",
+        "vrf": null,
+        "role": "fabric-a",
+        "environment": null,
+        "owner": "Network Engineering",
+        "administrative_domain": "Dublin Private DC",
+        "tenant": null,
+        "lifecycle_status": "reserved",
+        "change_reference": "CHG-18B-5-METADATA"
+      },
+      {
+        "prefix": "10.70.0.0/16",
+        "vrf": null,
+        "role": "fabric-b",
+        "environment": null,
+        "owner": "Network Engineering",
+        "administrative_domain": "Dublin Private DC",
+        "tenant": null,
+        "lifecycle_status": "reserved",
+        "change_reference": "CHG-18B-5-METADATA"
+      },
+      {
+        "prefix": "10.100.0.0/16",
+        "vrf": null,
+        "role": "hybrid",
+        "environment": null,
+        "owner": "Network Engineering",
+        "administrative_domain": "Dublin Private DC",
+        "tenant": null,
+        "lifecycle_status": "reserved",
+        "change_reference": "CHG-18B-5-METADATA"
+      },
+      {
+        "prefix": "10.110.0.0/16",
+        "vrf": null,
+        "role": "remote-site",
+        "environment": null,
+        "owner": "Network Engineering",
+        "administrative_domain": "Dublin Private DC",
+        "tenant": null,
+        "lifecycle_status": "reserved",
+        "change_reference": "CHG-18B-5-METADATA"
+      },
+      {
+        "prefix": "10.60.0.0/16",
+        "vrf": "DUB-FABRIC-UNDERLAY",
+        "role": "fabric-a",
+        "environment": null,
+        "owner": "Network Engineering",
+        "administrative_domain": "Dublin Private DC",
+        "tenant": null,
+        "lifecycle_status": "container",
+        "change_reference": "CHG-18B-5-METADATA"
+      },
+      {
+        "prefix": "10.60.1.64/27",
+        "vrf": "DUB-FABRIC-UNDERLAY",
+        "role": "fabric-a",
+        "environment": null,
+        "owner": "Network Engineering",
+        "administrative_domain": "Dublin Private DC",
+        "tenant": null,
+        "lifecycle_status": "container",
+        "change_reference": "CHG-18B-5-METADATA"
+      },
+      {
+        "prefix": "10.60.1.64/31",
+        "vrf": "DUB-FABRIC-UNDERLAY",
+        "role": "fabric-a",
+        "environment": null,
+        "owner": "Network Engineering",
+        "administrative_domain": "Dublin Private DC",
+        "tenant": null,
+        "lifecycle_status": "active",
+        "change_reference": "CHG-18B-5-METADATA"
+      },
+      {
+        "prefix": "10.60.1.66/31",
+        "vrf": "DUB-FABRIC-UNDERLAY",
+        "role": "fabric-a",
+        "environment": null,
+        "owner": "Network Engineering",
+        "administrative_domain": "Dublin Private DC",
+        "tenant": null,
+        "lifecycle_status": "active",
+        "change_reference": "CHG-18B-5-METADATA"
+      },
+      {
+        "prefix": "10.60.1.68/31",
+        "vrf": "DUB-FABRIC-UNDERLAY",
+        "role": "fabric-a",
+        "environment": null,
+        "owner": "Network Engineering",
+        "administrative_domain": "Dublin Private DC",
+        "tenant": null,
+        "lifecycle_status": "active",
+        "change_reference": "CHG-18B-5-METADATA"
+      },
+      {
+        "prefix": "10.60.1.70/31",
+        "vrf": "DUB-FABRIC-UNDERLAY",
+        "role": "fabric-a",
+        "environment": null,
+        "owner": "Network Engineering",
+        "administrative_domain": "Dublin Private DC",
+        "tenant": null,
+        "lifecycle_status": "active",
+        "change_reference": "CHG-18B-5-METADATA"
+      },
+      {
+        "prefix": "10.60.1.72/31",
+        "vrf": "DUB-FABRIC-UNDERLAY",
+        "role": "fabric-a",
+        "environment": null,
+        "owner": "Network Engineering",
+        "administrative_domain": "Dublin Private DC",
+        "tenant": null,
+        "lifecycle_status": "active",
+        "change_reference": "CHG-18B-5-METADATA"
+      },
+      {
+        "prefix": "10.60.1.74/31",
+        "vrf": "DUB-FABRIC-UNDERLAY",
+        "role": "fabric-a",
+        "environment": null,
+        "owner": "Network Engineering",
+        "administrative_domain": "Dublin Private DC",
+        "tenant": null,
+        "lifecycle_status": "active",
+        "change_reference": "CHG-18B-5-METADATA"
+      },
+      {
+        "prefix": "10.60.1.76/31",
+        "vrf": "DUB-FABRIC-UNDERLAY",
+        "role": "fabric-a",
+        "environment": null,
+        "owner": "Network Engineering",
+        "administrative_domain": "Dublin Private DC",
+        "tenant": null,
+        "lifecycle_status": "active",
+        "change_reference": "CHG-18B-5-METADATA"
+      },
+      {
+        "prefix": "10.60.1.78/31",
+        "vrf": "DUB-FABRIC-UNDERLAY",
+        "role": "fabric-a",
+        "environment": null,
+        "owner": "Network Engineering",
+        "administrative_domain": "Dublin Private DC",
+        "tenant": null,
+        "lifecycle_status": "active",
+        "change_reference": "CHG-18B-5-METADATA"
+      },
+      {
+        "prefix": "10.60.1.80/31",
+        "vrf": "DUB-FABRIC-UNDERLAY",
+        "role": "fabric-a",
+        "environment": null,
+        "owner": "Network Engineering",
+        "administrative_domain": "Dublin Private DC",
+        "tenant": null,
+        "lifecycle_status": "active",
+        "change_reference": "CHG-18B-5-METADATA"
+      },
+      {
+        "prefix": "10.60.1.82/31",
+        "vrf": "DUB-FABRIC-UNDERLAY",
+        "role": "fabric-a",
+        "environment": null,
+        "owner": "Network Engineering",
+        "administrative_domain": "Dublin Private DC",
+        "tenant": null,
+        "lifecycle_status": "active",
+        "change_reference": "CHG-18B-5-METADATA"
+      },
+      {
+        "prefix": "10.60.1.84/31",
+        "vrf": "DUB-FABRIC-UNDERLAY",
+        "role": "fabric-a",
+        "environment": null,
+        "owner": "Network Engineering",
+        "administrative_domain": "Dublin Private DC",
+        "tenant": null,
+        "lifecycle_status": "active",
+        "change_reference": "CHG-18B-5-METADATA"
+      },
+      {
+        "prefix": "10.60.1.86/31",
+        "vrf": "DUB-FABRIC-UNDERLAY",
+        "role": "fabric-a",
+        "environment": null,
+        "owner": "Network Engineering",
+        "administrative_domain": "Dublin Private DC",
+        "tenant": null,
+        "lifecycle_status": "active",
+        "change_reference": "CHG-18B-5-METADATA"
+      },
+      {
+        "prefix": "10.60.1.88/31",
+        "vrf": "DUB-FABRIC-UNDERLAY",
+        "role": "fabric-a",
+        "environment": null,
+        "owner": "Network Engineering",
+        "administrative_domain": "Dublin Private DC",
+        "tenant": null,
+        "lifecycle_status": "active",
+        "change_reference": "CHG-18B-5-METADATA"
+      },
+      {
+        "prefix": "10.60.1.90/31",
+        "vrf": "DUB-FABRIC-UNDERLAY",
+        "role": "fabric-a",
+        "environment": null,
+        "owner": "Network Engineering",
+        "administrative_domain": "Dublin Private DC",
+        "tenant": null,
+        "lifecycle_status": "active",
+        "change_reference": "CHG-18B-5-METADATA"
+      },
+      {
+        "prefix": "10.60.254.0/23",
+        "vrf": "DUB-FABRIC-UNDERLAY",
+        "role": "fabric-loopback",
+        "environment": null,
+        "owner": "Network Engineering",
+        "administrative_domain": "Dublin Private DC",
+        "tenant": null,
+        "lifecycle_status": "active",
+        "change_reference": "CHG-18B-5-METADATA"
+      },
+      {
+        "prefix": "10.70.0.0/16",
+        "vrf": "DUB-FABRIC-UNDERLAY",
+        "role": "fabric-b",
+        "environment": null,
+        "owner": "Network Engineering",
+        "administrative_domain": "Dublin Private DC",
+        "tenant": null,
+        "lifecycle_status": "container",
+        "change_reference": "CHG-18B-5-METADATA"
+      },
+      {
+        "prefix": "10.70.1.64/27",
+        "vrf": "DUB-FABRIC-UNDERLAY",
+        "role": "fabric-b",
+        "environment": null,
+        "owner": "Network Engineering",
+        "administrative_domain": "Dublin Private DC",
+        "tenant": null,
+        "lifecycle_status": "container",
+        "change_reference": "CHG-18B-5-METADATA"
+      },
+      {
+        "prefix": "10.70.1.64/31",
+        "vrf": "DUB-FABRIC-UNDERLAY",
+        "role": "fabric-b",
+        "environment": null,
+        "owner": "Network Engineering",
+        "administrative_domain": "Dublin Private DC",
+        "tenant": null,
+        "lifecycle_status": "active",
+        "change_reference": "CHG-18B-5-METADATA"
+      },
+      {
+        "prefix": "10.70.1.66/31",
+        "vrf": "DUB-FABRIC-UNDERLAY",
+        "role": "fabric-b",
+        "environment": null,
+        "owner": "Network Engineering",
+        "administrative_domain": "Dublin Private DC",
+        "tenant": null,
+        "lifecycle_status": "active",
+        "change_reference": "CHG-18B-5-METADATA"
+      },
+      {
+        "prefix": "10.70.1.68/31",
+        "vrf": "DUB-FABRIC-UNDERLAY",
+        "role": "fabric-b",
+        "environment": null,
+        "owner": "Network Engineering",
+        "administrative_domain": "Dublin Private DC",
+        "tenant": null,
+        "lifecycle_status": "active",
+        "change_reference": "CHG-18B-5-METADATA"
+      },
+      {
+        "prefix": "10.70.1.70/31",
+        "vrf": "DUB-FABRIC-UNDERLAY",
+        "role": "fabric-b",
+        "environment": null,
+        "owner": "Network Engineering",
+        "administrative_domain": "Dublin Private DC",
+        "tenant": null,
+        "lifecycle_status": "active",
+        "change_reference": "CHG-18B-5-METADATA"
+      },
+      {
+        "prefix": "10.70.1.72/31",
+        "vrf": "DUB-FABRIC-UNDERLAY",
+        "role": "fabric-b",
+        "environment": null,
+        "owner": "Network Engineering",
+        "administrative_domain": "Dublin Private DC",
+        "tenant": null,
+        "lifecycle_status": "active",
+        "change_reference": "CHG-18B-5-METADATA"
+      },
+      {
+        "prefix": "10.70.1.74/31",
+        "vrf": "DUB-FABRIC-UNDERLAY",
+        "role": "fabric-b",
+        "environment": null,
+        "owner": "Network Engineering",
+        "administrative_domain": "Dublin Private DC",
+        "tenant": null,
+        "lifecycle_status": "active",
+        "change_reference": "CHG-18B-5-METADATA"
+      },
+      {
+        "prefix": "10.70.1.76/31",
+        "vrf": "DUB-FABRIC-UNDERLAY",
+        "role": "fabric-b",
+        "environment": null,
+        "owner": "Network Engineering",
+        "administrative_domain": "Dublin Private DC",
+        "tenant": null,
+        "lifecycle_status": "active",
+        "change_reference": "CHG-18B-5-METADATA"
+      },
+      {
+        "prefix": "10.70.1.78/31",
+        "vrf": "DUB-FABRIC-UNDERLAY",
+        "role": "fabric-b",
+        "environment": null,
+        "owner": "Network Engineering",
+        "administrative_domain": "Dublin Private DC",
+        "tenant": null,
+        "lifecycle_status": "active",
+        "change_reference": "CHG-18B-5-METADATA"
+      },
+      {
+        "prefix": "10.70.1.80/31",
+        "vrf": "DUB-FABRIC-UNDERLAY",
+        "role": "fabric-b",
+        "environment": null,
+        "owner": "Network Engineering",
+        "administrative_domain": "Dublin Private DC",
+        "tenant": null,
+        "lifecycle_status": "active",
+        "change_reference": "CHG-18B-5-METADATA"
+      },
+      {
+        "prefix": "10.70.1.82/31",
+        "vrf": "DUB-FABRIC-UNDERLAY",
+        "role": "fabric-b",
+        "environment": null,
+        "owner": "Network Engineering",
+        "administrative_domain": "Dublin Private DC",
+        "tenant": null,
+        "lifecycle_status": "active",
+        "change_reference": "CHG-18B-5-METADATA"
+      },
+      {
+        "prefix": "10.70.1.84/31",
+        "vrf": "DUB-FABRIC-UNDERLAY",
+        "role": "fabric-b",
+        "environment": null,
+        "owner": "Network Engineering",
+        "administrative_domain": "Dublin Private DC",
+        "tenant": null,
+        "lifecycle_status": "active",
+        "change_reference": "CHG-18B-5-METADATA"
+      },
+      {
+        "prefix": "10.70.1.86/31",
+        "vrf": "DUB-FABRIC-UNDERLAY",
+        "role": "fabric-b",
+        "environment": null,
+        "owner": "Network Engineering",
+        "administrative_domain": "Dublin Private DC",
+        "tenant": null,
+        "lifecycle_status": "active",
+        "change_reference": "CHG-18B-5-METADATA"
+      },
+      {
+        "prefix": "10.70.1.88/31",
+        "vrf": "DUB-FABRIC-UNDERLAY",
+        "role": "fabric-b",
+        "environment": null,
+        "owner": "Network Engineering",
+        "administrative_domain": "Dublin Private DC",
+        "tenant": null,
+        "lifecycle_status": "active",
+        "change_reference": "CHG-18B-5-METADATA"
+      },
+      {
+        "prefix": "10.70.1.90/31",
+        "vrf": "DUB-FABRIC-UNDERLAY",
+        "role": "fabric-b",
+        "environment": null,
+        "owner": "Network Engineering",
+        "administrative_domain": "Dublin Private DC",
+        "tenant": null,
+        "lifecycle_status": "active",
+        "change_reference": "CHG-18B-5-METADATA"
+      }
+    ],
+    "canary_target_valid": true
+  },
+  "canary_targets": [
+    "10.10.10.0/24"
+  ]
+}

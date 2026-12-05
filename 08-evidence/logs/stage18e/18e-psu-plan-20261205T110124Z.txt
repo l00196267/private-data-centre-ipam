@@ -1,0 +1,35 @@
+====================================================================================================
+Stage 18E | scenario=psu | mode=plan | 20261205T110124Z | TT TT-18E-0004 | change reference CHG-18E-4-PSU
+====================================================================================================
+  step 01 EVENT_INGESTED_HEALTH_DEGRADED             PENDING
+  step 02 DUPLICATE_EVENT_DEDUPLICATED               PENDING
+  step 03 TT_OPEN                                    PENDING
+  step 04 TT_TRIAGED                                 PENDING
+  step 05 TT_ASSIGNED                                PENDING
+  step 06 BREAK_FIX_OPENED_IN_PROGRESS               PENDING
+  step 10 REPAIR_OR_REPLACEMENT                      PENDING
+  step 11 VALIDATING                                 PENDING
+  step 12 HEALTH_CHECKS_PASS_HEALTHY                 PENDING
+  step 13 READINESS_GATE_PASS_READY                  PENDING
+  step 14 RETURN_TO_SERVICE                          PENDING
+  step 15 TT_RESOLVED                                PENDING
+  step 16 TT_CLOSED                                  PENDING
+Steps total=13 already_done=0 executed_writes=0 remaining=[1, 3, 4, 5, 6, 10, 11, 12, 13, 14, 15, 16] stop=None
+Final state      : {"health_state": "healthy", "readiness_state": "ready", "tt_state": null, "incident_ticket": null, "replacement_state": "none", "replacement_authorized": false, "lifecycle_state": "active", "commissioning_state": "complete"}
+Inventory        : {}
+Invariant checks : {"t01_t10": true, "no_deletes": true, "preexisting_ips_unchanged": true, "brownfield_unchanged": true, "protected_unchanged": true, "protected_equals_r2_baseline": true}
+  Q WHAT failed?                         psu_input_lost on PSU1 (SIMULATED: PSU1 (A-side) input power lost; device running on PSU2 (B-side) - redundancy lost; source SIMULATED_MONITORING)
+  Q WHERE is it?                         Dublin Private Data Centre / DUB-B01-R02 U39.0 / device dub-b01-r02-cs-b (Console Server, Simulated Console Server 16P)
+  Q WHO owns it?                         Network Engineering (operational_owner=network, criticality=None, tier=None)
+  Q WHAT service/fabric is affected?     brick BRK-B01, Console Server (OOB/console service for the B-side devices); failure domain A power path {'outlet': ('dub-b01-r02-pdu-a', 'Outlet 3'), 'pdu': 'dub-b01-r02-pdu-a', 'feed': 'DUB-B01-R02-FEED-A', 'panel': 'DUB-DHB-PP-A', 'failure_domain': 'a'}; serviceable via {'outlet': ('dub-b01-r02-pdu-b', 'Outlet 3'), 'pdu': 'dub-b01-r02-pdu-b', 'feed': 'DUB
+  Q WHAT is its management IP?           10.10.10.31/24 on mgmt0 via ('dub-b01-r02-oob-sw-b', 'GigabitEthernet1/0/9')
+  Q HOW do I reach console?              N/A (console_required is not true)
+  Q HOW is it powered?                   PSU1->dub-b01-r02-pdu-a/DUB-B01-R02-FEED-A (a); PSU2->dub-b01-r02-pdu-b/DUB-B01-R02-FEED-B (b) (class dual_a_b)
+  Q WHAT ticket exists?                  None priority None state None (simulated J5-style TT; 0 journal transitions)
+  Q WHAT is its current health?          healthy
+  Q IS replacement authorized?           not required (no replacement in this scenario; replacement_state none)
+  Q HAS remediation occurred?            no - SIMULATED_REMEDIATION (no physical hardware action)
+  Q HAS validation passed?               no - health checks step 12; clear event EVT-18E-0032
+  Q CAN it return to service?            no - readiness gate ready=True reasons=[]; readiness_state=ready
+RESULT: PLANNED
+Evidence: 07-testing/raw/stage18e/18e-psu-plan-20261205T110124Z.json

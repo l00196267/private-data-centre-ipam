@@ -1,0 +1,24 @@
+====================================================================================================
+Stage 18E | scenario=dimm | mode=verify | 20261205T104944Z | TT TT-18E-0001 | change reference CHG-18E-1-DIMM
+====================================================================================================
+  step 02 DUPLICATE_EVENT_DEDUPLICATED               PENDING
+  step 08 UNAUTHORISED_REPLACEMENT_ATTEMPT_BLOCKED   PENDING
+Steps total=16 already_done=14 executed_writes=0 remaining=[] stop=None
+Final state      : {"health_state": "healthy", "readiness_state": "ready", "tt_state": "closed", "incident_ticket": "TT-18E-0001", "replacement_state": "return_to_service", "replacement_authorized": true, "lifecycle_state": "active", "commissioning_state": "complete"}
+Inventory        : {"DIMM-A1": "decommissioning", "DIMM-A1-R1": "active", "DIMM-A2": "active", "DIMM-B1": "active", "DIMM-B2": "active"}
+Invariant checks : {"t01_t10": true, "no_deletes": true, "preexisting_ips_unchanged": true, "brownfield_unchanged": true, "protected_unchanged": true, "protected_equals_r2_baseline": true}
+  Q WHAT failed?                         memory_ecc_uncorrectable on DIMM-A1 (SIMULATED: uncorrectable ECC error threshold exceeded on DIMM-A1; source SIMULATED_MONITORING)
+  Q WHERE is it?                         Dublin Private Data Centre / DUB-B01-R03 U20.0 / device dub-b01-r03-sim-cmp-01 (Hypervisor, Simulated Compute Server 1U)
+  Q WHO owns it?                         DCO Operations (operational_owner=dco, criticality=medium, tier=tier_2)
+  Q WHAT service/fabric is affected?     brick BRK-B01, Hypervisor service tier tier_2 (fabric not_applicable); component DIMM-A1 role Memory Module
+  Q WHAT is its management IP?           10.10.10.40/24 on bmc0 via ('dub-b01-r01-oob-sw-a', 'GigabitEthernet1/0/20')
+  Q HOW do I reach console?              N/A (console_required is not true)
+  Q HOW is it powered?                   PSU1->dub-b01-r03-pdu-a/DUB-B01-R03-FEED-A (a); PSU2->dub-b01-r03-pdu-b/DUB-B01-R03-FEED-B (b) (class dual_a_b)
+  Q WHAT ticket exists?                  TT-18E-0001 priority p2 state closed (simulated J5-style TT; 14 journal transitions)
+  Q WHAT is its current health?          healthy
+  Q IS replacement authorized?           yes - RPL-18E-0001 authorized=True (state return_to_service; authorisation step recorded: True)
+  Q HAS remediation occurred?            yes - SIMULATED_REMEDIATION (no physical hardware action)
+  Q HAS validation passed?               yes - health checks step 12; clear event EVT-18E-0003
+  Q CAN it return to service?            yes - readiness gate ready=True reasons=[]; readiness_state=ready
+RESULT: PASS
+Evidence: 07-testing/raw/stage18e/18e-dimm-verify-20261205T104944Z.json

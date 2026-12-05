@@ -1,0 +1,66 @@
+====================================================================================================
+Stage 18D-0 | substage=D0 | mode=plan | 20261205T091933Z | change reference CHG-18D-0-PREFIX-ENVIRONMENT
+====================================================================================================
+Invariants before: {"canonical_address_set_sha256": "c01f9570e4ad805d681322294f5d35b0c0a4df6afbcf3b37b584559db9c1a286", "canonical_matches_baseline": true, "canonical_count": 120, "canonical_csv_sha256_ok": true, "prefix14_utilisation": 47.2441, "ip_address_count": 219, "cable_count": 120, "changelog_total": 5636, "changelog_deletes": 291, "brownfield_sha256": "4f7ac1e4f19c2a7ddb1a4eb1b347a5b7a4a668f84d78d172d7435ba074a8ac55", "protected_sha256": "0e6ce24ffed88d367505bbf6dced2a20cfe0264eb8fc9960a678140cf19ec558", "protected_component_sha256": {"fabric_cables": "d8b8f100ae573626", "brk_non_mgmt_interfaces": "9b3469a25a55c02c", "brk_devices_identity": "21aff6c9c1793f8a", "underlay_and_loopback_ips": "6928b3033c6b3fba", "asns": "e86b1fd6bcfde136", "config_contexts": "8689e70c6a463020", "prefixes_semantic": "5486a647e2e03bb6", "vlans": "d06f1b25d0a938b9", "ip_ranges": "7072950bc3af617e", "cisco_dell_device_types": "322a6b75d9b0fb00", "cisco_dell_templates": "a6cc464f33ce97d6", "oob_console_cables": "540d6867f616b6f2", "oob_ips": "8033e5893aac15c8", "primary_ip4": "7ae6a815b95bcd8a", "power_topology": "31f0ab03b225259e", "cooling_topology": "6173647fc531a618"}, "preexisting_ips_sha256": "00c889e31ab767d76b6318a8523df7ed98a01c494408c58e850213297ff02397", "preexisting_ip_count": 219, "simulated_asset_ips": [], "legacy_18c_protected_sha256": "1f101059606bfba6aa2b2c0077edecdab8f3cc80dd52e31fc7c7a565a0915a24", "legacy_18c_protected_component_sha256": {"fabric_cables": "d8b8f100ae573626", "brk_non_mgmt_interfaces": "9b3469a25a55c02c", "brk_devices_identity": "c4a038c4a34da494", "underlay_and_loopback_ips": "6928b3033c6b3fba", "asns": "e86b1fd6bcfde136", "config_contexts": "8689e70c6a463020", "prefixes": "f646dd2320766c96", "vlans": "d06f1b25d0a938b9", "ip_ranges": "7072950bc3af617e", "cisco_dell_device_types": "322a6b75d9b0fb00", "cisco_dell_templates": "a6cc464f33ce97d6", "oob_console_cables": "540d6867f616b6f2", "oob_ips": "8033e5893aac15c8", "primary_ip4": "7ae6a815b95bcd8a"}, "protected_definition": "18D (see stage18d_engine.py docstring)"}
+  CANARY CREATE extras.customfieldchoiceset:Deployment Environment   {"name": "Deployment Environment", "extra_choices": [["simulated_lab", "Simulated lab (research prototype)"], 
+  CANARY CREATE extras.customfield:environment                       {"name": "environment", "label": "Environment", "type": "select", "object_types": ["ipam.prefix"], "descriptio
+         UPDATE 10.0.0.0/8|global                                    {"custom_fields": {"environment": "(new) cf:environment"}}
+         UPDATE 10.10.0.0/16|global                                  {"custom_fields": {"environment": "(new) cf:environment"}}
+  CANARY UPDATE 10.10.10.0/24|global                                 {"custom_fields": {"environment": "(new) cf:environment"}}
+         UPDATE 10.10.20.0/24|global                                 {"custom_fields": {"environment": "(new) cf:environment"}}
+         UPDATE 10.10.30.0/24|global                                 {"custom_fields": {"environment": "(new) cf:environment"}}
+         UPDATE 10.20.0.0/16|global                                  {"custom_fields": {"environment": "(new) cf:environment"}}
+         UPDATE 10.20.10.0/24|global                                 {"custom_fields": {"environment": "(new) cf:environment"}}
+         UPDATE 10.20.20.0/24|global                                 {"custom_fields": {"environment": "(new) cf:environment"}}
+         UPDATE 10.20.30.0/24|global                                 {"custom_fields": {"environment": "(new) cf:environment"}}
+         UPDATE 10.30.0.0/16|global                                  {"custom_fields": {"environment": "(new) cf:environment"}}
+         UPDATE 10.30.10.0/24|global                                 {"custom_fields": {"environment": "(new) cf:environment"}}
+         UPDATE 10.30.20.0/24|global                                 {"custom_fields": {"environment": "(new) cf:environment"}}
+         UPDATE 10.40.0.0/16|global                                  {"custom_fields": {"environment": "(new) cf:environment"}}
+         UPDATE 10.40.10.0/24|global                                 {"custom_fields": {"environment": "(new) cf:environment"}}
+         UPDATE 10.50.0.0/16|global                                  {"custom_fields": {"environment": "(new) cf:environment"}}
+         UPDATE 10.50.10.0/24|global                                 {"custom_fields": {"environment": "(new) cf:environment"}}
+         UPDATE 10.60.0.0/16|global                                  {"custom_fields": {"environment": "(new) cf:environment"}}
+         UPDATE 10.70.0.0/16|global                                  {"custom_fields": {"environment": "(new) cf:environment"}}
+         UPDATE 10.100.0.0/16|global                                 {"custom_fields": {"environment": "(new) cf:environment"}}
+         UPDATE 10.110.0.0/16|global                                 {"custom_fields": {"environment": "(new) cf:environment"}}
+         UPDATE 10.60.0.0/16|DUB-FABRIC-UNDERLAY                     {"custom_fields": {"environment": "(new) cf:environment"}}
+         UPDATE 10.60.1.64/27|DUB-FABRIC-UNDERLAY                    {"custom_fields": {"environment": "(new) cf:environment"}}
+         UPDATE 10.60.1.64/31|DUB-FABRIC-UNDERLAY                    {"custom_fields": {"environment": "(new) cf:environment"}}
+         UPDATE 10.60.1.66/31|DUB-FABRIC-UNDERLAY                    {"custom_fields": {"environment": "(new) cf:environment"}}
+         UPDATE 10.60.1.68/31|DUB-FABRIC-UNDERLAY                    {"custom_fields": {"environment": "(new) cf:environment"}}
+         UPDATE 10.60.1.70/31|DUB-FABRIC-UNDERLAY                    {"custom_fields": {"environment": "(new) cf:environment"}}
+         UPDATE 10.60.1.72/31|DUB-FABRIC-UNDERLAY                    {"custom_fields": {"environment": "(new) cf:environment"}}
+         UPDATE 10.60.1.74/31|DUB-FABRIC-UNDERLAY                    {"custom_fields": {"environment": "(new) cf:environment"}}
+         UPDATE 10.60.1.76/31|DUB-FABRIC-UNDERLAY                    {"custom_fields": {"environment": "(new) cf:environment"}}
+         UPDATE 10.60.1.78/31|DUB-FABRIC-UNDERLAY                    {"custom_fields": {"environment": "(new) cf:environment"}}
+         UPDATE 10.60.1.80/31|DUB-FABRIC-UNDERLAY                    {"custom_fields": {"environment": "(new) cf:environment"}}
+         UPDATE 10.60.1.82/31|DUB-FABRIC-UNDERLAY                    {"custom_fields": {"environment": "(new) cf:environment"}}
+         UPDATE 10.60.1.84/31|DUB-FABRIC-UNDERLAY                    {"custom_fields": {"environment": "(new) cf:environment"}}
+         UPDATE 10.60.1.86/31|DUB-FABRIC-UNDERLAY                    {"custom_fields": {"environment": "(new) cf:environment"}}
+         UPDATE 10.60.1.88/31|DUB-FABRIC-UNDERLAY                    {"custom_fields": {"environment": "(new) cf:environment"}}
+         UPDATE 10.60.1.90/31|DUB-FABRIC-UNDERLAY                    {"custom_fields": {"environment": "(new) cf:environment"}}
+         UPDATE 10.60.254.0/23|DUB-FABRIC-UNDERLAY                   {"custom_fields": {"environment": "(new) cf:environment"}}
+         UPDATE 10.70.0.0/16|DUB-FABRIC-UNDERLAY                     {"custom_fields": {"environment": "(new) cf:environment"}}
+         UPDATE 10.70.1.64/27|DUB-FABRIC-UNDERLAY                    {"custom_fields": {"environment": "(new) cf:environment"}}
+         UPDATE 10.70.1.64/31|DUB-FABRIC-UNDERLAY                    {"custom_fields": {"environment": "(new) cf:environment"}}
+         UPDATE 10.70.1.66/31|DUB-FABRIC-UNDERLAY                    {"custom_fields": {"environment": "(new) cf:environment"}}
+         UPDATE 10.70.1.68/31|DUB-FABRIC-UNDERLAY                    {"custom_fields": {"environment": "(new) cf:environment"}}
+         UPDATE 10.70.1.70/31|DUB-FABRIC-UNDERLAY                    {"custom_fields": {"environment": "(new) cf:environment"}}
+         UPDATE 10.70.1.72/31|DUB-FABRIC-UNDERLAY                    {"custom_fields": {"environment": "(new) cf:environment"}}
+         UPDATE 10.70.1.74/31|DUB-FABRIC-UNDERLAY                    {"custom_fields": {"environment": "(new) cf:environment"}}
+         UPDATE 10.70.1.76/31|DUB-FABRIC-UNDERLAY                    {"custom_fields": {"environment": "(new) cf:environment"}}
+         UPDATE 10.70.1.78/31|DUB-FABRIC-UNDERLAY                    {"custom_fields": {"environment": "(new) cf:environment"}}
+         UPDATE 10.70.1.80/31|DUB-FABRIC-UNDERLAY                    {"custom_fields": {"environment": "(new) cf:environment"}}
+         UPDATE 10.70.1.82/31|DUB-FABRIC-UNDERLAY                    {"custom_fields": {"environment": "(new) cf:environment"}}
+         UPDATE 10.70.1.84/31|DUB-FABRIC-UNDERLAY                    {"custom_fields": {"environment": "(new) cf:environment"}}
+         UPDATE 10.70.1.86/31|DUB-FABRIC-UNDERLAY                    {"custom_fields": {"environment": "(new) cf:environment"}}
+         UPDATE 10.70.1.88/31|DUB-FABRIC-UNDERLAY                    {"custom_fields": {"environment": "(new) cf:environment"}}
+         UPDATE 10.70.1.90/31|DUB-FABRIC-UNDERLAY                    {"custom_fields": {"environment": "(new) cf:environment"}}
+Operations planned=55 executed=0 remaining=55 blocked=0 deferred=0 non_converged=0 retry_suppressed=0
+Outcomes         : {"BLOCKED_BY_POLICY": 0}
+Invariants after : {"canonical_address_set_sha256": "c01f9570e4ad805d681322294f5d35b0c0a4df6afbcf3b37b584559db9c1a286", "canonical_matches_baseline": true, "canonical_count": 120, "canonical_csv_sha256_ok": true, "prefix14_utilisation": 47.2441, "ip_address_count": 219, "cable_count": 120, "changelog_total": 5636, "changelog_deletes": 291, "brownfield_sha256": "4f7ac1e4f19c2a7ddb1a4eb1b347a5b7a4a668f84d78d172d7435ba074a8ac55", "protected_sha256": "0e6ce24ffed88d367505bbf6dced2a20cfe0264eb8fc9960a678140cf19ec558", "protected_component_sha256": {"fabric_cables": "d8b8f100ae573626", "brk_non_mgmt_interfaces": "9b3469a25a55c02c", "brk_devices_identity": "21aff6c9c1793f8a", "underlay_and_loopback_ips": "6928b3033c6b3fba", "asns": "e86b1fd6bcfde136", "config_contexts": "8689e70c6a463020", "prefixes_semantic": "5486a647e2e03bb6", "vlans": "d06f1b25d0a938b9", "ip_ranges": "7072950bc3af617e", "cisco_dell_device_types": "322a6b75d9b0fb00", "cisco_dell_templates": "a6cc464f33ce97d6", "oob_console_cables": "540d6867f616b6f2", "oob_ips": "8033e5893aac15c8", "primary_ip4": "7ae6a815b95bcd8a", "power_topology": "31f0ab03b225259e", "cooling_topology": "6173647fc531a618"}, "preexisting_ips_sha256": "00c889e31ab767d76b6318a8523df7ed98a01c494408c58e850213297ff02397", "preexisting_ip_count": 219, "simulated_asset_ips": [], "legacy_18c_protected_sha256": "1f101059606bfba6aa2b2c0077edecdab8f3cc80dd52e31fc7c7a565a0915a24", "legacy_18c_protected_component_sha256": {"fabric_cables": "d8b8f100ae573626", "brk_non_mgmt_interfaces": "9b3469a25a55c02c", "brk_devices_identity": "c4a038c4a34da494", "underlay_and_loopback_ips": "6928b3033c6b3fba", "asns": "e86b1fd6bcfde136", "config_contexts": "8689e70c6a463020", "prefixes": "f646dd2320766c96", "vlans": "d06f1b25d0a938b9", "ip_ranges": "7072950bc3af617e", "cisco_dell_device_types": "322a6b75d9b0fb00", "cisco_dell_templates": "a6cc464f33ce97d6", "oob_console_cables": "540d6867f616b6f2", "oob_ips": "8033e5893aac15c8", "primary_ip4": "7ae6a815b95bcd8a"}, "protected_definition": "18D (see stage18d_engine.py docstring)"}
+Invariant checks : {"t01_t10": true, "no_deletes": true, "preexisting_ips_unchanged": true, "brownfield_unchanged": true, "protected_unchanged": true}
+Validation       : {}
+RESULT: PLANNED
+Evidence: 07-testing/raw/stage18d/18d0-D0-plan-20261205T091933Z.json

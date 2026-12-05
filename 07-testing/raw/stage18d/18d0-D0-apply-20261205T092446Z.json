@@ -1,0 +1,5056 @@
+{
+  "stage": "18D-0",
+  "substage": "D0",
+  "mode": "apply",
+  "change_reference": "CHG-18D-0-PREFIX-ENVIRONMENT",
+  "timestamp_utc": "20261205T092446Z",
+  "result": "PASS",
+  "plan": {
+    "operations": [
+      {
+        "kind": "update",
+        "endpoint": "ipam/prefixes/",
+        "object_id": 1,
+        "target": "10.0.0.0/8|global",
+        "payload": {
+          "custom_fields": {
+            "environment": "simulated_lab"
+          }
+        },
+        "current": {
+          "cf.environment": null
+        },
+        "reason": "environment simulated_lab (config/topology.yaml project.environment=simulated)",
+        "definitional": false
+      },
+      {
+        "kind": "update",
+        "endpoint": "ipam/prefixes/",
+        "object_id": 2,
+        "target": "10.10.0.0/16|global",
+        "payload": {
+          "custom_fields": {
+            "environment": "simulated_lab"
+          }
+        },
+        "current": {
+          "cf.environment": null
+        },
+        "reason": "environment simulated_lab (config/topology.yaml project.environment=simulated)",
+        "definitional": false
+      },
+      {
+        "kind": "update",
+        "endpoint": "ipam/prefixes/",
+        "object_id": 10,
+        "target": "10.10.20.0/24|global",
+        "payload": {
+          "custom_fields": {
+            "environment": "simulated_lab"
+          }
+        },
+        "current": {
+          "cf.environment": null
+        },
+        "reason": "environment simulated_lab (config/topology.yaml project.environment=simulated)",
+        "definitional": false
+      },
+      {
+        "kind": "update",
+        "endpoint": "ipam/prefixes/",
+        "object_id": 11,
+        "target": "10.10.30.0/24|global",
+        "payload": {
+          "custom_fields": {
+            "environment": "simulated_lab"
+          }
+        },
+        "current": {
+          "cf.environment": null
+        },
+        "reason": "environment simulated_lab (config/topology.yaml project.environment=simulated)",
+        "definitional": false
+      },
+      {
+        "kind": "update",
+        "endpoint": "ipam/prefixes/",
+        "object_id": 3,
+        "target": "10.20.0.0/16|global",
+        "payload": {
+          "custom_fields": {
+            "environment": "simulated_lab"
+          }
+        },
+        "current": {
+          "cf.environment": null
+        },
+        "reason": "environment simulated_lab (config/topology.yaml project.environment=simulated)",
+        "definitional": false
+      },
+      {
+        "kind": "update",
+        "endpoint": "ipam/prefixes/",
+        "object_id": 12,
+        "target": "10.20.10.0/24|global",
+        "payload": {
+          "custom_fields": {
+            "environment": "simulated_lab"
+          }
+        },
+        "current": {
+          "cf.environment": null
+        },
+        "reason": "environment simulated_lab (config/topology.yaml project.environment=simulated)",
+        "definitional": false
+      },
+      {
+        "kind": "update",
+        "endpoint": "ipam/prefixes/",
+        "object_id": 13,
+        "target": "10.20.20.0/24|global",
+        "payload": {
+          "custom_fields": {
+            "environment": "simulated_lab"
+          }
+        },
+        "current": {
+          "cf.environment": null
+        },
+        "reason": "environment simulated_lab (config/topology.yaml project.environment=simulated)",
+        "definitional": false
+      },
+      {
+        "kind": "update",
+        "endpoint": "ipam/prefixes/",
+        "object_id": 14,
+        "target": "10.20.30.0/24|global",
+        "payload": {
+          "custom_fields": {
+            "environment": "simulated_lab"
+          }
+        },
+        "current": {
+          "cf.environment": null
+        },
+        "reason": "environment simulated_lab (config/topology.yaml project.environment=simulated)",
+        "definitional": false
+      },
+      {
+        "kind": "update",
+        "endpoint": "ipam/prefixes/",
+        "object_id": 4,
+        "target": "10.30.0.0/16|global",
+        "payload": {
+          "custom_fields": {
+            "environment": "simulated_lab"
+          }
+        },
+        "current": {
+          "cf.environment": null
+        },
+        "reason": "environment simulated_lab (config/topology.yaml project.environment=simulated)",
+        "definitional": false
+      },
+      {
+        "kind": "update",
+        "endpoint": "ipam/prefixes/",
+        "object_id": 15,
+        "target": "10.30.10.0/24|global",
+        "payload": {
+          "custom_fields": {
+            "environment": "simulated_lab"
+          }
+        },
+        "current": {
+          "cf.environment": null
+        },
+        "reason": "environment simulated_lab (config/topology.yaml project.environment=simulated)",
+        "definitional": false
+      },
+      {
+        "kind": "update",
+        "endpoint": "ipam/prefixes/",
+        "object_id": 16,
+        "target": "10.30.20.0/24|global",
+        "payload": {
+          "custom_fields": {
+            "environment": "simulated_lab"
+          }
+        },
+        "current": {
+          "cf.environment": null
+        },
+        "reason": "environment simulated_lab (config/topology.yaml project.environment=simulated)",
+        "definitional": false
+      },
+      {
+        "kind": "update",
+        "endpoint": "ipam/prefixes/",
+        "object_id": 5,
+        "target": "10.40.0.0/16|global",
+        "payload": {
+          "custom_fields": {
+            "environment": "simulated_lab"
+          }
+        },
+        "current": {
+          "cf.environment": null
+        },
+        "reason": "environment simulated_lab (config/topology.yaml project.environment=simulated)",
+        "definitional": false
+      },
+      {
+        "kind": "update",
+        "endpoint": "ipam/prefixes/",
+        "object_id": 17,
+        "target": "10.40.10.0/24|global",
+        "payload": {
+          "custom_fields": {
+            "environment": "simulated_lab"
+          }
+        },
+        "current": {
+          "cf.environment": null
+        },
+        "reason": "environment simulated_lab (config/topology.yaml project.environment=simulated)",
+        "definitional": false
+      },
+      {
+        "kind": "update",
+        "endpoint": "ipam/prefixes/",
+        "object_id": 6,
+        "target": "10.50.0.0/16|global",
+        "payload": {
+          "custom_fields": {
+            "environment": "simulated_lab"
+          }
+        },
+        "current": {
+          "cf.environment": null
+        },
+        "reason": "environment simulated_lab (config/topology.yaml project.environment=simulated)",
+        "definitional": false
+      },
+      {
+        "kind": "update",
+        "endpoint": "ipam/prefixes/",
+        "object_id": 18,
+        "target": "10.50.10.0/24|global",
+        "payload": {
+          "custom_fields": {
+            "environment": "simulated_lab"
+          }
+        },
+        "current": {
+          "cf.environment": null
+        },
+        "reason": "environment simulated_lab (config/topology.yaml project.environment=simulated)",
+        "definitional": false
+      },
+      {
+        "kind": "update",
+        "endpoint": "ipam/prefixes/",
+        "object_id": 88,
+        "target": "10.60.0.0/16|global",
+        "payload": {
+          "custom_fields": {
+            "environment": "simulated_lab"
+          }
+        },
+        "current": {
+          "cf.environment": null
+        },
+        "reason": "environment simulated_lab (config/topology.yaml project.environment=simulated)",
+        "definitional": false
+      },
+      {
+        "kind": "update",
+        "endpoint": "ipam/prefixes/",
+        "object_id": 89,
+        "target": "10.70.0.0/16|global",
+        "payload": {
+          "custom_fields": {
+            "environment": "simulated_lab"
+          }
+        },
+        "current": {
+          "cf.environment": null
+        },
+        "reason": "environment simulated_lab (config/topology.yaml project.environment=simulated)",
+        "definitional": false
+      },
+      {
+        "kind": "update",
+        "endpoint": "ipam/prefixes/",
+        "object_id": 7,
+        "target": "10.100.0.0/16|global",
+        "payload": {
+          "custom_fields": {
+            "environment": "simulated_lab"
+          }
+        },
+        "current": {
+          "cf.environment": null
+        },
+        "reason": "environment simulated_lab (config/topology.yaml project.environment=simulated)",
+        "definitional": false
+      },
+      {
+        "kind": "update",
+        "endpoint": "ipam/prefixes/",
+        "object_id": 8,
+        "target": "10.110.0.0/16|global",
+        "payload": {
+          "custom_fields": {
+            "environment": "simulated_lab"
+          }
+        },
+        "current": {
+          "cf.environment": null
+        },
+        "reason": "environment simulated_lab (config/topology.yaml project.environment=simulated)",
+        "definitional": false
+      },
+      {
+        "kind": "update",
+        "endpoint": "ipam/prefixes/",
+        "object_id": 19,
+        "target": "10.60.0.0/16|DUB-FABRIC-UNDERLAY",
+        "payload": {
+          "custom_fields": {
+            "environment": "simulated_lab"
+          }
+        },
+        "current": {
+          "cf.environment": null
+        },
+        "reason": "environment simulated_lab (config/topology.yaml project.environment=simulated)",
+        "definitional": false
+      },
+      {
+        "kind": "update",
+        "endpoint": "ipam/prefixes/",
+        "object_id": 21,
+        "target": "10.60.1.64/27|DUB-FABRIC-UNDERLAY",
+        "payload": {
+          "custom_fields": {
+            "environment": "simulated_lab"
+          }
+        },
+        "current": {
+          "cf.environment": null
+        },
+        "reason": "environment simulated_lab (config/topology.yaml project.environment=simulated)",
+        "definitional": false
+      },
+      {
+        "kind": "update",
+        "endpoint": "ipam/prefixes/",
+        "object_id": 23,
+        "target": "10.60.1.64/31|DUB-FABRIC-UNDERLAY",
+        "payload": {
+          "custom_fields": {
+            "environment": "simulated_lab"
+          }
+        },
+        "current": {
+          "cf.environment": null
+        },
+        "reason": "environment simulated_lab (config/topology.yaml project.environment=simulated)",
+        "definitional": false
+      },
+      {
+        "kind": "update",
+        "endpoint": "ipam/prefixes/",
+        "object_id": 24,
+        "target": "10.60.1.66/31|DUB-FABRIC-UNDERLAY",
+        "payload": {
+          "custom_fields": {
+            "environment": "simulated_lab"
+          }
+        },
+        "current": {
+          "cf.environment": null
+        },
+        "reason": "environment simulated_lab (config/topology.yaml project.environment=simulated)",
+        "definitional": false
+      },
+      {
+        "kind": "update",
+        "endpoint": "ipam/prefixes/",
+        "object_id": 25,
+        "target": "10.60.1.68/31|DUB-FABRIC-UNDERLAY",
+        "payload": {
+          "custom_fields": {
+            "environment": "simulated_lab"
+          }
+        },
+        "current": {
+          "cf.environment": null
+        },
+        "reason": "environment simulated_lab (config/topology.yaml project.environment=simulated)",
+        "definitional": false
+      },
+      {
+        "kind": "update",
+        "endpoint": "ipam/prefixes/",
+        "object_id": 26,
+        "target": "10.60.1.70/31|DUB-FABRIC-UNDERLAY",
+        "payload": {
+          "custom_fields": {
+            "environment": "simulated_lab"
+          }
+        },
+        "current": {
+          "cf.environment": null
+        },
+        "reason": "environment simulated_lab (config/topology.yaml project.environment=simulated)",
+        "definitional": false
+      },
+      {
+        "kind": "update",
+        "endpoint": "ipam/prefixes/",
+        "object_id": 27,
+        "target": "10.60.1.72/31|DUB-FABRIC-UNDERLAY",
+        "payload": {
+          "custom_fields": {
+            "environment": "simulated_lab"
+          }
+        },
+        "current": {
+          "cf.environment": null
+        },
+        "reason": "environment simulated_lab (config/topology.yaml project.environment=simulated)",
+        "definitional": false
+      },
+      {
+        "kind": "update",
+        "endpoint": "ipam/prefixes/",
+        "object_id": 28,
+        "target": "10.60.1.74/31|DUB-FABRIC-UNDERLAY",
+        "payload": {
+          "custom_fields": {
+            "environment": "simulated_lab"
+          }
+        },
+        "current": {
+          "cf.environment": null
+        },
+        "reason": "environment simulated_lab (config/topology.yaml project.environment=simulated)",
+        "definitional": false
+      },
+      {
+        "kind": "update",
+        "endpoint": "ipam/prefixes/",
+        "object_id": 29,
+        "target": "10.60.1.76/31|DUB-FABRIC-UNDERLAY",
+        "payload": {
+          "custom_fields": {
+            "environment": "simulated_lab"
+          }
+        },
+        "current": {
+          "cf.environment": null
+        },
+        "reason": "environment simulated_lab (config/topology.yaml project.environment=simulated)",
+        "definitional": false
+      },
+      {
+        "kind": "update",
+        "endpoint": "ipam/prefixes/",
+        "object_id": 30,
+        "target": "10.60.1.78/31|DUB-FABRIC-UNDERLAY",
+        "payload": {
+          "custom_fields": {
+            "environment": "simulated_lab"
+          }
+        },
+        "current": {
+          "cf.environment": null
+        },
+        "reason": "environment simulated_lab (config/topology.yaml project.environment=simulated)",
+        "definitional": false
+      },
+      {
+        "kind": "update",
+        "endpoint": "ipam/prefixes/",
+        "object_id": 31,
+        "target": "10.60.1.80/31|DUB-FABRIC-UNDERLAY",
+        "payload": {
+          "custom_fields": {
+            "environment": "simulated_lab"
+          }
+        },
+        "current": {
+          "cf.environment": null
+        },
+        "reason": "environment simulated_lab (config/topology.yaml project.environment=simulated)",
+        "definitional": false
+      },
+      {
+        "kind": "update",
+        "endpoint": "ipam/prefixes/",
+        "object_id": 32,
+        "target": "10.60.1.82/31|DUB-FABRIC-UNDERLAY",
+        "payload": {
+          "custom_fields": {
+            "environment": "simulated_lab"
+          }
+        },
+        "current": {
+          "cf.environment": null
+        },
+        "reason": "environment simulated_lab (config/topology.yaml project.environment=simulated)",
+        "definitional": false
+      },
+      {
+        "kind": "update",
+        "endpoint": "ipam/prefixes/",
+        "object_id": 33,
+        "target": "10.60.1.84/31|DUB-FABRIC-UNDERLAY",
+        "payload": {
+          "custom_fields": {
+            "environment": "simulated_lab"
+          }
+        },
+        "current": {
+          "cf.environment": null
+        },
+        "reason": "environment simulated_lab (config/topology.yaml project.environment=simulated)",
+        "definitional": false
+      },
+      {
+        "kind": "update",
+        "endpoint": "ipam/prefixes/",
+        "object_id": 34,
+        "target": "10.60.1.86/31|DUB-FABRIC-UNDERLAY",
+        "payload": {
+          "custom_fields": {
+            "environment": "simulated_lab"
+          }
+        },
+        "current": {
+          "cf.environment": null
+        },
+        "reason": "environment simulated_lab (config/topology.yaml project.environment=simulated)",
+        "definitional": false
+      },
+      {
+        "kind": "update",
+        "endpoint": "ipam/prefixes/",
+        "object_id": 35,
+        "target": "10.60.1.88/31|DUB-FABRIC-UNDERLAY",
+        "payload": {
+          "custom_fields": {
+            "environment": "simulated_lab"
+          }
+        },
+        "current": {
+          "cf.environment": null
+        },
+        "reason": "environment simulated_lab (config/topology.yaml project.environment=simulated)",
+        "definitional": false
+      },
+      {
+        "kind": "update",
+        "endpoint": "ipam/prefixes/",
+        "object_id": 36,
+        "target": "10.60.1.90/31|DUB-FABRIC-UNDERLAY",
+        "payload": {
+          "custom_fields": {
+            "environment": "simulated_lab"
+          }
+        },
+        "current": {
+          "cf.environment": null
+        },
+        "reason": "environment simulated_lab (config/topology.yaml project.environment=simulated)",
+        "definitional": false
+      },
+      {
+        "kind": "update",
+        "endpoint": "ipam/prefixes/",
+        "object_id": 51,
+        "target": "10.60.254.0/23|DUB-FABRIC-UNDERLAY",
+        "payload": {
+          "custom_fields": {
+            "environment": "simulated_lab"
+          }
+        },
+        "current": {
+          "cf.environment": null
+        },
+        "reason": "environment simulated_lab (config/topology.yaml project.environment=simulated)",
+        "definitional": false
+      },
+      {
+        "kind": "update",
+        "endpoint": "ipam/prefixes/",
+        "object_id": 20,
+        "target": "10.70.0.0/16|DUB-FABRIC-UNDERLAY",
+        "payload": {
+          "custom_fields": {
+            "environment": "simulated_lab"
+          }
+        },
+        "current": {
+          "cf.environment": null
+        },
+        "reason": "environment simulated_lab (config/topology.yaml project.environment=simulated)",
+        "definitional": false
+      },
+      {
+        "kind": "update",
+        "endpoint": "ipam/prefixes/",
+        "object_id": 22,
+        "target": "10.70.1.64/27|DUB-FABRIC-UNDERLAY",
+        "payload": {
+          "custom_fields": {
+            "environment": "simulated_lab"
+          }
+        },
+        "current": {
+          "cf.environment": null
+        },
+        "reason": "environment simulated_lab (config/topology.yaml project.environment=simulated)",
+        "definitional": false
+      },
+      {
+        "kind": "update",
+        "endpoint": "ipam/prefixes/",
+        "object_id": 37,
+        "target": "10.70.1.64/31|DUB-FABRIC-UNDERLAY",
+        "payload": {
+          "custom_fields": {
+            "environment": "simulated_lab"
+          }
+        },
+        "current": {
+          "cf.environment": null
+        },
+        "reason": "environment simulated_lab (config/topology.yaml project.environment=simulated)",
+        "definitional": false
+      },
+      {
+        "kind": "update",
+        "endpoint": "ipam/prefixes/",
+        "object_id": 38,
+        "target": "10.70.1.66/31|DUB-FABRIC-UNDERLAY",
+        "payload": {
+          "custom_fields": {
+            "environment": "simulated_lab"
+          }
+        },
+        "current": {
+          "cf.environment": null
+        },
+        "reason": "environment simulated_lab (config/topology.yaml project.environment=simulated)",
+        "definitional": false
+      },
+      {
+        "kind": "update",
+        "endpoint": "ipam/prefixes/",
+        "object_id": 39,
+        "target": "10.70.1.68/31|DUB-FABRIC-UNDERLAY",
+        "payload": {
+          "custom_fields": {
+            "environment": "simulated_lab"
+          }
+        },
+        "current": {
+          "cf.environment": null
+        },
+        "reason": "environment simulated_lab (config/topology.yaml project.environment=simulated)",
+        "definitional": false
+      },
+      {
+        "kind": "update",
+        "endpoint": "ipam/prefixes/",
+        "object_id": 40,
+        "target": "10.70.1.70/31|DUB-FABRIC-UNDERLAY",
+        "payload": {
+          "custom_fields": {
+            "environment": "simulated_lab"
+          }
+        },
+        "current": {
+          "cf.environment": null
+        },
+        "reason": "environment simulated_lab (config/topology.yaml project.environment=simulated)",
+        "definitional": false
+      },
+      {
+        "kind": "update",
+        "endpoint": "ipam/prefixes/",
+        "object_id": 41,
+        "target": "10.70.1.72/31|DUB-FABRIC-UNDERLAY",
+        "payload": {
+          "custom_fields": {
+            "environment": "simulated_lab"
+          }
+        },
+        "current": {
+          "cf.environment": null
+        },
+        "reason": "environment simulated_lab (config/topology.yaml project.environment=simulated)",
+        "definitional": false
+      },
+      {
+        "kind": "update",
+        "endpoint": "ipam/prefixes/",
+        "object_id": 42,
+        "target": "10.70.1.74/31|DUB-FABRIC-UNDERLAY",
+        "payload": {
+          "custom_fields": {
+            "environment": "simulated_lab"
+          }
+        },
+        "current": {
+          "cf.environment": null
+        },
+        "reason": "environment simulated_lab (config/topology.yaml project.environment=simulated)",
+        "definitional": false
+      },
+      {
+        "kind": "update",
+        "endpoint": "ipam/prefixes/",
+        "object_id": 43,
+        "target": "10.70.1.76/31|DUB-FABRIC-UNDERLAY",
+        "payload": {
+          "custom_fields": {
+            "environment": "simulated_lab"
+          }
+        },
+        "current": {
+          "cf.environment": null
+        },
+        "reason": "environment simulated_lab (config/topology.yaml project.environment=simulated)",
+        "definitional": false
+      },
+      {
+        "kind": "update",
+        "endpoint": "ipam/prefixes/",
+        "object_id": 44,
+        "target": "10.70.1.78/31|DUB-FABRIC-UNDERLAY",
+        "payload": {
+          "custom_fields": {
+            "environment": "simulated_lab"
+          }
+        },
+        "current": {
+          "cf.environment": null
+        },
+        "reason": "environment simulated_lab (config/topology.yaml project.environment=simulated)",
+        "definitional": false
+      },
+      {
+        "kind": "update",
+        "endpoint": "ipam/prefixes/",
+        "object_id": 45,
+        "target": "10.70.1.80/31|DUB-FABRIC-UNDERLAY",
+        "payload": {
+          "custom_fields": {
+            "environment": "simulated_lab"
+          }
+        },
+        "current": {
+          "cf.environment": null
+        },
+        "reason": "environment simulated_lab (config/topology.yaml project.environment=simulated)",
+        "definitional": false
+      },
+      {
+        "kind": "update",
+        "endpoint": "ipam/prefixes/",
+        "object_id": 46,
+        "target": "10.70.1.82/31|DUB-FABRIC-UNDERLAY",
+        "payload": {
+          "custom_fields": {
+            "environment": "simulated_lab"
+          }
+        },
+        "current": {
+          "cf.environment": null
+        },
+        "reason": "environment simulated_lab (config/topology.yaml project.environment=simulated)",
+        "definitional": false
+      },
+      {
+        "kind": "update",
+        "endpoint": "ipam/prefixes/",
+        "object_id": 47,
+        "target": "10.70.1.84/31|DUB-FABRIC-UNDERLAY",
+        "payload": {
+          "custom_fields": {
+            "environment": "simulated_lab"
+          }
+        },
+        "current": {
+          "cf.environment": null
+        },
+        "reason": "environment simulated_lab (config/topology.yaml project.environment=simulated)",
+        "definitional": false
+      },
+      {
+        "kind": "update",
+        "endpoint": "ipam/prefixes/",
+        "object_id": 48,
+        "target": "10.70.1.86/31|DUB-FABRIC-UNDERLAY",
+        "payload": {
+          "custom_fields": {
+            "environment": "simulated_lab"
+          }
+        },
+        "current": {
+          "cf.environment": null
+        },
+        "reason": "environment simulated_lab (config/topology.yaml project.environment=simulated)",
+        "definitional": false
+      },
+      {
+        "kind": "update",
+        "endpoint": "ipam/prefixes/",
+        "object_id": 49,
+        "target": "10.70.1.88/31|DUB-FABRIC-UNDERLAY",
+        "payload": {
+          "custom_fields": {
+            "environment": "simulated_lab"
+          }
+        },
+        "current": {
+          "cf.environment": null
+        },
+        "reason": "environment simulated_lab (config/topology.yaml project.environment=simulated)",
+        "definitional": false
+      },
+      {
+        "kind": "update",
+        "endpoint": "ipam/prefixes/",
+        "object_id": 50,
+        "target": "10.70.1.90/31|DUB-FABRIC-UNDERLAY",
+        "payload": {
+          "custom_fields": {
+            "environment": "simulated_lab"
+          }
+        },
+        "current": {
+          "cf.environment": null
+        },
+        "reason": "environment simulated_lab (config/topology.yaml project.environment=simulated)",
+        "definitional": false
+      }
+    ],
+    "blocked": []
+  },
+  "executed": [
+    {
+      "kind": "update",
+      "endpoint": "ipam/prefixes/",
+      "target": "10.0.0.0/8|global",
+      "payload": {
+        "custom_fields": {
+          "environment": "simulated_lab"
+        }
+      },
+      "previous": {
+        "cf.environment": null
+      },
+      "reason": "environment simulated_lab (config/topology.yaml project.environment=simulated)",
+      "http_status": 200,
+      "object_id": 1,
+      "http_response": {
+        "id": 1,
+        "url": "http://localhost:8000/api/ipam/prefixes/1/",
+        "custom_fields": {
+          "environment": {
+            "value": "simulated_lab",
+            "label": "Simulated lab (research prototype)"
+          },
+          "automation_owner": {
+            "value": "manual",
+            "label": "Manual"
+          },
+          "terraform_managed": false,
+          "change_ticket": "CHG-18B-5-METADATA",
+          "brick_id": null,
+          "fabric_domain": null,
+          "aws_sync_state": null,
+          "research_dataset": null
+        },
+        "last_updated": "2026-12-05T09:25:25.734006Z"
+      },
+      "read_back_http_status": 200,
+      "read_back": {
+        "id": 1,
+        "url": "http://localhost:8000/api/ipam/prefixes/1/",
+        "custom_fields": {
+          "environment": {
+            "value": "simulated_lab",
+            "label": "Simulated lab (research prototype)"
+          },
+          "automation_owner": {
+            "value": "manual",
+            "label": "Manual"
+          },
+          "terraform_managed": false,
+          "change_ticket": "CHG-18B-5-METADATA",
+          "brick_id": null,
+          "fabric_domain": null,
+          "aws_sync_state": null,
+          "research_dataset": null
+        },
+        "last_updated": "2026-12-05T09:25:25.734006Z"
+      },
+      "outcome": "HTTP_SUCCESS_AND_CONVERGED",
+      "object_type": "ipam.prefix",
+      "journal_entry": 1084
+    },
+    {
+      "kind": "update",
+      "endpoint": "ipam/prefixes/",
+      "target": "10.10.0.0/16|global",
+      "payload": {
+        "custom_fields": {
+          "environment": "simulated_lab"
+        }
+      },
+      "previous": {
+        "cf.environment": null
+      },
+      "reason": "environment simulated_lab (config/topology.yaml project.environment=simulated)",
+      "http_status": 200,
+      "object_id": 2,
+      "http_response": {
+        "id": 2,
+        "url": "http://localhost:8000/api/ipam/prefixes/2/",
+        "custom_fields": {
+          "environment": {
+            "value": "simulated_lab",
+            "label": "Simulated lab (research prototype)"
+          },
+          "automation_owner": {
+            "value": "manual",
+            "label": "Manual"
+          },
+          "terraform_managed": false,
+          "change_ticket": "CHG-18B-5-METADATA",
+          "brick_id": null,
+          "fabric_domain": null,
+          "aws_sync_state": null,
+          "research_dataset": null
+        },
+        "last_updated": "2026-12-05T09:25:26.143864Z"
+      },
+      "read_back_http_status": 200,
+      "read_back": {
+        "id": 2,
+        "url": "http://localhost:8000/api/ipam/prefixes/2/",
+        "custom_fields": {
+          "environment": {
+            "value": "simulated_lab",
+            "label": "Simulated lab (research prototype)"
+          },
+          "automation_owner": {
+            "value": "manual",
+            "label": "Manual"
+          },
+          "terraform_managed": false,
+          "change_ticket": "CHG-18B-5-METADATA",
+          "brick_id": null,
+          "fabric_domain": null,
+          "aws_sync_state": null,
+          "research_dataset": null
+        },
+        "last_updated": "2026-12-05T09:25:26.143864Z"
+      },
+      "outcome": "HTTP_SUCCESS_AND_CONVERGED",
+      "object_type": "ipam.prefix",
+      "journal_entry": 1085
+    },
+    {
+      "kind": "update",
+      "endpoint": "ipam/prefixes/",
+      "target": "10.10.20.0/24|global",
+      "payload": {
+        "custom_fields": {
+          "environment": "simulated_lab"
+        }
+      },
+      "previous": {
+        "cf.environment": null
+      },
+      "reason": "environment simulated_lab (config/topology.yaml project.environment=simulated)",
+      "http_status": 200,
+      "object_id": 10,
+      "http_response": {
+        "id": 10,
+        "url": "http://localhost:8000/api/ipam/prefixes/10/",
+        "custom_fields": {
+          "environment": {
+            "value": "simulated_lab",
+            "label": "Simulated lab (research prototype)"
+          },
+          "automation_owner": {
+            "value": "manual",
+            "label": "Manual"
+          },
+          "terraform_managed": false,
+          "change_ticket": "CHG-18B-5-METADATA",
+          "brick_id": null,
+          "fabric_domain": null,
+          "aws_sync_state": null,
+          "research_dataset": null
+        },
+        "last_updated": "2026-12-05T09:25:26.657296Z"
+      },
+      "read_back_http_status": 200,
+      "read_back": {
+        "id": 10,
+        "url": "http://localhost:8000/api/ipam/prefixes/10/",
+        "custom_fields": {
+          "environment": {
+            "value": "simulated_lab",
+            "label": "Simulated lab (research prototype)"
+          },
+          "automation_owner": {
+            "value": "manual",
+            "label": "Manual"
+          },
+          "terraform_managed": false,
+          "change_ticket": "CHG-18B-5-METADATA",
+          "brick_id": null,
+          "fabric_domain": null,
+          "aws_sync_state": null,
+          "research_dataset": null
+        },
+        "last_updated": "2026-12-05T09:25:26.657296Z"
+      },
+      "outcome": "HTTP_SUCCESS_AND_CONVERGED",
+      "object_type": "ipam.prefix",
+      "journal_entry": 1086
+    },
+    {
+      "kind": "update",
+      "endpoint": "ipam/prefixes/",
+      "target": "10.10.30.0/24|global",
+      "payload": {
+        "custom_fields": {
+          "environment": "simulated_lab"
+        }
+      },
+      "previous": {
+        "cf.environment": null
+      },
+      "reason": "environment simulated_lab (config/topology.yaml project.environment=simulated)",
+      "http_status": 200,
+      "object_id": 11,
+      "http_response": {
+        "id": 11,
+        "url": "http://localhost:8000/api/ipam/prefixes/11/",
+        "custom_fields": {
+          "environment": {
+            "value": "simulated_lab",
+            "label": "Simulated lab (research prototype)"
+          },
+          "automation_owner": {
+            "value": "manual",
+            "label": "Manual"
+          },
+          "terraform_managed": false,
+          "change_ticket": "CHG-18B-5-METADATA",
+          "brick_id": null,
+          "fabric_domain": null,
+          "aws_sync_state": null,
+          "research_dataset": null
+        },
+        "last_updated": "2026-12-05T09:25:27.277460Z"
+      },
+      "read_back_http_status": 200,
+      "read_back": {
+        "id": 11,
+        "url": "http://localhost:8000/api/ipam/prefixes/11/",
+        "custom_fields": {
+          "environment": {
+            "value": "simulated_lab",
+            "label": "Simulated lab (research prototype)"
+          },
+          "automation_owner": {
+            "value": "manual",
+            "label": "Manual"
+          },
+          "terraform_managed": false,
+          "change_ticket": "CHG-18B-5-METADATA",
+          "brick_id": null,
+          "fabric_domain": null,
+          "aws_sync_state": null,
+          "research_dataset": null
+        },
+        "last_updated": "2026-12-05T09:25:27.277460Z"
+      },
+      "outcome": "HTTP_SUCCESS_AND_CONVERGED",
+      "object_type": "ipam.prefix",
+      "journal_entry": 1087
+    },
+    {
+      "kind": "update",
+      "endpoint": "ipam/prefixes/",
+      "target": "10.20.0.0/16|global",
+      "payload": {
+        "custom_fields": {
+          "environment": "simulated_lab"
+        }
+      },
+      "previous": {
+        "cf.environment": null
+      },
+      "reason": "environment simulated_lab (config/topology.yaml project.environment=simulated)",
+      "http_status": 200,
+      "object_id": 3,
+      "http_response": {
+        "id": 3,
+        "url": "http://localhost:8000/api/ipam/prefixes/3/",
+        "custom_fields": {
+          "environment": {
+            "value": "simulated_lab",
+            "label": "Simulated lab (research prototype)"
+          },
+          "automation_owner": {
+            "value": "manual",
+            "label": "Manual"
+          },
+          "terraform_managed": false,
+          "change_ticket": "CHG-18B-5-METADATA",
+          "brick_id": null,
+          "fabric_domain": null,
+          "aws_sync_state": null,
+          "research_dataset": null
+        },
+        "last_updated": "2026-12-05T09:25:27.767167Z"
+      },
+      "read_back_http_status": 200,
+      "read_back": {
+        "id": 3,
+        "url": "http://localhost:8000/api/ipam/prefixes/3/",
+        "custom_fields": {
+          "environment": {
+            "value": "simulated_lab",
+            "label": "Simulated lab (research prototype)"
+          },
+          "automation_owner": {
+            "value": "manual",
+            "label": "Manual"
+          },
+          "terraform_managed": false,
+          "change_ticket": "CHG-18B-5-METADATA",
+          "brick_id": null,
+          "fabric_domain": null,
+          "aws_sync_state": null,
+          "research_dataset": null
+        },
+        "last_updated": "2026-12-05T09:25:27.767167Z"
+      },
+      "outcome": "HTTP_SUCCESS_AND_CONVERGED",
+      "object_type": "ipam.prefix",
+      "journal_entry": 1088
+    },
+    {
+      "kind": "update",
+      "endpoint": "ipam/prefixes/",
+      "target": "10.20.10.0/24|global",
+      "payload": {
+        "custom_fields": {
+          "environment": "simulated_lab"
+        }
+      },
+      "previous": {
+        "cf.environment": null
+      },
+      "reason": "environment simulated_lab (config/topology.yaml project.environment=simulated)",
+      "http_status": 200,
+      "object_id": 12,
+      "http_response": {
+        "id": 12,
+        "url": "http://localhost:8000/api/ipam/prefixes/12/",
+        "custom_fields": {
+          "environment": {
+            "value": "simulated_lab",
+            "label": "Simulated lab (research prototype)"
+          },
+          "automation_owner": {
+            "value": "manual",
+            "label": "Manual"
+          },
+          "terraform_managed": false,
+          "change_ticket": "CHG-18B-5-METADATA",
+          "brick_id": null,
+          "fabric_domain": null,
+          "aws_sync_state": null,
+          "research_dataset": null
+        },
+        "last_updated": "2026-12-05T09:25:28.267587Z"
+      },
+      "read_back_http_status": 200,
+      "read_back": {
+        "id": 12,
+        "url": "http://localhost:8000/api/ipam/prefixes/12/",
+        "custom_fields": {
+          "environment": {
+            "value": "simulated_lab",
+            "label": "Simulated lab (research prototype)"
+          },
+          "automation_owner": {
+            "value": "manual",
+            "label": "Manual"
+          },
+          "terraform_managed": false,
+          "change_ticket": "CHG-18B-5-METADATA",
+          "brick_id": null,
+          "fabric_domain": null,
+          "aws_sync_state": null,
+          "research_dataset": null
+        },
+        "last_updated": "2026-12-05T09:25:28.267587Z"
+      },
+      "outcome": "HTTP_SUCCESS_AND_CONVERGED",
+      "object_type": "ipam.prefix",
+      "journal_entry": 1089
+    },
+    {
+      "kind": "update",
+      "endpoint": "ipam/prefixes/",
+      "target": "10.20.20.0/24|global",
+      "payload": {
+        "custom_fields": {
+          "environment": "simulated_lab"
+        }
+      },
+      "previous": {
+        "cf.environment": null
+      },
+      "reason": "environment simulated_lab (config/topology.yaml project.environment=simulated)",
+      "http_status": 200,
+      "object_id": 13,
+      "http_response": {
+        "id": 13,
+        "url": "http://localhost:8000/api/ipam/prefixes/13/",
+        "custom_fields": {
+          "environment": {
+            "value": "simulated_lab",
+            "label": "Simulated lab (research prototype)"
+          },
+          "automation_owner": {
+            "value": "manual",
+            "label": "Manual"
+          },
+          "terraform_managed": false,
+          "change_ticket": "CHG-18B-5-METADATA",
+          "brick_id": null,
+          "fabric_domain": null,
+          "aws_sync_state": null,
+          "research_dataset": null
+        },
+        "last_updated": "2026-12-05T09:25:28.745286Z"
+      },
+      "read_back_http_status": 200,
+      "read_back": {
+        "id": 13,
+        "url": "http://localhost:8000/api/ipam/prefixes/13/",
+        "custom_fields": {
+          "environment": {
+            "value": "simulated_lab",
+            "label": "Simulated lab (research prototype)"
+          },
+          "automation_owner": {
+            "value": "manual",
+            "label": "Manual"
+          },
+          "terraform_managed": false,
+          "change_ticket": "CHG-18B-5-METADATA",
+          "brick_id": null,
+          "fabric_domain": null,
+          "aws_sync_state": null,
+          "research_dataset": null
+        },
+        "last_updated": "2026-12-05T09:25:28.745286Z"
+      },
+      "outcome": "HTTP_SUCCESS_AND_CONVERGED",
+      "object_type": "ipam.prefix",
+      "journal_entry": 1090
+    },
+    {
+      "kind": "update",
+      "endpoint": "ipam/prefixes/",
+      "target": "10.20.30.0/24|global",
+      "payload": {
+        "custom_fields": {
+          "environment": "simulated_lab"
+        }
+      },
+      "previous": {
+        "cf.environment": null
+      },
+      "reason": "environment simulated_lab (config/topology.yaml project.environment=simulated)",
+      "http_status": 200,
+      "object_id": 14,
+      "http_response": {
+        "id": 14,
+        "url": "http://localhost:8000/api/ipam/prefixes/14/",
+        "custom_fields": {
+          "environment": {
+            "value": "simulated_lab",
+            "label": "Simulated lab (research prototype)"
+          },
+          "automation_owner": {
+            "value": "manual",
+            "label": "Manual"
+          },
+          "terraform_managed": false,
+          "change_ticket": "CHG-18B-5-METADATA",
+          "brick_id": null,
+          "fabric_domain": null,
+          "aws_sync_state": null,
+          "research_dataset": null
+        },
+        "last_updated": "2026-12-05T09:25:29.474766Z"
+      },
+      "read_back_http_status": 200,
+      "read_back": {
+        "id": 14,
+        "url": "http://localhost:8000/api/ipam/prefixes/14/",
+        "custom_fields": {
+          "environment": {
+            "value": "simulated_lab",
+            "label": "Simulated lab (research prototype)"
+          },
+          "automation_owner": {
+            "value": "manual",
+            "label": "Manual"
+          },
+          "terraform_managed": false,
+          "change_ticket": "CHG-18B-5-METADATA",
+          "brick_id": null,
+          "fabric_domain": null,
+          "aws_sync_state": null,
+          "research_dataset": null
+        },
+        "last_updated": "2026-12-05T09:25:29.474766Z"
+      },
+      "outcome": "HTTP_SUCCESS_AND_CONVERGED",
+      "object_type": "ipam.prefix",
+      "journal_entry": 1091
+    },
+    {
+      "kind": "update",
+      "endpoint": "ipam/prefixes/",
+      "target": "10.30.0.0/16|global",
+      "payload": {
+        "custom_fields": {
+          "environment": "simulated_lab"
+        }
+      },
+      "previous": {
+        "cf.environment": null
+      },
+      "reason": "environment simulated_lab (config/topology.yaml project.environment=simulated)",
+      "http_status": 200,
+      "object_id": 4,
+      "http_response": {
+        "id": 4,
+        "url": "http://localhost:8000/api/ipam/prefixes/4/",
+        "custom_fields": {
+          "environment": {
+            "value": "simulated_lab",
+            "label": "Simulated lab (research prototype)"
+          },
+          "automation_owner": {
+            "value": "manual",
+            "label": "Manual"
+          },
+          "terraform_managed": false,
+          "change_ticket": "CHG-18B-5-METADATA",
+          "brick_id": null,
+          "fabric_domain": null,
+          "aws_sync_state": null,
+          "research_dataset": null
+        },
+        "last_updated": "2026-12-05T09:25:30.007170Z"
+      },
+      "read_back_http_status": 200,
+      "read_back": {
+        "id": 4,
+        "url": "http://localhost:8000/api/ipam/prefixes/4/",
+        "custom_fields": {
+          "environment": {
+            "value": "simulated_lab",
+            "label": "Simulated lab (research prototype)"
+          },
+          "automation_owner": {
+            "value": "manual",
+            "label": "Manual"
+          },
+          "terraform_managed": false,
+          "change_ticket": "CHG-18B-5-METADATA",
+          "brick_id": null,
+          "fabric_domain": null,
+          "aws_sync_state": null,
+          "research_dataset": null
+        },
+        "last_updated": "2026-12-05T09:25:30.007170Z"
+      },
+      "outcome": "HTTP_SUCCESS_AND_CONVERGED",
+      "object_type": "ipam.prefix",
+      "journal_entry": 1092
+    },
+    {
+      "kind": "update",
+      "endpoint": "ipam/prefixes/",
+      "target": "10.30.10.0/24|global",
+      "payload": {
+        "custom_fields": {
+          "environment": "simulated_lab"
+        }
+      },
+      "previous": {
+        "cf.environment": null
+      },
+      "reason": "environment simulated_lab (config/topology.yaml project.environment=simulated)",
+      "http_status": 200,
+      "object_id": 15,
+      "http_response": {
+        "id": 15,
+        "url": "http://localhost:8000/api/ipam/prefixes/15/",
+        "custom_fields": {
+          "environment": {
+            "value": "simulated_lab",
+            "label": "Simulated lab (research prototype)"
+          },
+          "automation_owner": {
+            "value": "manual",
+            "label": "Manual"
+          },
+          "terraform_managed": false,
+          "change_ticket": "CHG-18B-5-METADATA",
+          "brick_id": null,
+          "fabric_domain": null,
+          "aws_sync_state": null,
+          "research_dataset": null
+        },
+        "last_updated": "2026-12-05T09:25:30.544266Z"
+      },
+      "read_back_http_status": 200,
+      "read_back": {
+        "id": 15,
+        "url": "http://localhost:8000/api/ipam/prefixes/15/",
+        "custom_fields": {
+          "environment": {
+            "value": "simulated_lab",
+            "label": "Simulated lab (research prototype)"
+          },
+          "automation_owner": {
+            "value": "manual",
+            "label": "Manual"
+          },
+          "terraform_managed": false,
+          "change_ticket": "CHG-18B-5-METADATA",
+          "brick_id": null,
+          "fabric_domain": null,
+          "aws_sync_state": null,
+          "research_dataset": null
+        },
+        "last_updated": "2026-12-05T09:25:30.544266Z"
+      },
+      "outcome": "HTTP_SUCCESS_AND_CONVERGED",
+      "object_type": "ipam.prefix",
+      "journal_entry": 1093
+    },
+    {
+      "kind": "update",
+      "endpoint": "ipam/prefixes/",
+      "target": "10.30.20.0/24|global",
+      "payload": {
+        "custom_fields": {
+          "environment": "simulated_lab"
+        }
+      },
+      "previous": {
+        "cf.environment": null
+      },
+      "reason": "environment simulated_lab (config/topology.yaml project.environment=simulated)",
+      "http_status": 200,
+      "object_id": 16,
+      "http_response": {
+        "id": 16,
+        "url": "http://localhost:8000/api/ipam/prefixes/16/",
+        "custom_fields": {
+          "environment": {
+            "value": "simulated_lab",
+            "label": "Simulated lab (research prototype)"
+          },
+          "automation_owner": {
+            "value": "manual",
+            "label": "Manual"
+          },
+          "terraform_managed": false,
+          "change_ticket": "CHG-18B-5-METADATA",
+          "brick_id": null,
+          "fabric_domain": null,
+          "aws_sync_state": null,
+          "research_dataset": null
+        },
+        "last_updated": "2026-12-05T09:25:31.208453Z"
+      },
+      "read_back_http_status": 200,
+      "read_back": {
+        "id": 16,
+        "url": "http://localhost:8000/api/ipam/prefixes/16/",
+        "custom_fields": {
+          "environment": {
+            "value": "simulated_lab",
+            "label": "Simulated lab (research prototype)"
+          },
+          "automation_owner": {
+            "value": "manual",
+            "label": "Manual"
+          },
+          "terraform_managed": false,
+          "change_ticket": "CHG-18B-5-METADATA",
+          "brick_id": null,
+          "fabric_domain": null,
+          "aws_sync_state": null,
+          "research_dataset": null
+        },
+        "last_updated": "2026-12-05T09:25:31.208453Z"
+      },
+      "outcome": "HTTP_SUCCESS_AND_CONVERGED",
+      "object_type": "ipam.prefix",
+      "journal_entry": 1094
+    },
+    {
+      "kind": "update",
+      "endpoint": "ipam/prefixes/",
+      "target": "10.40.0.0/16|global",
+      "payload": {
+        "custom_fields": {
+          "environment": "simulated_lab"
+        }
+      },
+      "previous": {
+        "cf.environment": null
+      },
+      "reason": "environment simulated_lab (config/topology.yaml project.environment=simulated)",
+      "http_status": 200,
+      "object_id": 5,
+      "http_response": {
+        "id": 5,
+        "url": "http://localhost:8000/api/ipam/prefixes/5/",
+        "custom_fields": {
+          "environment": {
+            "value": "simulated_lab",
+            "label": "Simulated lab (research prototype)"
+          },
+          "automation_owner": {
+            "value": "manual",
+            "label": "Manual"
+          },
+          "terraform_managed": false,
+          "change_ticket": "CHG-18B-5-METADATA",
+          "brick_id": null,
+          "fabric_domain": null,
+          "aws_sync_state": null,
+          "research_dataset": null
+        },
+        "last_updated": "2026-12-05T09:25:32.459199Z"
+      },
+      "read_back_http_status": 200,
+      "read_back": {
+        "id": 5,
+        "url": "http://localhost:8000/api/ipam/prefixes/5/",
+        "custom_fields": {
+          "environment": {
+            "value": "simulated_lab",
+            "label": "Simulated lab (research prototype)"
+          },
+          "automation_owner": {
+            "value": "manual",
+            "label": "Manual"
+          },
+          "terraform_managed": false,
+          "change_ticket": "CHG-18B-5-METADATA",
+          "brick_id": null,
+          "fabric_domain": null,
+          "aws_sync_state": null,
+          "research_dataset": null
+        },
+        "last_updated": "2026-12-05T09:25:32.459199Z"
+      },
+      "outcome": "HTTP_SUCCESS_AND_CONVERGED",
+      "object_type": "ipam.prefix",
+      "journal_entry": 1095
+    },
+    {
+      "kind": "update",
+      "endpoint": "ipam/prefixes/",
+      "target": "10.40.10.0/24|global",
+      "payload": {
+        "custom_fields": {
+          "environment": "simulated_lab"
+        }
+      },
+      "previous": {
+        "cf.environment": null
+      },
+      "reason": "environment simulated_lab (config/topology.yaml project.environment=simulated)",
+      "http_status": 200,
+      "object_id": 17,
+      "http_response": {
+        "id": 17,
+        "url": "http://localhost:8000/api/ipam/prefixes/17/",
+        "custom_fields": {
+          "environment": {
+            "value": "simulated_lab",
+            "label": "Simulated lab (research prototype)"
+          },
+          "automation_owner": {
+            "value": "manual",
+            "label": "Manual"
+          },
+          "terraform_managed": false,
+          "change_ticket": "CHG-18B-5-METADATA",
+          "brick_id": null,
+          "fabric_domain": null,
+          "aws_sync_state": null,
+          "research_dataset": null
+        },
+        "last_updated": "2026-12-05T09:25:33.096443Z"
+      },
+      "read_back_http_status": 200,
+      "read_back": {
+        "id": 17,
+        "url": "http://localhost:8000/api/ipam/prefixes/17/",
+        "custom_fields": {
+          "environment": {
+            "value": "simulated_lab",
+            "label": "Simulated lab (research prototype)"
+          },
+          "automation_owner": {
+            "value": "manual",
+            "label": "Manual"
+          },
+          "terraform_managed": false,
+          "change_ticket": "CHG-18B-5-METADATA",
+          "brick_id": null,
+          "fabric_domain": null,
+          "aws_sync_state": null,
+          "research_dataset": null
+        },
+        "last_updated": "2026-12-05T09:25:33.096443Z"
+      },
+      "outcome": "HTTP_SUCCESS_AND_CONVERGED",
+      "object_type": "ipam.prefix",
+      "journal_entry": 1096
+    },
+    {
+      "kind": "update",
+      "endpoint": "ipam/prefixes/",
+      "target": "10.50.0.0/16|global",
+      "payload": {
+        "custom_fields": {
+          "environment": "simulated_lab"
+        }
+      },
+      "previous": {
+        "cf.environment": null
+      },
+      "reason": "environment simulated_lab (config/topology.yaml project.environment=simulated)",
+      "http_status": 200,
+      "object_id": 6,
+      "http_response": {
+        "id": 6,
+        "url": "http://localhost:8000/api/ipam/prefixes/6/",
+        "custom_fields": {
+          "environment": {
+            "value": "simulated_lab",
+            "label": "Simulated lab (research prototype)"
+          },
+          "automation_owner": {
+            "value": "manual",
+            "label": "Manual"
+          },
+          "terraform_managed": false,
+          "change_ticket": "CHG-18B-5-METADATA",
+          "brick_id": null,
+          "fabric_domain": null,
+          "aws_sync_state": null,
+          "research_dataset": null
+        },
+        "last_updated": "2026-12-05T09:25:33.667412Z"
+      },
+      "read_back_http_status": 200,
+      "read_back": {
+        "id": 6,
+        "url": "http://localhost:8000/api/ipam/prefixes/6/",
+        "custom_fields": {
+          "environment": {
+            "value": "simulated_lab",
+            "label": "Simulated lab (research prototype)"
+          },
+          "automation_owner": {
+            "value": "manual",
+            "label": "Manual"
+          },
+          "terraform_managed": false,
+          "change_ticket": "CHG-18B-5-METADATA",
+          "brick_id": null,
+          "fabric_domain": null,
+          "aws_sync_state": null,
+          "research_dataset": null
+        },
+        "last_updated": "2026-12-05T09:25:33.667412Z"
+      },
+      "outcome": "HTTP_SUCCESS_AND_CONVERGED",
+      "object_type": "ipam.prefix",
+      "journal_entry": 1097
+    },
+    {
+      "kind": "update",
+      "endpoint": "ipam/prefixes/",
+      "target": "10.50.10.0/24|global",
+      "payload": {
+        "custom_fields": {
+          "environment": "simulated_lab"
+        }
+      },
+      "previous": {
+        "cf.environment": null
+      },
+      "reason": "environment simulated_lab (config/topology.yaml project.environment=simulated)",
+      "http_status": 200,
+      "object_id": 18,
+      "http_response": {
+        "id": 18,
+        "url": "http://localhost:8000/api/ipam/prefixes/18/",
+        "custom_fields": {
+          "environment": {
+            "value": "simulated_lab",
+            "label": "Simulated lab (research prototype)"
+          },
+          "automation_owner": {
+            "value": "manual",
+            "label": "Manual"
+          },
+          "terraform_managed": false,
+          "change_ticket": "CHG-18B-5-METADATA",
+          "brick_id": null,
+          "fabric_domain": null,
+          "aws_sync_state": null,
+          "research_dataset": null
+        },
+        "last_updated": "2026-12-05T09:25:34.920320Z"
+      },
+      "read_back_http_status": 200,
+      "read_back": {
+        "id": 18,
+        "url": "http://localhost:8000/api/ipam/prefixes/18/",
+        "custom_fields": {
+          "environment": {
+            "value": "simulated_lab",
+            "label": "Simulated lab (research prototype)"
+          },
+          "automation_owner": {
+            "value": "manual",
+            "label": "Manual"
+          },
+          "terraform_managed": false,
+          "change_ticket": "CHG-18B-5-METADATA",
+          "brick_id": null,
+          "fabric_domain": null,
+          "aws_sync_state": null,
+          "research_dataset": null
+        },
+        "last_updated": "2026-12-05T09:25:34.920320Z"
+      },
+      "outcome": "HTTP_SUCCESS_AND_CONVERGED",
+      "object_type": "ipam.prefix",
+      "journal_entry": 1098
+    },
+    {
+      "kind": "update",
+      "endpoint": "ipam/prefixes/",
+      "target": "10.60.0.0/16|global",
+      "payload": {
+        "custom_fields": {
+          "environment": "simulated_lab"
+        }
+      },
+      "previous": {
+        "cf.environment": null
+      },
+      "reason": "environment simulated_lab (config/topology.yaml project.environment=simulated)",
+      "http_status": 200,
+      "object_id": 88,
+      "http_response": {
+        "id": 88,
+        "url": "http://localhost:8000/api/ipam/prefixes/88/",
+        "custom_fields": {
+          "environment": {
+            "value": "simulated_lab",
+            "label": "Simulated lab (research prototype)"
+          },
+          "automation_owner": {
+            "value": "python",
+            "label": "Python"
+          },
+          "terraform_managed": false,
+          "change_ticket": "CHG-18B-5-METADATA",
+          "brick_id": null,
+          "fabric_domain": {
+            "value": "fabric_a",
+            "label": "Fabric A"
+          },
+          "aws_sync_state": null,
+          "research_dataset": null
+        },
+        "last_updated": "2026-12-05T09:25:35.408112Z"
+      },
+      "read_back_http_status": 200,
+      "read_back": {
+        "id": 88,
+        "url": "http://localhost:8000/api/ipam/prefixes/88/",
+        "custom_fields": {
+          "environment": {
+            "value": "simulated_lab",
+            "label": "Simulated lab (research prototype)"
+          },
+          "automation_owner": {
+            "value": "python",
+            "label": "Python"
+          },
+          "terraform_managed": false,
+          "change_ticket": "CHG-18B-5-METADATA",
+          "brick_id": null,
+          "fabric_domain": {
+            "value": "fabric_a",
+            "label": "Fabric A"
+          },
+          "aws_sync_state": null,
+          "research_dataset": null
+        },
+        "last_updated": "2026-12-05T09:25:35.408112Z"
+      },
+      "outcome": "HTTP_SUCCESS_AND_CONVERGED",
+      "object_type": "ipam.prefix",
+      "journal_entry": 1099
+    },
+    {
+      "kind": "update",
+      "endpoint": "ipam/prefixes/",
+      "target": "10.70.0.0/16|global",
+      "payload": {
+        "custom_fields": {
+          "environment": "simulated_lab"
+        }
+      },
+      "previous": {
+        "cf.environment": null
+      },
+      "reason": "environment simulated_lab (config/topology.yaml project.environment=simulated)",
+      "http_status": 200,
+      "object_id": 89,
+      "http_response": {
+        "id": 89,
+        "url": "http://localhost:8000/api/ipam/prefixes/89/",
+        "custom_fields": {
+          "environment": {
+            "value": "simulated_lab",
+            "label": "Simulated lab (research prototype)"
+          },
+          "automation_owner": {
+            "value": "python",
+            "label": "Python"
+          },
+          "terraform_managed": false,
+          "change_ticket": "CHG-18B-5-METADATA",
+          "brick_id": null,
+          "fabric_domain": {
+            "value": "fabric_b",
+            "label": "Fabric B"
+          },
+          "aws_sync_state": null,
+          "research_dataset": null
+        },
+        "last_updated": "2026-12-05T09:25:35.905369Z"
+      },
+      "read_back_http_status": 200,
+      "read_back": {
+        "id": 89,
+        "url": "http://localhost:8000/api/ipam/prefixes/89/",
+        "custom_fields": {
+          "environment": {
+            "value": "simulated_lab",
+            "label": "Simulated lab (research prototype)"
+          },
+          "automation_owner": {
+            "value": "python",
+            "label": "Python"
+          },
+          "terraform_managed": false,
+          "change_ticket": "CHG-18B-5-METADATA",
+          "brick_id": null,
+          "fabric_domain": {
+            "value": "fabric_b",
+            "label": "Fabric B"
+          },
+          "aws_sync_state": null,
+          "research_dataset": null
+        },
+        "last_updated": "2026-12-05T09:25:35.905369Z"
+      },
+      "outcome": "HTTP_SUCCESS_AND_CONVERGED",
+      "object_type": "ipam.prefix",
+      "journal_entry": 1100
+    },
+    {
+      "kind": "update",
+      "endpoint": "ipam/prefixes/",
+      "target": "10.100.0.0/16|global",
+      "payload": {
+        "custom_fields": {
+          "environment": "simulated_lab"
+        }
+      },
+      "previous": {
+        "cf.environment": null
+      },
+      "reason": "environment simulated_lab (config/topology.yaml project.environment=simulated)",
+      "http_status": 200,
+      "object_id": 7,
+      "http_response": {
+        "id": 7,
+        "url": "http://localhost:8000/api/ipam/prefixes/7/",
+        "custom_fields": {
+          "environment": {
+            "value": "simulated_lab",
+            "label": "Simulated lab (research prototype)"
+          },
+          "automation_owner": {
+            "value": "manual",
+            "label": "Manual"
+          },
+          "terraform_managed": false,
+          "change_ticket": "CHG-18B-5-METADATA",
+          "brick_id": null,
+          "fabric_domain": null,
+          "aws_sync_state": null,
+          "research_dataset": null
+        },
+        "last_updated": "2026-12-05T09:25:36.403257Z"
+      },
+      "read_back_http_status": 200,
+      "read_back": {
+        "id": 7,
+        "url": "http://localhost:8000/api/ipam/prefixes/7/",
+        "custom_fields": {
+          "environment": {
+            "value": "simulated_lab",
+            "label": "Simulated lab (research prototype)"
+          },
+          "automation_owner": {
+            "value": "manual",
+            "label": "Manual"
+          },
+          "terraform_managed": false,
+          "change_ticket": "CHG-18B-5-METADATA",
+          "brick_id": null,
+          "fabric_domain": null,
+          "aws_sync_state": null,
+          "research_dataset": null
+        },
+        "last_updated": "2026-12-05T09:25:36.403257Z"
+      },
+      "outcome": "HTTP_SUCCESS_AND_CONVERGED",
+      "object_type": "ipam.prefix",
+      "journal_entry": 1101
+    },
+    {
+      "kind": "update",
+      "endpoint": "ipam/prefixes/",
+      "target": "10.110.0.0/16|global",
+      "payload": {
+        "custom_fields": {
+          "environment": "simulated_lab"
+        }
+      },
+      "previous": {
+        "cf.environment": null
+      },
+      "reason": "environment simulated_lab (config/topology.yaml project.environment=simulated)",
+      "http_status": 200,
+      "object_id": 8,
+      "http_response": {
+        "id": 8,
+        "url": "http://localhost:8000/api/ipam/prefixes/8/",
+        "custom_fields": {
+          "environment": {
+            "value": "simulated_lab",
+            "label": "Simulated lab (research prototype)"
+          },
+          "automation_owner": {
+            "value": "manual",
+            "label": "Manual"
+          },
+          "terraform_managed": false,
+          "change_ticket": "CHG-18B-5-METADATA",
+          "brick_id": null,
+          "fabric_domain": null,
+          "aws_sync_state": null,
+          "research_dataset": null
+        },
+        "last_updated": "2026-12-05T09:25:36.980075Z"
+      },
+      "read_back_http_status": 200,
+      "read_back": {
+        "id": 8,
+        "url": "http://localhost:8000/api/ipam/prefixes/8/",
+        "custom_fields": {
+          "environment": {
+            "value": "simulated_lab",
+            "label": "Simulated lab (research prototype)"
+          },
+          "automation_owner": {
+            "value": "manual",
+            "label": "Manual"
+          },
+          "terraform_managed": false,
+          "change_ticket": "CHG-18B-5-METADATA",
+          "brick_id": null,
+          "fabric_domain": null,
+          "aws_sync_state": null,
+          "research_dataset": null
+        },
+        "last_updated": "2026-12-05T09:25:36.980075Z"
+      },
+      "outcome": "HTTP_SUCCESS_AND_CONVERGED",
+      "object_type": "ipam.prefix",
+      "journal_entry": 1102
+    },
+    {
+      "kind": "update",
+      "endpoint": "ipam/prefixes/",
+      "target": "10.60.0.0/16|DUB-FABRIC-UNDERLAY",
+      "payload": {
+        "custom_fields": {
+          "environment": "simulated_lab"
+        }
+      },
+      "previous": {
+        "cf.environment": null
+      },
+      "reason": "environment simulated_lab (config/topology.yaml project.environment=simulated)",
+      "http_status": 200,
+      "object_id": 19,
+      "http_response": {
+        "id": 19,
+        "url": "http://localhost:8000/api/ipam/prefixes/19/",
+        "custom_fields": {
+          "environment": {
+            "value": "simulated_lab",
+            "label": "Simulated lab (research prototype)"
+          },
+          "automation_owner": {
+            "value": "python",
+            "label": "Python"
+          },
+          "terraform_managed": false,
+          "change_ticket": "CHG-18B-5-METADATA",
+          "brick_id": null,
+          "fabric_domain": {
+            "value": "fabric_a",
+            "label": "Fabric A"
+          },
+          "aws_sync_state": null,
+          "research_dataset": null
+        },
+        "last_updated": "2026-12-05T09:25:37.559686Z"
+      },
+      "read_back_http_status": 200,
+      "read_back": {
+        "id": 19,
+        "url": "http://localhost:8000/api/ipam/prefixes/19/",
+        "custom_fields": {
+          "environment": {
+            "value": "simulated_lab",
+            "label": "Simulated lab (research prototype)"
+          },
+          "automation_owner": {
+            "value": "python",
+            "label": "Python"
+          },
+          "terraform_managed": false,
+          "change_ticket": "CHG-18B-5-METADATA",
+          "brick_id": null,
+          "fabric_domain": {
+            "value": "fabric_a",
+            "label": "Fabric A"
+          },
+          "aws_sync_state": null,
+          "research_dataset": null
+        },
+        "last_updated": "2026-12-05T09:25:37.559686Z"
+      },
+      "outcome": "HTTP_SUCCESS_AND_CONVERGED",
+      "object_type": "ipam.prefix",
+      "journal_entry": 1103
+    },
+    {
+      "kind": "update",
+      "endpoint": "ipam/prefixes/",
+      "target": "10.60.1.64/27|DUB-FABRIC-UNDERLAY",
+      "payload": {
+        "custom_fields": {
+          "environment": "simulated_lab"
+        }
+      },
+      "previous": {
+        "cf.environment": null
+      },
+      "reason": "environment simulated_lab (config/topology.yaml project.environment=simulated)",
+      "http_status": 200,
+      "object_id": 21,
+      "http_response": {
+        "id": 21,
+        "url": "http://localhost:8000/api/ipam/prefixes/21/",
+        "custom_fields": {
+          "environment": {
+            "value": "simulated_lab",
+            "label": "Simulated lab (research prototype)"
+          },
+          "automation_owner": {
+            "value": "python",
+            "label": "Python"
+          },
+          "terraform_managed": false,
+          "change_ticket": "CHG-18B-5-METADATA",
+          "brick_id": "BRK-B01",
+          "fabric_domain": {
+            "value": "fabric_a",
+            "label": "Fabric A"
+          },
+          "aws_sync_state": null,
+          "research_dataset": null
+        },
+        "last_updated": "2026-12-05T09:25:38.282482Z"
+      },
+      "read_back_http_status": 200,
+      "read_back": {
+        "id": 21,
+        "url": "http://localhost:8000/api/ipam/prefixes/21/",
+        "custom_fields": {
+          "environment": {
+            "value": "simulated_lab",
+            "label": "Simulated lab (research prototype)"
+          },
+          "automation_owner": {
+            "value": "python",
+            "label": "Python"
+          },
+          "terraform_managed": false,
+          "change_ticket": "CHG-18B-5-METADATA",
+          "brick_id": "BRK-B01",
+          "fabric_domain": {
+            "value": "fabric_a",
+            "label": "Fabric A"
+          },
+          "aws_sync_state": null,
+          "research_dataset": null
+        },
+        "last_updated": "2026-12-05T09:25:38.282482Z"
+      },
+      "outcome": "HTTP_SUCCESS_AND_CONVERGED",
+      "object_type": "ipam.prefix",
+      "journal_entry": 1104
+    },
+    {
+      "kind": "update",
+      "endpoint": "ipam/prefixes/",
+      "target": "10.60.1.64/31|DUB-FABRIC-UNDERLAY",
+      "payload": {
+        "custom_fields": {
+          "environment": "simulated_lab"
+        }
+      },
+      "previous": {
+        "cf.environment": null
+      },
+      "reason": "environment simulated_lab (config/topology.yaml project.environment=simulated)",
+      "http_status": 200,
+      "object_id": 23,
+      "http_response": {
+        "id": 23,
+        "url": "http://localhost:8000/api/ipam/prefixes/23/",
+        "custom_fields": {
+          "environment": {
+            "value": "simulated_lab",
+            "label": "Simulated lab (research prototype)"
+          },
+          "automation_owner": {
+            "value": "python",
+            "label": "Python"
+          },
+          "terraform_managed": false,
+          "change_ticket": "CHG-18B-5-METADATA",
+          "brick_id": "BRK-B01",
+          "fabric_domain": {
+            "value": "fabric_a",
+            "label": "Fabric A"
+          },
+          "aws_sync_state": null,
+          "research_dataset": null
+        },
+        "last_updated": "2026-12-05T09:25:38.818001Z"
+      },
+      "read_back_http_status": 200,
+      "read_back": {
+        "id": 23,
+        "url": "http://localhost:8000/api/ipam/prefixes/23/",
+        "custom_fields": {
+          "environment": {
+            "value": "simulated_lab",
+            "label": "Simulated lab (research prototype)"
+          },
+          "automation_owner": {
+            "value": "python",
+            "label": "Python"
+          },
+          "terraform_managed": false,
+          "change_ticket": "CHG-18B-5-METADATA",
+          "brick_id": "BRK-B01",
+          "fabric_domain": {
+            "value": "fabric_a",
+            "label": "Fabric A"
+          },
+          "aws_sync_state": null,
+          "research_dataset": null
+        },
+        "last_updated": "2026-12-05T09:25:38.818001Z"
+      },
+      "outcome": "HTTP_SUCCESS_AND_CONVERGED",
+      "object_type": "ipam.prefix",
+      "journal_entry": 1105
+    },
+    {
+      "kind": "update",
+      "endpoint": "ipam/prefixes/",
+      "target": "10.60.1.66/31|DUB-FABRIC-UNDERLAY",
+      "payload": {
+        "custom_fields": {
+          "environment": "simulated_lab"
+        }
+      },
+      "previous": {
+        "cf.environment": null
+      },
+      "reason": "environment simulated_lab (config/topology.yaml project.environment=simulated)",
+      "http_status": 200,
+      "object_id": 24,
+      "http_response": {
+        "id": 24,
+        "url": "http://localhost:8000/api/ipam/prefixes/24/",
+        "custom_fields": {
+          "environment": {
+            "value": "simulated_lab",
+            "label": "Simulated lab (research prototype)"
+          },
+          "automation_owner": {
+            "value": "python",
+            "label": "Python"
+          },
+          "terraform_managed": false,
+          "change_ticket": "CHG-18B-5-METADATA",
+          "brick_id": "BRK-B01",
+          "fabric_domain": {
+            "value": "fabric_a",
+            "label": "Fabric A"
+          },
+          "aws_sync_state": null,
+          "research_dataset": null
+        },
+        "last_updated": "2026-12-05T09:25:39.614168Z"
+      },
+      "read_back_http_status": 200,
+      "read_back": {
+        "id": 24,
+        "url": "http://localhost:8000/api/ipam/prefixes/24/",
+        "custom_fields": {
+          "environment": {
+            "value": "simulated_lab",
+            "label": "Simulated lab (research prototype)"
+          },
+          "automation_owner": {
+            "value": "python",
+            "label": "Python"
+          },
+          "terraform_managed": false,
+          "change_ticket": "CHG-18B-5-METADATA",
+          "brick_id": "BRK-B01",
+          "fabric_domain": {
+            "value": "fabric_a",
+            "label": "Fabric A"
+          },
+          "aws_sync_state": null,
+          "research_dataset": null
+        },
+        "last_updated": "2026-12-05T09:25:39.614168Z"
+      },
+      "outcome": "HTTP_SUCCESS_AND_CONVERGED",
+      "object_type": "ipam.prefix",
+      "journal_entry": 1106
+    },
+    {
+      "kind": "update",
+      "endpoint": "ipam/prefixes/",
+      "target": "10.60.1.68/31|DUB-FABRIC-UNDERLAY",
+      "payload": {
+        "custom_fields": {
+          "environment": "simulated_lab"
+        }
+      },
+      "previous": {
+        "cf.environment": null
+      },
+      "reason": "environment simulated_lab (config/topology.yaml project.environment=simulated)",
+      "http_status": 200,
+      "object_id": 25,
+      "http_response": {
+        "id": 25,
+        "url": "http://localhost:8000/api/ipam/prefixes/25/",
+        "custom_fields": {
+          "environment": {
+            "value": "simulated_lab",
+            "label": "Simulated lab (research prototype)"
+          },
+          "automation_owner": {
+            "value": "python",
+            "label": "Python"
+          },
+          "terraform_managed": false,
+          "change_ticket": "CHG-18B-5-METADATA",
+          "brick_id": "BRK-B01",
+          "fabric_domain": {
+            "value": "fabric_a",
+            "label": "Fabric A"
+          },
+          "aws_sync_state": null,
+          "research_dataset": null
+        },
+        "last_updated": "2026-12-05T09:25:40.343679Z"
+      },
+      "read_back_http_status": 200,
+      "read_back": {
+        "id": 25,
+        "url": "http://localhost:8000/api/ipam/prefixes/25/",
+        "custom_fields": {
+          "environment": {
+            "value": "simulated_lab",
+            "label": "Simulated lab (research prototype)"
+          },
+          "automation_owner": {
+            "value": "python",
+            "label": "Python"
+          },
+          "terraform_managed": false,
+          "change_ticket": "CHG-18B-5-METADATA",
+          "brick_id": "BRK-B01",
+          "fabric_domain": {
+            "value": "fabric_a",
+            "label": "Fabric A"
+          },
+          "aws_sync_state": null,
+          "research_dataset": null
+        },
+        "last_updated": "2026-12-05T09:25:40.343679Z"
+      },
+      "outcome": "HTTP_SUCCESS_AND_CONVERGED",
+      "object_type": "ipam.prefix",
+      "journal_entry": 1107
+    },
+    {
+      "kind": "update",
+      "endpoint": "ipam/prefixes/",
+      "target": "10.60.1.70/31|DUB-FABRIC-UNDERLAY",
+      "payload": {
+        "custom_fields": {
+          "environment": "simulated_lab"
+        }
+      },
+      "previous": {
+        "cf.environment": null
+      },
+      "reason": "environment simulated_lab (config/topology.yaml project.environment=simulated)",
+      "http_status": 200,
+      "object_id": 26,
+      "http_response": {
+        "id": 26,
+        "url": "http://localhost:8000/api/ipam/prefixes/26/",
+        "custom_fields": {
+          "environment": {
+            "value": "simulated_lab",
+            "label": "Simulated lab (research prototype)"
+          },
+          "automation_owner": {
+            "value": "python",
+            "label": "Python"
+          },
+          "terraform_managed": false,
+          "change_ticket": "CHG-18B-5-METADATA",
+          "brick_id": "BRK-B01",
+          "fabric_domain": {
+            "value": "fabric_a",
+            "label": "Fabric A"
+          },
+          "aws_sync_state": null,
+          "research_dataset": null
+        },
+        "last_updated": "2026-12-05T09:25:40.984026Z"
+      },
+      "read_back_http_status": 200,
+      "read_back": {
+        "id": 26,
+        "url": "http://localhost:8000/api/ipam/prefixes/26/",
+        "custom_fields": {
+          "environment": {
+            "value": "simulated_lab",
+            "label": "Simulated lab (research prototype)"
+          },
+          "automation_owner": {
+            "value": "python",
+            "label": "Python"
+          },
+          "terraform_managed": false,
+          "change_ticket": "CHG-18B-5-METADATA",
+          "brick_id": "BRK-B01",
+          "fabric_domain": {
+            "value": "fabric_a",
+            "label": "Fabric A"
+          },
+          "aws_sync_state": null,
+          "research_dataset": null
+        },
+        "last_updated": "2026-12-05T09:25:40.984026Z"
+      },
+      "outcome": "HTTP_SUCCESS_AND_CONVERGED",
+      "object_type": "ipam.prefix",
+      "journal_entry": 1108
+    },
+    {
+      "kind": "update",
+      "endpoint": "ipam/prefixes/",
+      "target": "10.60.1.72/31|DUB-FABRIC-UNDERLAY",
+      "payload": {
+        "custom_fields": {
+          "environment": "simulated_lab"
+        }
+      },
+      "previous": {
+        "cf.environment": null
+      },
+      "reason": "environment simulated_lab (config/topology.yaml project.environment=simulated)",
+      "http_status": 200,
+      "object_id": 27,
+      "http_response": {
+        "id": 27,
+        "url": "http://localhost:8000/api/ipam/prefixes/27/",
+        "custom_fields": {
+          "environment": {
+            "value": "simulated_lab",
+            "label": "Simulated lab (research prototype)"
+          },
+          "automation_owner": {
+            "value": "python",
+            "label": "Python"
+          },
+          "terraform_managed": false,
+          "change_ticket": "CHG-18B-5-METADATA",
+          "brick_id": "BRK-B01",
+          "fabric_domain": {
+            "value": "fabric_a",
+            "label": "Fabric A"
+          },
+          "aws_sync_state": null,
+          "research_dataset": null
+        },
+        "last_updated": "2026-12-05T09:25:41.569839Z"
+      },
+      "read_back_http_status": 200,
+      "read_back": {
+        "id": 27,
+        "url": "http://localhost:8000/api/ipam/prefixes/27/",
+        "custom_fields": {
+          "environment": {
+            "value": "simulated_lab",
+            "label": "Simulated lab (research prototype)"
+          },
+          "automation_owner": {
+            "value": "python",
+            "label": "Python"
+          },
+          "terraform_managed": false,
+          "change_ticket": "CHG-18B-5-METADATA",
+          "brick_id": "BRK-B01",
+          "fabric_domain": {
+            "value": "fabric_a",
+            "label": "Fabric A"
+          },
+          "aws_sync_state": null,
+          "research_dataset": null
+        },
+        "last_updated": "2026-12-05T09:25:41.569839Z"
+      },
+      "outcome": "HTTP_SUCCESS_AND_CONVERGED",
+      "object_type": "ipam.prefix",
+      "journal_entry": 1109
+    },
+    {
+      "kind": "update",
+      "endpoint": "ipam/prefixes/",
+      "target": "10.60.1.74/31|DUB-FABRIC-UNDERLAY",
+      "payload": {
+        "custom_fields": {
+          "environment": "simulated_lab"
+        }
+      },
+      "previous": {
+        "cf.environment": null
+      },
+      "reason": "environment simulated_lab (config/topology.yaml project.environment=simulated)",
+      "http_status": 200,
+      "object_id": 28,
+      "http_response": {
+        "id": 28,
+        "url": "http://localhost:8000/api/ipam/prefixes/28/",
+        "custom_fields": {
+          "environment": {
+            "value": "simulated_lab",
+            "label": "Simulated lab (research prototype)"
+          },
+          "automation_owner": {
+            "value": "python",
+            "label": "Python"
+          },
+          "terraform_managed": false,
+          "change_ticket": "CHG-18B-5-METADATA",
+          "brick_id": "BRK-B01",
+          "fabric_domain": {
+            "value": "fabric_a",
+            "label": "Fabric A"
+          },
+          "aws_sync_state": null,
+          "research_dataset": null
+        },
+        "last_updated": "2026-12-05T09:25:42.340231Z"
+      },
+      "read_back_http_status": 200,
+      "read_back": {
+        "id": 28,
+        "url": "http://localhost:8000/api/ipam/prefixes/28/",
+        "custom_fields": {
+          "environment": {
+            "value": "simulated_lab",
+            "label": "Simulated lab (research prototype)"
+          },
+          "automation_owner": {
+            "value": "python",
+            "label": "Python"
+          },
+          "terraform_managed": false,
+          "change_ticket": "CHG-18B-5-METADATA",
+          "brick_id": "BRK-B01",
+          "fabric_domain": {
+            "value": "fabric_a",
+            "label": "Fabric A"
+          },
+          "aws_sync_state": null,
+          "research_dataset": null
+        },
+        "last_updated": "2026-12-05T09:25:42.340231Z"
+      },
+      "outcome": "HTTP_SUCCESS_AND_CONVERGED",
+      "object_type": "ipam.prefix",
+      "journal_entry": 1110
+    },
+    {
+      "kind": "update",
+      "endpoint": "ipam/prefixes/",
+      "target": "10.60.1.76/31|DUB-FABRIC-UNDERLAY",
+      "payload": {
+        "custom_fields": {
+          "environment": "simulated_lab"
+        }
+      },
+      "previous": {
+        "cf.environment": null
+      },
+      "reason": "environment simulated_lab (config/topology.yaml project.environment=simulated)",
+      "http_status": 200,
+      "object_id": 29,
+      "http_response": {
+        "id": 29,
+        "url": "http://localhost:8000/api/ipam/prefixes/29/",
+        "custom_fields": {
+          "environment": {
+            "value": "simulated_lab",
+            "label": "Simulated lab (research prototype)"
+          },
+          "automation_owner": {
+            "value": "python",
+            "label": "Python"
+          },
+          "terraform_managed": false,
+          "change_ticket": "CHG-18B-5-METADATA",
+          "brick_id": "BRK-B01",
+          "fabric_domain": {
+            "value": "fabric_a",
+            "label": "Fabric A"
+          },
+          "aws_sync_state": null,
+          "research_dataset": null
+        },
+        "last_updated": "2026-12-05T09:25:43.537363Z"
+      },
+      "read_back_http_status": 200,
+      "read_back": {
+        "id": 29,
+        "url": "http://localhost:8000/api/ipam/prefixes/29/",
+        "custom_fields": {
+          "environment": {
+            "value": "simulated_lab",
+            "label": "Simulated lab (research prototype)"
+          },
+          "automation_owner": {
+            "value": "python",
+            "label": "Python"
+          },
+          "terraform_managed": false,
+          "change_ticket": "CHG-18B-5-METADATA",
+          "brick_id": "BRK-B01",
+          "fabric_domain": {
+            "value": "fabric_a",
+            "label": "Fabric A"
+          },
+          "aws_sync_state": null,
+          "research_dataset": null
+        },
+        "last_updated": "2026-12-05T09:25:43.537363Z"
+      },
+      "outcome": "HTTP_SUCCESS_AND_CONVERGED",
+      "object_type": "ipam.prefix",
+      "journal_entry": 1111
+    },
+    {
+      "kind": "update",
+      "endpoint": "ipam/prefixes/",
+      "target": "10.60.1.78/31|DUB-FABRIC-UNDERLAY",
+      "payload": {
+        "custom_fields": {
+          "environment": "simulated_lab"
+        }
+      },
+      "previous": {
+        "cf.environment": null
+      },
+      "reason": "environment simulated_lab (config/topology.yaml project.environment=simulated)",
+      "http_status": 200,
+      "object_id": 30,
+      "http_response": {
+        "id": 30,
+        "url": "http://localhost:8000/api/ipam/prefixes/30/",
+        "custom_fields": {
+          "environment": {
+            "value": "simulated_lab",
+            "label": "Simulated lab (research prototype)"
+          },
+          "automation_owner": {
+            "value": "python",
+            "label": "Python"
+          },
+          "terraform_managed": false,
+          "change_ticket": "CHG-18B-5-METADATA",
+          "brick_id": "BRK-B01",
+          "fabric_domain": {
+            "value": "fabric_a",
+            "label": "Fabric A"
+          },
+          "aws_sync_state": null,
+          "research_dataset": null
+        },
+        "last_updated": "2026-12-05T09:25:44.076451Z"
+      },
+      "read_back_http_status": 200,
+      "read_back": {
+        "id": 30,
+        "url": "http://localhost:8000/api/ipam/prefixes/30/",
+        "custom_fields": {
+          "environment": {
+            "value": "simulated_lab",
+            "label": "Simulated lab (research prototype)"
+          },
+          "automation_owner": {
+            "value": "python",
+            "label": "Python"
+          },
+          "terraform_managed": false,
+          "change_ticket": "CHG-18B-5-METADATA",
+          "brick_id": "BRK-B01",
+          "fabric_domain": {
+            "value": "fabric_a",
+            "label": "Fabric A"
+          },
+          "aws_sync_state": null,
+          "research_dataset": null
+        },
+        "last_updated": "2026-12-05T09:25:44.076451Z"
+      },
+      "outcome": "HTTP_SUCCESS_AND_CONVERGED",
+      "object_type": "ipam.prefix",
+      "journal_entry": 1112
+    },
+    {
+      "kind": "update",
+      "endpoint": "ipam/prefixes/",
+      "target": "10.60.1.80/31|DUB-FABRIC-UNDERLAY",
+      "payload": {
+        "custom_fields": {
+          "environment": "simulated_lab"
+        }
+      },
+      "previous": {
+        "cf.environment": null
+      },
+      "reason": "environment simulated_lab (config/topology.yaml project.environment=simulated)",
+      "http_status": 200,
+      "object_id": 31,
+      "http_response": {
+        "id": 31,
+        "url": "http://localhost:8000/api/ipam/prefixes/31/",
+        "custom_fields": {
+          "environment": {
+            "value": "simulated_lab",
+            "label": "Simulated lab (research prototype)"
+          },
+          "automation_owner": {
+            "value": "python",
+            "label": "Python"
+          },
+          "terraform_managed": false,
+          "change_ticket": "CHG-18B-5-METADATA",
+          "brick_id": "BRK-B01",
+          "fabric_domain": {
+            "value": "fabric_a",
+            "label": "Fabric A"
+          },
+          "aws_sync_state": null,
+          "research_dataset": null
+        },
+        "last_updated": "2026-12-05T09:25:44.620879Z"
+      },
+      "read_back_http_status": 200,
+      "read_back": {
+        "id": 31,
+        "url": "http://localhost:8000/api/ipam/prefixes/31/",
+        "custom_fields": {
+          "environment": {
+            "value": "simulated_lab",
+            "label": "Simulated lab (research prototype)"
+          },
+          "automation_owner": {
+            "value": "python",
+            "label": "Python"
+          },
+          "terraform_managed": false,
+          "change_ticket": "CHG-18B-5-METADATA",
+          "brick_id": "BRK-B01",
+          "fabric_domain": {
+            "value": "fabric_a",
+            "label": "Fabric A"
+          },
+          "aws_sync_state": null,
+          "research_dataset": null
+        },
+        "last_updated": "2026-12-05T09:25:44.620879Z"
+      },
+      "outcome": "HTTP_SUCCESS_AND_CONVERGED",
+      "object_type": "ipam.prefix",
+      "journal_entry": 1113
+    },
+    {
+      "kind": "update",
+      "endpoint": "ipam/prefixes/",
+      "target": "10.60.1.82/31|DUB-FABRIC-UNDERLAY",
+      "payload": {
+        "custom_fields": {
+          "environment": "simulated_lab"
+        }
+      },
+      "previous": {
+        "cf.environment": null
+      },
+      "reason": "environment simulated_lab (config/topology.yaml project.environment=simulated)",
+      "http_status": 200,
+      "object_id": 32,
+      "http_response": {
+        "id": 32,
+        "url": "http://localhost:8000/api/ipam/prefixes/32/",
+        "custom_fields": {
+          "environment": {
+            "value": "simulated_lab",
+            "label": "Simulated lab (research prototype)"
+          },
+          "automation_owner": {
+            "value": "python",
+            "label": "Python"
+          },
+          "terraform_managed": false,
+          "change_ticket": "CHG-18B-5-METADATA",
+          "brick_id": "BRK-B01",
+          "fabric_domain": {
+            "value": "fabric_a",
+            "label": "Fabric A"
+          },
+          "aws_sync_state": null,
+          "research_dataset": null
+        },
+        "last_updated": "2026-12-05T09:25:45.189528Z"
+      },
+      "read_back_http_status": 200,
+      "read_back": {
+        "id": 32,
+        "url": "http://localhost:8000/api/ipam/prefixes/32/",
+        "custom_fields": {
+          "environment": {
+            "value": "simulated_lab",
+            "label": "Simulated lab (research prototype)"
+          },
+          "automation_owner": {
+            "value": "python",
+            "label": "Python"
+          },
+          "terraform_managed": false,
+          "change_ticket": "CHG-18B-5-METADATA",
+          "brick_id": "BRK-B01",
+          "fabric_domain": {
+            "value": "fabric_a",
+            "label": "Fabric A"
+          },
+          "aws_sync_state": null,
+          "research_dataset": null
+        },
+        "last_updated": "2026-12-05T09:25:45.189528Z"
+      },
+      "outcome": "HTTP_SUCCESS_AND_CONVERGED",
+      "object_type": "ipam.prefix",
+      "journal_entry": 1114
+    },
+    {
+      "kind": "update",
+      "endpoint": "ipam/prefixes/",
+      "target": "10.60.1.84/31|DUB-FABRIC-UNDERLAY",
+      "payload": {
+        "custom_fields": {
+          "environment": "simulated_lab"
+        }
+      },
+      "previous": {
+        "cf.environment": null
+      },
+      "reason": "environment simulated_lab (config/topology.yaml project.environment=simulated)",
+      "http_status": 200,
+      "object_id": 33,
+      "http_response": {
+        "id": 33,
+        "url": "http://localhost:8000/api/ipam/prefixes/33/",
+        "custom_fields": {
+          "environment": {
+            "value": "simulated_lab",
+            "label": "Simulated lab (research prototype)"
+          },
+          "automation_owner": {
+            "value": "python",
+            "label": "Python"
+          },
+          "terraform_managed": false,
+          "change_ticket": "CHG-18B-5-METADATA",
+          "brick_id": "BRK-B01",
+          "fabric_domain": {
+            "value": "fabric_a",
+            "label": "Fabric A"
+          },
+          "aws_sync_state": null,
+          "research_dataset": null
+        },
+        "last_updated": "2026-12-05T09:25:45.700280Z"
+      },
+      "read_back_http_status": 200,
+      "read_back": {
+        "id": 33,
+        "url": "http://localhost:8000/api/ipam/prefixes/33/",
+        "custom_fields": {
+          "environment": {
+            "value": "simulated_lab",
+            "label": "Simulated lab (research prototype)"
+          },
+          "automation_owner": {
+            "value": "python",
+            "label": "Python"
+          },
+          "terraform_managed": false,
+          "change_ticket": "CHG-18B-5-METADATA",
+          "brick_id": "BRK-B01",
+          "fabric_domain": {
+            "value": "fabric_a",
+            "label": "Fabric A"
+          },
+          "aws_sync_state": null,
+          "research_dataset": null
+        },
+        "last_updated": "2026-12-05T09:25:45.700280Z"
+      },
+      "outcome": "HTTP_SUCCESS_AND_CONVERGED",
+      "object_type": "ipam.prefix",
+      "journal_entry": 1115
+    },
+    {
+      "kind": "update",
+      "endpoint": "ipam/prefixes/",
+      "target": "10.60.1.86/31|DUB-FABRIC-UNDERLAY",
+      "payload": {
+        "custom_fields": {
+          "environment": "simulated_lab"
+        }
+      },
+      "previous": {
+        "cf.environment": null
+      },
+      "reason": "environment simulated_lab (config/topology.yaml project.environment=simulated)",
+      "http_status": 200,
+      "object_id": 34,
+      "http_response": {
+        "id": 34,
+        "url": "http://localhost:8000/api/ipam/prefixes/34/",
+        "custom_fields": {
+          "environment": {
+            "value": "simulated_lab",
+            "label": "Simulated lab (research prototype)"
+          },
+          "automation_owner": {
+            "value": "python",
+            "label": "Python"
+          },
+          "terraform_managed": false,
+          "change_ticket": "CHG-18B-5-METADATA",
+          "brick_id": "BRK-B01",
+          "fabric_domain": {
+            "value": "fabric_a",
+            "label": "Fabric A"
+          },
+          "aws_sync_state": null,
+          "research_dataset": null
+        },
+        "last_updated": "2026-12-05T09:25:46.287612Z"
+      },
+      "read_back_http_status": 200,
+      "read_back": {
+        "id": 34,
+        "url": "http://localhost:8000/api/ipam/prefixes/34/",
+        "custom_fields": {
+          "environment": {
+            "value": "simulated_lab",
+            "label": "Simulated lab (research prototype)"
+          },
+          "automation_owner": {
+            "value": "python",
+            "label": "Python"
+          },
+          "terraform_managed": false,
+          "change_ticket": "CHG-18B-5-METADATA",
+          "brick_id": "BRK-B01",
+          "fabric_domain": {
+            "value": "fabric_a",
+            "label": "Fabric A"
+          },
+          "aws_sync_state": null,
+          "research_dataset": null
+        },
+        "last_updated": "2026-12-05T09:25:46.287612Z"
+      },
+      "outcome": "HTTP_SUCCESS_AND_CONVERGED",
+      "object_type": "ipam.prefix",
+      "journal_entry": 1116
+    },
+    {
+      "kind": "update",
+      "endpoint": "ipam/prefixes/",
+      "target": "10.60.1.88/31|DUB-FABRIC-UNDERLAY",
+      "payload": {
+        "custom_fields": {
+          "environment": "simulated_lab"
+        }
+      },
+      "previous": {
+        "cf.environment": null
+      },
+      "reason": "environment simulated_lab (config/topology.yaml project.environment=simulated)",
+      "http_status": 200,
+      "object_id": 35,
+      "http_response": {
+        "id": 35,
+        "url": "http://localhost:8000/api/ipam/prefixes/35/",
+        "custom_fields": {
+          "environment": {
+            "value": "simulated_lab",
+            "label": "Simulated lab (research prototype)"
+          },
+          "automation_owner": {
+            "value": "python",
+            "label": "Python"
+          },
+          "terraform_managed": false,
+          "change_ticket": "CHG-18B-5-METADATA",
+          "brick_id": "BRK-B01",
+          "fabric_domain": {
+            "value": "fabric_a",
+            "label": "Fabric A"
+          },
+          "aws_sync_state": null,
+          "research_dataset": null
+        },
+        "last_updated": "2026-12-05T09:25:46.820090Z"
+      },
+      "read_back_http_status": 200,
+      "read_back": {
+        "id": 35,
+        "url": "http://localhost:8000/api/ipam/prefixes/35/",
+        "custom_fields": {
+          "environment": {
+            "value": "simulated_lab",
+            "label": "Simulated lab (research prototype)"
+          },
+          "automation_owner": {
+            "value": "python",
+            "label": "Python"
+          },
+          "terraform_managed": false,
+          "change_ticket": "CHG-18B-5-METADATA",
+          "brick_id": "BRK-B01",
+          "fabric_domain": {
+            "value": "fabric_a",
+            "label": "Fabric A"
+          },
+          "aws_sync_state": null,
+          "research_dataset": null
+        },
+        "last_updated": "2026-12-05T09:25:46.820090Z"
+      },
+      "outcome": "HTTP_SUCCESS_AND_CONVERGED",
+      "object_type": "ipam.prefix",
+      "journal_entry": 1117
+    },
+    {
+      "kind": "update",
+      "endpoint": "ipam/prefixes/",
+      "target": "10.60.1.90/31|DUB-FABRIC-UNDERLAY",
+      "payload": {
+        "custom_fields": {
+          "environment": "simulated_lab"
+        }
+      },
+      "previous": {
+        "cf.environment": null
+      },
+      "reason": "environment simulated_lab (config/topology.yaml project.environment=simulated)",
+      "http_status": 200,
+      "object_id": 36,
+      "http_response": {
+        "id": 36,
+        "url": "http://localhost:8000/api/ipam/prefixes/36/",
+        "custom_fields": {
+          "environment": {
+            "value": "simulated_lab",
+            "label": "Simulated lab (research prototype)"
+          },
+          "automation_owner": {
+            "value": "python",
+            "label": "Python"
+          },
+          "terraform_managed": false,
+          "change_ticket": "CHG-18B-5-METADATA",
+          "brick_id": "BRK-B01",
+          "fabric_domain": {
+            "value": "fabric_a",
+            "label": "Fabric A"
+          },
+          "aws_sync_state": null,
+          "research_dataset": null
+        },
+        "last_updated": "2026-12-05T09:25:47.384208Z"
+      },
+      "read_back_http_status": 200,
+      "read_back": {
+        "id": 36,
+        "url": "http://localhost:8000/api/ipam/prefixes/36/",
+        "custom_fields": {
+          "environment": {
+            "value": "simulated_lab",
+            "label": "Simulated lab (research prototype)"
+          },
+          "automation_owner": {
+            "value": "python",
+            "label": "Python"
+          },
+          "terraform_managed": false,
+          "change_ticket": "CHG-18B-5-METADATA",
+          "brick_id": "BRK-B01",
+          "fabric_domain": {
+            "value": "fabric_a",
+            "label": "Fabric A"
+          },
+          "aws_sync_state": null,
+          "research_dataset": null
+        },
+        "last_updated": "2026-12-05T09:25:47.384208Z"
+      },
+      "outcome": "HTTP_SUCCESS_AND_CONVERGED",
+      "object_type": "ipam.prefix",
+      "journal_entry": 1118
+    },
+    {
+      "kind": "update",
+      "endpoint": "ipam/prefixes/",
+      "target": "10.60.254.0/23|DUB-FABRIC-UNDERLAY",
+      "payload": {
+        "custom_fields": {
+          "environment": "simulated_lab"
+        }
+      },
+      "previous": {
+        "cf.environment": null
+      },
+      "reason": "environment simulated_lab (config/topology.yaml project.environment=simulated)",
+      "http_status": 200,
+      "object_id": 51,
+      "http_response": {
+        "id": 51,
+        "url": "http://localhost:8000/api/ipam/prefixes/51/",
+        "custom_fields": {
+          "environment": {
+            "value": "simulated_lab",
+            "label": "Simulated lab (research prototype)"
+          },
+          "automation_owner": {
+            "value": "python",
+            "label": "Python"
+          },
+          "terraform_managed": false,
+          "change_ticket": "CHG-18B-5-METADATA",
+          "brick_id": null,
+          "fabric_domain": {
+            "value": "shared",
+            "label": "Shared"
+          },
+          "aws_sync_state": null,
+          "research_dataset": null
+        },
+        "last_updated": "2026-12-05T09:25:47.900521Z"
+      },
+      "read_back_http_status": 200,
+      "read_back": {
+        "id": 51,
+        "url": "http://localhost:8000/api/ipam/prefixes/51/",
+        "custom_fields": {
+          "environment": {
+            "value": "simulated_lab",
+            "label": "Simulated lab (research prototype)"
+          },
+          "automation_owner": {
+            "value": "python",
+            "label": "Python"
+          },
+          "terraform_managed": false,
+          "change_ticket": "CHG-18B-5-METADATA",
+          "brick_id": null,
+          "fabric_domain": {
+            "value": "shared",
+            "label": "Shared"
+          },
+          "aws_sync_state": null,
+          "research_dataset": null
+        },
+        "last_updated": "2026-12-05T09:25:47.900521Z"
+      },
+      "outcome": "HTTP_SUCCESS_AND_CONVERGED",
+      "object_type": "ipam.prefix",
+      "journal_entry": 1119
+    },
+    {
+      "kind": "update",
+      "endpoint": "ipam/prefixes/",
+      "target": "10.70.0.0/16|DUB-FABRIC-UNDERLAY",
+      "payload": {
+        "custom_fields": {
+          "environment": "simulated_lab"
+        }
+      },
+      "previous": {
+        "cf.environment": null
+      },
+      "reason": "environment simulated_lab (config/topology.yaml project.environment=simulated)",
+      "http_status": 200,
+      "object_id": 20,
+      "http_response": {
+        "id": 20,
+        "url": "http://localhost:8000/api/ipam/prefixes/20/",
+        "custom_fields": {
+          "environment": {
+            "value": "simulated_lab",
+            "label": "Simulated lab (research prototype)"
+          },
+          "automation_owner": {
+            "value": "python",
+            "label": "Python"
+          },
+          "terraform_managed": false,
+          "change_ticket": "CHG-18B-5-METADATA",
+          "brick_id": null,
+          "fabric_domain": {
+            "value": "fabric_b",
+            "label": "Fabric B"
+          },
+          "aws_sync_state": null,
+          "research_dataset": null
+        },
+        "last_updated": "2026-12-05T09:25:48.475040Z"
+      },
+      "read_back_http_status": 200,
+      "read_back": {
+        "id": 20,
+        "url": "http://localhost:8000/api/ipam/prefixes/20/",
+        "custom_fields": {
+          "environment": {
+            "value": "simulated_lab",
+            "label": "Simulated lab (research prototype)"
+          },
+          "automation_owner": {
+            "value": "python",
+            "label": "Python"
+          },
+          "terraform_managed": false,
+          "change_ticket": "CHG-18B-5-METADATA",
+          "brick_id": null,
+          "fabric_domain": {
+            "value": "fabric_b",
+            "label": "Fabric B"
+          },
+          "aws_sync_state": null,
+          "research_dataset": null
+        },
+        "last_updated": "2026-12-05T09:25:48.475040Z"
+      },
+      "outcome": "HTTP_SUCCESS_AND_CONVERGED",
+      "object_type": "ipam.prefix",
+      "journal_entry": 1120
+    },
+    {
+      "kind": "update",
+      "endpoint": "ipam/prefixes/",
+      "target": "10.70.1.64/27|DUB-FABRIC-UNDERLAY",
+      "payload": {
+        "custom_fields": {
+          "environment": "simulated_lab"
+        }
+      },
+      "previous": {
+        "cf.environment": null
+      },
+      "reason": "environment simulated_lab (config/topology.yaml project.environment=simulated)",
+      "http_status": 200,
+      "object_id": 22,
+      "http_response": {
+        "id": 22,
+        "url": "http://localhost:8000/api/ipam/prefixes/22/",
+        "custom_fields": {
+          "environment": {
+            "value": "simulated_lab",
+            "label": "Simulated lab (research prototype)"
+          },
+          "automation_owner": {
+            "value": "python",
+            "label": "Python"
+          },
+          "terraform_managed": false,
+          "change_ticket": "CHG-18B-5-METADATA",
+          "brick_id": "BRK-B01",
+          "fabric_domain": {
+            "value": "fabric_b",
+            "label": "Fabric B"
+          },
+          "aws_sync_state": null,
+          "research_dataset": null
+        },
+        "last_updated": "2026-12-05T09:25:48.996999Z"
+      },
+      "read_back_http_status": 200,
+      "read_back": {
+        "id": 22,
+        "url": "http://localhost:8000/api/ipam/prefixes/22/",
+        "custom_fields": {
+          "environment": {
+            "value": "simulated_lab",
+            "label": "Simulated lab (research prototype)"
+          },
+          "automation_owner": {
+            "value": "python",
+            "label": "Python"
+          },
+          "terraform_managed": false,
+          "change_ticket": "CHG-18B-5-METADATA",
+          "brick_id": "BRK-B01",
+          "fabric_domain": {
+            "value": "fabric_b",
+            "label": "Fabric B"
+          },
+          "aws_sync_state": null,
+          "research_dataset": null
+        },
+        "last_updated": "2026-12-05T09:25:48.996999Z"
+      },
+      "outcome": "HTTP_SUCCESS_AND_CONVERGED",
+      "object_type": "ipam.prefix",
+      "journal_entry": 1121
+    },
+    {
+      "kind": "update",
+      "endpoint": "ipam/prefixes/",
+      "target": "10.70.1.64/31|DUB-FABRIC-UNDERLAY",
+      "payload": {
+        "custom_fields": {
+          "environment": "simulated_lab"
+        }
+      },
+      "previous": {
+        "cf.environment": null
+      },
+      "reason": "environment simulated_lab (config/topology.yaml project.environment=simulated)",
+      "http_status": 200,
+      "object_id": 37,
+      "http_response": {
+        "id": 37,
+        "url": "http://localhost:8000/api/ipam/prefixes/37/",
+        "custom_fields": {
+          "environment": {
+            "value": "simulated_lab",
+            "label": "Simulated lab (research prototype)"
+          },
+          "automation_owner": {
+            "value": "python",
+            "label": "Python"
+          },
+          "terraform_managed": false,
+          "change_ticket": "CHG-18B-5-METADATA",
+          "brick_id": "BRK-B01",
+          "fabric_domain": {
+            "value": "fabric_b",
+            "label": "Fabric B"
+          },
+          "aws_sync_state": null,
+          "research_dataset": null
+        },
+        "last_updated": "2026-12-05T09:25:49.556343Z"
+      },
+      "read_back_http_status": 200,
+      "read_back": {
+        "id": 37,
+        "url": "http://localhost:8000/api/ipam/prefixes/37/",
+        "custom_fields": {
+          "environment": {
+            "value": "simulated_lab",
+            "label": "Simulated lab (research prototype)"
+          },
+          "automation_owner": {
+            "value": "python",
+            "label": "Python"
+          },
+          "terraform_managed": false,
+          "change_ticket": "CHG-18B-5-METADATA",
+          "brick_id": "BRK-B01",
+          "fabric_domain": {
+            "value": "fabric_b",
+            "label": "Fabric B"
+          },
+          "aws_sync_state": null,
+          "research_dataset": null
+        },
+        "last_updated": "2026-12-05T09:25:49.556343Z"
+      },
+      "outcome": "HTTP_SUCCESS_AND_CONVERGED",
+      "object_type": "ipam.prefix",
+      "journal_entry": 1122
+    },
+    {
+      "kind": "update",
+      "endpoint": "ipam/prefixes/",
+      "target": "10.70.1.66/31|DUB-FABRIC-UNDERLAY",
+      "payload": {
+        "custom_fields": {
+          "environment": "simulated_lab"
+        }
+      },
+      "previous": {
+        "cf.environment": null
+      },
+      "reason": "environment simulated_lab (config/topology.yaml project.environment=simulated)",
+      "http_status": 200,
+      "object_id": 38,
+      "http_response": {
+        "id": 38,
+        "url": "http://localhost:8000/api/ipam/prefixes/38/",
+        "custom_fields": {
+          "environment": {
+            "value": "simulated_lab",
+            "label": "Simulated lab (research prototype)"
+          },
+          "automation_owner": {
+            "value": "python",
+            "label": "Python"
+          },
+          "terraform_managed": false,
+          "change_ticket": "CHG-18B-5-METADATA",
+          "brick_id": "BRK-B01",
+          "fabric_domain": {
+            "value": "fabric_b",
+            "label": "Fabric B"
+          },
+          "aws_sync_state": null,
+          "research_dataset": null
+        },
+        "last_updated": "2026-12-05T09:25:50.091528Z"
+      },
+      "read_back_http_status": 200,
+      "read_back": {
+        "id": 38,
+        "url": "http://localhost:8000/api/ipam/prefixes/38/",
+        "custom_fields": {
+          "environment": {
+            "value": "simulated_lab",
+            "label": "Simulated lab (research prototype)"
+          },
+          "automation_owner": {
+            "value": "python",
+            "label": "Python"
+          },
+          "terraform_managed": false,
+          "change_ticket": "CHG-18B-5-METADATA",
+          "brick_id": "BRK-B01",
+          "fabric_domain": {
+            "value": "fabric_b",
+            "label": "Fabric B"
+          },
+          "aws_sync_state": null,
+          "research_dataset": null
+        },
+        "last_updated": "2026-12-05T09:25:50.091528Z"
+      },
+      "outcome": "HTTP_SUCCESS_AND_CONVERGED",
+      "object_type": "ipam.prefix",
+      "journal_entry": 1123
+    },
+    {
+      "kind": "update",
+      "endpoint": "ipam/prefixes/",
+      "target": "10.70.1.68/31|DUB-FABRIC-UNDERLAY",
+      "payload": {
+        "custom_fields": {
+          "environment": "simulated_lab"
+        }
+      },
+      "previous": {
+        "cf.environment": null
+      },
+      "reason": "environment simulated_lab (config/topology.yaml project.environment=simulated)",
+      "http_status": 200,
+      "object_id": 39,
+      "http_response": {
+        "id": 39,
+        "url": "http://localhost:8000/api/ipam/prefixes/39/",
+        "custom_fields": {
+          "environment": {
+            "value": "simulated_lab",
+            "label": "Simulated lab (research prototype)"
+          },
+          "automation_owner": {
+            "value": "python",
+            "label": "Python"
+          },
+          "terraform_managed": false,
+          "change_ticket": "CHG-18B-5-METADATA",
+          "brick_id": "BRK-B01",
+          "fabric_domain": {
+            "value": "fabric_b",
+            "label": "Fabric B"
+          },
+          "aws_sync_state": null,
+          "research_dataset": null
+        },
+        "last_updated": "2026-12-05T09:25:50.657095Z"
+      },
+      "read_back_http_status": 200,
+      "read_back": {
+        "id": 39,
+        "url": "http://localhost:8000/api/ipam/prefixes/39/",
+        "custom_fields": {
+          "environment": {
+            "value": "simulated_lab",
+            "label": "Simulated lab (research prototype)"
+          },
+          "automation_owner": {
+            "value": "python",
+            "label": "Python"
+          },
+          "terraform_managed": false,
+          "change_ticket": "CHG-18B-5-METADATA",
+          "brick_id": "BRK-B01",
+          "fabric_domain": {
+            "value": "fabric_b",
+            "label": "Fabric B"
+          },
+          "aws_sync_state": null,
+          "research_dataset": null
+        },
+        "last_updated": "2026-12-05T09:25:50.657095Z"
+      },
+      "outcome": "HTTP_SUCCESS_AND_CONVERGED",
+      "object_type": "ipam.prefix",
+      "journal_entry": 1124
+    },
+    {
+      "kind": "update",
+      "endpoint": "ipam/prefixes/",
+      "target": "10.70.1.70/31|DUB-FABRIC-UNDERLAY",
+      "payload": {
+        "custom_fields": {
+          "environment": "simulated_lab"
+        }
+      },
+      "previous": {
+        "cf.environment": null
+      },
+      "reason": "environment simulated_lab (config/topology.yaml project.environment=simulated)",
+      "http_status": 200,
+      "object_id": 40,
+      "http_response": {
+        "id": 40,
+        "url": "http://localhost:8000/api/ipam/prefixes/40/",
+        "custom_fields": {
+          "environment": {
+            "value": "simulated_lab",
+            "label": "Simulated lab (research prototype)"
+          },
+          "automation_owner": {
+            "value": "python",
+            "label": "Python"
+          },
+          "terraform_managed": false,
+          "change_ticket": "CHG-18B-5-METADATA",
+          "brick_id": "BRK-B01",
+          "fabric_domain": {
+            "value": "fabric_b",
+            "label": "Fabric B"
+          },
+          "aws_sync_state": null,
+          "research_dataset": null
+        },
+        "last_updated": "2026-12-05T09:25:51.187965Z"
+      },
+      "read_back_http_status": 200,
+      "read_back": {
+        "id": 40,
+        "url": "http://localhost:8000/api/ipam/prefixes/40/",
+        "custom_fields": {
+          "environment": {
+            "value": "simulated_lab",
+            "label": "Simulated lab (research prototype)"
+          },
+          "automation_owner": {
+            "value": "python",
+            "label": "Python"
+          },
+          "terraform_managed": false,
+          "change_ticket": "CHG-18B-5-METADATA",
+          "brick_id": "BRK-B01",
+          "fabric_domain": {
+            "value": "fabric_b",
+            "label": "Fabric B"
+          },
+          "aws_sync_state": null,
+          "research_dataset": null
+        },
+        "last_updated": "2026-12-05T09:25:51.187965Z"
+      },
+      "outcome": "HTTP_SUCCESS_AND_CONVERGED",
+      "object_type": "ipam.prefix",
+      "journal_entry": 1125
+    },
+    {
+      "kind": "update",
+      "endpoint": "ipam/prefixes/",
+      "target": "10.70.1.72/31|DUB-FABRIC-UNDERLAY",
+      "payload": {
+        "custom_fields": {
+          "environment": "simulated_lab"
+        }
+      },
+      "previous": {
+        "cf.environment": null
+      },
+      "reason": "environment simulated_lab (config/topology.yaml project.environment=simulated)",
+      "http_status": 200,
+      "object_id": 41,
+      "http_response": {
+        "id": 41,
+        "url": "http://localhost:8000/api/ipam/prefixes/41/",
+        "custom_fields": {
+          "environment": {
+            "value": "simulated_lab",
+            "label": "Simulated lab (research prototype)"
+          },
+          "automation_owner": {
+            "value": "python",
+            "label": "Python"
+          },
+          "terraform_managed": false,
+          "change_ticket": "CHG-18B-5-METADATA",
+          "brick_id": "BRK-B01",
+          "fabric_domain": {
+            "value": "fabric_b",
+            "label": "Fabric B"
+          },
+          "aws_sync_state": null,
+          "research_dataset": null
+        },
+        "last_updated": "2026-12-05T09:25:51.697616Z"
+      },
+      "read_back_http_status": 200,
+      "read_back": {
+        "id": 41,
+        "url": "http://localhost:8000/api/ipam/prefixes/41/",
+        "custom_fields": {
+          "environment": {
+            "value": "simulated_lab",
+            "label": "Simulated lab (research prototype)"
+          },
+          "automation_owner": {
+            "value": "python",
+            "label": "Python"
+          },
+          "terraform_managed": false,
+          "change_ticket": "CHG-18B-5-METADATA",
+          "brick_id": "BRK-B01",
+          "fabric_domain": {
+            "value": "fabric_b",
+            "label": "Fabric B"
+          },
+          "aws_sync_state": null,
+          "research_dataset": null
+        },
+        "last_updated": "2026-12-05T09:25:51.697616Z"
+      },
+      "outcome": "HTTP_SUCCESS_AND_CONVERGED",
+      "object_type": "ipam.prefix",
+      "journal_entry": 1126
+    },
+    {
+      "kind": "update",
+      "endpoint": "ipam/prefixes/",
+      "target": "10.70.1.74/31|DUB-FABRIC-UNDERLAY",
+      "payload": {
+        "custom_fields": {
+          "environment": "simulated_lab"
+        }
+      },
+      "previous": {
+        "cf.environment": null
+      },
+      "reason": "environment simulated_lab (config/topology.yaml project.environment=simulated)",
+      "http_status": 200,
+      "object_id": 42,
+      "http_response": {
+        "id": 42,
+        "url": "http://localhost:8000/api/ipam/prefixes/42/",
+        "custom_fields": {
+          "environment": {
+            "value": "simulated_lab",
+            "label": "Simulated lab (research prototype)"
+          },
+          "automation_owner": {
+            "value": "python",
+            "label": "Python"
+          },
+          "terraform_managed": false,
+          "change_ticket": "CHG-18B-5-METADATA",
+          "brick_id": "BRK-B01",
+          "fabric_domain": {
+            "value": "fabric_b",
+            "label": "Fabric B"
+          },
+          "aws_sync_state": null,
+          "research_dataset": null
+        },
+        "last_updated": "2026-12-05T09:25:52.875211Z"
+      },
+      "read_back_http_status": 200,
+      "read_back": {
+        "id": 42,
+        "url": "http://localhost:8000/api/ipam/prefixes/42/",
+        "custom_fields": {
+          "environment": {
+            "value": "simulated_lab",
+            "label": "Simulated lab (research prototype)"
+          },
+          "automation_owner": {
+            "value": "python",
+            "label": "Python"
+          },
+          "terraform_managed": false,
+          "change_ticket": "CHG-18B-5-METADATA",
+          "brick_id": "BRK-B01",
+          "fabric_domain": {
+            "value": "fabric_b",
+            "label": "Fabric B"
+          },
+          "aws_sync_state": null,
+          "research_dataset": null
+        },
+        "last_updated": "2026-12-05T09:25:52.875211Z"
+      },
+      "outcome": "HTTP_SUCCESS_AND_CONVERGED",
+      "object_type": "ipam.prefix",
+      "journal_entry": 1127
+    },
+    {
+      "kind": "update",
+      "endpoint": "ipam/prefixes/",
+      "target": "10.70.1.76/31|DUB-FABRIC-UNDERLAY",
+      "payload": {
+        "custom_fields": {
+          "environment": "simulated_lab"
+        }
+      },
+      "previous": {
+        "cf.environment": null
+      },
+      "reason": "environment simulated_lab (config/topology.yaml project.environment=simulated)",
+      "http_status": 200,
+      "object_id": 43,
+      "http_response": {
+        "id": 43,
+        "url": "http://localhost:8000/api/ipam/prefixes/43/",
+        "custom_fields": {
+          "environment": {
+            "value": "simulated_lab",
+            "label": "Simulated lab (research prototype)"
+          },
+          "automation_owner": {
+            "value": "python",
+            "label": "Python"
+          },
+          "terraform_managed": false,
+          "change_ticket": "CHG-18B-5-METADATA",
+          "brick_id": "BRK-B01",
+          "fabric_domain": {
+            "value": "fabric_b",
+            "label": "Fabric B"
+          },
+          "aws_sync_state": null,
+          "research_dataset": null
+        },
+        "last_updated": "2026-12-05T09:25:53.543548Z"
+      },
+      "read_back_http_status": 200,
+      "read_back": {
+        "id": 43,
+        "url": "http://localhost:8000/api/ipam/prefixes/43/",
+        "custom_fields": {
+          "environment": {
+            "value": "simulated_lab",
+            "label": "Simulated lab (research prototype)"
+          },
+          "automation_owner": {
+            "value": "python",
+            "label": "Python"
+          },
+          "terraform_managed": false,
+          "change_ticket": "CHG-18B-5-METADATA",
+          "brick_id": "BRK-B01",
+          "fabric_domain": {
+            "value": "fabric_b",
+            "label": "Fabric B"
+          },
+          "aws_sync_state": null,
+          "research_dataset": null
+        },
+        "last_updated": "2026-12-05T09:25:53.543548Z"
+      },
+      "outcome": "HTTP_SUCCESS_AND_CONVERGED",
+      "object_type": "ipam.prefix",
+      "journal_entry": 1128
+    },
+    {
+      "kind": "update",
+      "endpoint": "ipam/prefixes/",
+      "target": "10.70.1.78/31|DUB-FABRIC-UNDERLAY",
+      "payload": {
+        "custom_fields": {
+          "environment": "simulated_lab"
+        }
+      },
+      "previous": {
+        "cf.environment": null
+      },
+      "reason": "environment simulated_lab (config/topology.yaml project.environment=simulated)",
+      "http_status": 200,
+      "object_id": 44,
+      "http_response": {
+        "id": 44,
+        "url": "http://localhost:8000/api/ipam/prefixes/44/",
+        "custom_fields": {
+          "environment": {
+            "value": "simulated_lab",
+            "label": "Simulated lab (research prototype)"
+          },
+          "automation_owner": {
+            "value": "python",
+            "label": "Python"
+          },
+          "terraform_managed": false,
+          "change_ticket": "CHG-18B-5-METADATA",
+          "brick_id": "BRK-B01",
+          "fabric_domain": {
+            "value": "fabric_b",
+            "label": "Fabric B"
+          },
+          "aws_sync_state": null,
+          "research_dataset": null
+        },
+        "last_updated": "2026-12-05T09:25:54.575498Z"
+      },
+      "read_back_http_status": 200,
+      "read_back": {
+        "id": 44,
+        "url": "http://localhost:8000/api/ipam/prefixes/44/",
+        "custom_fields": {
+          "environment": {
+            "value": "simulated_lab",
+            "label": "Simulated lab (research prototype)"
+          },
+          "automation_owner": {
+            "value": "python",
+            "label": "Python"
+          },
+          "terraform_managed": false,
+          "change_ticket": "CHG-18B-5-METADATA",
+          "brick_id": "BRK-B01",
+          "fabric_domain": {
+            "value": "fabric_b",
+            "label": "Fabric B"
+          },
+          "aws_sync_state": null,
+          "research_dataset": null
+        },
+        "last_updated": "2026-12-05T09:25:54.575498Z"
+      },
+      "outcome": "HTTP_SUCCESS_AND_CONVERGED",
+      "object_type": "ipam.prefix",
+      "journal_entry": 1129
+    },
+    {
+      "kind": "update",
+      "endpoint": "ipam/prefixes/",
+      "target": "10.70.1.80/31|DUB-FABRIC-UNDERLAY",
+      "payload": {
+        "custom_fields": {
+          "environment": "simulated_lab"
+        }
+      },
+      "previous": {
+        "cf.environment": null
+      },
+      "reason": "environment simulated_lab (config/topology.yaml project.environment=simulated)",
+      "http_status": 200,
+      "object_id": 45,
+      "http_response": {
+        "id": 45,
+        "url": "http://localhost:8000/api/ipam/prefixes/45/",
+        "custom_fields": {
+          "environment": {
+            "value": "simulated_lab",
+            "label": "Simulated lab (research prototype)"
+          },
+          "automation_owner": {
+            "value": "python",
+            "label": "Python"
+          },
+          "terraform_managed": false,
+          "change_ticket": "CHG-18B-5-METADATA",
+          "brick_id": "BRK-B01",
+          "fabric_domain": {
+            "value": "fabric_b",
+            "label": "Fabric B"
+          },
+          "aws_sync_state": null,
+          "research_dataset": null
+        },
+        "last_updated": "2026-12-05T09:25:55.185471Z"
+      },
+      "read_back_http_status": 200,
+      "read_back": {
+        "id": 45,
+        "url": "http://localhost:8000/api/ipam/prefixes/45/",
+        "custom_fields": {
+          "environment": {
+            "value": "simulated_lab",
+            "label": "Simulated lab (research prototype)"
+          },
+          "automation_owner": {
+            "value": "python",
+            "label": "Python"
+          },
+          "terraform_managed": false,
+          "change_ticket": "CHG-18B-5-METADATA",
+          "brick_id": "BRK-B01",
+          "fabric_domain": {
+            "value": "fabric_b",
+            "label": "Fabric B"
+          },
+          "aws_sync_state": null,
+          "research_dataset": null
+        },
+        "last_updated": "2026-12-05T09:25:55.185471Z"
+      },
+      "outcome": "HTTP_SUCCESS_AND_CONVERGED",
+      "object_type": "ipam.prefix",
+      "journal_entry": 1130
+    },
+    {
+      "kind": "update",
+      "endpoint": "ipam/prefixes/",
+      "target": "10.70.1.82/31|DUB-FABRIC-UNDERLAY",
+      "payload": {
+        "custom_fields": {
+          "environment": "simulated_lab"
+        }
+      },
+      "previous": {
+        "cf.environment": null
+      },
+      "reason": "environment simulated_lab (config/topology.yaml project.environment=simulated)",
+      "http_status": 200,
+      "object_id": 46,
+      "http_response": {
+        "id": 46,
+        "url": "http://localhost:8000/api/ipam/prefixes/46/",
+        "custom_fields": {
+          "environment": {
+            "value": "simulated_lab",
+            "label": "Simulated lab (research prototype)"
+          },
+          "automation_owner": {
+            "value": "python",
+            "label": "Python"
+          },
+          "terraform_managed": false,
+          "change_ticket": "CHG-18B-5-METADATA",
+          "brick_id": "BRK-B01",
+          "fabric_domain": {
+            "value": "fabric_b",
+            "label": "Fabric B"
+          },
+          "aws_sync_state": null,
+          "research_dataset": null
+        },
+        "last_updated": "2026-12-05T09:25:55.700919Z"
+      },
+      "read_back_http_status": 200,
+      "read_back": {
+        "id": 46,
+        "url": "http://localhost:8000/api/ipam/prefixes/46/",
+        "custom_fields": {
+          "environment": {
+            "value": "simulated_lab",
+            "label": "Simulated lab (research prototype)"
+          },
+          "automation_owner": {
+            "value": "python",
+            "label": "Python"
+          },
+          "terraform_managed": false,
+          "change_ticket": "CHG-18B-5-METADATA",
+          "brick_id": "BRK-B01",
+          "fabric_domain": {
+            "value": "fabric_b",
+            "label": "Fabric B"
+          },
+          "aws_sync_state": null,
+          "research_dataset": null
+        },
+        "last_updated": "2026-12-05T09:25:55.700919Z"
+      },
+      "outcome": "HTTP_SUCCESS_AND_CONVERGED",
+      "object_type": "ipam.prefix",
+      "journal_entry": 1131
+    },
+    {
+      "kind": "update",
+      "endpoint": "ipam/prefixes/",
+      "target": "10.70.1.84/31|DUB-FABRIC-UNDERLAY",
+      "payload": {
+        "custom_fields": {
+          "environment": "simulated_lab"
+        }
+      },
+      "previous": {
+        "cf.environment": null
+      },
+      "reason": "environment simulated_lab (config/topology.yaml project.environment=simulated)",
+      "http_status": 200,
+      "object_id": 47,
+      "http_response": {
+        "id": 47,
+        "url": "http://localhost:8000/api/ipam/prefixes/47/",
+        "custom_fields": {
+          "environment": {
+            "value": "simulated_lab",
+            "label": "Simulated lab (research prototype)"
+          },
+          "automation_owner": {
+            "value": "python",
+            "label": "Python"
+          },
+          "terraform_managed": false,
+          "change_ticket": "CHG-18B-5-METADATA",
+          "brick_id": "BRK-B01",
+          "fabric_domain": {
+            "value": "fabric_b",
+            "label": "Fabric B"
+          },
+          "aws_sync_state": null,
+          "research_dataset": null
+        },
+        "last_updated": "2026-12-05T09:25:56.542283Z"
+      },
+      "read_back_http_status": 200,
+      "read_back": {
+        "id": 47,
+        "url": "http://localhost:8000/api/ipam/prefixes/47/",
+        "custom_fields": {
+          "environment": {
+            "value": "simulated_lab",
+            "label": "Simulated lab (research prototype)"
+          },
+          "automation_owner": {
+            "value": "python",
+            "label": "Python"
+          },
+          "terraform_managed": false,
+          "change_ticket": "CHG-18B-5-METADATA",
+          "brick_id": "BRK-B01",
+          "fabric_domain": {
+            "value": "fabric_b",
+            "label": "Fabric B"
+          },
+          "aws_sync_state": null,
+          "research_dataset": null
+        },
+        "last_updated": "2026-12-05T09:25:56.542283Z"
+      },
+      "outcome": "HTTP_SUCCESS_AND_CONVERGED",
+      "object_type": "ipam.prefix",
+      "journal_entry": 1132
+    },
+    {
+      "kind": "update",
+      "endpoint": "ipam/prefixes/",
+      "target": "10.70.1.86/31|DUB-FABRIC-UNDERLAY",
+      "payload": {
+        "custom_fields": {
+          "environment": "simulated_lab"
+        }
+      },
+      "previous": {
+        "cf.environment": null
+      },
+      "reason": "environment simulated_lab (config/topology.yaml project.environment=simulated)",
+      "http_status": 200,
+      "object_id": 48,
+      "http_response": {
+        "id": 48,
+        "url": "http://localhost:8000/api/ipam/prefixes/48/",
+        "custom_fields": {
+          "environment": {
+            "value": "simulated_lab",
+            "label": "Simulated lab (research prototype)"
+          },
+          "automation_owner": {
+            "value": "python",
+            "label": "Python"
+          },
+          "terraform_managed": false,
+          "change_ticket": "CHG-18B-5-METADATA",
+          "brick_id": "BRK-B01",
+          "fabric_domain": {
+            "value": "fabric_b",
+            "label": "Fabric B"
+          },
+          "aws_sync_state": null,
+          "research_dataset": null
+        },
+        "last_updated": "2026-12-05T09:25:57.062736Z"
+      },
+      "read_back_http_status": 200,
+      "read_back": {
+        "id": 48,
+        "url": "http://localhost:8000/api/ipam/prefixes/48/",
+        "custom_fields": {
+          "environment": {
+            "value": "simulated_lab",
+            "label": "Simulated lab (research prototype)"
+          },
+          "automation_owner": {
+            "value": "python",
+            "label": "Python"
+          },
+          "terraform_managed": false,
+          "change_ticket": "CHG-18B-5-METADATA",
+          "brick_id": "BRK-B01",
+          "fabric_domain": {
+            "value": "fabric_b",
+            "label": "Fabric B"
+          },
+          "aws_sync_state": null,
+          "research_dataset": null
+        },
+        "last_updated": "2026-12-05T09:25:57.062736Z"
+      },
+      "outcome": "HTTP_SUCCESS_AND_CONVERGED",
+      "object_type": "ipam.prefix",
+      "journal_entry": 1133
+    },
+    {
+      "kind": "update",
+      "endpoint": "ipam/prefixes/",
+      "target": "10.70.1.88/31|DUB-FABRIC-UNDERLAY",
+      "payload": {
+        "custom_fields": {
+          "environment": "simulated_lab"
+        }
+      },
+      "previous": {
+        "cf.environment": null
+      },
+      "reason": "environment simulated_lab (config/topology.yaml project.environment=simulated)",
+      "http_status": 200,
+      "object_id": 49,
+      "http_response": {
+        "id": 49,
+        "url": "http://localhost:8000/api/ipam/prefixes/49/",
+        "custom_fields": {
+          "environment": {
+            "value": "simulated_lab",
+            "label": "Simulated lab (research prototype)"
+          },
+          "automation_owner": {
+            "value": "python",
+            "label": "Python"
+          },
+          "terraform_managed": false,
+          "change_ticket": "CHG-18B-5-METADATA",
+          "brick_id": "BRK-B01",
+          "fabric_domain": {
+            "value": "fabric_b",
+            "label": "Fabric B"
+          },
+          "aws_sync_state": null,
+          "research_dataset": null
+        },
+        "last_updated": "2026-12-05T09:25:57.736380Z"
+      },
+      "read_back_http_status": 200,
+      "read_back": {
+        "id": 49,
+        "url": "http://localhost:8000/api/ipam/prefixes/49/",
+        "custom_fields": {
+          "environment": {
+            "value": "simulated_lab",
+            "label": "Simulated lab (research prototype)"
+          },
+          "automation_owner": {
+            "value": "python",
+            "label": "Python"
+          },
+          "terraform_managed": false,
+          "change_ticket": "CHG-18B-5-METADATA",
+          "brick_id": "BRK-B01",
+          "fabric_domain": {
+            "value": "fabric_b",
+            "label": "Fabric B"
+          },
+          "aws_sync_state": null,
+          "research_dataset": null
+        },
+        "last_updated": "2026-12-05T09:25:57.736380Z"
+      },
+      "outcome": "HTTP_SUCCESS_AND_CONVERGED",
+      "object_type": "ipam.prefix",
+      "journal_entry": 1134
+    },
+    {
+      "kind": "update",
+      "endpoint": "ipam/prefixes/",
+      "target": "10.70.1.90/31|DUB-FABRIC-UNDERLAY",
+      "payload": {
+        "custom_fields": {
+          "environment": "simulated_lab"
+        }
+      },
+      "previous": {
+        "cf.environment": null
+      },
+      "reason": "environment simulated_lab (config/topology.yaml project.environment=simulated)",
+      "http_status": 200,
+      "object_id": 50,
+      "http_response": {
+        "id": 50,
+        "url": "http://localhost:8000/api/ipam/prefixes/50/",
+        "custom_fields": {
+          "environment": {
+            "value": "simulated_lab",
+            "label": "Simulated lab (research prototype)"
+          },
+          "automation_owner": {
+            "value": "python",
+            "label": "Python"
+          },
+          "terraform_managed": false,
+          "change_ticket": "CHG-18B-5-METADATA",
+          "brick_id": "BRK-B01",
+          "fabric_domain": {
+            "value": "fabric_b",
+            "label": "Fabric B"
+          },
+          "aws_sync_state": null,
+          "research_dataset": null
+        },
+        "last_updated": "2026-12-05T09:25:58.309328Z"
+      },
+      "read_back_http_status": 200,
+      "read_back": {
+        "id": 50,
+        "url": "http://localhost:8000/api/ipam/prefixes/50/",
+        "custom_fields": {
+          "environment": {
+            "value": "simulated_lab",
+            "label": "Simulated lab (research prototype)"
+          },
+          "automation_owner": {
+            "value": "python",
+            "label": "Python"
+          },
+          "terraform_managed": false,
+          "change_ticket": "CHG-18B-5-METADATA",
+          "brick_id": "BRK-B01",
+          "fabric_domain": {
+            "value": "fabric_b",
+            "label": "Fabric B"
+          },
+          "aws_sync_state": null,
+          "research_dataset": null
+        },
+        "last_updated": "2026-12-05T09:25:58.309328Z"
+      },
+      "outcome": "HTTP_SUCCESS_AND_CONVERGED",
+      "object_type": "ipam.prefix",
+      "journal_entry": 1135
+    }
+  ],
+  "remaining_operations": [],
+  "blocked": [],
+  "outcomes": {
+    "HTTP_SUCCESS_AND_CONVERGED": 52,
+    "BLOCKED_BY_POLICY": 0
+  },
+  "constraints": [],
+  "retry_suppressed": [],
+  "max_attempts_per_target_action": 1,
+  "invariants_before": {
+    "canonical_address_set_sha256": "c01f9570e4ad805d681322294f5d35b0c0a4df6afbcf3b37b584559db9c1a286",
+    "canonical_matches_baseline": true,
+    "canonical_count": 120,
+    "canonical_csv_sha256_ok": true,
+    "prefix14_utilisation": 47.2441,
+    "ip_address_count": 219,
+    "cable_count": 120,
+    "changelog_total": 5640,
+    "changelog_deletes": 291,
+    "brownfield_sha256": "4f7ac1e4f19c2a7ddb1a4eb1b347a5b7a4a668f84d78d172d7435ba074a8ac55",
+    "protected_sha256": "0e6ce24ffed88d367505bbf6dced2a20cfe0264eb8fc9960a678140cf19ec558",
+    "protected_component_sha256": {
+      "fabric_cables": "d8b8f100ae573626",
+      "brk_non_mgmt_interfaces": "9b3469a25a55c02c",
+      "brk_devices_identity": "21aff6c9c1793f8a",
+      "underlay_and_loopback_ips": "6928b3033c6b3fba",
+      "asns": "e86b1fd6bcfde136",
+      "config_contexts": "8689e70c6a463020",
+      "prefixes_semantic": "5486a647e2e03bb6",
+      "vlans": "d06f1b25d0a938b9",
+      "ip_ranges": "7072950bc3af617e",
+      "cisco_dell_device_types": "322a6b75d9b0fb00",
+      "cisco_dell_templates": "a6cc464f33ce97d6",
+      "oob_console_cables": "540d6867f616b6f2",
+      "oob_ips": "8033e5893aac15c8",
+      "primary_ip4": "7ae6a815b95bcd8a",
+      "power_topology": "31f0ab03b225259e",
+      "cooling_topology": "6173647fc531a618"
+    },
+    "brownfield_counts": {
+      "devices": 7,
+      "interfaces": 7,
+      "console_ports": 0,
+      "power_ports": 0,
+      "ips": 7
+    },
+    "protected_counts": {
+      "fabric_cables": 28,
+      "brk_non_mgmt_interfaces": 904,
+      "brk_devices_identity": 16,
+      "underlay_and_loopback_ips": 72,
+      "asns": 16,
+      "config_contexts": 1,
+      "prefixes_semantic": 53,
+      "vlans": 10,
+      "ip_ranges": 10,
+      "cisco_dell_device_types": 4,
+      "cisco_dell_templates": 128,
+      "oob_console_cables": 34,
+      "oob_ips": 22,
+      "primary_ip4": 20,
+      "power_topology": 118,
+      "cooling_topology": 40
+    },
+    "preexisting_ips_sha256": "00c889e31ab767d76b6318a8523df7ed98a01c494408c58e850213297ff02397",
+    "preexisting_ip_count": 219,
+    "simulated_asset_ips": [],
+    "legacy_18c_protected_sha256": "7959ea82ea887a6ee769017239baf5c59ab843e6e163e9d87b9d3799a401da79",
+    "legacy_18c_protected_component_sha256": {
+      "fabric_cables": "d8b8f100ae573626",
+      "brk_non_mgmt_interfaces": "9b3469a25a55c02c",
+      "brk_devices_identity": "c4a038c4a34da494",
+      "underlay_and_loopback_ips": "6928b3033c6b3fba",
+      "asns": "e86b1fd6bcfde136",
+      "config_contexts": "8689e70c6a463020",
+      "prefixes": "79752e5b88ef9466",
+      "vlans": "d06f1b25d0a938b9",
+      "ip_ranges": "7072950bc3af617e",
+      "cisco_dell_device_types": "322a6b75d9b0fb00",
+      "cisco_dell_templates": "a6cc464f33ce97d6",
+      "oob_console_cables": "540d6867f616b6f2",
+      "oob_ips": "8033e5893aac15c8",
+      "primary_ip4": "7ae6a815b95bcd8a"
+    },
+    "protected_definition": "18D (see stage18d_engine.py docstring)"
+  },
+  "invariants_after": {
+    "canonical_address_set_sha256": "c01f9570e4ad805d681322294f5d35b0c0a4df6afbcf3b37b584559db9c1a286",
+    "canonical_matches_baseline": true,
+    "canonical_count": 120,
+    "canonical_csv_sha256_ok": true,
+    "prefix14_utilisation": 47.2441,
+    "ip_address_count": 219,
+    "cable_count": 120,
+    "changelog_total": 5744,
+    "changelog_deletes": 291,
+    "brownfield_sha256": "4f7ac1e4f19c2a7ddb1a4eb1b347a5b7a4a668f84d78d172d7435ba074a8ac55",
+    "protected_sha256": "0e6ce24ffed88d367505bbf6dced2a20cfe0264eb8fc9960a678140cf19ec558",
+    "protected_component_sha256": {
+      "fabric_cables": "d8b8f100ae573626",
+      "brk_non_mgmt_interfaces": "9b3469a25a55c02c",
+      "brk_devices_identity": "21aff6c9c1793f8a",
+      "underlay_and_loopback_ips": "6928b3033c6b3fba",
+      "asns": "e86b1fd6bcfde136",
+      "config_contexts": "8689e70c6a463020",
+      "prefixes_semantic": "5486a647e2e03bb6",
+      "vlans": "d06f1b25d0a938b9",
+      "ip_ranges": "7072950bc3af617e",
+      "cisco_dell_device_types": "322a6b75d9b0fb00",
+      "cisco_dell_templates": "a6cc464f33ce97d6",
+      "oob_console_cables": "540d6867f616b6f2",
+      "oob_ips": "8033e5893aac15c8",
+      "primary_ip4": "7ae6a815b95bcd8a",
+      "power_topology": "31f0ab03b225259e",
+      "cooling_topology": "6173647fc531a618"
+    },
+    "brownfield_counts": {
+      "devices": 7,
+      "interfaces": 7,
+      "console_ports": 0,
+      "power_ports": 0,
+      "ips": 7
+    },
+    "protected_counts": {
+      "fabric_cables": 28,
+      "brk_non_mgmt_interfaces": 904,
+      "brk_devices_identity": 16,
+      "underlay_and_loopback_ips": 72,
+      "asns": 16,
+      "config_contexts": 1,
+      "prefixes_semantic": 53,
+      "vlans": 10,
+      "ip_ranges": 10,
+      "cisco_dell_device_types": 4,
+      "cisco_dell_templates": 128,
+      "oob_console_cables": 34,
+      "oob_ips": 22,
+      "primary_ip4": 20,
+      "power_topology": 118,
+      "cooling_topology": 40
+    },
+    "preexisting_ips_sha256": "00c889e31ab767d76b6318a8523df7ed98a01c494408c58e850213297ff02397",
+    "preexisting_ip_count": 219,
+    "simulated_asset_ips": [],
+    "legacy_18c_protected_sha256": "c87dc9307a5d5b787f097df6a88412ae04a7cbc067b61b9c9674ab6f8765bb38",
+    "legacy_18c_protected_component_sha256": {
+      "fabric_cables": "d8b8f100ae573626",
+      "brk_non_mgmt_interfaces": "9b3469a25a55c02c",
+      "brk_devices_identity": "c4a038c4a34da494",
+      "underlay_and_loopback_ips": "6928b3033c6b3fba",
+      "asns": "e86b1fd6bcfde136",
+      "config_contexts": "8689e70c6a463020",
+      "prefixes": "a14ac67ab2ca63a9",
+      "vlans": "d06f1b25d0a938b9",
+      "ip_ranges": "7072950bc3af617e",
+      "cisco_dell_device_types": "322a6b75d9b0fb00",
+      "cisco_dell_templates": "a6cc464f33ce97d6",
+      "oob_console_cables": "540d6867f616b6f2",
+      "oob_ips": "8033e5893aac15c8",
+      "primary_ip4": "7ae6a815b95bcd8a"
+    },
+    "protected_definition": "18D (see stage18d_engine.py docstring)"
+  },
+  "invariant_checks": {
+    "t01_t10": true,
+    "no_deletes": true,
+    "preexisting_ips_unchanged": true,
+    "brownfield_unchanged": true,
+    "protected_unchanged": true
+  },
+  "validation": {
+    "pass": true,
+    "summary": {
+      "prefixes": 53,
+      "with_owner": "53/53",
+      "with_administrative_domain": "53/53",
+      "with_environment": "53/53",
+      "with_role": "52/53",
+      "role_less": [
+        "10.0.0.0/8"
+      ],
+      "with_valid_lifecycle_status": "53/53",
+      "with_change_reference": "53/53",
+      "tenants": 0,
+      "tenancy_classification": "NOT REQUIRED - single administrative domain (native owner group); no tenants manufactured"
+    },
+    "detail": [
+      {
+        "prefix": "10.0.0.0/8",
+        "vrf": null,
+        "role": null,
+        "environment": "simulated_lab",
+        "owner": "Network Engineering",
+        "administrative_domain": "Dublin Private DC",
+        "tenant": null,
+        "lifecycle_status": "container",
+        "change_reference": "CHG-18B-5-METADATA"
+      },
+      {
+        "prefix": "10.10.0.0/16",
+        "vrf": null,
+        "role": "management",
+        "environment": "simulated_lab",
+        "owner": "Network Engineering",
+        "administrative_domain": "Dublin Private DC",
+        "tenant": null,
+        "lifecycle_status": "container",
+        "change_reference": "CHG-18B-5-METADATA"
+      },
+      {
+        "prefix": "10.10.10.0/24",
+        "vrf": null,
+        "role": "management",
+        "environment": "simulated_lab",
+        "owner": "Network Engineering",
+        "administrative_domain": "Dublin Private DC",
+        "tenant": null,
+        "lifecycle_status": "active",
+        "change_reference": "CHG-18B-5-METADATA"
+      },
+      {
+        "prefix": "10.10.20.0/24",
+        "vrf": null,
+        "role": "management",
+        "environment": "simulated_lab",
+        "owner": "Network Engineering",
+        "administrative_domain": "Dublin Private DC",
+        "tenant": null,
+        "lifecycle_status": "active",
+        "change_reference": "CHG-18B-5-METADATA"
+      },
+      {
+        "prefix": "10.10.30.0/24",
+        "vrf": null,
+        "role": "management",
+        "environment": "simulated_lab",
+        "owner": "Network Engineering",
+        "administrative_domain": "Dublin Private DC",
+        "tenant": null,
+        "lifecycle_status": "active",
+        "change_reference": "CHG-18B-5-METADATA"
+      },
+      {
+        "prefix": "10.20.0.0/16",
+        "vrf": null,
+        "role": "compute",
+        "environment": "simulated_lab",
+        "owner": "Network Engineering",
+        "administrative_domain": "Dublin Private DC",
+        "tenant": null,
+        "lifecycle_status": "container",
+        "change_reference": "CHG-18B-5-METADATA"
+      },
+      {
+        "prefix": "10.20.10.0/24",
+        "vrf": null,
+        "role": "compute",
+        "environment": "simulated_lab",
+        "owner": "Network Engineering",
+        "administrative_domain": "Dublin Private DC",
+        "tenant": null,
+        "lifecycle_status": "active",
+        "change_reference": "CHG-18B-5-METADATA"
+      },
+      {
+        "prefix": "10.20.20.0/24",
+        "vrf": null,
+        "role": "compute",
+        "environment": "simulated_lab",
+        "owner": "Network Engineering",
+        "administrative_domain": "Dublin Private DC",
+        "tenant": null,
+        "lifecycle_status": "active",
+        "change_reference": "CHG-18B-5-METADATA"
+      },
+      {
+        "prefix": "10.20.30.0/24",
+        "vrf": null,
+        "role": "compute",
+        "environment": "simulated_lab",
+        "owner": "Network Engineering",
+        "administrative_domain": "Dublin Private DC",
+        "tenant": null,
+        "lifecycle_status": "active",
+        "change_reference": "CHG-18B-5-METADATA"
+      },
+      {
+        "prefix": "10.30.0.0/16",
+        "vrf": null,
+        "role": "storage",
+        "environment": "simulated_lab",
+        "owner": "Network Engineering",
+        "administrative_domain": "Dublin Private DC",
+        "tenant": null,
+        "lifecycle_status": "container",
+        "change_reference": "CHG-18B-5-METADATA"
+      },
+      {
+        "prefix": "10.30.10.0/24",
+        "vrf": null,
+        "role": "storage",
+        "environment": "simulated_lab",
+        "owner": "Network Engineering",
+        "administrative_domain": "Dublin Private DC",
+        "tenant": null,
+        "lifecycle_status": "active",
+        "change_reference": "CHG-18B-5-METADATA"
+      },
+      {
+        "prefix": "10.30.20.0/24",
+        "vrf": null,
+        "role": "storage",
+        "environment": "simulated_lab",
+        "owner": "Network Engineering",
+        "administrative_domain": "Dublin Private DC",
+        "tenant": null,
+        "lifecycle_status": "active",
+        "change_reference": "CHG-18B-5-METADATA"
+      },
+      {
+        "prefix": "10.40.0.0/16",
+        "vrf": null,
+        "role": "backup",
+        "environment": "simulated_lab",
+        "owner": "Network Engineering",
+        "administrative_domain": "Dublin Private DC",
+        "tenant": null,
+        "lifecycle_status": "container",
+        "change_reference": "CHG-18B-5-METADATA"
+      },
+      {
+        "prefix": "10.40.10.0/24",
+        "vrf": null,
+        "role": "backup",
+        "environment": "simulated_lab",
+        "owner": "Network Engineering",
+        "administrative_domain": "Dublin Private DC",
+        "tenant": null,
+        "lifecycle_status": "active",
+        "change_reference": "CHG-18B-5-METADATA"
+      },
+      {
+        "prefix": "10.50.0.0/16",
+        "vrf": null,
+        "role": "dmz",
+        "environment": "simulated_lab",
+        "owner": "Network Engineering",
+        "administrative_domain": "Dublin Private DC",
+        "tenant": null,
+        "lifecycle_status": "container",
+        "change_reference": "CHG-18B-5-METADATA"
+      },
+      {
+        "prefix": "10.50.10.0/24",
+        "vrf": null,
+        "role": "dmz",
+        "environment": "simulated_lab",
+        "owner": "Network Engineering",
+        "administrative_domain": "Dublin Private DC",
+        "tenant": null,
+        "lifecycle_status": "active",
+        "change_reference": "CHG-18B-5-METADATA"
+      },
+      {
+        "prefix": "10.60.0.0/16",
+        "vrf": null,
+        "role": "fabric-a",
+        "environment": "simulated_lab",
+        "owner": "Network Engineering",
+        "administrative_domain": "Dublin Private DC",
+        "tenant": null,
+        "lifecycle_status": "reserved",
+        "change_reference": "CHG-18B-5-METADATA"
+      },
+      {
+        "prefix": "10.70.0.0/16",
+        "vrf": null,
+        "role": "fabric-b",
+        "environment": "simulated_lab",
+        "owner": "Network Engineering",
+        "administrative_domain": "Dublin Private DC",
+        "tenant": null,
+        "lifecycle_status": "reserved",
+        "change_reference": "CHG-18B-5-METADATA"
+      },
+      {
+        "prefix": "10.100.0.0/16",
+        "vrf": null,
+        "role": "hybrid",
+        "environment": "simulated_lab",
+        "owner": "Network Engineering",
+        "administrative_domain": "Dublin Private DC",
+        "tenant": null,
+        "lifecycle_status": "reserved",
+        "change_reference": "CHG-18B-5-METADATA"
+      },
+      {
+        "prefix": "10.110.0.0/16",
+        "vrf": null,
+        "role": "remote-site",
+        "environment": "simulated_lab",
+        "owner": "Network Engineering",
+        "administrative_domain": "Dublin Private DC",
+        "tenant": null,
+        "lifecycle_status": "reserved",
+        "change_reference": "CHG-18B-5-METADATA"
+      },
+      {
+        "prefix": "10.60.0.0/16",
+        "vrf": "DUB-FABRIC-UNDERLAY",
+        "role": "fabric-a",
+        "environment": "simulated_lab",
+        "owner": "Network Engineering",
+        "administrative_domain": "Dublin Private DC",
+        "tenant": null,
+        "lifecycle_status": "container",
+        "change_reference": "CHG-18B-5-METADATA"
+      },
+      {
+        "prefix": "10.60.1.64/27",
+        "vrf": "DUB-FABRIC-UNDERLAY",
+        "role": "fabric-a",
+        "environment": "simulated_lab",
+        "owner": "Network Engineering",
+        "administrative_domain": "Dublin Private DC",
+        "tenant": null,
+        "lifecycle_status": "container",
+        "change_reference": "CHG-18B-5-METADATA"
+      },
+      {
+        "prefix": "10.60.1.64/31",
+        "vrf": "DUB-FABRIC-UNDERLAY",
+        "role": "fabric-a",
+        "environment": "simulated_lab",
+        "owner": "Network Engineering",
+        "administrative_domain": "Dublin Private DC",
+        "tenant": null,
+        "lifecycle_status": "active",
+        "change_reference": "CHG-18B-5-METADATA"
+      },
+      {
+        "prefix": "10.60.1.66/31",
+        "vrf": "DUB-FABRIC-UNDERLAY",
+        "role": "fabric-a",
+        "environment": "simulated_lab",
+        "owner": "Network Engineering",
+        "administrative_domain": "Dublin Private DC",
+        "tenant": null,
+        "lifecycle_status": "active",
+        "change_reference": "CHG-18B-5-METADATA"
+      },
+      {
+        "prefix": "10.60.1.68/31",
+        "vrf": "DUB-FABRIC-UNDERLAY",
+        "role": "fabric-a",
+        "environment": "simulated_lab",
+        "owner": "Network Engineering",
+        "administrative_domain": "Dublin Private DC",
+        "tenant": null,
+        "lifecycle_status": "active",
+        "change_reference": "CHG-18B-5-METADATA"
+      },
+      {
+        "prefix": "10.60.1.70/31",
+        "vrf": "DUB-FABRIC-UNDERLAY",
+        "role": "fabric-a",
+        "environment": "simulated_lab",
+        "owner": "Network Engineering",
+        "administrative_domain": "Dublin Private DC",
+        "tenant": null,
+        "lifecycle_status": "active",
+        "change_reference": "CHG-18B-5-METADATA"
+      },
+      {
+        "prefix": "10.60.1.72/31",
+        "vrf": "DUB-FABRIC-UNDERLAY",
+        "role": "fabric-a",
+        "environment": "simulated_lab",
+        "owner": "Network Engineering",
+        "administrative_domain": "Dublin Private DC",
+        "tenant": null,
+        "lifecycle_status": "active",
+        "change_reference": "CHG-18B-5-METADATA"
+      },
+      {
+        "prefix": "10.60.1.74/31",
+        "vrf": "DUB-FABRIC-UNDERLAY",
+        "role": "fabric-a",
+        "environment": "simulated_lab",
+        "owner": "Network Engineering",
+        "administrative_domain": "Dublin Private DC",
+        "tenant": null,
+        "lifecycle_status": "active",
+        "change_reference": "CHG-18B-5-METADATA"
+      },
+      {
+        "prefix": "10.60.1.76/31",
+        "vrf": "DUB-FABRIC-UNDERLAY",
+        "role": "fabric-a",
+        "environment": "simulated_lab",
+        "owner": "Network Engineering",
+        "administrative_domain": "Dublin Private DC",
+        "tenant": null,
+        "lifecycle_status": "active",
+        "change_reference": "CHG-18B-5-METADATA"
+      },
+      {
+        "prefix": "10.60.1.78/31",
+        "vrf": "DUB-FABRIC-UNDERLAY",
+        "role": "fabric-a",
+        "environment": "simulated_lab",
+        "owner": "Network Engineering",
+        "administrative_domain": "Dublin Private DC",
+        "tenant": null,
+        "lifecycle_status": "active",
+        "change_reference": "CHG-18B-5-METADATA"
+      },
+      {
+        "prefix": "10.60.1.80/31",
+        "vrf": "DUB-FABRIC-UNDERLAY",
+        "role": "fabric-a",
+        "environment": "simulated_lab",
+        "owner": "Network Engineering",
+        "administrative_domain": "Dublin Private DC",
+        "tenant": null,
+        "lifecycle_status": "active",
+        "change_reference": "CHG-18B-5-METADATA"
+      },
+      {
+        "prefix": "10.60.1.82/31",
+        "vrf": "DUB-FABRIC-UNDERLAY",
+        "role": "fabric-a",
+        "environment": "simulated_lab",
+        "owner": "Network Engineering",
+        "administrative_domain": "Dublin Private DC",
+        "tenant": null,
+        "lifecycle_status": "active",
+        "change_reference": "CHG-18B-5-METADATA"
+      },
+      {
+        "prefix": "10.60.1.84/31",
+        "vrf": "DUB-FABRIC-UNDERLAY",
+        "role": "fabric-a",
+        "environment": "simulated_lab",
+        "owner": "Network Engineering",
+        "administrative_domain": "Dublin Private DC",
+        "tenant": null,
+        "lifecycle_status": "active",
+        "change_reference": "CHG-18B-5-METADATA"
+      },
+      {
+        "prefix": "10.60.1.86/31",
+        "vrf": "DUB-FABRIC-UNDERLAY",
+        "role": "fabric-a",
+        "environment": "simulated_lab",
+        "owner": "Network Engineering",
+        "administrative_domain": "Dublin Private DC",
+        "tenant": null,
+        "lifecycle_status": "active",
+        "change_reference": "CHG-18B-5-METADATA"
+      },
+      {
+        "prefix": "10.60.1.88/31",
+        "vrf": "DUB-FABRIC-UNDERLAY",
+        "role": "fabric-a",
+        "environment": "simulated_lab",
+        "owner": "Network Engineering",
+        "administrative_domain": "Dublin Private DC",
+        "tenant": null,
+        "lifecycle_status": "active",
+        "change_reference": "CHG-18B-5-METADATA"
+      },
+      {
+        "prefix": "10.60.1.90/31",
+        "vrf": "DUB-FABRIC-UNDERLAY",
+        "role": "fabric-a",
+        "environment": "simulated_lab",
+        "owner": "Network Engineering",
+        "administrative_domain": "Dublin Private DC",
+        "tenant": null,
+        "lifecycle_status": "active",
+        "change_reference": "CHG-18B-5-METADATA"
+      },
+      {
+        "prefix": "10.60.254.0/23",
+        "vrf": "DUB-FABRIC-UNDERLAY",
+        "role": "fabric-loopback",
+        "environment": "simulated_lab",
+        "owner": "Network Engineering",
+        "administrative_domain": "Dublin Private DC",
+        "tenant": null,
+        "lifecycle_status": "active",
+        "change_reference": "CHG-18B-5-METADATA"
+      },
+      {
+        "prefix": "10.70.0.0/16",
+        "vrf": "DUB-FABRIC-UNDERLAY",
+        "role": "fabric-b",
+        "environment": "simulated_lab",
+        "owner": "Network Engineering",
+        "administrative_domain": "Dublin Private DC",
+        "tenant": null,
+        "lifecycle_status": "container",
+        "change_reference": "CHG-18B-5-METADATA"
+      },
+      {
+        "prefix": "10.70.1.64/27",
+        "vrf": "DUB-FABRIC-UNDERLAY",
+        "role": "fabric-b",
+        "environment": "simulated_lab",
+        "owner": "Network Engineering",
+        "administrative_domain": "Dublin Private DC",
+        "tenant": null,
+        "lifecycle_status": "container",
+        "change_reference": "CHG-18B-5-METADATA"
+      },
+      {
+        "prefix": "10.70.1.64/31",
+        "vrf": "DUB-FABRIC-UNDERLAY",
+        "role": "fabric-b",
+        "environment": "simulated_lab",
+        "owner": "Network Engineering",
+        "administrative_domain": "Dublin Private DC",
+        "tenant": null,
+        "lifecycle_status": "active",
+        "change_reference": "CHG-18B-5-METADATA"
+      },
+      {
+        "prefix": "10.70.1.66/31",
+        "vrf": "DUB-FABRIC-UNDERLAY",
+        "role": "fabric-b",
+        "environment": "simulated_lab",
+        "owner": "Network Engineering",
+        "administrative_domain": "Dublin Private DC",
+        "tenant": null,
+        "lifecycle_status": "active",
+        "change_reference": "CHG-18B-5-METADATA"
+      },
+      {
+        "prefix": "10.70.1.68/31",
+        "vrf": "DUB-FABRIC-UNDERLAY",
+        "role": "fabric-b",
+        "environment": "simulated_lab",
+        "owner": "Network Engineering",
+        "administrative_domain": "Dublin Private DC",
+        "tenant": null,
+        "lifecycle_status": "active",
+        "change_reference": "CHG-18B-5-METADATA"
+      },
+      {
+        "prefix": "10.70.1.70/31",
+        "vrf": "DUB-FABRIC-UNDERLAY",
+        "role": "fabric-b",
+        "environment": "simulated_lab",
+        "owner": "Network Engineering",
+        "administrative_domain": "Dublin Private DC",
+        "tenant": null,
+        "lifecycle_status": "active",
+        "change_reference": "CHG-18B-5-METADATA"
+      },
+      {
+        "prefix": "10.70.1.72/31",
+        "vrf": "DUB-FABRIC-UNDERLAY",
+        "role": "fabric-b",
+        "environment": "simulated_lab",
+        "owner": "Network Engineering",
+        "administrative_domain": "Dublin Private DC",
+        "tenant": null,
+        "lifecycle_status": "active",
+        "change_reference": "CHG-18B-5-METADATA"
+      },
+      {
+        "prefix": "10.70.1.74/31",
+        "vrf": "DUB-FABRIC-UNDERLAY",
+        "role": "fabric-b",
+        "environment": "simulated_lab",
+        "owner": "Network Engineering",
+        "administrative_domain": "Dublin Private DC",
+        "tenant": null,
+        "lifecycle_status": "active",
+        "change_reference": "CHG-18B-5-METADATA"
+      },
+      {
+        "prefix": "10.70.1.76/31",
+        "vrf": "DUB-FABRIC-UNDERLAY",
+        "role": "fabric-b",
+        "environment": "simulated_lab",
+        "owner": "Network Engineering",
+        "administrative_domain": "Dublin Private DC",
+        "tenant": null,
+        "lifecycle_status": "active",
+        "change_reference": "CHG-18B-5-METADATA"
+      },
+      {
+        "prefix": "10.70.1.78/31",
+        "vrf": "DUB-FABRIC-UNDERLAY",
+        "role": "fabric-b",
+        "environment": "simulated_lab",
+        "owner": "Network Engineering",
+        "administrative_domain": "Dublin Private DC",
+        "tenant": null,
+        "lifecycle_status": "active",
+        "change_reference": "CHG-18B-5-METADATA"
+      },
+      {
+        "prefix": "10.70.1.80/31",
+        "vrf": "DUB-FABRIC-UNDERLAY",
+        "role": "fabric-b",
+        "environment": "simulated_lab",
+        "owner": "Network Engineering",
+        "administrative_domain": "Dublin Private DC",
+        "tenant": null,
+        "lifecycle_status": "active",
+        "change_reference": "CHG-18B-5-METADATA"
+      },
+      {
+        "prefix": "10.70.1.82/31",
+        "vrf": "DUB-FABRIC-UNDERLAY",
+        "role": "fabric-b",
+        "environment": "simulated_lab",
+        "owner": "Network Engineering",
+        "administrative_domain": "Dublin Private DC",
+        "tenant": null,
+        "lifecycle_status": "active",
+        "change_reference": "CHG-18B-5-METADATA"
+      },
+      {
+        "prefix": "10.70.1.84/31",
+        "vrf": "DUB-FABRIC-UNDERLAY",
+        "role": "fabric-b",
+        "environment": "simulated_lab",
+        "owner": "Network Engineering",
+        "administrative_domain": "Dublin Private DC",
+        "tenant": null,
+        "lifecycle_status": "active",
+        "change_reference": "CHG-18B-5-METADATA"
+      },
+      {
+        "prefix": "10.70.1.86/31",
+        "vrf": "DUB-FABRIC-UNDERLAY",
+        "role": "fabric-b",
+        "environment": "simulated_lab",
+        "owner": "Network Engineering",
+        "administrative_domain": "Dublin Private DC",
+        "tenant": null,
+        "lifecycle_status": "active",
+        "change_reference": "CHG-18B-5-METADATA"
+      },
+      {
+        "prefix": "10.70.1.88/31",
+        "vrf": "DUB-FABRIC-UNDERLAY",
+        "role": "fabric-b",
+        "environment": "simulated_lab",
+        "owner": "Network Engineering",
+        "administrative_domain": "Dublin Private DC",
+        "tenant": null,
+        "lifecycle_status": "active",
+        "change_reference": "CHG-18B-5-METADATA"
+      },
+      {
+        "prefix": "10.70.1.90/31",
+        "vrf": "DUB-FABRIC-UNDERLAY",
+        "role": "fabric-b",
+        "environment": "simulated_lab",
+        "owner": "Network Engineering",
+        "administrative_domain": "Dublin Private DC",
+        "tenant": null,
+        "lifecycle_status": "active",
+        "change_reference": "CHG-18B-5-METADATA"
+      }
+    ]
+  },
+  "canary_targets": [
+    "10.10.10.0/24"
+  ]
+}

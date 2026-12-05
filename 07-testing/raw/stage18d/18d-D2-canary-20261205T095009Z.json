@@ -1,0 +1,1775 @@
+{
+  "stage": "18D",
+  "substage": "D2",
+  "mode": "canary",
+  "change_reference": "CHG-18D-2-SIMULATED-TEST-ASSETS",
+  "timestamp_utc": "20261205T095009Z",
+  "result": "PASS",
+  "plan": {
+    "operations": [
+      {
+        "kind": "create",
+        "endpoint": "dcim/devices/",
+        "target": "dub-b01-r03-sim-cmp-01|device",
+        "payload": {
+          "name": "dub-b01-r03-sim-cmp-01",
+          "device_type": 8,
+          "role": 2,
+          "site": 1,
+          "location": 2,
+          "rack": 103,
+          "position": 20,
+          "face": "front",
+          "status": "active",
+          "airflow": "front-to-rear",
+          "cooling_method": "air",
+          "owner": 3,
+          "tags": [
+            16,
+            14
+          ],
+          "custom_fields": {
+            "brick_id": "BRK-B01",
+            "lifecycle_state": "active",
+            "commissioning_state": "complete",
+            "operational_owner": "dco",
+            "criticality": "medium",
+            "service_tier": "tier_2",
+            "monitoring_profile": "server",
+            "alerting_enabled": true,
+            "power_redundancy_class": "dual_a_b",
+            "management_method": "bmc",
+            "console_required": false,
+            "bmc_required": true,
+            "desired_state": "present",
+            "fabric_domain": "not_applicable",
+            "automation_owner": "python",
+            "change_ticket": "CHG-18D-2-SIMULATED-TEST-ASSETS"
+          },
+          "description": "SIMULATED test asset for Stage 18E failure scenarios - not real hardware"
+        },
+        "reason": "simulated test asset dub-b01-r03-sim-cmp-01",
+        "definitional": false
+      },
+      {
+        "kind": "create",
+        "endpoint": "dcim/devices/",
+        "target": "dub-b01-r04-sim-sto-01|device",
+        "payload": {
+          "name": "dub-b01-r04-sim-sto-01",
+          "device_type": 9,
+          "role": 3,
+          "site": 1,
+          "location": 2,
+          "rack": 104,
+          "position": 20,
+          "face": "front",
+          "status": "active",
+          "airflow": "front-to-rear",
+          "cooling_method": "air",
+          "owner": 3,
+          "tags": [
+            16,
+            14
+          ],
+          "custom_fields": {
+            "brick_id": "BRK-B01",
+            "lifecycle_state": "active",
+            "commissioning_state": "complete",
+            "operational_owner": "dco",
+            "criticality": "medium",
+            "service_tier": "tier_2",
+            "monitoring_profile": "storage",
+            "alerting_enabled": true,
+            "power_redundancy_class": "dual_a_b",
+            "management_method": "bmc",
+            "console_required": false,
+            "bmc_required": true,
+            "desired_state": "present",
+            "fabric_domain": "not_applicable",
+            "automation_owner": "python",
+            "change_ticket": "CHG-18D-2-SIMULATED-TEST-ASSETS"
+          },
+          "description": "SIMULATED test asset for Stage 18E failure scenarios - not real hardware"
+        },
+        "reason": "simulated test asset dub-b01-r04-sim-sto-01",
+        "definitional": false
+      }
+    ],
+    "blocked": []
+  },
+  "executed": [
+    {
+      "kind": "create",
+      "endpoint": "dcim/devices/",
+      "target": "dub-b01-r03-sim-cmp-01|device",
+      "payload": {
+        "name": "dub-b01-r03-sim-cmp-01",
+        "device_type": 8,
+        "role": 2,
+        "site": 1,
+        "location": 2,
+        "rack": 103,
+        "position": 20,
+        "face": "front",
+        "status": "active",
+        "airflow": "front-to-rear",
+        "cooling_method": "air",
+        "owner": 3,
+        "tags": [
+          16,
+          14
+        ],
+        "custom_fields": {
+          "brick_id": "BRK-B01",
+          "lifecycle_state": "active",
+          "commissioning_state": "complete",
+          "operational_owner": "dco",
+          "criticality": "medium",
+          "service_tier": "tier_2",
+          "monitoring_profile": "server",
+          "alerting_enabled": true,
+          "power_redundancy_class": "dual_a_b",
+          "management_method": "bmc",
+          "console_required": false,
+          "bmc_required": true,
+          "desired_state": "present",
+          "fabric_domain": "not_applicable",
+          "automation_owner": "python",
+          "change_ticket": "CHG-18D-2-SIMULATED-TEST-ASSETS"
+        },
+        "description": "SIMULATED test asset for Stage 18E failure scenarios - not real hardware"
+      },
+      "previous": null,
+      "reason": "simulated test asset dub-b01-r03-sim-cmp-01",
+      "http_status": 201,
+      "object_id": 46,
+      "http_response": {
+        "id": 46,
+        "url": "http://localhost:8000/api/dcim/devices/46/",
+        "name": "dub-b01-r03-sim-cmp-01",
+        "device_type": {
+          "id": 8,
+          "url": "http://localhost:8000/api/dcim/device-types/8/",
+          "display": "Simulated Compute Server 1U",
+          "manufacturer": {
+            "id": 3,
+            "url": "http://localhost:8000/api/dcim/manufacturers/3/",
+            "display": "Simulated Infrastructure",
+            "name": "Simulated Infrastructure",
+            "slug": "simulated-infrastructure",
+            "description": "SIMULATED generic vendor for lab-only device types. Not a real manufacturer; no proprietary hardware is represented."
+          },
+          "model": "Simulated Compute Server 1U",
+          "slug": "simulated-compute-server-1u",
+          "description": "",
+          "device_count": 1
+        },
+        "role": {
+          "id": 2,
+          "url": "http://localhost:8000/api/dcim/device-roles/2/",
+          "display": "Hypervisor",
+          "name": "Hypervisor",
+          "slug": "hypervisor",
+          "description": "Physical virtualization host",
+          "device_count": 0,
+          "virtualmachine_count": 0,
+          "_depth": 0
+        },
+        "site": {
+          "id": 1,
+          "url": "http://localhost:8000/api/dcim/sites/1/",
+          "display": "Dublin Private Data Centre",
+          "name": "Dublin Private Data Centre",
+          "slug": "dub-private-dc",
+          "description": "Simulated private data centre used for the ATU IPAM placement experiment"
+        },
+        "location": {
+          "id": 2,
+          "url": "http://localhost:8000/api/dcim/locations/2/",
+          "display": "Data Hall B",
+          "name": "Data Hall B",
+          "slug": "data-hall-b",
+          "description": "Secondary data hall for the simulated DUB-SOUTH private data centre environment.",
+          "rack_count": 0,
+          "_depth": 0
+        },
+        "rack": {
+          "id": 103,
+          "url": "http://localhost:8000/api/dcim/racks/103/",
+          "display": "DUB-B01-R03",
+          "name": "DUB-B01-R03",
+          "description": "Compute rack created automatically for the simulated DUB-SOUTH AWS-inspired private cloud."
+        },
+        "position": 20.0,
+        "face": {
+          "value": "front",
+          "label": "Front"
+        },
+        "status": {
+          "value": "active",
+          "label": "Active"
+        },
+        "airflow": {
+          "value": "front-to-rear",
+          "label": "Front to rear"
+        },
+        "cooling_method": {
+          "value": "air",
+          "label": "Air"
+        },
+        "description": "SIMULATED test asset for Stage 18E failure scenarios - not real hardware",
+        "owner": {
+          "id": 3,
+          "url": "http://localhost:8000/api/users/owners/3/",
+          "display": "DCO Operations",
+          "name": "DCO Operations",
+          "description": "Operates racks, physical infrastructure and server/storage hardware"
+        },
+        "tags": [
+          {
+            "id": 14,
+            "url": "http://localhost:8000/api/extras/tags/14/",
+            "display_url": "http://localhost:8000/extras/tags/14/",
+            "display": "Research",
+            "name": "Research",
+            "slug": "research",
+            "color": "9e9e9e"
+          },
+          {
+            "id": 16,
+            "url": "http://localhost:8000/api/extras/tags/16/",
+            "display_url": "http://localhost:8000/extras/tags/16/",
+            "display": "Simulated Test Asset",
+            "name": "Simulated Test Asset",
+            "slug": "simulated-test-asset",
+            "color": "9e9e9e"
+          }
+        ],
+        "custom_fields": {
+          "bgp_asn": null,
+          "ansible_managed": null,
+          "automation_owner": {
+            "value": "python",
+            "label": "Python"
+          },
+          "desired_state": {
+            "value": "present",
+            "label": "Present"
+          },
+          "terraform_managed": null,
+          "change_ticket": "CHG-18D-2-SIMULATED-TEST-ASSETS",
+          "incident_ticket": null,
+          "replacement_authorized": null,
+          "replacement_ticket": null,
+          "brick_id": "BRK-B01",
+          "fabric_domain": {
+            "value": "not_applicable",
+            "label": "Not Applicable"
+          },
+          "failure_domain": null,
+          "alerting_enabled": true,
+          "monitoring_profile": {
+            "value": "server",
+            "label": "Server"
+          },
+          "telemetry_enabled": null,
+          "asset_identity_source": null,
+          "commissioning_state": {
+            "value": "complete",
+            "label": "Complete"
+          },
+          "health_state": null,
+          "last_health_event": null,
+          "lifecycle_state": {
+            "value": "active",
+            "label": "Active"
+          },
+          "operational_owner": {
+            "value": "dco",
+            "label": "DCO"
+          },
+          "readiness_state": null,
+          "replacement_state": null,
+          "tt_priority": null,
+          "tt_state": null,
+          "power_redundancy_class": {
+            "value": "dual_a_b",
+            "label": "Dual A B"
+          },
+          "bmc_required": true,
+          "console_required": false,
+          "management_method": {
+            "value": "bmc",
+            "label": "BMC"
+          },
+          "criticality": {
+            "value": "medium",
+            "label": "Medium"
+          },
+          "service_tier": {
+            "value": "tier_2",
+            "label": "Tier 2"
+          }
+        },
+        "last_updated": "2026-12-05T09:50:55.135475Z"
+      },
+      "read_back_http_status": 200,
+      "read_back": {
+        "id": 46,
+        "url": "http://localhost:8000/api/dcim/devices/46/",
+        "name": "dub-b01-r03-sim-cmp-01",
+        "device_type": {
+          "id": 8,
+          "url": "http://localhost:8000/api/dcim/device-types/8/",
+          "display": "Simulated Compute Server 1U",
+          "manufacturer": {
+            "id": 3,
+            "url": "http://localhost:8000/api/dcim/manufacturers/3/",
+            "display": "Simulated Infrastructure",
+            "name": "Simulated Infrastructure",
+            "slug": "simulated-infrastructure",
+            "description": "SIMULATED generic vendor for lab-only device types. Not a real manufacturer; no proprietary hardware is represented."
+          },
+          "model": "Simulated Compute Server 1U",
+          "slug": "simulated-compute-server-1u",
+          "description": "",
+          "device_count": 1
+        },
+        "role": {
+          "id": 2,
+          "url": "http://localhost:8000/api/dcim/device-roles/2/",
+          "display": "Hypervisor",
+          "name": "Hypervisor",
+          "slug": "hypervisor",
+          "description": "Physical virtualization host",
+          "device_count": 0,
+          "virtualmachine_count": 0,
+          "_depth": 0
+        },
+        "site": {
+          "id": 1,
+          "url": "http://localhost:8000/api/dcim/sites/1/",
+          "display": "Dublin Private Data Centre",
+          "name": "Dublin Private Data Centre",
+          "slug": "dub-private-dc",
+          "description": "Simulated private data centre used for the ATU IPAM placement experiment"
+        },
+        "location": {
+          "id": 2,
+          "url": "http://localhost:8000/api/dcim/locations/2/",
+          "display": "Data Hall B",
+          "name": "Data Hall B",
+          "slug": "data-hall-b",
+          "description": "Secondary data hall for the simulated DUB-SOUTH private data centre environment.",
+          "rack_count": 0,
+          "_depth": 0
+        },
+        "rack": {
+          "id": 103,
+          "url": "http://localhost:8000/api/dcim/racks/103/",
+          "display": "DUB-B01-R03",
+          "name": "DUB-B01-R03",
+          "description": "Compute rack created automatically for the simulated DUB-SOUTH AWS-inspired private cloud."
+        },
+        "position": 20.0,
+        "face": {
+          "value": "front",
+          "label": "Front"
+        },
+        "status": {
+          "value": "active",
+          "label": "Active"
+        },
+        "airflow": {
+          "value": "front-to-rear",
+          "label": "Front to rear"
+        },
+        "cooling_method": {
+          "value": "air",
+          "label": "Air"
+        },
+        "description": "SIMULATED test asset for Stage 18E failure scenarios - not real hardware",
+        "owner": {
+          "id": 3,
+          "url": "http://localhost:8000/api/users/owners/3/",
+          "display": "DCO Operations",
+          "name": "DCO Operations",
+          "description": "Operates racks, physical infrastructure and server/storage hardware"
+        },
+        "tags": [
+          {
+            "id": 14,
+            "url": "http://localhost:8000/api/extras/tags/14/",
+            "display_url": "http://localhost:8000/extras/tags/14/",
+            "display": "Research",
+            "name": "Research",
+            "slug": "research",
+            "color": "9e9e9e"
+          },
+          {
+            "id": 16,
+            "url": "http://localhost:8000/api/extras/tags/16/",
+            "display_url": "http://localhost:8000/extras/tags/16/",
+            "display": "Simulated Test Asset",
+            "name": "Simulated Test Asset",
+            "slug": "simulated-test-asset",
+            "color": "9e9e9e"
+          }
+        ],
+        "custom_fields": {
+          "bgp_asn": null,
+          "ansible_managed": null,
+          "automation_owner": {
+            "value": "python",
+            "label": "Python"
+          },
+          "desired_state": {
+            "value": "present",
+            "label": "Present"
+          },
+          "terraform_managed": null,
+          "change_ticket": "CHG-18D-2-SIMULATED-TEST-ASSETS",
+          "incident_ticket": null,
+          "replacement_authorized": null,
+          "replacement_ticket": null,
+          "brick_id": "BRK-B01",
+          "fabric_domain": {
+            "value": "not_applicable",
+            "label": "Not Applicable"
+          },
+          "failure_domain": null,
+          "alerting_enabled": true,
+          "monitoring_profile": {
+            "value": "server",
+            "label": "Server"
+          },
+          "telemetry_enabled": null,
+          "asset_identity_source": null,
+          "commissioning_state": {
+            "value": "complete",
+            "label": "Complete"
+          },
+          "health_state": null,
+          "last_health_event": null,
+          "lifecycle_state": {
+            "value": "active",
+            "label": "Active"
+          },
+          "operational_owner": {
+            "value": "dco",
+            "label": "DCO"
+          },
+          "readiness_state": null,
+          "replacement_state": null,
+          "tt_priority": null,
+          "tt_state": null,
+          "power_redundancy_class": {
+            "value": "dual_a_b",
+            "label": "Dual A B"
+          },
+          "bmc_required": true,
+          "console_required": false,
+          "management_method": {
+            "value": "bmc",
+            "label": "BMC"
+          },
+          "criticality": {
+            "value": "medium",
+            "label": "Medium"
+          },
+          "service_tier": {
+            "value": "tier_2",
+            "label": "Tier 2"
+          }
+        },
+        "last_updated": "2026-12-05T09:50:55.135475Z"
+      },
+      "outcome": "HTTP_SUCCESS_AND_CONVERGED",
+      "object_type": "dcim.device",
+      "journal_entry": 1138
+    },
+    {
+      "kind": "create",
+      "endpoint": "ipam/ip-addresses/",
+      "target": "dub-b01-r03-sim-cmp-01|bmc-ip",
+      "payload": {
+        "address": "10.10.10.40/24",
+        "status": "active",
+        "assigned_object_type": "dcim.interface",
+        "assigned_object_id": 980,
+        "owner": 1,
+        "description": "SIMULATED BMC address of dub-b01-r03-sim-cmp-01",
+        "custom_fields": {
+          "change_ticket": "CHG-18D-2-SIMULATED-TEST-ASSETS",
+          "automation_owner": "python"
+        }
+      },
+      "previous": null,
+      "reason": "BMC IP 10.10.10.40/24",
+      "http_status": 201,
+      "object_id": 470,
+      "http_response": {
+        "id": 470,
+        "url": "http://localhost:8000/api/ipam/ip-addresses/470/",
+        "address": "10.10.10.40/24",
+        "status": {
+          "value": "active",
+          "label": "Active"
+        },
+        "assigned_object_type": "dcim.interface",
+        "assigned_object_id": 980,
+        "description": "SIMULATED BMC address of dub-b01-r03-sim-cmp-01",
+        "owner": {
+          "id": 1,
+          "url": "http://localhost:8000/api/users/owners/1/",
+          "display": "Network Engineering",
+          "name": "Network Engineering",
+          "description": "Owns address space, VLANs, ASNs and the operation of network devices"
+        },
+        "custom_fields": {
+          "automation_owner": {
+            "value": "python",
+            "label": "Python"
+          },
+          "change_ticket": "CHG-18D-2-SIMULATED-TEST-ASSETS",
+          "research_dataset": null
+        },
+        "last_updated": "2026-12-05T09:51:21.637590Z"
+      },
+      "read_back_http_status": 200,
+      "read_back": {
+        "id": 470,
+        "url": "http://localhost:8000/api/ipam/ip-addresses/470/",
+        "address": "10.10.10.40/24",
+        "status": {
+          "value": "active",
+          "label": "Active"
+        },
+        "assigned_object_type": "dcim.interface",
+        "assigned_object_id": 980,
+        "description": "SIMULATED BMC address of dub-b01-r03-sim-cmp-01",
+        "owner": {
+          "id": 1,
+          "url": "http://localhost:8000/api/users/owners/1/",
+          "display": "Network Engineering",
+          "name": "Network Engineering",
+          "description": "Owns address space, VLANs, ASNs and the operation of network devices"
+        },
+        "custom_fields": {
+          "automation_owner": {
+            "value": "python",
+            "label": "Python"
+          },
+          "change_ticket": "CHG-18D-2-SIMULATED-TEST-ASSETS",
+          "research_dataset": null
+        },
+        "last_updated": "2026-12-05T09:51:21.637590Z"
+      },
+      "outcome": "HTTP_SUCCESS_AND_CONVERGED",
+      "object_type": "ipam.ipaddress",
+      "journal_entry": 1139
+    },
+    {
+      "kind": "create",
+      "endpoint": "dcim/cables/",
+      "target": "dub-b01-r03-sim-cmp-01|bmc-cable",
+      "payload": {
+        "a_terminations": [
+          {
+            "object_type": "dcim.interface",
+            "object_id": 980
+          }
+        ],
+        "b_terminations": [
+          {
+            "object_type": "dcim.interface",
+            "object_id": 947
+          }
+        ],
+        "type": "cat6",
+        "status": "connected",
+        "label": "SIM-B01-BMC-CMP01",
+        "owner": 1,
+        "description": "SIMULATED BMC cable dub-b01-r03-sim-cmp-01:bmc0 -> dub-b01-r01-oob-sw-a:GigabitEthernet1/0/20",
+        "custom_fields": {
+          "change_ticket": "CHG-18D-2-SIMULATED-TEST-ASSETS"
+        }
+      },
+      "previous": null,
+      "reason": "SIMULATED BMC cable dub-b01-r03-sim-cmp-01:bmc0 -> dub-b01-r01-oob-sw-a:GigabitEthernet1/0/20",
+      "http_status": 201,
+      "object_id": 121,
+      "http_response": {
+        "id": 121,
+        "url": "http://localhost:8000/api/dcim/cables/121/",
+        "type": "cat6",
+        "a_terminations": [
+          {
+            "object_type": "dcim.interface",
+            "object_id": 980,
+            "object": {
+              "id": 980,
+              "url": "http://localhost:8000/api/dcim/interfaces/980/",
+              "display": "bmc0",
+              "device": {
+                "id": 46,
+                "url": "http://localhost:8000/api/dcim/devices/46/",
+                "display": "dub-b01-r03-sim-cmp-01",
+                "name": "dub-b01-r03-sim-cmp-01",
+                "description": "SIMULATED test asset for Stage 18E failure scenarios - not real hardware"
+              },
+              "name": "bmc0",
+              "description": "",
+              "cable": {
+                "id": 121,
+                "url": "http://localhost:8000/api/dcim/cables/121/",
+                "display": "SIM-B01-BMC-CMP01",
+                "label": "SIM-B01-BMC-CMP01",
+                "description": "SIMULATED BMC cable dub-b01-r03-sim-cmp-01:bmc0 -> dub-b01-r01-oob-sw-a:GigabitEthernet1/0/20"
+              },
+              "_occupied": true
+            }
+          }
+        ],
+        "b_terminations": [
+          {
+            "object_type": "dcim.interface",
+            "object_id": 947,
+            "object": {
+              "id": 947,
+              "url": "http://localhost:8000/api/dcim/interfaces/947/",
+              "display": "GigabitEthernet1/0/20",
+              "device": {
+                "id": 24,
+                "url": "http://localhost:8000/api/dcim/devices/24/",
+                "display": "dub-b01-r01-oob-sw-a",
+                "name": "dub-b01-r01-oob-sw-a",
+                "description": "SIMULATED Simulated OOB Management Switch 24P - BRK-B01 side A"
+              },
+              "name": "GigabitEthernet1/0/20",
+              "description": "",
+              "cable": {
+                "id": 121,
+                "url": "http://localhost:8000/api/dcim/cables/121/",
+                "display": "SIM-B01-BMC-CMP01",
+                "label": "SIM-B01-BMC-CMP01",
+                "description": "SIMULATED BMC cable dub-b01-r03-sim-cmp-01:bmc0 -> dub-b01-r01-oob-sw-a:GigabitEthernet1/0/20"
+              },
+              "_occupied": true
+            }
+          }
+        ],
+        "status": {
+          "value": "connected",
+          "label": "Connected"
+        },
+        "label": "SIM-B01-BMC-CMP01",
+        "description": "SIMULATED BMC cable dub-b01-r03-sim-cmp-01:bmc0 -> dub-b01-r01-oob-sw-a:GigabitEthernet1/0/20",
+        "owner": {
+          "id": 1,
+          "url": "http://localhost:8000/api/users/owners/1/",
+          "display": "Network Engineering",
+          "name": "Network Engineering",
+          "description": "Owns address space, VLANs, ASNs and the operation of network devices"
+        },
+        "custom_fields": {
+          "change_ticket": "CHG-18D-2-SIMULATED-TEST-ASSETS"
+        },
+        "last_updated": "2026-12-05T09:51:22.280628Z"
+      },
+      "read_back_http_status": 200,
+      "read_back": {
+        "id": 121,
+        "url": "http://localhost:8000/api/dcim/cables/121/",
+        "type": "cat6",
+        "a_terminations": [
+          {
+            "object_type": "dcim.interface",
+            "object_id": 980,
+            "object": {
+              "id": 980,
+              "url": "http://localhost:8000/api/dcim/interfaces/980/",
+              "display": "bmc0",
+              "device": {
+                "id": 46,
+                "url": "http://localhost:8000/api/dcim/devices/46/",
+                "display": "dub-b01-r03-sim-cmp-01",
+                "name": "dub-b01-r03-sim-cmp-01",
+                "description": "SIMULATED test asset for Stage 18E failure scenarios - not real hardware"
+              },
+              "name": "bmc0",
+              "description": "",
+              "cable": {
+                "id": 121,
+                "url": "http://localhost:8000/api/dcim/cables/121/",
+                "display": "SIM-B01-BMC-CMP01",
+                "label": "SIM-B01-BMC-CMP01",
+                "description": "SIMULATED BMC cable dub-b01-r03-sim-cmp-01:bmc0 -> dub-b01-r01-oob-sw-a:GigabitEthernet1/0/20"
+              },
+              "_occupied": true
+            }
+          }
+        ],
+        "b_terminations": [
+          {
+            "object_type": "dcim.interface",
+            "object_id": 947,
+            "object": {
+              "id": 947,
+              "url": "http://localhost:8000/api/dcim/interfaces/947/",
+              "display": "GigabitEthernet1/0/20",
+              "device": {
+                "id": 24,
+                "url": "http://localhost:8000/api/dcim/devices/24/",
+                "display": "dub-b01-r01-oob-sw-a",
+                "name": "dub-b01-r01-oob-sw-a",
+                "description": "SIMULATED Simulated OOB Management Switch 24P - BRK-B01 side A"
+              },
+              "name": "GigabitEthernet1/0/20",
+              "description": "",
+              "cable": {
+                "id": 121,
+                "url": "http://localhost:8000/api/dcim/cables/121/",
+                "display": "SIM-B01-BMC-CMP01",
+                "label": "SIM-B01-BMC-CMP01",
+                "description": "SIMULATED BMC cable dub-b01-r03-sim-cmp-01:bmc0 -> dub-b01-r01-oob-sw-a:GigabitEthernet1/0/20"
+              },
+              "_occupied": true
+            }
+          }
+        ],
+        "status": {
+          "value": "connected",
+          "label": "Connected"
+        },
+        "label": "SIM-B01-BMC-CMP01",
+        "description": "SIMULATED BMC cable dub-b01-r03-sim-cmp-01:bmc0 -> dub-b01-r01-oob-sw-a:GigabitEthernet1/0/20",
+        "owner": {
+          "id": 1,
+          "url": "http://localhost:8000/api/users/owners/1/",
+          "display": "Network Engineering",
+          "name": "Network Engineering",
+          "description": "Owns address space, VLANs, ASNs and the operation of network devices"
+        },
+        "custom_fields": {
+          "change_ticket": "CHG-18D-2-SIMULATED-TEST-ASSETS"
+        },
+        "last_updated": "2026-12-05T09:51:22.280628Z"
+      },
+      "outcome": "HTTP_SUCCESS_AND_CONVERGED",
+      "object_type": "dcim.cable",
+      "journal_entry": 1140
+    },
+    {
+      "kind": "create",
+      "endpoint": "dcim/cables/",
+      "target": "dub-b01-r03-sim-cmp-01|PSU1",
+      "payload": {
+        "a_terminations": [
+          {
+            "object_type": "dcim.powerport",
+            "object_id": 59
+          }
+        ],
+        "b_terminations": [
+          {
+            "object_type": "dcim.poweroutlet",
+            "object_id": 3
+          }
+        ],
+        "type": "power",
+        "status": "connected",
+        "label": "SIM-B01-PWR-CMP01-PSU1",
+        "owner": 3,
+        "description": "SIMULATED power dub-b01-r03-sim-cmp-01:PSU1 -> dub-b01-r03-pdu-a:Outlet 3",
+        "custom_fields": {
+          "change_ticket": "CHG-18D-2-SIMULATED-TEST-ASSETS"
+        }
+      },
+      "previous": null,
+      "reason": "SIMULATED power dub-b01-r03-sim-cmp-01:PSU1 -> dub-b01-r03-pdu-a:Outlet 3",
+      "http_status": 201,
+      "object_id": 122,
+      "http_response": {
+        "id": 122,
+        "url": "http://localhost:8000/api/dcim/cables/122/",
+        "type": "power",
+        "a_terminations": [
+          {
+            "object_type": "dcim.powerport",
+            "object_id": 59,
+            "object": {
+              "id": 59,
+              "url": "http://localhost:8000/api/dcim/power-ports/59/",
+              "display": "PSU1",
+              "device": {
+                "id": 46,
+                "url": "http://localhost:8000/api/dcim/devices/46/",
+                "display": "dub-b01-r03-sim-cmp-01",
+                "name": "dub-b01-r03-sim-cmp-01",
+                "description": "SIMULATED test asset for Stage 18E failure scenarios - not real hardware"
+              },
+              "name": "PSU1",
+              "description": "",
+              "cable": {
+                "id": 122,
+                "url": "http://localhost:8000/api/dcim/cables/122/",
+                "display": "SIM-B01-PWR-CMP01-PSU1",
+                "label": "SIM-B01-PWR-CMP01-PSU1",
+                "description": "SIMULATED power dub-b01-r03-sim-cmp-01:PSU1 -> dub-b01-r03-pdu-a:Outlet 3"
+              },
+              "_occupied": true
+            }
+          }
+        ],
+        "b_terminations": [
+          {
+            "object_type": "dcim.poweroutlet",
+            "object_id": 3,
+            "object": {
+              "id": 3,
+              "url": "http://localhost:8000/api/dcim/power-outlets/3/",
+              "display": "Outlet 3",
+              "device": {
+                "id": 28,
+                "url": "http://localhost:8000/api/dcim/devices/28/",
+                "display": "dub-b01-r03-pdu-a",
+                "name": "dub-b01-r03-pdu-a",
+                "description": "SIMULATED 0U rack PDU - power domain A - DUB-B01-R03"
+              },
+              "name": "Outlet 3",
+              "description": "",
+              "cable": {
+                "id": 122,
+                "url": "http://localhost:8000/api/dcim/cables/122/",
+                "display": "SIM-B01-PWR-CMP01-PSU1",
+                "label": "SIM-B01-PWR-CMP01-PSU1",
+                "description": "SIMULATED power dub-b01-r03-sim-cmp-01:PSU1 -> dub-b01-r03-pdu-a:Outlet 3"
+              },
+              "_occupied": true
+            }
+          }
+        ],
+        "status": {
+          "value": "connected",
+          "label": "Connected"
+        },
+        "label": "SIM-B01-PWR-CMP01-PSU1",
+        "description": "SIMULATED power dub-b01-r03-sim-cmp-01:PSU1 -> dub-b01-r03-pdu-a:Outlet 3",
+        "owner": {
+          "id": 3,
+          "url": "http://localhost:8000/api/users/owners/3/",
+          "display": "DCO Operations",
+          "name": "DCO Operations",
+          "description": "Operates racks, physical infrastructure and server/storage hardware"
+        },
+        "custom_fields": {
+          "change_ticket": "CHG-18D-2-SIMULATED-TEST-ASSETS"
+        },
+        "last_updated": "2026-12-05T09:51:23.007337Z"
+      },
+      "read_back_http_status": 200,
+      "read_back": {
+        "id": 122,
+        "url": "http://localhost:8000/api/dcim/cables/122/",
+        "type": "power",
+        "a_terminations": [
+          {
+            "object_type": "dcim.powerport",
+            "object_id": 59,
+            "object": {
+              "id": 59,
+              "url": "http://localhost:8000/api/dcim/power-ports/59/",
+              "display": "PSU1",
+              "device": {
+                "id": 46,
+                "url": "http://localhost:8000/api/dcim/devices/46/",
+                "display": "dub-b01-r03-sim-cmp-01",
+                "name": "dub-b01-r03-sim-cmp-01",
+                "description": "SIMULATED test asset for Stage 18E failure scenarios - not real hardware"
+              },
+              "name": "PSU1",
+              "description": "",
+              "cable": {
+                "id": 122,
+                "url": "http://localhost:8000/api/dcim/cables/122/",
+                "display": "SIM-B01-PWR-CMP01-PSU1",
+                "label": "SIM-B01-PWR-CMP01-PSU1",
+                "description": "SIMULATED power dub-b01-r03-sim-cmp-01:PSU1 -> dub-b01-r03-pdu-a:Outlet 3"
+              },
+              "_occupied": true
+            }
+          }
+        ],
+        "b_terminations": [
+          {
+            "object_type": "dcim.poweroutlet",
+            "object_id": 3,
+            "object": {
+              "id": 3,
+              "url": "http://localhost:8000/api/dcim/power-outlets/3/",
+              "display": "Outlet 3",
+              "device": {
+                "id": 28,
+                "url": "http://localhost:8000/api/dcim/devices/28/",
+                "display": "dub-b01-r03-pdu-a",
+                "name": "dub-b01-r03-pdu-a",
+                "description": "SIMULATED 0U rack PDU - power domain A - DUB-B01-R03"
+              },
+              "name": "Outlet 3",
+              "description": "",
+              "cable": {
+                "id": 122,
+                "url": "http://localhost:8000/api/dcim/cables/122/",
+                "display": "SIM-B01-PWR-CMP01-PSU1",
+                "label": "SIM-B01-PWR-CMP01-PSU1",
+                "description": "SIMULATED power dub-b01-r03-sim-cmp-01:PSU1 -> dub-b01-r03-pdu-a:Outlet 3"
+              },
+              "_occupied": true
+            }
+          }
+        ],
+        "status": {
+          "value": "connected",
+          "label": "Connected"
+        },
+        "label": "SIM-B01-PWR-CMP01-PSU1",
+        "description": "SIMULATED power dub-b01-r03-sim-cmp-01:PSU1 -> dub-b01-r03-pdu-a:Outlet 3",
+        "owner": {
+          "id": 3,
+          "url": "http://localhost:8000/api/users/owners/3/",
+          "display": "DCO Operations",
+          "name": "DCO Operations",
+          "description": "Operates racks, physical infrastructure and server/storage hardware"
+        },
+        "custom_fields": {
+          "change_ticket": "CHG-18D-2-SIMULATED-TEST-ASSETS"
+        },
+        "last_updated": "2026-12-05T09:51:23.007337Z"
+      },
+      "outcome": "HTTP_SUCCESS_AND_CONVERGED",
+      "object_type": "dcim.cable",
+      "journal_entry": 1141
+    },
+    {
+      "kind": "create",
+      "endpoint": "dcim/cables/",
+      "target": "dub-b01-r03-sim-cmp-01|PSU2",
+      "payload": {
+        "a_terminations": [
+          {
+            "object_type": "dcim.powerport",
+            "object_id": 60
+          }
+        ],
+        "b_terminations": [
+          {
+            "object_type": "dcim.poweroutlet",
+            "object_id": 15
+          }
+        ],
+        "type": "power",
+        "status": "connected",
+        "label": "SIM-B01-PWR-CMP01-PSU2",
+        "owner": 3,
+        "description": "SIMULATED power dub-b01-r03-sim-cmp-01:PSU2 -> dub-b01-r03-pdu-b:Outlet 3",
+        "custom_fields": {
+          "change_ticket": "CHG-18D-2-SIMULATED-TEST-ASSETS"
+        }
+      },
+      "previous": null,
+      "reason": "SIMULATED power dub-b01-r03-sim-cmp-01:PSU2 -> dub-b01-r03-pdu-b:Outlet 3",
+      "http_status": 201,
+      "object_id": 123,
+      "http_response": {
+        "id": 123,
+        "url": "http://localhost:8000/api/dcim/cables/123/",
+        "type": "power",
+        "a_terminations": [
+          {
+            "object_type": "dcim.powerport",
+            "object_id": 60,
+            "object": {
+              "id": 60,
+              "url": "http://localhost:8000/api/dcim/power-ports/60/",
+              "display": "PSU2",
+              "device": {
+                "id": 46,
+                "url": "http://localhost:8000/api/dcim/devices/46/",
+                "display": "dub-b01-r03-sim-cmp-01",
+                "name": "dub-b01-r03-sim-cmp-01",
+                "description": "SIMULATED test asset for Stage 18E failure scenarios - not real hardware"
+              },
+              "name": "PSU2",
+              "description": "",
+              "cable": {
+                "id": 123,
+                "url": "http://localhost:8000/api/dcim/cables/123/",
+                "display": "SIM-B01-PWR-CMP01-PSU2",
+                "label": "SIM-B01-PWR-CMP01-PSU2",
+                "description": "SIMULATED power dub-b01-r03-sim-cmp-01:PSU2 -> dub-b01-r03-pdu-b:Outlet 3"
+              },
+              "_occupied": true
+            }
+          }
+        ],
+        "b_terminations": [
+          {
+            "object_type": "dcim.poweroutlet",
+            "object_id": 15,
+            "object": {
+              "id": 15,
+              "url": "http://localhost:8000/api/dcim/power-outlets/15/",
+              "display": "Outlet 3",
+              "device": {
+                "id": 29,
+                "url": "http://localhost:8000/api/dcim/devices/29/",
+                "display": "dub-b01-r03-pdu-b",
+                "name": "dub-b01-r03-pdu-b",
+                "description": "SIMULATED 0U rack PDU - power domain B - DUB-B01-R03"
+              },
+              "name": "Outlet 3",
+              "description": "",
+              "cable": {
+                "id": 123,
+                "url": "http://localhost:8000/api/dcim/cables/123/",
+                "display": "SIM-B01-PWR-CMP01-PSU2",
+                "label": "SIM-B01-PWR-CMP01-PSU2",
+                "description": "SIMULATED power dub-b01-r03-sim-cmp-01:PSU2 -> dub-b01-r03-pdu-b:Outlet 3"
+              },
+              "_occupied": true
+            }
+          }
+        ],
+        "status": {
+          "value": "connected",
+          "label": "Connected"
+        },
+        "label": "SIM-B01-PWR-CMP01-PSU2",
+        "description": "SIMULATED power dub-b01-r03-sim-cmp-01:PSU2 -> dub-b01-r03-pdu-b:Outlet 3",
+        "owner": {
+          "id": 3,
+          "url": "http://localhost:8000/api/users/owners/3/",
+          "display": "DCO Operations",
+          "name": "DCO Operations",
+          "description": "Operates racks, physical infrastructure and server/storage hardware"
+        },
+        "custom_fields": {
+          "change_ticket": "CHG-18D-2-SIMULATED-TEST-ASSETS"
+        },
+        "last_updated": "2026-12-05T09:51:23.785562Z"
+      },
+      "read_back_http_status": 200,
+      "read_back": {
+        "id": 123,
+        "url": "http://localhost:8000/api/dcim/cables/123/",
+        "type": "power",
+        "a_terminations": [
+          {
+            "object_type": "dcim.powerport",
+            "object_id": 60,
+            "object": {
+              "id": 60,
+              "url": "http://localhost:8000/api/dcim/power-ports/60/",
+              "display": "PSU2",
+              "device": {
+                "id": 46,
+                "url": "http://localhost:8000/api/dcim/devices/46/",
+                "display": "dub-b01-r03-sim-cmp-01",
+                "name": "dub-b01-r03-sim-cmp-01",
+                "description": "SIMULATED test asset for Stage 18E failure scenarios - not real hardware"
+              },
+              "name": "PSU2",
+              "description": "",
+              "cable": {
+                "id": 123,
+                "url": "http://localhost:8000/api/dcim/cables/123/",
+                "display": "SIM-B01-PWR-CMP01-PSU2",
+                "label": "SIM-B01-PWR-CMP01-PSU2",
+                "description": "SIMULATED power dub-b01-r03-sim-cmp-01:PSU2 -> dub-b01-r03-pdu-b:Outlet 3"
+              },
+              "_occupied": true
+            }
+          }
+        ],
+        "b_terminations": [
+          {
+            "object_type": "dcim.poweroutlet",
+            "object_id": 15,
+            "object": {
+              "id": 15,
+              "url": "http://localhost:8000/api/dcim/power-outlets/15/",
+              "display": "Outlet 3",
+              "device": {
+                "id": 29,
+                "url": "http://localhost:8000/api/dcim/devices/29/",
+                "display": "dub-b01-r03-pdu-b",
+                "name": "dub-b01-r03-pdu-b",
+                "description": "SIMULATED 0U rack PDU - power domain B - DUB-B01-R03"
+              },
+              "name": "Outlet 3",
+              "description": "",
+              "cable": {
+                "id": 123,
+                "url": "http://localhost:8000/api/dcim/cables/123/",
+                "display": "SIM-B01-PWR-CMP01-PSU2",
+                "label": "SIM-B01-PWR-CMP01-PSU2",
+                "description": "SIMULATED power dub-b01-r03-sim-cmp-01:PSU2 -> dub-b01-r03-pdu-b:Outlet 3"
+              },
+              "_occupied": true
+            }
+          }
+        ],
+        "status": {
+          "value": "connected",
+          "label": "Connected"
+        },
+        "label": "SIM-B01-PWR-CMP01-PSU2",
+        "description": "SIMULATED power dub-b01-r03-sim-cmp-01:PSU2 -> dub-b01-r03-pdu-b:Outlet 3",
+        "owner": {
+          "id": 3,
+          "url": "http://localhost:8000/api/users/owners/3/",
+          "display": "DCO Operations",
+          "name": "DCO Operations",
+          "description": "Operates racks, physical infrastructure and server/storage hardware"
+        },
+        "custom_fields": {
+          "change_ticket": "CHG-18D-2-SIMULATED-TEST-ASSETS"
+        },
+        "last_updated": "2026-12-05T09:51:23.785562Z"
+      },
+      "outcome": "HTTP_SUCCESS_AND_CONVERGED",
+      "object_type": "dcim.cable",
+      "journal_entry": 1142
+    },
+    {
+      "kind": "create",
+      "endpoint": "dcim/inventory-items/",
+      "target": "dub-b01-r03-sim-cmp-01|DIMM-A1",
+      "payload": {
+        "device": 46,
+        "name": "DIMM-A1",
+        "role": 1,
+        "status": "active",
+        "asset_tag": "SIM-AT-DUB-B01-R03-SIM-CMP-01-DIMM-A1",
+        "description": "SIMULATED 32 GB DDR4 RDIMM",
+        "discovered": false,
+        "custom_fields": {
+          "asset_identity_source": "simulated"
+        }
+      },
+      "previous": null,
+      "reason": "SIMULATED component DIMM-A1",
+      "http_status": 201,
+      "object_id": 1,
+      "http_response": {
+        "id": 1,
+        "url": "http://localhost:8000/api/dcim/inventory-items/1/",
+        "device": {
+          "id": 46,
+          "url": "http://localhost:8000/api/dcim/devices/46/",
+          "display": "dub-b01-r03-sim-cmp-01",
+          "name": "dub-b01-r03-sim-cmp-01",
+          "description": "SIMULATED test asset for Stage 18E failure scenarios - not real hardware"
+        },
+        "name": "DIMM-A1",
+        "status": {
+          "value": "active",
+          "label": "Active"
+        },
+        "role": {
+          "id": 1,
+          "url": "http://localhost:8000/api/dcim/inventory-item-roles/1/",
+          "display": "Memory Module",
+          "name": "Memory Module",
+          "slug": "memory-module",
+          "description": "Stage 18D component role (SIMULATED assets)"
+        },
+        "asset_tag": "SIM-AT-DUB-B01-R03-SIM-CMP-01-DIMM-A1",
+        "discovered": false,
+        "description": "SIMULATED 32 GB DDR4 RDIMM",
+        "custom_fields": {
+          "asset_identity_source": {
+            "value": "simulated",
+            "label": "Simulated (synthetic lab identifier)"
+          }
+        },
+        "last_updated": "2026-12-05T09:51:24.555653Z"
+      },
+      "read_back_http_status": 200,
+      "read_back": {
+        "id": 1,
+        "url": "http://localhost:8000/api/dcim/inventory-items/1/",
+        "device": {
+          "id": 46,
+          "url": "http://localhost:8000/api/dcim/devices/46/",
+          "display": "dub-b01-r03-sim-cmp-01",
+          "name": "dub-b01-r03-sim-cmp-01",
+          "description": "SIMULATED test asset for Stage 18E failure scenarios - not real hardware"
+        },
+        "name": "DIMM-A1",
+        "status": {
+          "value": "active",
+          "label": "Active"
+        },
+        "role": {
+          "id": 1,
+          "url": "http://localhost:8000/api/dcim/inventory-item-roles/1/",
+          "display": "Memory Module",
+          "name": "Memory Module",
+          "slug": "memory-module",
+          "description": "Stage 18D component role (SIMULATED assets)"
+        },
+        "asset_tag": "SIM-AT-DUB-B01-R03-SIM-CMP-01-DIMM-A1",
+        "discovered": false,
+        "description": "SIMULATED 32 GB DDR4 RDIMM",
+        "custom_fields": {
+          "asset_identity_source": {
+            "value": "simulated",
+            "label": "Simulated (synthetic lab identifier)"
+          }
+        },
+        "last_updated": "2026-12-05T09:51:24.555653Z"
+      },
+      "outcome": "HTTP_SUCCESS_AND_CONVERGED",
+      "object_type": "dcim.inventoryitem",
+      "journal_entry": 1143
+    },
+    {
+      "kind": "create",
+      "endpoint": "dcim/inventory-items/",
+      "target": "dub-b01-r03-sim-cmp-01|DIMM-A2",
+      "payload": {
+        "device": 46,
+        "name": "DIMM-A2",
+        "role": 1,
+        "status": "active",
+        "asset_tag": "SIM-AT-DUB-B01-R03-SIM-CMP-01-DIMM-A2",
+        "description": "SIMULATED 32 GB DDR4 RDIMM",
+        "discovered": false,
+        "custom_fields": {
+          "asset_identity_source": "simulated"
+        }
+      },
+      "previous": null,
+      "reason": "SIMULATED component DIMM-A2",
+      "http_status": 201,
+      "object_id": 2,
+      "http_response": {
+        "id": 2,
+        "url": "http://localhost:8000/api/dcim/inventory-items/2/",
+        "device": {
+          "id": 46,
+          "url": "http://localhost:8000/api/dcim/devices/46/",
+          "display": "dub-b01-r03-sim-cmp-01",
+          "name": "dub-b01-r03-sim-cmp-01",
+          "description": "SIMULATED test asset for Stage 18E failure scenarios - not real hardware"
+        },
+        "name": "DIMM-A2",
+        "status": {
+          "value": "active",
+          "label": "Active"
+        },
+        "role": {
+          "id": 1,
+          "url": "http://localhost:8000/api/dcim/inventory-item-roles/1/",
+          "display": "Memory Module",
+          "name": "Memory Module",
+          "slug": "memory-module",
+          "description": "Stage 18D component role (SIMULATED assets)"
+        },
+        "asset_tag": "SIM-AT-DUB-B01-R03-SIM-CMP-01-DIMM-A2",
+        "discovered": false,
+        "description": "SIMULATED 32 GB DDR4 RDIMM",
+        "custom_fields": {
+          "asset_identity_source": {
+            "value": "simulated",
+            "label": "Simulated (synthetic lab identifier)"
+          }
+        },
+        "last_updated": "2026-12-05T09:51:25.101314Z"
+      },
+      "read_back_http_status": 200,
+      "read_back": {
+        "id": 2,
+        "url": "http://localhost:8000/api/dcim/inventory-items/2/",
+        "device": {
+          "id": 46,
+          "url": "http://localhost:8000/api/dcim/devices/46/",
+          "display": "dub-b01-r03-sim-cmp-01",
+          "name": "dub-b01-r03-sim-cmp-01",
+          "description": "SIMULATED test asset for Stage 18E failure scenarios - not real hardware"
+        },
+        "name": "DIMM-A2",
+        "status": {
+          "value": "active",
+          "label": "Active"
+        },
+        "role": {
+          "id": 1,
+          "url": "http://localhost:8000/api/dcim/inventory-item-roles/1/",
+          "display": "Memory Module",
+          "name": "Memory Module",
+          "slug": "memory-module",
+          "description": "Stage 18D component role (SIMULATED assets)"
+        },
+        "asset_tag": "SIM-AT-DUB-B01-R03-SIM-CMP-01-DIMM-A2",
+        "discovered": false,
+        "description": "SIMULATED 32 GB DDR4 RDIMM",
+        "custom_fields": {
+          "asset_identity_source": {
+            "value": "simulated",
+            "label": "Simulated (synthetic lab identifier)"
+          }
+        },
+        "last_updated": "2026-12-05T09:51:25.101314Z"
+      },
+      "outcome": "HTTP_SUCCESS_AND_CONVERGED",
+      "object_type": "dcim.inventoryitem",
+      "journal_entry": 1144
+    },
+    {
+      "kind": "create",
+      "endpoint": "dcim/inventory-items/",
+      "target": "dub-b01-r03-sim-cmp-01|DIMM-B1",
+      "payload": {
+        "device": 46,
+        "name": "DIMM-B1",
+        "role": 1,
+        "status": "active",
+        "asset_tag": "SIM-AT-DUB-B01-R03-SIM-CMP-01-DIMM-B1",
+        "description": "SIMULATED 32 GB DDR4 RDIMM",
+        "discovered": false,
+        "custom_fields": {
+          "asset_identity_source": "simulated"
+        }
+      },
+      "previous": null,
+      "reason": "SIMULATED component DIMM-B1",
+      "http_status": 201,
+      "object_id": 3,
+      "http_response": {
+        "id": 3,
+        "url": "http://localhost:8000/api/dcim/inventory-items/3/",
+        "device": {
+          "id": 46,
+          "url": "http://localhost:8000/api/dcim/devices/46/",
+          "display": "dub-b01-r03-sim-cmp-01",
+          "name": "dub-b01-r03-sim-cmp-01",
+          "description": "SIMULATED test asset for Stage 18E failure scenarios - not real hardware"
+        },
+        "name": "DIMM-B1",
+        "status": {
+          "value": "active",
+          "label": "Active"
+        },
+        "role": {
+          "id": 1,
+          "url": "http://localhost:8000/api/dcim/inventory-item-roles/1/",
+          "display": "Memory Module",
+          "name": "Memory Module",
+          "slug": "memory-module",
+          "description": "Stage 18D component role (SIMULATED assets)"
+        },
+        "asset_tag": "SIM-AT-DUB-B01-R03-SIM-CMP-01-DIMM-B1",
+        "discovered": false,
+        "description": "SIMULATED 32 GB DDR4 RDIMM",
+        "custom_fields": {
+          "asset_identity_source": {
+            "value": "simulated",
+            "label": "Simulated (synthetic lab identifier)"
+          }
+        },
+        "last_updated": "2026-12-05T09:51:25.534543Z"
+      },
+      "read_back_http_status": 200,
+      "read_back": {
+        "id": 3,
+        "url": "http://localhost:8000/api/dcim/inventory-items/3/",
+        "device": {
+          "id": 46,
+          "url": "http://localhost:8000/api/dcim/devices/46/",
+          "display": "dub-b01-r03-sim-cmp-01",
+          "name": "dub-b01-r03-sim-cmp-01",
+          "description": "SIMULATED test asset for Stage 18E failure scenarios - not real hardware"
+        },
+        "name": "DIMM-B1",
+        "status": {
+          "value": "active",
+          "label": "Active"
+        },
+        "role": {
+          "id": 1,
+          "url": "http://localhost:8000/api/dcim/inventory-item-roles/1/",
+          "display": "Memory Module",
+          "name": "Memory Module",
+          "slug": "memory-module",
+          "description": "Stage 18D component role (SIMULATED assets)"
+        },
+        "asset_tag": "SIM-AT-DUB-B01-R03-SIM-CMP-01-DIMM-B1",
+        "discovered": false,
+        "description": "SIMULATED 32 GB DDR4 RDIMM",
+        "custom_fields": {
+          "asset_identity_source": {
+            "value": "simulated",
+            "label": "Simulated (synthetic lab identifier)"
+          }
+        },
+        "last_updated": "2026-12-05T09:51:25.534543Z"
+      },
+      "outcome": "HTTP_SUCCESS_AND_CONVERGED",
+      "object_type": "dcim.inventoryitem",
+      "journal_entry": 1145
+    },
+    {
+      "kind": "create",
+      "endpoint": "dcim/inventory-items/",
+      "target": "dub-b01-r03-sim-cmp-01|DIMM-B2",
+      "payload": {
+        "device": 46,
+        "name": "DIMM-B2",
+        "role": 1,
+        "status": "active",
+        "asset_tag": "SIM-AT-DUB-B01-R03-SIM-CMP-01-DIMM-B2",
+        "description": "SIMULATED 32 GB DDR4 RDIMM",
+        "discovered": false,
+        "custom_fields": {
+          "asset_identity_source": "simulated"
+        }
+      },
+      "previous": null,
+      "reason": "SIMULATED component DIMM-B2",
+      "http_status": 201,
+      "object_id": 4,
+      "http_response": {
+        "id": 4,
+        "url": "http://localhost:8000/api/dcim/inventory-items/4/",
+        "device": {
+          "id": 46,
+          "url": "http://localhost:8000/api/dcim/devices/46/",
+          "display": "dub-b01-r03-sim-cmp-01",
+          "name": "dub-b01-r03-sim-cmp-01",
+          "description": "SIMULATED test asset for Stage 18E failure scenarios - not real hardware"
+        },
+        "name": "DIMM-B2",
+        "status": {
+          "value": "active",
+          "label": "Active"
+        },
+        "role": {
+          "id": 1,
+          "url": "http://localhost:8000/api/dcim/inventory-item-roles/1/",
+          "display": "Memory Module",
+          "name": "Memory Module",
+          "slug": "memory-module",
+          "description": "Stage 18D component role (SIMULATED assets)"
+        },
+        "asset_tag": "SIM-AT-DUB-B01-R03-SIM-CMP-01-DIMM-B2",
+        "discovered": false,
+        "description": "SIMULATED 32 GB DDR4 RDIMM",
+        "custom_fields": {
+          "asset_identity_source": {
+            "value": "simulated",
+            "label": "Simulated (synthetic lab identifier)"
+          }
+        },
+        "last_updated": "2026-12-05T09:51:25.985317Z"
+      },
+      "read_back_http_status": 200,
+      "read_back": {
+        "id": 4,
+        "url": "http://localhost:8000/api/dcim/inventory-items/4/",
+        "device": {
+          "id": 46,
+          "url": "http://localhost:8000/api/dcim/devices/46/",
+          "display": "dub-b01-r03-sim-cmp-01",
+          "name": "dub-b01-r03-sim-cmp-01",
+          "description": "SIMULATED test asset for Stage 18E failure scenarios - not real hardware"
+        },
+        "name": "DIMM-B2",
+        "status": {
+          "value": "active",
+          "label": "Active"
+        },
+        "role": {
+          "id": 1,
+          "url": "http://localhost:8000/api/dcim/inventory-item-roles/1/",
+          "display": "Memory Module",
+          "name": "Memory Module",
+          "slug": "memory-module",
+          "description": "Stage 18D component role (SIMULATED assets)"
+        },
+        "asset_tag": "SIM-AT-DUB-B01-R03-SIM-CMP-01-DIMM-B2",
+        "discovered": false,
+        "description": "SIMULATED 32 GB DDR4 RDIMM",
+        "custom_fields": {
+          "asset_identity_source": {
+            "value": "simulated",
+            "label": "Simulated (synthetic lab identifier)"
+          }
+        },
+        "last_updated": "2026-12-05T09:51:25.985317Z"
+      },
+      "outcome": "HTTP_SUCCESS_AND_CONVERGED",
+      "object_type": "dcim.inventoryitem",
+      "journal_entry": 1146
+    },
+    {
+      "kind": "update",
+      "endpoint": "dcim/devices/",
+      "target": "dub-b01-r03-sim-cmp-01|primary_ip4",
+      "payload": {
+        "primary_ip4": 470
+      },
+      "previous": {
+        "primary_ip4": null
+      },
+      "reason": "primary IPv4 = BMC address",
+      "http_status": 200,
+      "object_id": 46,
+      "http_response": {
+        "id": 46,
+        "url": "http://localhost:8000/api/dcim/devices/46/",
+        "primary_ip4": {
+          "id": 470,
+          "url": "http://localhost:8000/api/ipam/ip-addresses/470/",
+          "display": "10.10.10.40/24",
+          "family": {
+            "value": 4,
+            "label": "IPv4"
+          },
+          "address": "10.10.10.40/24",
+          "nat_inside": null,
+          "nat_outside": [],
+          "dns_name": "",
+          "description": "SIMULATED BMC address of dub-b01-r03-sim-cmp-01"
+        },
+        "last_updated": "2026-12-05T09:51:46.919142Z"
+      },
+      "read_back_http_status": 200,
+      "read_back": {
+        "id": 46,
+        "url": "http://localhost:8000/api/dcim/devices/46/",
+        "primary_ip4": {
+          "id": 470,
+          "url": "http://localhost:8000/api/ipam/ip-addresses/470/",
+          "display": "10.10.10.40/24",
+          "family": {
+            "value": 4,
+            "label": "IPv4"
+          },
+          "address": "10.10.10.40/24",
+          "nat_inside": null,
+          "nat_outside": [],
+          "dns_name": "",
+          "description": "SIMULATED BMC address of dub-b01-r03-sim-cmp-01"
+        },
+        "last_updated": "2026-12-05T09:51:46.919142Z"
+      },
+      "outcome": "HTTP_SUCCESS_AND_CONVERGED",
+      "object_type": "dcim.device",
+      "journal_entry": 1147
+    }
+  ],
+  "remaining_operations": [],
+  "blocked": [],
+  "outcomes": {
+    "HTTP_SUCCESS_AND_CONVERGED": 10,
+    "BLOCKED_BY_POLICY": 0
+  },
+  "constraints": [],
+  "retry_suppressed": [],
+  "max_attempts_per_target_action": 1,
+  "invariants_before": {
+    "canonical_address_set_sha256": "c01f9570e4ad805d681322294f5d35b0c0a4df6afbcf3b37b584559db9c1a286",
+    "canonical_matches_baseline": true,
+    "canonical_count": 120,
+    "canonical_csv_sha256_ok": true,
+    "prefix14_utilisation": 47.2441,
+    "ip_address_count": 219,
+    "cable_count": 120,
+    "changelog_total": 5770,
+    "changelog_deletes": 291,
+    "brownfield_sha256": "4f7ac1e4f19c2a7ddb1a4eb1b347a5b7a4a668f84d78d172d7435ba074a8ac55",
+    "protected_sha256": "0e6ce24ffed88d367505bbf6dced2a20cfe0264eb8fc9960a678140cf19ec558",
+    "protected_component_sha256": {
+      "fabric_cables": "d8b8f100ae573626",
+      "brk_non_mgmt_interfaces": "9b3469a25a55c02c",
+      "brk_devices_identity": "21aff6c9c1793f8a",
+      "underlay_and_loopback_ips": "6928b3033c6b3fba",
+      "asns": "e86b1fd6bcfde136",
+      "config_contexts": "8689e70c6a463020",
+      "prefixes_semantic": "5486a647e2e03bb6",
+      "vlans": "d06f1b25d0a938b9",
+      "ip_ranges": "7072950bc3af617e",
+      "cisco_dell_device_types": "322a6b75d9b0fb00",
+      "cisco_dell_templates": "a6cc464f33ce97d6",
+      "oob_console_cables": "540d6867f616b6f2",
+      "oob_ips": "8033e5893aac15c8",
+      "primary_ip4": "7ae6a815b95bcd8a",
+      "power_topology": "31f0ab03b225259e",
+      "cooling_topology": "6173647fc531a618"
+    },
+    "brownfield_counts": {
+      "devices": 7,
+      "interfaces": 7,
+      "console_ports": 0,
+      "power_ports": 0,
+      "ips": 7
+    },
+    "protected_counts": {
+      "fabric_cables": 28,
+      "brk_non_mgmt_interfaces": 904,
+      "brk_devices_identity": 16,
+      "underlay_and_loopback_ips": 72,
+      "asns": 16,
+      "config_contexts": 1,
+      "prefixes_semantic": 53,
+      "vlans": 10,
+      "ip_ranges": 10,
+      "cisco_dell_device_types": 4,
+      "cisco_dell_templates": 128,
+      "oob_console_cables": 34,
+      "oob_ips": 22,
+      "primary_ip4": 20,
+      "power_topology": 118,
+      "cooling_topology": 40
+    },
+    "preexisting_ips_sha256": "00c889e31ab767d76b6318a8523df7ed98a01c494408c58e850213297ff02397",
+    "preexisting_ip_count": 219,
+    "simulated_asset_ips": [],
+    "legacy_18c_protected_sha256": "7d20a2c15b243b9ca0e631eff2192dd1c4f1fe20fc28558247a131ee462aa968",
+    "legacy_18c_protected_component_sha256": {
+      "fabric_cables": "d8b8f100ae573626",
+      "brk_non_mgmt_interfaces": "9b3469a25a55c02c",
+      "brk_devices_identity": "fedafdab5ce4e778",
+      "underlay_and_loopback_ips": "6928b3033c6b3fba",
+      "asns": "e86b1fd6bcfde136",
+      "config_contexts": "8689e70c6a463020",
+      "prefixes": "a14ac67ab2ca63a9",
+      "vlans": "d06f1b25d0a938b9",
+      "ip_ranges": "7072950bc3af617e",
+      "cisco_dell_device_types": "322a6b75d9b0fb00",
+      "cisco_dell_templates": "a6cc464f33ce97d6",
+      "oob_console_cables": "540d6867f616b6f2",
+      "oob_ips": "8033e5893aac15c8",
+      "primary_ip4": "7ae6a815b95bcd8a"
+    },
+    "protected_definition": "18D (see stage18d_engine.py docstring)"
+  },
+  "invariants_after": {
+    "canonical_address_set_sha256": "c01f9570e4ad805d681322294f5d35b0c0a4df6afbcf3b37b584559db9c1a286",
+    "canonical_matches_baseline": true,
+    "canonical_count": 120,
+    "canonical_csv_sha256_ok": true,
+    "prefix14_utilisation": 47.2441,
+    "ip_address_count": 220,
+    "cable_count": 123,
+    "changelog_total": 5808,
+    "changelog_deletes": 291,
+    "brownfield_sha256": "4f7ac1e4f19c2a7ddb1a4eb1b347a5b7a4a668f84d78d172d7435ba074a8ac55",
+    "protected_sha256": "0e6ce24ffed88d367505bbf6dced2a20cfe0264eb8fc9960a678140cf19ec558",
+    "protected_component_sha256": {
+      "fabric_cables": "d8b8f100ae573626",
+      "brk_non_mgmt_interfaces": "9b3469a25a55c02c",
+      "brk_devices_identity": "21aff6c9c1793f8a",
+      "underlay_and_loopback_ips": "6928b3033c6b3fba",
+      "asns": "e86b1fd6bcfde136",
+      "config_contexts": "8689e70c6a463020",
+      "prefixes_semantic": "5486a647e2e03bb6",
+      "vlans": "d06f1b25d0a938b9",
+      "ip_ranges": "7072950bc3af617e",
+      "cisco_dell_device_types": "322a6b75d9b0fb00",
+      "cisco_dell_templates": "a6cc464f33ce97d6",
+      "oob_console_cables": "540d6867f616b6f2",
+      "oob_ips": "8033e5893aac15c8",
+      "primary_ip4": "7ae6a815b95bcd8a",
+      "power_topology": "31f0ab03b225259e",
+      "cooling_topology": "6173647fc531a618"
+    },
+    "brownfield_counts": {
+      "devices": 7,
+      "interfaces": 7,
+      "console_ports": 0,
+      "power_ports": 0,
+      "ips": 7
+    },
+    "protected_counts": {
+      "fabric_cables": 28,
+      "brk_non_mgmt_interfaces": 904,
+      "brk_devices_identity": 16,
+      "underlay_and_loopback_ips": 72,
+      "asns": 16,
+      "config_contexts": 1,
+      "prefixes_semantic": 53,
+      "vlans": 10,
+      "ip_ranges": 10,
+      "cisco_dell_device_types": 4,
+      "cisco_dell_templates": 128,
+      "oob_console_cables": 34,
+      "oob_ips": 22,
+      "primary_ip4": 20,
+      "power_topology": 118,
+      "cooling_topology": 40
+    },
+    "preexisting_ips_sha256": "00c889e31ab767d76b6318a8523df7ed98a01c494408c58e850213297ff02397",
+    "preexisting_ip_count": 219,
+    "simulated_asset_ips": [
+      "10.10.10.40/24"
+    ],
+    "legacy_18c_protected_sha256": "f8600865525f061002c128396cbe6ca27df1b98806161af036128bad8515aa47",
+    "legacy_18c_protected_component_sha256": {
+      "fabric_cables": "d8b8f100ae573626",
+      "brk_non_mgmt_interfaces": "9b3469a25a55c02c",
+      "brk_devices_identity": "fedafdab5ce4e778",
+      "underlay_and_loopback_ips": "6928b3033c6b3fba",
+      "asns": "e86b1fd6bcfde136",
+      "config_contexts": "8689e70c6a463020",
+      "prefixes": "a14ac67ab2ca63a9",
+      "vlans": "d06f1b25d0a938b9",
+      "ip_ranges": "7072950bc3af617e",
+      "cisco_dell_device_types": "322a6b75d9b0fb00",
+      "cisco_dell_templates": "a6cc464f33ce97d6",
+      "oob_console_cables": "540d6867f616b6f2",
+      "oob_ips": "8fda8d1159706fe5",
+      "primary_ip4": "7ae6a815b95bcd8a"
+    },
+    "protected_definition": "18D (see stage18d_engine.py docstring)"
+  },
+  "invariant_checks": {
+    "t01_t10": true,
+    "no_deletes": true,
+    "preexisting_ips_unchanged": true,
+    "brownfield_unchanged": true,
+    "protected_unchanged": true
+  },
+  "validation": {
+    "assets": {
+      "dub-b01-r03-sim-cmp-01": {
+        "exists": true,
+        "rack_u": "DUB-B01-R03/U20.0",
+        "simulated_tag": true,
+        "primary_ip4": "10.10.10.40/24",
+        "bmc_cable": "SIM-B01-BMC-CMP01",
+        "psu1_feed_domain": "a",
+        "psu2_feed_domain": "b",
+        "inventory_items": [
+          "DIMM-A1",
+          "DIMM-A2",
+          "DIMM-B1",
+          "DIMM-B2"
+        ],
+        "ok": true
+      },
+      "dub-b01-r04-sim-sto-01": {
+        "exists": false
+      }
+    },
+    "pass": false,
+    "canary_target_valid": true
+  },
+  "canary_targets": [
+    "dub-b01-r03-sim-cmp-01"
+  ]
+}

@@ -1,0 +1,388 @@
+{
+  "stage": "18D",
+  "substage": "D2",
+  "mode": "canary",
+  "change_reference": "CHG-18D-2-SIMULATED-TEST-ASSETS",
+  "timestamp_utc": "20261205T111108Z",
+  "result": "FAIL",
+  "validation_scope": "CANARY",
+  "validation": {
+    "full_scope_expected": 2,
+    "full_scope_current": 0,
+    "full_scope_pass": false,
+    "full_scope_pass_required_in_this_mode": false,
+    "canary_target_valid": false,
+    "canary_pass": false
+  },
+  "result_rule": "Pure function: the ONLY place a Stage 18D run result is decided. Never PASS because HTTP calls succeeded.\n\n      plan         PLANNED  if plan generated and invariants hold (else FAIL)\n      canary       PASS     iff canary target converged + canary postconditions + invariants (full scope NOT required)\n      apply        PASS     iff all intended scope converged (nothing remaining/failed/blocked) + FULL-SCOPE validation + invariants\n      verify       PASS     iff zero corrective writes required + FULL-SCOPE validation + invariants\n      idempotency  PASS     iff planned writes = 0 AND executed writes = 0 AND FULL-SCOPE validation + invariants",
+  "plan": {
+    "operations": [
+      {
+        "kind": "create",
+        "endpoint": "tenancy/contact-assignments/",
+        "target": "dub-b01-r03-sim-cmp-01|contact",
+        "payload": {
+          "object_type": "dcim.device",
+          "object_id": 46,
+          "contact": 3,
+          "role": 1,
+          "priority": "primary"
+        },
+        "reason": "operational owner contact DCO Operations Desk",
+        "definitional": false
+      },
+      {
+        "kind": "create",
+        "endpoint": "tenancy/contact-assignments/",
+        "target": "dub-b01-r04-sim-sto-01|contact",
+        "payload": {
+          "object_type": "dcim.device",
+          "object_id": 47,
+          "contact": 3,
+          "role": 1,
+          "priority": "primary"
+        },
+        "reason": "operational owner contact DCO Operations Desk",
+        "definitional": false
+      }
+    ],
+    "blocked": []
+  },
+  "executed": [
+    {
+      "kind": "create",
+      "endpoint": "tenancy/contact-assignments/",
+      "target": "dub-b01-r03-sim-cmp-01|contact",
+      "payload": {
+        "object_type": "dcim.device",
+        "object_id": 46,
+        "contact": 3,
+        "role": 1,
+        "priority": "primary"
+      },
+      "previous": null,
+      "reason": "operational owner contact DCO Operations Desk",
+      "http_status": 201,
+      "object_id": 117,
+      "http_response": {
+        "id": 117,
+        "url": "http://localhost:8000/api/tenancy/contact-assignments/117/",
+        "object_type": "dcim.device",
+        "object_id": 46,
+        "contact": {
+          "id": 3,
+          "url": "http://localhost:8000/api/tenancy/contacts/3/",
+          "display": "DCO Operations Desk",
+          "name": "DCO Operations Desk",
+          "description": "Functional team contact"
+        },
+        "role": {
+          "id": 1,
+          "url": "http://localhost:8000/api/tenancy/contact-roles/1/",
+          "display": "Operational Owner",
+          "name": "Operational Owner",
+          "slug": "operational-owner",
+          "description": "Accountable for day-to-day operation"
+        },
+        "priority": {
+          "value": "primary",
+          "label": "Primary"
+        },
+        "last_updated": "2026-12-05T11:11:36.805194Z"
+      },
+      "read_back_http_status": 200,
+      "read_back": {
+        "id": 117,
+        "url": "http://localhost:8000/api/tenancy/contact-assignments/117/",
+        "object_type": "dcim.device",
+        "object_id": 46,
+        "contact": {
+          "id": 3,
+          "url": "http://localhost:8000/api/tenancy/contacts/3/",
+          "display": "DCO Operations Desk",
+          "name": "DCO Operations Desk",
+          "description": "Functional team contact"
+        },
+        "role": {
+          "id": 1,
+          "url": "http://localhost:8000/api/tenancy/contact-roles/1/",
+          "display": "Operational Owner",
+          "name": "Operational Owner",
+          "slug": "operational-owner",
+          "description": "Accountable for day-to-day operation"
+        },
+        "priority": {
+          "value": "primary",
+          "label": "Primary"
+        },
+        "last_updated": "2026-12-05T11:11:36.805194Z"
+      },
+      "outcome": "HTTP_SUCCESS_AND_CONVERGED",
+      "object_type": "tenancy.contactassignment",
+      "journal_entry": null
+    }
+  ],
+  "remaining_operations": [],
+  "blocked": [],
+  "outcomes": {
+    "HTTP_SUCCESS_AND_CONVERGED": 1,
+    "BLOCKED_BY_POLICY": 0
+  },
+  "constraints": [],
+  "retry_suppressed": [],
+  "max_attempts_per_target_action": 1,
+  "invariants_before": {
+    "canonical_address_set_sha256": "c01f9570e4ad805d681322294f5d35b0c0a4df6afbcf3b37b584559db9c1a286",
+    "canonical_matches_baseline": true,
+    "canonical_count": 120,
+    "canonical_csv_sha256_ok": true,
+    "prefix14_utilisation": 47.2441,
+    "ip_address_count": 221,
+    "cable_count": 126,
+    "changelog_total": 6098,
+    "changelog_deletes": 291,
+    "brownfield_sha256": "4f7ac1e4f19c2a7ddb1a4eb1b347a5b7a4a668f84d78d172d7435ba074a8ac55",
+    "protected_sha256": "8d8ba2474aa23ca79db66769b2fcbf71ca0ac690dfa10f875ca314ce2e139fd5",
+    "protected_component_sha256": {
+      "fabric_cables": "333e7957810fe197",
+      "brk_non_mgmt_interfaces": "9b3469a25a55c02c",
+      "brk_devices_identity": "21aff6c9c1793f8a",
+      "underlay_and_loopback_ips": "6928b3033c6b3fba",
+      "asns": "e86b1fd6bcfde136",
+      "config_contexts": "8689e70c6a463020",
+      "prefixes_semantic": "5486a647e2e03bb6",
+      "vlans": "d06f1b25d0a938b9",
+      "ip_ranges": "7072950bc3af617e",
+      "cisco_dell_device_types": "322a6b75d9b0fb00",
+      "cisco_dell_templates": "a6cc464f33ce97d6",
+      "oob_console_cables": "100d3f4e09282e9b",
+      "oob_ips": "8033e5893aac15c8",
+      "primary_ip4": "7ae6a815b95bcd8a",
+      "power_topology": "c8238f1564825305",
+      "cooling_topology": "6173647fc531a618"
+    },
+    "brownfield_counts": {
+      "devices": 7,
+      "interfaces": 7,
+      "console_ports": 0,
+      "power_ports": 0,
+      "ips": 7
+    },
+    "protected_counts": {
+      "fabric_cables": 28,
+      "brk_non_mgmt_interfaces": 904,
+      "brk_devices_identity": 16,
+      "underlay_and_loopback_ips": 72,
+      "asns": 16,
+      "config_contexts": 1,
+      "prefixes_semantic": 53,
+      "vlans": 10,
+      "ip_ranges": 10,
+      "cisco_dell_device_types": 4,
+      "cisco_dell_templates": 128,
+      "oob_console_cables": 34,
+      "oob_ips": 22,
+      "primary_ip4": 20,
+      "power_topology": 118,
+      "cooling_topology": 40
+    },
+    "preexisting_ips_sha256": "00c889e31ab767d76b6318a8523df7ed98a01c494408c58e850213297ff02397",
+    "preexisting_ip_count": 219,
+    "simulated_asset_ips": [
+      "10.10.10.40/24",
+      "10.10.10.41/24"
+    ],
+    "legacy_18c_protected_sha256": "6a21baf3c0b4b76038ce478e1682c7a013b704ee474f7927226c9b0aa08bfdac",
+    "legacy_18c_protected_component_sha256": {
+      "fabric_cables": "5fe9f66a2e2d38cc",
+      "brk_non_mgmt_interfaces": "9b3469a25a55c02c",
+      "brk_devices_identity": "be72376d823d0a8d",
+      "underlay_and_loopback_ips": "6928b3033c6b3fba",
+      "asns": "e86b1fd6bcfde136",
+      "config_contexts": "8689e70c6a463020",
+      "prefixes": "a14ac67ab2ca63a9",
+      "vlans": "d06f1b25d0a938b9",
+      "ip_ranges": "7072950bc3af617e",
+      "cisco_dell_device_types": "322a6b75d9b0fb00",
+      "cisco_dell_templates": "a6cc464f33ce97d6",
+      "oob_console_cables": "f8351299d3228c24",
+      "oob_ips": "875d551519bf8cdf",
+      "primary_ip4": "7ae6a815b95bcd8a"
+    },
+    "legacy_18c_protected_component_sha256_display_reverted": {
+      "fabric_cables": "d8b8f100ae573626",
+      "brk_non_mgmt_interfaces": "9b3469a25a55c02c",
+      "brk_devices_identity": "be72376d823d0a8d",
+      "underlay_and_loopback_ips": "6928b3033c6b3fba",
+      "asns": "e86b1fd6bcfde136",
+      "config_contexts": "8689e70c6a463020",
+      "prefixes": "a14ac67ab2ca63a9",
+      "vlans": "d06f1b25d0a938b9",
+      "ip_ranges": "7072950bc3af617e",
+      "cisco_dell_device_types": "322a6b75d9b0fb00",
+      "cisco_dell_templates": "a6cc464f33ce97d6",
+      "oob_console_cables": "540d6867f616b6f2",
+      "oob_ips": "875d551519bf8cdf",
+      "primary_ip4": "7ae6a815b95bcd8a"
+    },
+    "protected_definition": "18D-r2 (see stage18d_engine.py docstring)"
+  },
+  "invariants_after": {
+    "canonical_address_set_sha256": "c01f9570e4ad805d681322294f5d35b0c0a4df6afbcf3b37b584559db9c1a286",
+    "canonical_matches_baseline": true,
+    "canonical_count": 120,
+    "canonical_csv_sha256_ok": true,
+    "prefix14_utilisation": 47.2441,
+    "ip_address_count": 221,
+    "cable_count": 126,
+    "changelog_total": 6099,
+    "changelog_deletes": 291,
+    "brownfield_sha256": "4f7ac1e4f19c2a7ddb1a4eb1b347a5b7a4a668f84d78d172d7435ba074a8ac55",
+    "protected_sha256": "8d8ba2474aa23ca79db66769b2fcbf71ca0ac690dfa10f875ca314ce2e139fd5",
+    "protected_component_sha256": {
+      "fabric_cables": "333e7957810fe197",
+      "brk_non_mgmt_interfaces": "9b3469a25a55c02c",
+      "brk_devices_identity": "21aff6c9c1793f8a",
+      "underlay_and_loopback_ips": "6928b3033c6b3fba",
+      "asns": "e86b1fd6bcfde136",
+      "config_contexts": "8689e70c6a463020",
+      "prefixes_semantic": "5486a647e2e03bb6",
+      "vlans": "d06f1b25d0a938b9",
+      "ip_ranges": "7072950bc3af617e",
+      "cisco_dell_device_types": "322a6b75d9b0fb00",
+      "cisco_dell_templates": "a6cc464f33ce97d6",
+      "oob_console_cables": "100d3f4e09282e9b",
+      "oob_ips": "8033e5893aac15c8",
+      "primary_ip4": "7ae6a815b95bcd8a",
+      "power_topology": "c8238f1564825305",
+      "cooling_topology": "6173647fc531a618"
+    },
+    "brownfield_counts": {
+      "devices": 7,
+      "interfaces": 7,
+      "console_ports": 0,
+      "power_ports": 0,
+      "ips": 7
+    },
+    "protected_counts": {
+      "fabric_cables": 28,
+      "brk_non_mgmt_interfaces": 904,
+      "brk_devices_identity": 16,
+      "underlay_and_loopback_ips": 72,
+      "asns": 16,
+      "config_contexts": 1,
+      "prefixes_semantic": 53,
+      "vlans": 10,
+      "ip_ranges": 10,
+      "cisco_dell_device_types": 4,
+      "cisco_dell_templates": 128,
+      "oob_console_cables": 34,
+      "oob_ips": 22,
+      "primary_ip4": 20,
+      "power_topology": 118,
+      "cooling_topology": 40
+    },
+    "preexisting_ips_sha256": "00c889e31ab767d76b6318a8523df7ed98a01c494408c58e850213297ff02397",
+    "preexisting_ip_count": 219,
+    "simulated_asset_ips": [
+      "10.10.10.40/24",
+      "10.10.10.41/24"
+    ],
+    "legacy_18c_protected_sha256": "6a21baf3c0b4b76038ce478e1682c7a013b704ee474f7927226c9b0aa08bfdac",
+    "legacy_18c_protected_component_sha256": {
+      "fabric_cables": "5fe9f66a2e2d38cc",
+      "brk_non_mgmt_interfaces": "9b3469a25a55c02c",
+      "brk_devices_identity": "be72376d823d0a8d",
+      "underlay_and_loopback_ips": "6928b3033c6b3fba",
+      "asns": "e86b1fd6bcfde136",
+      "config_contexts": "8689e70c6a463020",
+      "prefixes": "a14ac67ab2ca63a9",
+      "vlans": "d06f1b25d0a938b9",
+      "ip_ranges": "7072950bc3af617e",
+      "cisco_dell_device_types": "322a6b75d9b0fb00",
+      "cisco_dell_templates": "a6cc464f33ce97d6",
+      "oob_console_cables": "f8351299d3228c24",
+      "oob_ips": "875d551519bf8cdf",
+      "primary_ip4": "7ae6a815b95bcd8a"
+    },
+    "legacy_18c_protected_component_sha256_display_reverted": {
+      "fabric_cables": "d8b8f100ae573626",
+      "brk_non_mgmt_interfaces": "9b3469a25a55c02c",
+      "brk_devices_identity": "be72376d823d0a8d",
+      "underlay_and_loopback_ips": "6928b3033c6b3fba",
+      "asns": "e86b1fd6bcfde136",
+      "config_contexts": "8689e70c6a463020",
+      "prefixes": "a14ac67ab2ca63a9",
+      "vlans": "d06f1b25d0a938b9",
+      "ip_ranges": "7072950bc3af617e",
+      "cisco_dell_device_types": "322a6b75d9b0fb00",
+      "cisco_dell_templates": "a6cc464f33ce97d6",
+      "oob_console_cables": "540d6867f616b6f2",
+      "oob_ips": "875d551519bf8cdf",
+      "primary_ip4": "7ae6a815b95bcd8a"
+    },
+    "protected_definition": "18D-r2 (see stage18d_engine.py docstring)"
+  },
+  "invariant_checks": {
+    "t01_t10": true,
+    "no_deletes": true,
+    "preexisting_ips_unchanged": true,
+    "brownfield_unchanged": true,
+    "protected_unchanged": true,
+    "protected_equals_r2_baseline": true
+  },
+  "validation_detail": {
+    "assets": {
+      "dub-b01-r03-sim-cmp-01": {
+        "exists": true,
+        "rack_u": "DUB-B01-R03/U20.0",
+        "simulated_tag": true,
+        "primary_ip4": "10.10.10.40/24",
+        "bmc_cable": "SIM-B01-BMC-CMP01",
+        "psu1_feed_domain": "a",
+        "psu2_feed_domain": "b",
+        "inventory_items": [
+          "DIMM-A1",
+          "DIMM-A1-R1",
+          "DIMM-A2",
+          "DIMM-B1",
+          "DIMM-B2"
+        ],
+        "contacts": [
+          "DCO Operations Desk/Operational Owner"
+        ],
+        "ok": false
+      },
+      "dub-b01-r04-sim-sto-01": {
+        "exists": true,
+        "rack_u": "DUB-B01-R04/U20.0",
+        "simulated_tag": true,
+        "primary_ip4": "10.10.10.41/24",
+        "bmc_cable": "SIM-B01-BMC-STO01",
+        "psu1_feed_domain": "a",
+        "psu2_feed_domain": "b",
+        "inventory_items": [
+          "DISK-00",
+          "DISK-01",
+          "DISK-02",
+          "DISK-02-R1",
+          "DISK-03"
+        ],
+        "contacts": [],
+        "ok": false
+      }
+    },
+    "pass": false,
+    "scope": {
+      "unit": "simulated test assets fully modelled",
+      "expected": 2,
+      "current": 0
+    }
+  },
+  "canary_targets": [
+    "dub-b01-r03-sim-cmp-01"
+  ],
+  "protected_baseline": {
+    "artifact": null
+  }
+}

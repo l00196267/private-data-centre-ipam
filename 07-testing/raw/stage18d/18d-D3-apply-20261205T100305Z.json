@@ -1,0 +1,4474 @@
+{
+  "stage": "18D",
+  "substage": "D3",
+  "mode": "apply",
+  "change_reference": "CHG-18D-3-ASSET-IDENTITY",
+  "timestamp_utc": "20261205T100305Z",
+  "result": "PASS",
+  "plan": {
+    "operations": [
+      {
+        "kind": "update",
+        "endpoint": "dcim/devices/",
+        "object_id": 8,
+        "target": "DUB-B01-R01|dub-b01-spine-a",
+        "payload": {
+          "asset_tag": "SIM-AT-BRK-B01-0001",
+          "custom_fields": {
+            "asset_identity_source": "simulated"
+          }
+        },
+        "current": {
+          "asset_tag": null,
+          "cf.asset_identity_source": null
+        },
+        "reason": "synthetic asset identity (SIM-AT-*); serial intentionally empty",
+        "definitional": false
+      },
+      {
+        "kind": "update",
+        "endpoint": "dcim/devices/",
+        "object_id": 24,
+        "target": "DUB-B01-R01|dub-b01-r01-oob-sw-a",
+        "payload": {
+          "asset_tag": "SIM-AT-BRK-B01-0002",
+          "custom_fields": {
+            "asset_identity_source": "simulated"
+          }
+        },
+        "current": {
+          "asset_tag": null,
+          "cf.asset_identity_source": null
+        },
+        "reason": "synthetic asset identity (SIM-AT-*); serial intentionally empty",
+        "definitional": false
+      },
+      {
+        "kind": "update",
+        "endpoint": "dcim/devices/",
+        "object_id": 9,
+        "target": "DUB-B01-R02|dub-b01-spine-b",
+        "payload": {
+          "asset_tag": "SIM-AT-BRK-B01-0004",
+          "custom_fields": {
+            "asset_identity_source": "simulated"
+          }
+        },
+        "current": {
+          "asset_tag": null,
+          "cf.asset_identity_source": null
+        },
+        "reason": "synthetic asset identity (SIM-AT-*); serial intentionally empty",
+        "definitional": false
+      },
+      {
+        "kind": "update",
+        "endpoint": "dcim/devices/",
+        "object_id": 25,
+        "target": "DUB-B01-R02|dub-b01-r02-oob-sw-b",
+        "payload": {
+          "asset_tag": "SIM-AT-BRK-B01-0005",
+          "custom_fields": {
+            "asset_identity_source": "simulated"
+          }
+        },
+        "current": {
+          "asset_tag": null,
+          "cf.asset_identity_source": null
+        },
+        "reason": "synthetic asset identity (SIM-AT-*); serial intentionally empty",
+        "definitional": false
+      },
+      {
+        "kind": "update",
+        "endpoint": "dcim/devices/",
+        "object_id": 27,
+        "target": "DUB-B01-R02|dub-b01-r02-cs-b",
+        "payload": {
+          "asset_tag": "SIM-AT-BRK-B01-0006",
+          "custom_fields": {
+            "asset_identity_source": "simulated"
+          }
+        },
+        "current": {
+          "asset_tag": null,
+          "cf.asset_identity_source": null
+        },
+        "reason": "synthetic asset identity (SIM-AT-*); serial intentionally empty",
+        "definitional": false
+      },
+      {
+        "kind": "update",
+        "endpoint": "dcim/devices/",
+        "object_id": 10,
+        "target": "DUB-B01-R03|dub-b01-r03-tor-a",
+        "payload": {
+          "asset_tag": "SIM-AT-BRK-B01-0007",
+          "custom_fields": {
+            "asset_identity_source": "simulated"
+          }
+        },
+        "current": {
+          "asset_tag": null,
+          "cf.asset_identity_source": null
+        },
+        "reason": "synthetic asset identity (SIM-AT-*); serial intentionally empty",
+        "definitional": false
+      },
+      {
+        "kind": "update",
+        "endpoint": "dcim/devices/",
+        "object_id": 11,
+        "target": "DUB-B01-R03|dub-b01-r03-tor-b",
+        "payload": {
+          "asset_tag": "SIM-AT-BRK-B01-0008",
+          "custom_fields": {
+            "asset_identity_source": "simulated"
+          }
+        },
+        "current": {
+          "asset_tag": null,
+          "cf.asset_identity_source": null
+        },
+        "reason": "synthetic asset identity (SIM-AT-*); serial intentionally empty",
+        "definitional": false
+      },
+      {
+        "kind": "update",
+        "endpoint": "dcim/devices/",
+        "object_id": 12,
+        "target": "DUB-B01-R04|dub-b01-r04-tor-a",
+        "payload": {
+          "asset_tag": "SIM-AT-BRK-B01-0009",
+          "custom_fields": {
+            "asset_identity_source": "simulated"
+          }
+        },
+        "current": {
+          "asset_tag": null,
+          "cf.asset_identity_source": null
+        },
+        "reason": "synthetic asset identity (SIM-AT-*); serial intentionally empty",
+        "definitional": false
+      },
+      {
+        "kind": "update",
+        "endpoint": "dcim/devices/",
+        "object_id": 13,
+        "target": "DUB-B01-R04|dub-b01-r04-tor-b",
+        "payload": {
+          "asset_tag": "SIM-AT-BRK-B01-0010",
+          "custom_fields": {
+            "asset_identity_source": "simulated"
+          }
+        },
+        "current": {
+          "asset_tag": null,
+          "cf.asset_identity_source": null
+        },
+        "reason": "synthetic asset identity (SIM-AT-*); serial intentionally empty",
+        "definitional": false
+      },
+      {
+        "kind": "update",
+        "endpoint": "dcim/devices/",
+        "object_id": 14,
+        "target": "DUB-B01-R05|dub-b01-r05-tor-a",
+        "payload": {
+          "asset_tag": "SIM-AT-BRK-B01-0011",
+          "custom_fields": {
+            "asset_identity_source": "simulated"
+          }
+        },
+        "current": {
+          "asset_tag": null,
+          "cf.asset_identity_source": null
+        },
+        "reason": "synthetic asset identity (SIM-AT-*); serial intentionally empty",
+        "definitional": false
+      },
+      {
+        "kind": "update",
+        "endpoint": "dcim/devices/",
+        "object_id": 15,
+        "target": "DUB-B01-R05|dub-b01-r05-tor-b",
+        "payload": {
+          "asset_tag": "SIM-AT-BRK-B01-0012",
+          "custom_fields": {
+            "asset_identity_source": "simulated"
+          }
+        },
+        "current": {
+          "asset_tag": null,
+          "cf.asset_identity_source": null
+        },
+        "reason": "synthetic asset identity (SIM-AT-*); serial intentionally empty",
+        "definitional": false
+      },
+      {
+        "kind": "update",
+        "endpoint": "dcim/devices/",
+        "object_id": 16,
+        "target": "DUB-B01-R06|dub-b01-r06-tor-a",
+        "payload": {
+          "asset_tag": "SIM-AT-BRK-B01-0013",
+          "custom_fields": {
+            "asset_identity_source": "simulated"
+          }
+        },
+        "current": {
+          "asset_tag": null,
+          "cf.asset_identity_source": null
+        },
+        "reason": "synthetic asset identity (SIM-AT-*); serial intentionally empty",
+        "definitional": false
+      },
+      {
+        "kind": "update",
+        "endpoint": "dcim/devices/",
+        "object_id": 17,
+        "target": "DUB-B01-R06|dub-b01-r06-tor-b",
+        "payload": {
+          "asset_tag": "SIM-AT-BRK-B01-0014",
+          "custom_fields": {
+            "asset_identity_source": "simulated"
+          }
+        },
+        "current": {
+          "asset_tag": null,
+          "cf.asset_identity_source": null
+        },
+        "reason": "synthetic asset identity (SIM-AT-*); serial intentionally empty",
+        "definitional": false
+      },
+      {
+        "kind": "update",
+        "endpoint": "dcim/devices/",
+        "object_id": 18,
+        "target": "DUB-B01-R07|dub-b01-r07-tor-a",
+        "payload": {
+          "asset_tag": "SIM-AT-BRK-B01-0015",
+          "custom_fields": {
+            "asset_identity_source": "simulated"
+          }
+        },
+        "current": {
+          "asset_tag": null,
+          "cf.asset_identity_source": null
+        },
+        "reason": "synthetic asset identity (SIM-AT-*); serial intentionally empty",
+        "definitional": false
+      },
+      {
+        "kind": "update",
+        "endpoint": "dcim/devices/",
+        "object_id": 19,
+        "target": "DUB-B01-R07|dub-b01-r07-tor-b",
+        "payload": {
+          "asset_tag": "SIM-AT-BRK-B01-0016",
+          "custom_fields": {
+            "asset_identity_source": "simulated"
+          }
+        },
+        "current": {
+          "asset_tag": null,
+          "cf.asset_identity_source": null
+        },
+        "reason": "synthetic asset identity (SIM-AT-*); serial intentionally empty",
+        "definitional": false
+      },
+      {
+        "kind": "update",
+        "endpoint": "dcim/devices/",
+        "object_id": 20,
+        "target": "DUB-B01-R08|dub-b01-r08-tor-a",
+        "payload": {
+          "asset_tag": "SIM-AT-BRK-B01-0017",
+          "custom_fields": {
+            "asset_identity_source": "simulated"
+          }
+        },
+        "current": {
+          "asset_tag": null,
+          "cf.asset_identity_source": null
+        },
+        "reason": "synthetic asset identity (SIM-AT-*); serial intentionally empty",
+        "definitional": false
+      },
+      {
+        "kind": "update",
+        "endpoint": "dcim/devices/",
+        "object_id": 21,
+        "target": "DUB-B01-R08|dub-b01-r08-tor-b",
+        "payload": {
+          "asset_tag": "SIM-AT-BRK-B01-0018",
+          "custom_fields": {
+            "asset_identity_source": "simulated"
+          }
+        },
+        "current": {
+          "asset_tag": null,
+          "cf.asset_identity_source": null
+        },
+        "reason": "synthetic asset identity (SIM-AT-*); serial intentionally empty",
+        "definitional": false
+      },
+      {
+        "kind": "update",
+        "endpoint": "dcim/devices/",
+        "object_id": 22,
+        "target": "DUB-B01-R09|dub-b01-r09-tor-a",
+        "payload": {
+          "asset_tag": "SIM-AT-BRK-B01-0019",
+          "custom_fields": {
+            "asset_identity_source": "simulated"
+          }
+        },
+        "current": {
+          "asset_tag": null,
+          "cf.asset_identity_source": null
+        },
+        "reason": "synthetic asset identity (SIM-AT-*); serial intentionally empty",
+        "definitional": false
+      },
+      {
+        "kind": "update",
+        "endpoint": "dcim/devices/",
+        "object_id": 23,
+        "target": "DUB-B01-R09|dub-b01-r09-tor-b",
+        "payload": {
+          "asset_tag": "SIM-AT-BRK-B01-0020",
+          "custom_fields": {
+            "asset_identity_source": "simulated"
+          }
+        },
+        "current": {
+          "asset_tag": null,
+          "cf.asset_identity_source": null
+        },
+        "reason": "synthetic asset identity (SIM-AT-*); serial intentionally empty",
+        "definitional": false
+      },
+      {
+        "kind": "update",
+        "endpoint": "dcim/devices/",
+        "object_id": 46,
+        "target": "DUB-B01-R03|dub-b01-r03-sim-cmp-01",
+        "payload": {
+          "asset_tag": "SIM-AT-BRK-B01-0021",
+          "custom_fields": {
+            "asset_identity_source": "simulated"
+          }
+        },
+        "current": {
+          "asset_tag": null,
+          "cf.asset_identity_source": null
+        },
+        "reason": "synthetic asset identity (SIM-AT-*); serial intentionally empty",
+        "definitional": false
+      },
+      {
+        "kind": "update",
+        "endpoint": "dcim/devices/",
+        "object_id": 47,
+        "target": "DUB-B01-R04|dub-b01-r04-sim-sto-01",
+        "payload": {
+          "asset_tag": "SIM-AT-BRK-B01-0022",
+          "custom_fields": {
+            "asset_identity_source": "simulated"
+          }
+        },
+        "current": {
+          "asset_tag": null,
+          "cf.asset_identity_source": null
+        },
+        "reason": "synthetic asset identity (SIM-AT-*); serial intentionally empty",
+        "definitional": false
+      }
+    ],
+    "blocked": []
+  },
+  "executed": [
+    {
+      "kind": "update",
+      "endpoint": "dcim/devices/",
+      "target": "DUB-B01-R01|dub-b01-spine-a",
+      "payload": {
+        "asset_tag": "SIM-AT-BRK-B01-0001",
+        "custom_fields": {
+          "asset_identity_source": "simulated"
+        }
+      },
+      "previous": {
+        "asset_tag": null,
+        "cf.asset_identity_source": null
+      },
+      "reason": "synthetic asset identity (SIM-AT-*); serial intentionally empty",
+      "http_status": 200,
+      "object_id": 8,
+      "http_response": {
+        "id": 8,
+        "url": "http://localhost:8000/api/dcim/devices/8/",
+        "asset_tag": "SIM-AT-BRK-B01-0001",
+        "custom_fields": {
+          "bgp_asn": {
+            "id": 1,
+            "url": "http://localhost:8000/api/ipam/asns/1/",
+            "display": "AS65001",
+            "asn": 65001,
+            "description": "Fabric-A Spine"
+          },
+          "ansible_managed": false,
+          "automation_owner": {
+            "value": "python",
+            "label": "Python"
+          },
+          "desired_state": {
+            "value": "present",
+            "label": "Present"
+          },
+          "terraform_managed": false,
+          "change_ticket": "CHG-18B-1-OWNERSHIP",
+          "incident_ticket": null,
+          "replacement_authorized": false,
+          "replacement_ticket": null,
+          "brick_id": "BRK-B01",
+          "fabric_domain": {
+            "value": "fabric_a",
+            "label": "Fabric A"
+          },
+          "failure_domain": {
+            "value": "a",
+            "label": "A"
+          },
+          "alerting_enabled": true,
+          "monitoring_profile": {
+            "value": "network",
+            "label": "Network"
+          },
+          "telemetry_enabled": true,
+          "asset_identity_source": {
+            "value": "simulated",
+            "label": "Simulated (synthetic lab identifier)"
+          },
+          "commissioning_state": {
+            "value": "complete",
+            "label": "Complete"
+          },
+          "health_state": null,
+          "last_health_event": null,
+          "lifecycle_state": {
+            "value": "active",
+            "label": "Active"
+          },
+          "operational_owner": {
+            "value": "network",
+            "label": "Network"
+          },
+          "readiness_state": null,
+          "replacement_state": null,
+          "tt_priority": null,
+          "tt_state": null,
+          "power_redundancy_class": {
+            "value": "dual_a_b",
+            "label": "Dual A B"
+          },
+          "bmc_required": false,
+          "console_required": true,
+          "management_method": {
+            "value": "network_console",
+            "label": "Network Console"
+          },
+          "criticality": {
+            "value": "critical",
+            "label": "Critical"
+          },
+          "service_tier": {
+            "value": "tier_0",
+            "label": "Tier 0"
+          }
+        },
+        "last_updated": "2026-12-05T10:03:34.273173Z"
+      },
+      "read_back_http_status": 200,
+      "read_back": {
+        "id": 8,
+        "url": "http://localhost:8000/api/dcim/devices/8/",
+        "asset_tag": "SIM-AT-BRK-B01-0001",
+        "custom_fields": {
+          "bgp_asn": {
+            "id": 1,
+            "url": "http://localhost:8000/api/ipam/asns/1/",
+            "display": "AS65001",
+            "asn": 65001,
+            "description": "Fabric-A Spine"
+          },
+          "ansible_managed": false,
+          "automation_owner": {
+            "value": "python",
+            "label": "Python"
+          },
+          "desired_state": {
+            "value": "present",
+            "label": "Present"
+          },
+          "terraform_managed": false,
+          "change_ticket": "CHG-18B-1-OWNERSHIP",
+          "incident_ticket": null,
+          "replacement_authorized": false,
+          "replacement_ticket": null,
+          "brick_id": "BRK-B01",
+          "fabric_domain": {
+            "value": "fabric_a",
+            "label": "Fabric A"
+          },
+          "failure_domain": {
+            "value": "a",
+            "label": "A"
+          },
+          "alerting_enabled": true,
+          "monitoring_profile": {
+            "value": "network",
+            "label": "Network"
+          },
+          "telemetry_enabled": true,
+          "asset_identity_source": {
+            "value": "simulated",
+            "label": "Simulated (synthetic lab identifier)"
+          },
+          "commissioning_state": {
+            "value": "complete",
+            "label": "Complete"
+          },
+          "health_state": null,
+          "last_health_event": null,
+          "lifecycle_state": {
+            "value": "active",
+            "label": "Active"
+          },
+          "operational_owner": {
+            "value": "network",
+            "label": "Network"
+          },
+          "readiness_state": null,
+          "replacement_state": null,
+          "tt_priority": null,
+          "tt_state": null,
+          "power_redundancy_class": {
+            "value": "dual_a_b",
+            "label": "Dual A B"
+          },
+          "bmc_required": false,
+          "console_required": true,
+          "management_method": {
+            "value": "network_console",
+            "label": "Network Console"
+          },
+          "criticality": {
+            "value": "critical",
+            "label": "Critical"
+          },
+          "service_tier": {
+            "value": "tier_0",
+            "label": "Tier 0"
+          }
+        },
+        "last_updated": "2026-12-05T10:03:34.273173Z"
+      },
+      "outcome": "HTTP_SUCCESS_AND_CONVERGED",
+      "object_type": "dcim.device",
+      "journal_entry": 1159
+    },
+    {
+      "kind": "update",
+      "endpoint": "dcim/devices/",
+      "target": "DUB-B01-R01|dub-b01-r01-oob-sw-a",
+      "payload": {
+        "asset_tag": "SIM-AT-BRK-B01-0002",
+        "custom_fields": {
+          "asset_identity_source": "simulated"
+        }
+      },
+      "previous": {
+        "asset_tag": null,
+        "cf.asset_identity_source": null
+      },
+      "reason": "synthetic asset identity (SIM-AT-*); serial intentionally empty",
+      "http_status": 200,
+      "object_id": 24,
+      "http_response": {
+        "id": 24,
+        "url": "http://localhost:8000/api/dcim/devices/24/",
+        "asset_tag": "SIM-AT-BRK-B01-0002",
+        "custom_fields": {
+          "bgp_asn": null,
+          "ansible_managed": null,
+          "automation_owner": {
+            "value": "python",
+            "label": "Python"
+          },
+          "desired_state": {
+            "value": "present",
+            "label": "Present"
+          },
+          "terraform_managed": null,
+          "change_ticket": "CHG-18C-2B-4-COMMISSION",
+          "incident_ticket": null,
+          "replacement_authorized": null,
+          "replacement_ticket": null,
+          "brick_id": "BRK-B01",
+          "fabric_domain": {
+            "value": "not_applicable",
+            "label": "Not Applicable"
+          },
+          "failure_domain": {
+            "value": "a",
+            "label": "A"
+          },
+          "alerting_enabled": null,
+          "monitoring_profile": null,
+          "telemetry_enabled": null,
+          "asset_identity_source": {
+            "value": "simulated",
+            "label": "Simulated (synthetic lab identifier)"
+          },
+          "commissioning_state": {
+            "value": "complete",
+            "label": "Complete"
+          },
+          "health_state": null,
+          "last_health_event": null,
+          "lifecycle_state": {
+            "value": "active",
+            "label": "Active"
+          },
+          "operational_owner": {
+            "value": "network",
+            "label": "Network"
+          },
+          "readiness_state": null,
+          "replacement_state": null,
+          "tt_priority": null,
+          "tt_state": null,
+          "power_redundancy_class": {
+            "value": "dual_a_b",
+            "label": "Dual A B"
+          },
+          "bmc_required": null,
+          "console_required": null,
+          "management_method": {
+            "value": "network",
+            "label": "Network"
+          },
+          "criticality": null,
+          "service_tier": null
+        },
+        "last_updated": "2026-12-05T10:03:35.334434Z"
+      },
+      "read_back_http_status": 200,
+      "read_back": {
+        "id": 24,
+        "url": "http://localhost:8000/api/dcim/devices/24/",
+        "asset_tag": "SIM-AT-BRK-B01-0002",
+        "custom_fields": {
+          "bgp_asn": null,
+          "ansible_managed": null,
+          "automation_owner": {
+            "value": "python",
+            "label": "Python"
+          },
+          "desired_state": {
+            "value": "present",
+            "label": "Present"
+          },
+          "terraform_managed": null,
+          "change_ticket": "CHG-18C-2B-4-COMMISSION",
+          "incident_ticket": null,
+          "replacement_authorized": null,
+          "replacement_ticket": null,
+          "brick_id": "BRK-B01",
+          "fabric_domain": {
+            "value": "not_applicable",
+            "label": "Not Applicable"
+          },
+          "failure_domain": {
+            "value": "a",
+            "label": "A"
+          },
+          "alerting_enabled": null,
+          "monitoring_profile": null,
+          "telemetry_enabled": null,
+          "asset_identity_source": {
+            "value": "simulated",
+            "label": "Simulated (synthetic lab identifier)"
+          },
+          "commissioning_state": {
+            "value": "complete",
+            "label": "Complete"
+          },
+          "health_state": null,
+          "last_health_event": null,
+          "lifecycle_state": {
+            "value": "active",
+            "label": "Active"
+          },
+          "operational_owner": {
+            "value": "network",
+            "label": "Network"
+          },
+          "readiness_state": null,
+          "replacement_state": null,
+          "tt_priority": null,
+          "tt_state": null,
+          "power_redundancy_class": {
+            "value": "dual_a_b",
+            "label": "Dual A B"
+          },
+          "bmc_required": null,
+          "console_required": null,
+          "management_method": {
+            "value": "network",
+            "label": "Network"
+          },
+          "criticality": null,
+          "service_tier": null
+        },
+        "last_updated": "2026-12-05T10:03:35.334434Z"
+      },
+      "outcome": "HTTP_SUCCESS_AND_CONVERGED",
+      "object_type": "dcim.device",
+      "journal_entry": 1160
+    },
+    {
+      "kind": "update",
+      "endpoint": "dcim/devices/",
+      "target": "DUB-B01-R02|dub-b01-spine-b",
+      "payload": {
+        "asset_tag": "SIM-AT-BRK-B01-0004",
+        "custom_fields": {
+          "asset_identity_source": "simulated"
+        }
+      },
+      "previous": {
+        "asset_tag": null,
+        "cf.asset_identity_source": null
+      },
+      "reason": "synthetic asset identity (SIM-AT-*); serial intentionally empty",
+      "http_status": 200,
+      "object_id": 9,
+      "http_response": {
+        "id": 9,
+        "url": "http://localhost:8000/api/dcim/devices/9/",
+        "asset_tag": "SIM-AT-BRK-B01-0004",
+        "custom_fields": {
+          "bgp_asn": {
+            "id": 2,
+            "url": "http://localhost:8000/api/ipam/asns/2/",
+            "display": "AS65002",
+            "asn": 65002,
+            "description": "Fabric-B Spine"
+          },
+          "ansible_managed": false,
+          "automation_owner": {
+            "value": "python",
+            "label": "Python"
+          },
+          "desired_state": {
+            "value": "present",
+            "label": "Present"
+          },
+          "terraform_managed": false,
+          "change_ticket": "CHG-18B-1-OWNERSHIP",
+          "incident_ticket": null,
+          "replacement_authorized": false,
+          "replacement_ticket": null,
+          "brick_id": "BRK-B01",
+          "fabric_domain": {
+            "value": "fabric_b",
+            "label": "Fabric B"
+          },
+          "failure_domain": {
+            "value": "b",
+            "label": "B"
+          },
+          "alerting_enabled": true,
+          "monitoring_profile": {
+            "value": "network",
+            "label": "Network"
+          },
+          "telemetry_enabled": true,
+          "asset_identity_source": {
+            "value": "simulated",
+            "label": "Simulated (synthetic lab identifier)"
+          },
+          "commissioning_state": {
+            "value": "complete",
+            "label": "Complete"
+          },
+          "health_state": null,
+          "last_health_event": null,
+          "lifecycle_state": {
+            "value": "active",
+            "label": "Active"
+          },
+          "operational_owner": {
+            "value": "network",
+            "label": "Network"
+          },
+          "readiness_state": null,
+          "replacement_state": null,
+          "tt_priority": null,
+          "tt_state": null,
+          "power_redundancy_class": {
+            "value": "dual_a_b",
+            "label": "Dual A B"
+          },
+          "bmc_required": false,
+          "console_required": true,
+          "management_method": {
+            "value": "network_console",
+            "label": "Network Console"
+          },
+          "criticality": {
+            "value": "critical",
+            "label": "Critical"
+          },
+          "service_tier": {
+            "value": "tier_0",
+            "label": "Tier 0"
+          }
+        },
+        "last_updated": "2026-12-05T10:03:36.318247Z"
+      },
+      "read_back_http_status": 200,
+      "read_back": {
+        "id": 9,
+        "url": "http://localhost:8000/api/dcim/devices/9/",
+        "asset_tag": "SIM-AT-BRK-B01-0004",
+        "custom_fields": {
+          "bgp_asn": {
+            "id": 2,
+            "url": "http://localhost:8000/api/ipam/asns/2/",
+            "display": "AS65002",
+            "asn": 65002,
+            "description": "Fabric-B Spine"
+          },
+          "ansible_managed": false,
+          "automation_owner": {
+            "value": "python",
+            "label": "Python"
+          },
+          "desired_state": {
+            "value": "present",
+            "label": "Present"
+          },
+          "terraform_managed": false,
+          "change_ticket": "CHG-18B-1-OWNERSHIP",
+          "incident_ticket": null,
+          "replacement_authorized": false,
+          "replacement_ticket": null,
+          "brick_id": "BRK-B01",
+          "fabric_domain": {
+            "value": "fabric_b",
+            "label": "Fabric B"
+          },
+          "failure_domain": {
+            "value": "b",
+            "label": "B"
+          },
+          "alerting_enabled": true,
+          "monitoring_profile": {
+            "value": "network",
+            "label": "Network"
+          },
+          "telemetry_enabled": true,
+          "asset_identity_source": {
+            "value": "simulated",
+            "label": "Simulated (synthetic lab identifier)"
+          },
+          "commissioning_state": {
+            "value": "complete",
+            "label": "Complete"
+          },
+          "health_state": null,
+          "last_health_event": null,
+          "lifecycle_state": {
+            "value": "active",
+            "label": "Active"
+          },
+          "operational_owner": {
+            "value": "network",
+            "label": "Network"
+          },
+          "readiness_state": null,
+          "replacement_state": null,
+          "tt_priority": null,
+          "tt_state": null,
+          "power_redundancy_class": {
+            "value": "dual_a_b",
+            "label": "Dual A B"
+          },
+          "bmc_required": false,
+          "console_required": true,
+          "management_method": {
+            "value": "network_console",
+            "label": "Network Console"
+          },
+          "criticality": {
+            "value": "critical",
+            "label": "Critical"
+          },
+          "service_tier": {
+            "value": "tier_0",
+            "label": "Tier 0"
+          }
+        },
+        "last_updated": "2026-12-05T10:03:36.318247Z"
+      },
+      "outcome": "HTTP_SUCCESS_AND_CONVERGED",
+      "object_type": "dcim.device",
+      "journal_entry": 1161
+    },
+    {
+      "kind": "update",
+      "endpoint": "dcim/devices/",
+      "target": "DUB-B01-R02|dub-b01-r02-oob-sw-b",
+      "payload": {
+        "asset_tag": "SIM-AT-BRK-B01-0005",
+        "custom_fields": {
+          "asset_identity_source": "simulated"
+        }
+      },
+      "previous": {
+        "asset_tag": null,
+        "cf.asset_identity_source": null
+      },
+      "reason": "synthetic asset identity (SIM-AT-*); serial intentionally empty",
+      "http_status": 200,
+      "object_id": 25,
+      "http_response": {
+        "id": 25,
+        "url": "http://localhost:8000/api/dcim/devices/25/",
+        "asset_tag": "SIM-AT-BRK-B01-0005",
+        "custom_fields": {
+          "bgp_asn": null,
+          "ansible_managed": null,
+          "automation_owner": {
+            "value": "python",
+            "label": "Python"
+          },
+          "desired_state": {
+            "value": "present",
+            "label": "Present"
+          },
+          "terraform_managed": null,
+          "change_ticket": "CHG-18C-2B-4-COMMISSION",
+          "incident_ticket": null,
+          "replacement_authorized": null,
+          "replacement_ticket": null,
+          "brick_id": "BRK-B01",
+          "fabric_domain": {
+            "value": "not_applicable",
+            "label": "Not Applicable"
+          },
+          "failure_domain": {
+            "value": "b",
+            "label": "B"
+          },
+          "alerting_enabled": null,
+          "monitoring_profile": null,
+          "telemetry_enabled": null,
+          "asset_identity_source": {
+            "value": "simulated",
+            "label": "Simulated (synthetic lab identifier)"
+          },
+          "commissioning_state": {
+            "value": "complete",
+            "label": "Complete"
+          },
+          "health_state": null,
+          "last_health_event": null,
+          "lifecycle_state": {
+            "value": "active",
+            "label": "Active"
+          },
+          "operational_owner": {
+            "value": "network",
+            "label": "Network"
+          },
+          "readiness_state": null,
+          "replacement_state": null,
+          "tt_priority": null,
+          "tt_state": null,
+          "power_redundancy_class": {
+            "value": "dual_a_b",
+            "label": "Dual A B"
+          },
+          "bmc_required": null,
+          "console_required": null,
+          "management_method": {
+            "value": "network",
+            "label": "Network"
+          },
+          "criticality": null,
+          "service_tier": null
+        },
+        "last_updated": "2026-12-05T10:03:37.537175Z"
+      },
+      "read_back_http_status": 200,
+      "read_back": {
+        "id": 25,
+        "url": "http://localhost:8000/api/dcim/devices/25/",
+        "asset_tag": "SIM-AT-BRK-B01-0005",
+        "custom_fields": {
+          "bgp_asn": null,
+          "ansible_managed": null,
+          "automation_owner": {
+            "value": "python",
+            "label": "Python"
+          },
+          "desired_state": {
+            "value": "present",
+            "label": "Present"
+          },
+          "terraform_managed": null,
+          "change_ticket": "CHG-18C-2B-4-COMMISSION",
+          "incident_ticket": null,
+          "replacement_authorized": null,
+          "replacement_ticket": null,
+          "brick_id": "BRK-B01",
+          "fabric_domain": {
+            "value": "not_applicable",
+            "label": "Not Applicable"
+          },
+          "failure_domain": {
+            "value": "b",
+            "label": "B"
+          },
+          "alerting_enabled": null,
+          "monitoring_profile": null,
+          "telemetry_enabled": null,
+          "asset_identity_source": {
+            "value": "simulated",
+            "label": "Simulated (synthetic lab identifier)"
+          },
+          "commissioning_state": {
+            "value": "complete",
+            "label": "Complete"
+          },
+          "health_state": null,
+          "last_health_event": null,
+          "lifecycle_state": {
+            "value": "active",
+            "label": "Active"
+          },
+          "operational_owner": {
+            "value": "network",
+            "label": "Network"
+          },
+          "readiness_state": null,
+          "replacement_state": null,
+          "tt_priority": null,
+          "tt_state": null,
+          "power_redundancy_class": {
+            "value": "dual_a_b",
+            "label": "Dual A B"
+          },
+          "bmc_required": null,
+          "console_required": null,
+          "management_method": {
+            "value": "network",
+            "label": "Network"
+          },
+          "criticality": null,
+          "service_tier": null
+        },
+        "last_updated": "2026-12-05T10:03:37.537175Z"
+      },
+      "outcome": "HTTP_SUCCESS_AND_CONVERGED",
+      "object_type": "dcim.device",
+      "journal_entry": 1162
+    },
+    {
+      "kind": "update",
+      "endpoint": "dcim/devices/",
+      "target": "DUB-B01-R02|dub-b01-r02-cs-b",
+      "payload": {
+        "asset_tag": "SIM-AT-BRK-B01-0006",
+        "custom_fields": {
+          "asset_identity_source": "simulated"
+        }
+      },
+      "previous": {
+        "asset_tag": null,
+        "cf.asset_identity_source": null
+      },
+      "reason": "synthetic asset identity (SIM-AT-*); serial intentionally empty",
+      "http_status": 200,
+      "object_id": 27,
+      "http_response": {
+        "id": 27,
+        "url": "http://localhost:8000/api/dcim/devices/27/",
+        "asset_tag": "SIM-AT-BRK-B01-0006",
+        "custom_fields": {
+          "bgp_asn": null,
+          "ansible_managed": null,
+          "automation_owner": {
+            "value": "python",
+            "label": "Python"
+          },
+          "desired_state": {
+            "value": "present",
+            "label": "Present"
+          },
+          "terraform_managed": null,
+          "change_ticket": "CHG-18C-2B-4-COMMISSION",
+          "incident_ticket": null,
+          "replacement_authorized": null,
+          "replacement_ticket": null,
+          "brick_id": "BRK-B01",
+          "fabric_domain": {
+            "value": "not_applicable",
+            "label": "Not Applicable"
+          },
+          "failure_domain": {
+            "value": "b",
+            "label": "B"
+          },
+          "alerting_enabled": null,
+          "monitoring_profile": null,
+          "telemetry_enabled": null,
+          "asset_identity_source": {
+            "value": "simulated",
+            "label": "Simulated (synthetic lab identifier)"
+          },
+          "commissioning_state": {
+            "value": "complete",
+            "label": "Complete"
+          },
+          "health_state": null,
+          "last_health_event": null,
+          "lifecycle_state": {
+            "value": "active",
+            "label": "Active"
+          },
+          "operational_owner": {
+            "value": "network",
+            "label": "Network"
+          },
+          "readiness_state": null,
+          "replacement_state": null,
+          "tt_priority": null,
+          "tt_state": null,
+          "power_redundancy_class": {
+            "value": "dual_a_b",
+            "label": "Dual A B"
+          },
+          "bmc_required": null,
+          "console_required": null,
+          "management_method": {
+            "value": "network",
+            "label": "Network"
+          },
+          "criticality": null,
+          "service_tier": null
+        },
+        "last_updated": "2026-12-05T10:03:38.230584Z"
+      },
+      "read_back_http_status": 200,
+      "read_back": {
+        "id": 27,
+        "url": "http://localhost:8000/api/dcim/devices/27/",
+        "asset_tag": "SIM-AT-BRK-B01-0006",
+        "custom_fields": {
+          "bgp_asn": null,
+          "ansible_managed": null,
+          "automation_owner": {
+            "value": "python",
+            "label": "Python"
+          },
+          "desired_state": {
+            "value": "present",
+            "label": "Present"
+          },
+          "terraform_managed": null,
+          "change_ticket": "CHG-18C-2B-4-COMMISSION",
+          "incident_ticket": null,
+          "replacement_authorized": null,
+          "replacement_ticket": null,
+          "brick_id": "BRK-B01",
+          "fabric_domain": {
+            "value": "not_applicable",
+            "label": "Not Applicable"
+          },
+          "failure_domain": {
+            "value": "b",
+            "label": "B"
+          },
+          "alerting_enabled": null,
+          "monitoring_profile": null,
+          "telemetry_enabled": null,
+          "asset_identity_source": {
+            "value": "simulated",
+            "label": "Simulated (synthetic lab identifier)"
+          },
+          "commissioning_state": {
+            "value": "complete",
+            "label": "Complete"
+          },
+          "health_state": null,
+          "last_health_event": null,
+          "lifecycle_state": {
+            "value": "active",
+            "label": "Active"
+          },
+          "operational_owner": {
+            "value": "network",
+            "label": "Network"
+          },
+          "readiness_state": null,
+          "replacement_state": null,
+          "tt_priority": null,
+          "tt_state": null,
+          "power_redundancy_class": {
+            "value": "dual_a_b",
+            "label": "Dual A B"
+          },
+          "bmc_required": null,
+          "console_required": null,
+          "management_method": {
+            "value": "network",
+            "label": "Network"
+          },
+          "criticality": null,
+          "service_tier": null
+        },
+        "last_updated": "2026-12-05T10:03:38.230584Z"
+      },
+      "outcome": "HTTP_SUCCESS_AND_CONVERGED",
+      "object_type": "dcim.device",
+      "journal_entry": 1163
+    },
+    {
+      "kind": "update",
+      "endpoint": "dcim/devices/",
+      "target": "DUB-B01-R03|dub-b01-r03-tor-a",
+      "payload": {
+        "asset_tag": "SIM-AT-BRK-B01-0007",
+        "custom_fields": {
+          "asset_identity_source": "simulated"
+        }
+      },
+      "previous": {
+        "asset_tag": null,
+        "cf.asset_identity_source": null
+      },
+      "reason": "synthetic asset identity (SIM-AT-*); serial intentionally empty",
+      "http_status": 200,
+      "object_id": 10,
+      "http_response": {
+        "id": 10,
+        "url": "http://localhost:8000/api/dcim/devices/10/",
+        "asset_tag": "SIM-AT-BRK-B01-0007",
+        "custom_fields": {
+          "bgp_asn": {
+            "id": 3,
+            "url": "http://localhost:8000/api/ipam/asns/3/",
+            "display": "AS65111",
+            "asn": 65111,
+            "description": "BRK-B01 ToR ASN - dub-b01-r03-tor-a"
+          },
+          "ansible_managed": false,
+          "automation_owner": {
+            "value": "python",
+            "label": "Python"
+          },
+          "desired_state": {
+            "value": "present",
+            "label": "Present"
+          },
+          "terraform_managed": false,
+          "change_ticket": "CHG-18B-1-OWNERSHIP",
+          "incident_ticket": null,
+          "replacement_authorized": false,
+          "replacement_ticket": null,
+          "brick_id": "BRK-B01",
+          "fabric_domain": {
+            "value": "fabric_a",
+            "label": "Fabric A"
+          },
+          "failure_domain": {
+            "value": "a",
+            "label": "A"
+          },
+          "alerting_enabled": true,
+          "monitoring_profile": {
+            "value": "network",
+            "label": "Network"
+          },
+          "telemetry_enabled": true,
+          "asset_identity_source": {
+            "value": "simulated",
+            "label": "Simulated (synthetic lab identifier)"
+          },
+          "commissioning_state": {
+            "value": "complete",
+            "label": "Complete"
+          },
+          "health_state": null,
+          "last_health_event": null,
+          "lifecycle_state": {
+            "value": "active",
+            "label": "Active"
+          },
+          "operational_owner": {
+            "value": "network",
+            "label": "Network"
+          },
+          "readiness_state": null,
+          "replacement_state": null,
+          "tt_priority": null,
+          "tt_state": null,
+          "power_redundancy_class": {
+            "value": "dual_a_b",
+            "label": "Dual A B"
+          },
+          "bmc_required": false,
+          "console_required": true,
+          "management_method": {
+            "value": "network_console",
+            "label": "Network Console"
+          },
+          "criticality": {
+            "value": "high",
+            "label": "High"
+          },
+          "service_tier": {
+            "value": "tier_1",
+            "label": "Tier 1"
+          }
+        },
+        "last_updated": "2026-12-05T10:03:39.008887Z"
+      },
+      "read_back_http_status": 200,
+      "read_back": {
+        "id": 10,
+        "url": "http://localhost:8000/api/dcim/devices/10/",
+        "asset_tag": "SIM-AT-BRK-B01-0007",
+        "custom_fields": {
+          "bgp_asn": {
+            "id": 3,
+            "url": "http://localhost:8000/api/ipam/asns/3/",
+            "display": "AS65111",
+            "asn": 65111,
+            "description": "BRK-B01 ToR ASN - dub-b01-r03-tor-a"
+          },
+          "ansible_managed": false,
+          "automation_owner": {
+            "value": "python",
+            "label": "Python"
+          },
+          "desired_state": {
+            "value": "present",
+            "label": "Present"
+          },
+          "terraform_managed": false,
+          "change_ticket": "CHG-18B-1-OWNERSHIP",
+          "incident_ticket": null,
+          "replacement_authorized": false,
+          "replacement_ticket": null,
+          "brick_id": "BRK-B01",
+          "fabric_domain": {
+            "value": "fabric_a",
+            "label": "Fabric A"
+          },
+          "failure_domain": {
+            "value": "a",
+            "label": "A"
+          },
+          "alerting_enabled": true,
+          "monitoring_profile": {
+            "value": "network",
+            "label": "Network"
+          },
+          "telemetry_enabled": true,
+          "asset_identity_source": {
+            "value": "simulated",
+            "label": "Simulated (synthetic lab identifier)"
+          },
+          "commissioning_state": {
+            "value": "complete",
+            "label": "Complete"
+          },
+          "health_state": null,
+          "last_health_event": null,
+          "lifecycle_state": {
+            "value": "active",
+            "label": "Active"
+          },
+          "operational_owner": {
+            "value": "network",
+            "label": "Network"
+          },
+          "readiness_state": null,
+          "replacement_state": null,
+          "tt_priority": null,
+          "tt_state": null,
+          "power_redundancy_class": {
+            "value": "dual_a_b",
+            "label": "Dual A B"
+          },
+          "bmc_required": false,
+          "console_required": true,
+          "management_method": {
+            "value": "network_console",
+            "label": "Network Console"
+          },
+          "criticality": {
+            "value": "high",
+            "label": "High"
+          },
+          "service_tier": {
+            "value": "tier_1",
+            "label": "Tier 1"
+          }
+        },
+        "last_updated": "2026-12-05T10:03:39.008887Z"
+      },
+      "outcome": "HTTP_SUCCESS_AND_CONVERGED",
+      "object_type": "dcim.device",
+      "journal_entry": 1164
+    },
+    {
+      "kind": "update",
+      "endpoint": "dcim/devices/",
+      "target": "DUB-B01-R03|dub-b01-r03-tor-b",
+      "payload": {
+        "asset_tag": "SIM-AT-BRK-B01-0008",
+        "custom_fields": {
+          "asset_identity_source": "simulated"
+        }
+      },
+      "previous": {
+        "asset_tag": null,
+        "cf.asset_identity_source": null
+      },
+      "reason": "synthetic asset identity (SIM-AT-*); serial intentionally empty",
+      "http_status": 200,
+      "object_id": 11,
+      "http_response": {
+        "id": 11,
+        "url": "http://localhost:8000/api/dcim/devices/11/",
+        "asset_tag": "SIM-AT-BRK-B01-0008",
+        "custom_fields": {
+          "bgp_asn": {
+            "id": 4,
+            "url": "http://localhost:8000/api/ipam/asns/4/",
+            "display": "AS65112",
+            "asn": 65112,
+            "description": "BRK-B01 ToR ASN - dub-b01-r03-tor-b"
+          },
+          "ansible_managed": false,
+          "automation_owner": {
+            "value": "python",
+            "label": "Python"
+          },
+          "desired_state": {
+            "value": "present",
+            "label": "Present"
+          },
+          "terraform_managed": false,
+          "change_ticket": "CHG-18B-1-OWNERSHIP",
+          "incident_ticket": null,
+          "replacement_authorized": false,
+          "replacement_ticket": null,
+          "brick_id": "BRK-B01",
+          "fabric_domain": {
+            "value": "fabric_b",
+            "label": "Fabric B"
+          },
+          "failure_domain": {
+            "value": "b",
+            "label": "B"
+          },
+          "alerting_enabled": true,
+          "monitoring_profile": {
+            "value": "network",
+            "label": "Network"
+          },
+          "telemetry_enabled": true,
+          "asset_identity_source": {
+            "value": "simulated",
+            "label": "Simulated (synthetic lab identifier)"
+          },
+          "commissioning_state": {
+            "value": "complete",
+            "label": "Complete"
+          },
+          "health_state": null,
+          "last_health_event": null,
+          "lifecycle_state": {
+            "value": "active",
+            "label": "Active"
+          },
+          "operational_owner": {
+            "value": "network",
+            "label": "Network"
+          },
+          "readiness_state": null,
+          "replacement_state": null,
+          "tt_priority": null,
+          "tt_state": null,
+          "power_redundancy_class": {
+            "value": "dual_a_b",
+            "label": "Dual A B"
+          },
+          "bmc_required": false,
+          "console_required": true,
+          "management_method": {
+            "value": "network_console",
+            "label": "Network Console"
+          },
+          "criticality": {
+            "value": "high",
+            "label": "High"
+          },
+          "service_tier": {
+            "value": "tier_1",
+            "label": "Tier 1"
+          }
+        },
+        "last_updated": "2026-12-05T10:03:39.897851Z"
+      },
+      "read_back_http_status": 200,
+      "read_back": {
+        "id": 11,
+        "url": "http://localhost:8000/api/dcim/devices/11/",
+        "asset_tag": "SIM-AT-BRK-B01-0008",
+        "custom_fields": {
+          "bgp_asn": {
+            "id": 4,
+            "url": "http://localhost:8000/api/ipam/asns/4/",
+            "display": "AS65112",
+            "asn": 65112,
+            "description": "BRK-B01 ToR ASN - dub-b01-r03-tor-b"
+          },
+          "ansible_managed": false,
+          "automation_owner": {
+            "value": "python",
+            "label": "Python"
+          },
+          "desired_state": {
+            "value": "present",
+            "label": "Present"
+          },
+          "terraform_managed": false,
+          "change_ticket": "CHG-18B-1-OWNERSHIP",
+          "incident_ticket": null,
+          "replacement_authorized": false,
+          "replacement_ticket": null,
+          "brick_id": "BRK-B01",
+          "fabric_domain": {
+            "value": "fabric_b",
+            "label": "Fabric B"
+          },
+          "failure_domain": {
+            "value": "b",
+            "label": "B"
+          },
+          "alerting_enabled": true,
+          "monitoring_profile": {
+            "value": "network",
+            "label": "Network"
+          },
+          "telemetry_enabled": true,
+          "asset_identity_source": {
+            "value": "simulated",
+            "label": "Simulated (synthetic lab identifier)"
+          },
+          "commissioning_state": {
+            "value": "complete",
+            "label": "Complete"
+          },
+          "health_state": null,
+          "last_health_event": null,
+          "lifecycle_state": {
+            "value": "active",
+            "label": "Active"
+          },
+          "operational_owner": {
+            "value": "network",
+            "label": "Network"
+          },
+          "readiness_state": null,
+          "replacement_state": null,
+          "tt_priority": null,
+          "tt_state": null,
+          "power_redundancy_class": {
+            "value": "dual_a_b",
+            "label": "Dual A B"
+          },
+          "bmc_required": false,
+          "console_required": true,
+          "management_method": {
+            "value": "network_console",
+            "label": "Network Console"
+          },
+          "criticality": {
+            "value": "high",
+            "label": "High"
+          },
+          "service_tier": {
+            "value": "tier_1",
+            "label": "Tier 1"
+          }
+        },
+        "last_updated": "2026-12-05T10:03:39.897851Z"
+      },
+      "outcome": "HTTP_SUCCESS_AND_CONVERGED",
+      "object_type": "dcim.device",
+      "journal_entry": 1165
+    },
+    {
+      "kind": "update",
+      "endpoint": "dcim/devices/",
+      "target": "DUB-B01-R04|dub-b01-r04-tor-a",
+      "payload": {
+        "asset_tag": "SIM-AT-BRK-B01-0009",
+        "custom_fields": {
+          "asset_identity_source": "simulated"
+        }
+      },
+      "previous": {
+        "asset_tag": null,
+        "cf.asset_identity_source": null
+      },
+      "reason": "synthetic asset identity (SIM-AT-*); serial intentionally empty",
+      "http_status": 200,
+      "object_id": 12,
+      "http_response": {
+        "id": 12,
+        "url": "http://localhost:8000/api/dcim/devices/12/",
+        "asset_tag": "SIM-AT-BRK-B01-0009",
+        "custom_fields": {
+          "bgp_asn": {
+            "id": 5,
+            "url": "http://localhost:8000/api/ipam/asns/5/",
+            "display": "AS65113",
+            "asn": 65113,
+            "description": "BRK-B01 ToR ASN - dub-b01-r04-tor-a"
+          },
+          "ansible_managed": false,
+          "automation_owner": {
+            "value": "python",
+            "label": "Python"
+          },
+          "desired_state": {
+            "value": "present",
+            "label": "Present"
+          },
+          "terraform_managed": false,
+          "change_ticket": "CHG-18B-1-OWNERSHIP",
+          "incident_ticket": null,
+          "replacement_authorized": false,
+          "replacement_ticket": null,
+          "brick_id": "BRK-B01",
+          "fabric_domain": {
+            "value": "fabric_a",
+            "label": "Fabric A"
+          },
+          "failure_domain": {
+            "value": "a",
+            "label": "A"
+          },
+          "alerting_enabled": true,
+          "monitoring_profile": {
+            "value": "network",
+            "label": "Network"
+          },
+          "telemetry_enabled": true,
+          "asset_identity_source": {
+            "value": "simulated",
+            "label": "Simulated (synthetic lab identifier)"
+          },
+          "commissioning_state": {
+            "value": "complete",
+            "label": "Complete"
+          },
+          "health_state": null,
+          "last_health_event": null,
+          "lifecycle_state": {
+            "value": "active",
+            "label": "Active"
+          },
+          "operational_owner": {
+            "value": "network",
+            "label": "Network"
+          },
+          "readiness_state": null,
+          "replacement_state": null,
+          "tt_priority": null,
+          "tt_state": null,
+          "power_redundancy_class": {
+            "value": "dual_a_b",
+            "label": "Dual A B"
+          },
+          "bmc_required": false,
+          "console_required": true,
+          "management_method": {
+            "value": "network_console",
+            "label": "Network Console"
+          },
+          "criticality": {
+            "value": "high",
+            "label": "High"
+          },
+          "service_tier": {
+            "value": "tier_1",
+            "label": "Tier 1"
+          }
+        },
+        "last_updated": "2026-12-05T10:03:40.671567Z"
+      },
+      "read_back_http_status": 200,
+      "read_back": {
+        "id": 12,
+        "url": "http://localhost:8000/api/dcim/devices/12/",
+        "asset_tag": "SIM-AT-BRK-B01-0009",
+        "custom_fields": {
+          "bgp_asn": {
+            "id": 5,
+            "url": "http://localhost:8000/api/ipam/asns/5/",
+            "display": "AS65113",
+            "asn": 65113,
+            "description": "BRK-B01 ToR ASN - dub-b01-r04-tor-a"
+          },
+          "ansible_managed": false,
+          "automation_owner": {
+            "value": "python",
+            "label": "Python"
+          },
+          "desired_state": {
+            "value": "present",
+            "label": "Present"
+          },
+          "terraform_managed": false,
+          "change_ticket": "CHG-18B-1-OWNERSHIP",
+          "incident_ticket": null,
+          "replacement_authorized": false,
+          "replacement_ticket": null,
+          "brick_id": "BRK-B01",
+          "fabric_domain": {
+            "value": "fabric_a",
+            "label": "Fabric A"
+          },
+          "failure_domain": {
+            "value": "a",
+            "label": "A"
+          },
+          "alerting_enabled": true,
+          "monitoring_profile": {
+            "value": "network",
+            "label": "Network"
+          },
+          "telemetry_enabled": true,
+          "asset_identity_source": {
+            "value": "simulated",
+            "label": "Simulated (synthetic lab identifier)"
+          },
+          "commissioning_state": {
+            "value": "complete",
+            "label": "Complete"
+          },
+          "health_state": null,
+          "last_health_event": null,
+          "lifecycle_state": {
+            "value": "active",
+            "label": "Active"
+          },
+          "operational_owner": {
+            "value": "network",
+            "label": "Network"
+          },
+          "readiness_state": null,
+          "replacement_state": null,
+          "tt_priority": null,
+          "tt_state": null,
+          "power_redundancy_class": {
+            "value": "dual_a_b",
+            "label": "Dual A B"
+          },
+          "bmc_required": false,
+          "console_required": true,
+          "management_method": {
+            "value": "network_console",
+            "label": "Network Console"
+          },
+          "criticality": {
+            "value": "high",
+            "label": "High"
+          },
+          "service_tier": {
+            "value": "tier_1",
+            "label": "Tier 1"
+          }
+        },
+        "last_updated": "2026-12-05T10:03:40.671567Z"
+      },
+      "outcome": "HTTP_SUCCESS_AND_CONVERGED",
+      "object_type": "dcim.device",
+      "journal_entry": 1166
+    },
+    {
+      "kind": "update",
+      "endpoint": "dcim/devices/",
+      "target": "DUB-B01-R04|dub-b01-r04-tor-b",
+      "payload": {
+        "asset_tag": "SIM-AT-BRK-B01-0010",
+        "custom_fields": {
+          "asset_identity_source": "simulated"
+        }
+      },
+      "previous": {
+        "asset_tag": null,
+        "cf.asset_identity_source": null
+      },
+      "reason": "synthetic asset identity (SIM-AT-*); serial intentionally empty",
+      "http_status": 200,
+      "object_id": 13,
+      "http_response": {
+        "id": 13,
+        "url": "http://localhost:8000/api/dcim/devices/13/",
+        "asset_tag": "SIM-AT-BRK-B01-0010",
+        "custom_fields": {
+          "bgp_asn": {
+            "id": 6,
+            "url": "http://localhost:8000/api/ipam/asns/6/",
+            "display": "AS65114",
+            "asn": 65114,
+            "description": "BRK-B01 ToR ASN - dub-b01-r04-tor-b"
+          },
+          "ansible_managed": false,
+          "automation_owner": {
+            "value": "python",
+            "label": "Python"
+          },
+          "desired_state": {
+            "value": "present",
+            "label": "Present"
+          },
+          "terraform_managed": false,
+          "change_ticket": "CHG-18B-1-OWNERSHIP",
+          "incident_ticket": null,
+          "replacement_authorized": false,
+          "replacement_ticket": null,
+          "brick_id": "BRK-B01",
+          "fabric_domain": {
+            "value": "fabric_b",
+            "label": "Fabric B"
+          },
+          "failure_domain": {
+            "value": "b",
+            "label": "B"
+          },
+          "alerting_enabled": true,
+          "monitoring_profile": {
+            "value": "network",
+            "label": "Network"
+          },
+          "telemetry_enabled": true,
+          "asset_identity_source": {
+            "value": "simulated",
+            "label": "Simulated (synthetic lab identifier)"
+          },
+          "commissioning_state": {
+            "value": "complete",
+            "label": "Complete"
+          },
+          "health_state": null,
+          "last_health_event": null,
+          "lifecycle_state": {
+            "value": "active",
+            "label": "Active"
+          },
+          "operational_owner": {
+            "value": "network",
+            "label": "Network"
+          },
+          "readiness_state": null,
+          "replacement_state": null,
+          "tt_priority": null,
+          "tt_state": null,
+          "power_redundancy_class": {
+            "value": "dual_a_b",
+            "label": "Dual A B"
+          },
+          "bmc_required": false,
+          "console_required": true,
+          "management_method": {
+            "value": "network_console",
+            "label": "Network Console"
+          },
+          "criticality": {
+            "value": "high",
+            "label": "High"
+          },
+          "service_tier": {
+            "value": "tier_1",
+            "label": "Tier 1"
+          }
+        },
+        "last_updated": "2026-12-05T10:03:41.422994Z"
+      },
+      "read_back_http_status": 200,
+      "read_back": {
+        "id": 13,
+        "url": "http://localhost:8000/api/dcim/devices/13/",
+        "asset_tag": "SIM-AT-BRK-B01-0010",
+        "custom_fields": {
+          "bgp_asn": {
+            "id": 6,
+            "url": "http://localhost:8000/api/ipam/asns/6/",
+            "display": "AS65114",
+            "asn": 65114,
+            "description": "BRK-B01 ToR ASN - dub-b01-r04-tor-b"
+          },
+          "ansible_managed": false,
+          "automation_owner": {
+            "value": "python",
+            "label": "Python"
+          },
+          "desired_state": {
+            "value": "present",
+            "label": "Present"
+          },
+          "terraform_managed": false,
+          "change_ticket": "CHG-18B-1-OWNERSHIP",
+          "incident_ticket": null,
+          "replacement_authorized": false,
+          "replacement_ticket": null,
+          "brick_id": "BRK-B01",
+          "fabric_domain": {
+            "value": "fabric_b",
+            "label": "Fabric B"
+          },
+          "failure_domain": {
+            "value": "b",
+            "label": "B"
+          },
+          "alerting_enabled": true,
+          "monitoring_profile": {
+            "value": "network",
+            "label": "Network"
+          },
+          "telemetry_enabled": true,
+          "asset_identity_source": {
+            "value": "simulated",
+            "label": "Simulated (synthetic lab identifier)"
+          },
+          "commissioning_state": {
+            "value": "complete",
+            "label": "Complete"
+          },
+          "health_state": null,
+          "last_health_event": null,
+          "lifecycle_state": {
+            "value": "active",
+            "label": "Active"
+          },
+          "operational_owner": {
+            "value": "network",
+            "label": "Network"
+          },
+          "readiness_state": null,
+          "replacement_state": null,
+          "tt_priority": null,
+          "tt_state": null,
+          "power_redundancy_class": {
+            "value": "dual_a_b",
+            "label": "Dual A B"
+          },
+          "bmc_required": false,
+          "console_required": true,
+          "management_method": {
+            "value": "network_console",
+            "label": "Network Console"
+          },
+          "criticality": {
+            "value": "high",
+            "label": "High"
+          },
+          "service_tier": {
+            "value": "tier_1",
+            "label": "Tier 1"
+          }
+        },
+        "last_updated": "2026-12-05T10:03:41.422994Z"
+      },
+      "outcome": "HTTP_SUCCESS_AND_CONVERGED",
+      "object_type": "dcim.device",
+      "journal_entry": 1167
+    },
+    {
+      "kind": "update",
+      "endpoint": "dcim/devices/",
+      "target": "DUB-B01-R05|dub-b01-r05-tor-a",
+      "payload": {
+        "asset_tag": "SIM-AT-BRK-B01-0011",
+        "custom_fields": {
+          "asset_identity_source": "simulated"
+        }
+      },
+      "previous": {
+        "asset_tag": null,
+        "cf.asset_identity_source": null
+      },
+      "reason": "synthetic asset identity (SIM-AT-*); serial intentionally empty",
+      "http_status": 200,
+      "object_id": 14,
+      "http_response": {
+        "id": 14,
+        "url": "http://localhost:8000/api/dcim/devices/14/",
+        "asset_tag": "SIM-AT-BRK-B01-0011",
+        "custom_fields": {
+          "bgp_asn": {
+            "id": 7,
+            "url": "http://localhost:8000/api/ipam/asns/7/",
+            "display": "AS65115",
+            "asn": 65115,
+            "description": "BRK-B01 ToR ASN - dub-b01-r05-tor-a"
+          },
+          "ansible_managed": false,
+          "automation_owner": {
+            "value": "python",
+            "label": "Python"
+          },
+          "desired_state": {
+            "value": "present",
+            "label": "Present"
+          },
+          "terraform_managed": false,
+          "change_ticket": "CHG-18B-1-OWNERSHIP",
+          "incident_ticket": null,
+          "replacement_authorized": false,
+          "replacement_ticket": null,
+          "brick_id": "BRK-B01",
+          "fabric_domain": {
+            "value": "fabric_a",
+            "label": "Fabric A"
+          },
+          "failure_domain": {
+            "value": "a",
+            "label": "A"
+          },
+          "alerting_enabled": true,
+          "monitoring_profile": {
+            "value": "network",
+            "label": "Network"
+          },
+          "telemetry_enabled": true,
+          "asset_identity_source": {
+            "value": "simulated",
+            "label": "Simulated (synthetic lab identifier)"
+          },
+          "commissioning_state": {
+            "value": "complete",
+            "label": "Complete"
+          },
+          "health_state": null,
+          "last_health_event": null,
+          "lifecycle_state": {
+            "value": "active",
+            "label": "Active"
+          },
+          "operational_owner": {
+            "value": "network",
+            "label": "Network"
+          },
+          "readiness_state": null,
+          "replacement_state": null,
+          "tt_priority": null,
+          "tt_state": null,
+          "power_redundancy_class": {
+            "value": "dual_a_b",
+            "label": "Dual A B"
+          },
+          "bmc_required": false,
+          "console_required": true,
+          "management_method": {
+            "value": "network_console",
+            "label": "Network Console"
+          },
+          "criticality": {
+            "value": "high",
+            "label": "High"
+          },
+          "service_tier": {
+            "value": "tier_1",
+            "label": "Tier 1"
+          }
+        },
+        "last_updated": "2026-12-05T10:03:42.157634Z"
+      },
+      "read_back_http_status": 200,
+      "read_back": {
+        "id": 14,
+        "url": "http://localhost:8000/api/dcim/devices/14/",
+        "asset_tag": "SIM-AT-BRK-B01-0011",
+        "custom_fields": {
+          "bgp_asn": {
+            "id": 7,
+            "url": "http://localhost:8000/api/ipam/asns/7/",
+            "display": "AS65115",
+            "asn": 65115,
+            "description": "BRK-B01 ToR ASN - dub-b01-r05-tor-a"
+          },
+          "ansible_managed": false,
+          "automation_owner": {
+            "value": "python",
+            "label": "Python"
+          },
+          "desired_state": {
+            "value": "present",
+            "label": "Present"
+          },
+          "terraform_managed": false,
+          "change_ticket": "CHG-18B-1-OWNERSHIP",
+          "incident_ticket": null,
+          "replacement_authorized": false,
+          "replacement_ticket": null,
+          "brick_id": "BRK-B01",
+          "fabric_domain": {
+            "value": "fabric_a",
+            "label": "Fabric A"
+          },
+          "failure_domain": {
+            "value": "a",
+            "label": "A"
+          },
+          "alerting_enabled": true,
+          "monitoring_profile": {
+            "value": "network",
+            "label": "Network"
+          },
+          "telemetry_enabled": true,
+          "asset_identity_source": {
+            "value": "simulated",
+            "label": "Simulated (synthetic lab identifier)"
+          },
+          "commissioning_state": {
+            "value": "complete",
+            "label": "Complete"
+          },
+          "health_state": null,
+          "last_health_event": null,
+          "lifecycle_state": {
+            "value": "active",
+            "label": "Active"
+          },
+          "operational_owner": {
+            "value": "network",
+            "label": "Network"
+          },
+          "readiness_state": null,
+          "replacement_state": null,
+          "tt_priority": null,
+          "tt_state": null,
+          "power_redundancy_class": {
+            "value": "dual_a_b",
+            "label": "Dual A B"
+          },
+          "bmc_required": false,
+          "console_required": true,
+          "management_method": {
+            "value": "network_console",
+            "label": "Network Console"
+          },
+          "criticality": {
+            "value": "high",
+            "label": "High"
+          },
+          "service_tier": {
+            "value": "tier_1",
+            "label": "Tier 1"
+          }
+        },
+        "last_updated": "2026-12-05T10:03:42.157634Z"
+      },
+      "outcome": "HTTP_SUCCESS_AND_CONVERGED",
+      "object_type": "dcim.device",
+      "journal_entry": 1168
+    },
+    {
+      "kind": "update",
+      "endpoint": "dcim/devices/",
+      "target": "DUB-B01-R05|dub-b01-r05-tor-b",
+      "payload": {
+        "asset_tag": "SIM-AT-BRK-B01-0012",
+        "custom_fields": {
+          "asset_identity_source": "simulated"
+        }
+      },
+      "previous": {
+        "asset_tag": null,
+        "cf.asset_identity_source": null
+      },
+      "reason": "synthetic asset identity (SIM-AT-*); serial intentionally empty",
+      "http_status": 200,
+      "object_id": 15,
+      "http_response": {
+        "id": 15,
+        "url": "http://localhost:8000/api/dcim/devices/15/",
+        "asset_tag": "SIM-AT-BRK-B01-0012",
+        "custom_fields": {
+          "bgp_asn": {
+            "id": 8,
+            "url": "http://localhost:8000/api/ipam/asns/8/",
+            "display": "AS65116",
+            "asn": 65116,
+            "description": "BRK-B01 ToR ASN - dub-b01-r05-tor-b"
+          },
+          "ansible_managed": false,
+          "automation_owner": {
+            "value": "python",
+            "label": "Python"
+          },
+          "desired_state": {
+            "value": "present",
+            "label": "Present"
+          },
+          "terraform_managed": false,
+          "change_ticket": "CHG-18B-1-OWNERSHIP",
+          "incident_ticket": null,
+          "replacement_authorized": false,
+          "replacement_ticket": null,
+          "brick_id": "BRK-B01",
+          "fabric_domain": {
+            "value": "fabric_b",
+            "label": "Fabric B"
+          },
+          "failure_domain": {
+            "value": "b",
+            "label": "B"
+          },
+          "alerting_enabled": true,
+          "monitoring_profile": {
+            "value": "network",
+            "label": "Network"
+          },
+          "telemetry_enabled": true,
+          "asset_identity_source": {
+            "value": "simulated",
+            "label": "Simulated (synthetic lab identifier)"
+          },
+          "commissioning_state": {
+            "value": "complete",
+            "label": "Complete"
+          },
+          "health_state": null,
+          "last_health_event": null,
+          "lifecycle_state": {
+            "value": "active",
+            "label": "Active"
+          },
+          "operational_owner": {
+            "value": "network",
+            "label": "Network"
+          },
+          "readiness_state": null,
+          "replacement_state": null,
+          "tt_priority": null,
+          "tt_state": null,
+          "power_redundancy_class": {
+            "value": "dual_a_b",
+            "label": "Dual A B"
+          },
+          "bmc_required": false,
+          "console_required": true,
+          "management_method": {
+            "value": "network_console",
+            "label": "Network Console"
+          },
+          "criticality": {
+            "value": "high",
+            "label": "High"
+          },
+          "service_tier": {
+            "value": "tier_1",
+            "label": "Tier 1"
+          }
+        },
+        "last_updated": "2026-12-05T10:03:43.573358Z"
+      },
+      "read_back_http_status": 200,
+      "read_back": {
+        "id": 15,
+        "url": "http://localhost:8000/api/dcim/devices/15/",
+        "asset_tag": "SIM-AT-BRK-B01-0012",
+        "custom_fields": {
+          "bgp_asn": {
+            "id": 8,
+            "url": "http://localhost:8000/api/ipam/asns/8/",
+            "display": "AS65116",
+            "asn": 65116,
+            "description": "BRK-B01 ToR ASN - dub-b01-r05-tor-b"
+          },
+          "ansible_managed": false,
+          "automation_owner": {
+            "value": "python",
+            "label": "Python"
+          },
+          "desired_state": {
+            "value": "present",
+            "label": "Present"
+          },
+          "terraform_managed": false,
+          "change_ticket": "CHG-18B-1-OWNERSHIP",
+          "incident_ticket": null,
+          "replacement_authorized": false,
+          "replacement_ticket": null,
+          "brick_id": "BRK-B01",
+          "fabric_domain": {
+            "value": "fabric_b",
+            "label": "Fabric B"
+          },
+          "failure_domain": {
+            "value": "b",
+            "label": "B"
+          },
+          "alerting_enabled": true,
+          "monitoring_profile": {
+            "value": "network",
+            "label": "Network"
+          },
+          "telemetry_enabled": true,
+          "asset_identity_source": {
+            "value": "simulated",
+            "label": "Simulated (synthetic lab identifier)"
+          },
+          "commissioning_state": {
+            "value": "complete",
+            "label": "Complete"
+          },
+          "health_state": null,
+          "last_health_event": null,
+          "lifecycle_state": {
+            "value": "active",
+            "label": "Active"
+          },
+          "operational_owner": {
+            "value": "network",
+            "label": "Network"
+          },
+          "readiness_state": null,
+          "replacement_state": null,
+          "tt_priority": null,
+          "tt_state": null,
+          "power_redundancy_class": {
+            "value": "dual_a_b",
+            "label": "Dual A B"
+          },
+          "bmc_required": false,
+          "console_required": true,
+          "management_method": {
+            "value": "network_console",
+            "label": "Network Console"
+          },
+          "criticality": {
+            "value": "high",
+            "label": "High"
+          },
+          "service_tier": {
+            "value": "tier_1",
+            "label": "Tier 1"
+          }
+        },
+        "last_updated": "2026-12-05T10:03:43.573358Z"
+      },
+      "outcome": "HTTP_SUCCESS_AND_CONVERGED",
+      "object_type": "dcim.device",
+      "journal_entry": 1169
+    },
+    {
+      "kind": "update",
+      "endpoint": "dcim/devices/",
+      "target": "DUB-B01-R06|dub-b01-r06-tor-a",
+      "payload": {
+        "asset_tag": "SIM-AT-BRK-B01-0013",
+        "custom_fields": {
+          "asset_identity_source": "simulated"
+        }
+      },
+      "previous": {
+        "asset_tag": null,
+        "cf.asset_identity_source": null
+      },
+      "reason": "synthetic asset identity (SIM-AT-*); serial intentionally empty",
+      "http_status": 200,
+      "object_id": 16,
+      "http_response": {
+        "id": 16,
+        "url": "http://localhost:8000/api/dcim/devices/16/",
+        "asset_tag": "SIM-AT-BRK-B01-0013",
+        "custom_fields": {
+          "bgp_asn": {
+            "id": 9,
+            "url": "http://localhost:8000/api/ipam/asns/9/",
+            "display": "AS65117",
+            "asn": 65117,
+            "description": "BRK-B01 ToR ASN - dub-b01-r06-tor-a"
+          },
+          "ansible_managed": false,
+          "automation_owner": {
+            "value": "python",
+            "label": "Python"
+          },
+          "desired_state": {
+            "value": "present",
+            "label": "Present"
+          },
+          "terraform_managed": false,
+          "change_ticket": "CHG-18B-1-OWNERSHIP",
+          "incident_ticket": null,
+          "replacement_authorized": false,
+          "replacement_ticket": null,
+          "brick_id": "BRK-B01",
+          "fabric_domain": {
+            "value": "fabric_a",
+            "label": "Fabric A"
+          },
+          "failure_domain": {
+            "value": "a",
+            "label": "A"
+          },
+          "alerting_enabled": true,
+          "monitoring_profile": {
+            "value": "network",
+            "label": "Network"
+          },
+          "telemetry_enabled": true,
+          "asset_identity_source": {
+            "value": "simulated",
+            "label": "Simulated (synthetic lab identifier)"
+          },
+          "commissioning_state": {
+            "value": "complete",
+            "label": "Complete"
+          },
+          "health_state": null,
+          "last_health_event": null,
+          "lifecycle_state": {
+            "value": "active",
+            "label": "Active"
+          },
+          "operational_owner": {
+            "value": "network",
+            "label": "Network"
+          },
+          "readiness_state": null,
+          "replacement_state": null,
+          "tt_priority": null,
+          "tt_state": null,
+          "power_redundancy_class": {
+            "value": "dual_a_b",
+            "label": "Dual A B"
+          },
+          "bmc_required": false,
+          "console_required": true,
+          "management_method": {
+            "value": "network_console",
+            "label": "Network Console"
+          },
+          "criticality": {
+            "value": "high",
+            "label": "High"
+          },
+          "service_tier": {
+            "value": "tier_1",
+            "label": "Tier 1"
+          }
+        },
+        "last_updated": "2026-12-05T10:03:44.314816Z"
+      },
+      "read_back_http_status": 200,
+      "read_back": {
+        "id": 16,
+        "url": "http://localhost:8000/api/dcim/devices/16/",
+        "asset_tag": "SIM-AT-BRK-B01-0013",
+        "custom_fields": {
+          "bgp_asn": {
+            "id": 9,
+            "url": "http://localhost:8000/api/ipam/asns/9/",
+            "display": "AS65117",
+            "asn": 65117,
+            "description": "BRK-B01 ToR ASN - dub-b01-r06-tor-a"
+          },
+          "ansible_managed": false,
+          "automation_owner": {
+            "value": "python",
+            "label": "Python"
+          },
+          "desired_state": {
+            "value": "present",
+            "label": "Present"
+          },
+          "terraform_managed": false,
+          "change_ticket": "CHG-18B-1-OWNERSHIP",
+          "incident_ticket": null,
+          "replacement_authorized": false,
+          "replacement_ticket": null,
+          "brick_id": "BRK-B01",
+          "fabric_domain": {
+            "value": "fabric_a",
+            "label": "Fabric A"
+          },
+          "failure_domain": {
+            "value": "a",
+            "label": "A"
+          },
+          "alerting_enabled": true,
+          "monitoring_profile": {
+            "value": "network",
+            "label": "Network"
+          },
+          "telemetry_enabled": true,
+          "asset_identity_source": {
+            "value": "simulated",
+            "label": "Simulated (synthetic lab identifier)"
+          },
+          "commissioning_state": {
+            "value": "complete",
+            "label": "Complete"
+          },
+          "health_state": null,
+          "last_health_event": null,
+          "lifecycle_state": {
+            "value": "active",
+            "label": "Active"
+          },
+          "operational_owner": {
+            "value": "network",
+            "label": "Network"
+          },
+          "readiness_state": null,
+          "replacement_state": null,
+          "tt_priority": null,
+          "tt_state": null,
+          "power_redundancy_class": {
+            "value": "dual_a_b",
+            "label": "Dual A B"
+          },
+          "bmc_required": false,
+          "console_required": true,
+          "management_method": {
+            "value": "network_console",
+            "label": "Network Console"
+          },
+          "criticality": {
+            "value": "high",
+            "label": "High"
+          },
+          "service_tier": {
+            "value": "tier_1",
+            "label": "Tier 1"
+          }
+        },
+        "last_updated": "2026-12-05T10:03:44.314816Z"
+      },
+      "outcome": "HTTP_SUCCESS_AND_CONVERGED",
+      "object_type": "dcim.device",
+      "journal_entry": 1170
+    },
+    {
+      "kind": "update",
+      "endpoint": "dcim/devices/",
+      "target": "DUB-B01-R06|dub-b01-r06-tor-b",
+      "payload": {
+        "asset_tag": "SIM-AT-BRK-B01-0014",
+        "custom_fields": {
+          "asset_identity_source": "simulated"
+        }
+      },
+      "previous": {
+        "asset_tag": null,
+        "cf.asset_identity_source": null
+      },
+      "reason": "synthetic asset identity (SIM-AT-*); serial intentionally empty",
+      "http_status": 200,
+      "object_id": 17,
+      "http_response": {
+        "id": 17,
+        "url": "http://localhost:8000/api/dcim/devices/17/",
+        "asset_tag": "SIM-AT-BRK-B01-0014",
+        "custom_fields": {
+          "bgp_asn": {
+            "id": 10,
+            "url": "http://localhost:8000/api/ipam/asns/10/",
+            "display": "AS65118",
+            "asn": 65118,
+            "description": "BRK-B01 ToR ASN - dub-b01-r06-tor-b"
+          },
+          "ansible_managed": false,
+          "automation_owner": {
+            "value": "python",
+            "label": "Python"
+          },
+          "desired_state": {
+            "value": "present",
+            "label": "Present"
+          },
+          "terraform_managed": false,
+          "change_ticket": "CHG-18B-1-OWNERSHIP",
+          "incident_ticket": null,
+          "replacement_authorized": false,
+          "replacement_ticket": null,
+          "brick_id": "BRK-B01",
+          "fabric_domain": {
+            "value": "fabric_b",
+            "label": "Fabric B"
+          },
+          "failure_domain": {
+            "value": "b",
+            "label": "B"
+          },
+          "alerting_enabled": true,
+          "monitoring_profile": {
+            "value": "network",
+            "label": "Network"
+          },
+          "telemetry_enabled": true,
+          "asset_identity_source": {
+            "value": "simulated",
+            "label": "Simulated (synthetic lab identifier)"
+          },
+          "commissioning_state": {
+            "value": "complete",
+            "label": "Complete"
+          },
+          "health_state": null,
+          "last_health_event": null,
+          "lifecycle_state": {
+            "value": "active",
+            "label": "Active"
+          },
+          "operational_owner": {
+            "value": "network",
+            "label": "Network"
+          },
+          "readiness_state": null,
+          "replacement_state": null,
+          "tt_priority": null,
+          "tt_state": null,
+          "power_redundancy_class": {
+            "value": "dual_a_b",
+            "label": "Dual A B"
+          },
+          "bmc_required": false,
+          "console_required": true,
+          "management_method": {
+            "value": "network_console",
+            "label": "Network Console"
+          },
+          "criticality": {
+            "value": "high",
+            "label": "High"
+          },
+          "service_tier": {
+            "value": "tier_1",
+            "label": "Tier 1"
+          }
+        },
+        "last_updated": "2026-12-05T10:03:45.086964Z"
+      },
+      "read_back_http_status": 200,
+      "read_back": {
+        "id": 17,
+        "url": "http://localhost:8000/api/dcim/devices/17/",
+        "asset_tag": "SIM-AT-BRK-B01-0014",
+        "custom_fields": {
+          "bgp_asn": {
+            "id": 10,
+            "url": "http://localhost:8000/api/ipam/asns/10/",
+            "display": "AS65118",
+            "asn": 65118,
+            "description": "BRK-B01 ToR ASN - dub-b01-r06-tor-b"
+          },
+          "ansible_managed": false,
+          "automation_owner": {
+            "value": "python",
+            "label": "Python"
+          },
+          "desired_state": {
+            "value": "present",
+            "label": "Present"
+          },
+          "terraform_managed": false,
+          "change_ticket": "CHG-18B-1-OWNERSHIP",
+          "incident_ticket": null,
+          "replacement_authorized": false,
+          "replacement_ticket": null,
+          "brick_id": "BRK-B01",
+          "fabric_domain": {
+            "value": "fabric_b",
+            "label": "Fabric B"
+          },
+          "failure_domain": {
+            "value": "b",
+            "label": "B"
+          },
+          "alerting_enabled": true,
+          "monitoring_profile": {
+            "value": "network",
+            "label": "Network"
+          },
+          "telemetry_enabled": true,
+          "asset_identity_source": {
+            "value": "simulated",
+            "label": "Simulated (synthetic lab identifier)"
+          },
+          "commissioning_state": {
+            "value": "complete",
+            "label": "Complete"
+          },
+          "health_state": null,
+          "last_health_event": null,
+          "lifecycle_state": {
+            "value": "active",
+            "label": "Active"
+          },
+          "operational_owner": {
+            "value": "network",
+            "label": "Network"
+          },
+          "readiness_state": null,
+          "replacement_state": null,
+          "tt_priority": null,
+          "tt_state": null,
+          "power_redundancy_class": {
+            "value": "dual_a_b",
+            "label": "Dual A B"
+          },
+          "bmc_required": false,
+          "console_required": true,
+          "management_method": {
+            "value": "network_console",
+            "label": "Network Console"
+          },
+          "criticality": {
+            "value": "high",
+            "label": "High"
+          },
+          "service_tier": {
+            "value": "tier_1",
+            "label": "Tier 1"
+          }
+        },
+        "last_updated": "2026-12-05T10:03:45.086964Z"
+      },
+      "outcome": "HTTP_SUCCESS_AND_CONVERGED",
+      "object_type": "dcim.device",
+      "journal_entry": 1171
+    },
+    {
+      "kind": "update",
+      "endpoint": "dcim/devices/",
+      "target": "DUB-B01-R07|dub-b01-r07-tor-a",
+      "payload": {
+        "asset_tag": "SIM-AT-BRK-B01-0015",
+        "custom_fields": {
+          "asset_identity_source": "simulated"
+        }
+      },
+      "previous": {
+        "asset_tag": null,
+        "cf.asset_identity_source": null
+      },
+      "reason": "synthetic asset identity (SIM-AT-*); serial intentionally empty",
+      "http_status": 200,
+      "object_id": 18,
+      "http_response": {
+        "id": 18,
+        "url": "http://localhost:8000/api/dcim/devices/18/",
+        "asset_tag": "SIM-AT-BRK-B01-0015",
+        "custom_fields": {
+          "bgp_asn": {
+            "id": 11,
+            "url": "http://localhost:8000/api/ipam/asns/11/",
+            "display": "AS65119",
+            "asn": 65119,
+            "description": "BRK-B01 ToR ASN - dub-b01-r07-tor-a"
+          },
+          "ansible_managed": false,
+          "automation_owner": {
+            "value": "python",
+            "label": "Python"
+          },
+          "desired_state": {
+            "value": "present",
+            "label": "Present"
+          },
+          "terraform_managed": false,
+          "change_ticket": "CHG-18B-1-OWNERSHIP",
+          "incident_ticket": null,
+          "replacement_authorized": false,
+          "replacement_ticket": null,
+          "brick_id": "BRK-B01",
+          "fabric_domain": {
+            "value": "fabric_a",
+            "label": "Fabric A"
+          },
+          "failure_domain": {
+            "value": "a",
+            "label": "A"
+          },
+          "alerting_enabled": true,
+          "monitoring_profile": {
+            "value": "network",
+            "label": "Network"
+          },
+          "telemetry_enabled": true,
+          "asset_identity_source": {
+            "value": "simulated",
+            "label": "Simulated (synthetic lab identifier)"
+          },
+          "commissioning_state": {
+            "value": "complete",
+            "label": "Complete"
+          },
+          "health_state": null,
+          "last_health_event": null,
+          "lifecycle_state": {
+            "value": "active",
+            "label": "Active"
+          },
+          "operational_owner": {
+            "value": "network",
+            "label": "Network"
+          },
+          "readiness_state": null,
+          "replacement_state": null,
+          "tt_priority": null,
+          "tt_state": null,
+          "power_redundancy_class": {
+            "value": "dual_a_b",
+            "label": "Dual A B"
+          },
+          "bmc_required": false,
+          "console_required": true,
+          "management_method": {
+            "value": "network_console",
+            "label": "Network Console"
+          },
+          "criticality": {
+            "value": "high",
+            "label": "High"
+          },
+          "service_tier": {
+            "value": "tier_1",
+            "label": "Tier 1"
+          }
+        },
+        "last_updated": "2026-12-05T10:03:46.133022Z"
+      },
+      "read_back_http_status": 200,
+      "read_back": {
+        "id": 18,
+        "url": "http://localhost:8000/api/dcim/devices/18/",
+        "asset_tag": "SIM-AT-BRK-B01-0015",
+        "custom_fields": {
+          "bgp_asn": {
+            "id": 11,
+            "url": "http://localhost:8000/api/ipam/asns/11/",
+            "display": "AS65119",
+            "asn": 65119,
+            "description": "BRK-B01 ToR ASN - dub-b01-r07-tor-a"
+          },
+          "ansible_managed": false,
+          "automation_owner": {
+            "value": "python",
+            "label": "Python"
+          },
+          "desired_state": {
+            "value": "present",
+            "label": "Present"
+          },
+          "terraform_managed": false,
+          "change_ticket": "CHG-18B-1-OWNERSHIP",
+          "incident_ticket": null,
+          "replacement_authorized": false,
+          "replacement_ticket": null,
+          "brick_id": "BRK-B01",
+          "fabric_domain": {
+            "value": "fabric_a",
+            "label": "Fabric A"
+          },
+          "failure_domain": {
+            "value": "a",
+            "label": "A"
+          },
+          "alerting_enabled": true,
+          "monitoring_profile": {
+            "value": "network",
+            "label": "Network"
+          },
+          "telemetry_enabled": true,
+          "asset_identity_source": {
+            "value": "simulated",
+            "label": "Simulated (synthetic lab identifier)"
+          },
+          "commissioning_state": {
+            "value": "complete",
+            "label": "Complete"
+          },
+          "health_state": null,
+          "last_health_event": null,
+          "lifecycle_state": {
+            "value": "active",
+            "label": "Active"
+          },
+          "operational_owner": {
+            "value": "network",
+            "label": "Network"
+          },
+          "readiness_state": null,
+          "replacement_state": null,
+          "tt_priority": null,
+          "tt_state": null,
+          "power_redundancy_class": {
+            "value": "dual_a_b",
+            "label": "Dual A B"
+          },
+          "bmc_required": false,
+          "console_required": true,
+          "management_method": {
+            "value": "network_console",
+            "label": "Network Console"
+          },
+          "criticality": {
+            "value": "high",
+            "label": "High"
+          },
+          "service_tier": {
+            "value": "tier_1",
+            "label": "Tier 1"
+          }
+        },
+        "last_updated": "2026-12-05T10:03:46.133022Z"
+      },
+      "outcome": "HTTP_SUCCESS_AND_CONVERGED",
+      "object_type": "dcim.device",
+      "journal_entry": 1172
+    },
+    {
+      "kind": "update",
+      "endpoint": "dcim/devices/",
+      "target": "DUB-B01-R07|dub-b01-r07-tor-b",
+      "payload": {
+        "asset_tag": "SIM-AT-BRK-B01-0016",
+        "custom_fields": {
+          "asset_identity_source": "simulated"
+        }
+      },
+      "previous": {
+        "asset_tag": null,
+        "cf.asset_identity_source": null
+      },
+      "reason": "synthetic asset identity (SIM-AT-*); serial intentionally empty",
+      "http_status": 200,
+      "object_id": 19,
+      "http_response": {
+        "id": 19,
+        "url": "http://localhost:8000/api/dcim/devices/19/",
+        "asset_tag": "SIM-AT-BRK-B01-0016",
+        "custom_fields": {
+          "bgp_asn": {
+            "id": 12,
+            "url": "http://localhost:8000/api/ipam/asns/12/",
+            "display": "AS65120",
+            "asn": 65120,
+            "description": "BRK-B01 ToR ASN - dub-b01-r07-tor-b"
+          },
+          "ansible_managed": false,
+          "automation_owner": {
+            "value": "python",
+            "label": "Python"
+          },
+          "desired_state": {
+            "value": "present",
+            "label": "Present"
+          },
+          "terraform_managed": false,
+          "change_ticket": "CHG-18B-1-OWNERSHIP",
+          "incident_ticket": null,
+          "replacement_authorized": false,
+          "replacement_ticket": null,
+          "brick_id": "BRK-B01",
+          "fabric_domain": {
+            "value": "fabric_b",
+            "label": "Fabric B"
+          },
+          "failure_domain": {
+            "value": "b",
+            "label": "B"
+          },
+          "alerting_enabled": true,
+          "monitoring_profile": {
+            "value": "network",
+            "label": "Network"
+          },
+          "telemetry_enabled": true,
+          "asset_identity_source": {
+            "value": "simulated",
+            "label": "Simulated (synthetic lab identifier)"
+          },
+          "commissioning_state": {
+            "value": "complete",
+            "label": "Complete"
+          },
+          "health_state": null,
+          "last_health_event": null,
+          "lifecycle_state": {
+            "value": "active",
+            "label": "Active"
+          },
+          "operational_owner": {
+            "value": "network",
+            "label": "Network"
+          },
+          "readiness_state": null,
+          "replacement_state": null,
+          "tt_priority": null,
+          "tt_state": null,
+          "power_redundancy_class": {
+            "value": "dual_a_b",
+            "label": "Dual A B"
+          },
+          "bmc_required": false,
+          "console_required": true,
+          "management_method": {
+            "value": "network_console",
+            "label": "Network Console"
+          },
+          "criticality": {
+            "value": "high",
+            "label": "High"
+          },
+          "service_tier": {
+            "value": "tier_1",
+            "label": "Tier 1"
+          }
+        },
+        "last_updated": "2026-12-05T10:03:47.232208Z"
+      },
+      "read_back_http_status": 200,
+      "read_back": {
+        "id": 19,
+        "url": "http://localhost:8000/api/dcim/devices/19/",
+        "asset_tag": "SIM-AT-BRK-B01-0016",
+        "custom_fields": {
+          "bgp_asn": {
+            "id": 12,
+            "url": "http://localhost:8000/api/ipam/asns/12/",
+            "display": "AS65120",
+            "asn": 65120,
+            "description": "BRK-B01 ToR ASN - dub-b01-r07-tor-b"
+          },
+          "ansible_managed": false,
+          "automation_owner": {
+            "value": "python",
+            "label": "Python"
+          },
+          "desired_state": {
+            "value": "present",
+            "label": "Present"
+          },
+          "terraform_managed": false,
+          "change_ticket": "CHG-18B-1-OWNERSHIP",
+          "incident_ticket": null,
+          "replacement_authorized": false,
+          "replacement_ticket": null,
+          "brick_id": "BRK-B01",
+          "fabric_domain": {
+            "value": "fabric_b",
+            "label": "Fabric B"
+          },
+          "failure_domain": {
+            "value": "b",
+            "label": "B"
+          },
+          "alerting_enabled": true,
+          "monitoring_profile": {
+            "value": "network",
+            "label": "Network"
+          },
+          "telemetry_enabled": true,
+          "asset_identity_source": {
+            "value": "simulated",
+            "label": "Simulated (synthetic lab identifier)"
+          },
+          "commissioning_state": {
+            "value": "complete",
+            "label": "Complete"
+          },
+          "health_state": null,
+          "last_health_event": null,
+          "lifecycle_state": {
+            "value": "active",
+            "label": "Active"
+          },
+          "operational_owner": {
+            "value": "network",
+            "label": "Network"
+          },
+          "readiness_state": null,
+          "replacement_state": null,
+          "tt_priority": null,
+          "tt_state": null,
+          "power_redundancy_class": {
+            "value": "dual_a_b",
+            "label": "Dual A B"
+          },
+          "bmc_required": false,
+          "console_required": true,
+          "management_method": {
+            "value": "network_console",
+            "label": "Network Console"
+          },
+          "criticality": {
+            "value": "high",
+            "label": "High"
+          },
+          "service_tier": {
+            "value": "tier_1",
+            "label": "Tier 1"
+          }
+        },
+        "last_updated": "2026-12-05T10:03:47.232208Z"
+      },
+      "outcome": "HTTP_SUCCESS_AND_CONVERGED",
+      "object_type": "dcim.device",
+      "journal_entry": 1173
+    },
+    {
+      "kind": "update",
+      "endpoint": "dcim/devices/",
+      "target": "DUB-B01-R08|dub-b01-r08-tor-a",
+      "payload": {
+        "asset_tag": "SIM-AT-BRK-B01-0017",
+        "custom_fields": {
+          "asset_identity_source": "simulated"
+        }
+      },
+      "previous": {
+        "asset_tag": null,
+        "cf.asset_identity_source": null
+      },
+      "reason": "synthetic asset identity (SIM-AT-*); serial intentionally empty",
+      "http_status": 200,
+      "object_id": 20,
+      "http_response": {
+        "id": 20,
+        "url": "http://localhost:8000/api/dcim/devices/20/",
+        "asset_tag": "SIM-AT-BRK-B01-0017",
+        "custom_fields": {
+          "bgp_asn": {
+            "id": 13,
+            "url": "http://localhost:8000/api/ipam/asns/13/",
+            "display": "AS65121",
+            "asn": 65121,
+            "description": "BRK-B01 ToR ASN - dub-b01-r08-tor-a"
+          },
+          "ansible_managed": false,
+          "automation_owner": {
+            "value": "python",
+            "label": "Python"
+          },
+          "desired_state": {
+            "value": "present",
+            "label": "Present"
+          },
+          "terraform_managed": false,
+          "change_ticket": "CHG-18B-1-OWNERSHIP",
+          "incident_ticket": null,
+          "replacement_authorized": false,
+          "replacement_ticket": null,
+          "brick_id": "BRK-B01",
+          "fabric_domain": {
+            "value": "fabric_a",
+            "label": "Fabric A"
+          },
+          "failure_domain": {
+            "value": "a",
+            "label": "A"
+          },
+          "alerting_enabled": true,
+          "monitoring_profile": {
+            "value": "network",
+            "label": "Network"
+          },
+          "telemetry_enabled": true,
+          "asset_identity_source": {
+            "value": "simulated",
+            "label": "Simulated (synthetic lab identifier)"
+          },
+          "commissioning_state": {
+            "value": "complete",
+            "label": "Complete"
+          },
+          "health_state": null,
+          "last_health_event": null,
+          "lifecycle_state": {
+            "value": "active",
+            "label": "Active"
+          },
+          "operational_owner": {
+            "value": "network",
+            "label": "Network"
+          },
+          "readiness_state": null,
+          "replacement_state": null,
+          "tt_priority": null,
+          "tt_state": null,
+          "power_redundancy_class": {
+            "value": "dual_a_b",
+            "label": "Dual A B"
+          },
+          "bmc_required": false,
+          "console_required": true,
+          "management_method": {
+            "value": "network_console",
+            "label": "Network Console"
+          },
+          "criticality": {
+            "value": "high",
+            "label": "High"
+          },
+          "service_tier": {
+            "value": "tier_1",
+            "label": "Tier 1"
+          }
+        },
+        "last_updated": "2026-12-05T10:03:48.602043Z"
+      },
+      "read_back_http_status": 200,
+      "read_back": {
+        "id": 20,
+        "url": "http://localhost:8000/api/dcim/devices/20/",
+        "asset_tag": "SIM-AT-BRK-B01-0017",
+        "custom_fields": {
+          "bgp_asn": {
+            "id": 13,
+            "url": "http://localhost:8000/api/ipam/asns/13/",
+            "display": "AS65121",
+            "asn": 65121,
+            "description": "BRK-B01 ToR ASN - dub-b01-r08-tor-a"
+          },
+          "ansible_managed": false,
+          "automation_owner": {
+            "value": "python",
+            "label": "Python"
+          },
+          "desired_state": {
+            "value": "present",
+            "label": "Present"
+          },
+          "terraform_managed": false,
+          "change_ticket": "CHG-18B-1-OWNERSHIP",
+          "incident_ticket": null,
+          "replacement_authorized": false,
+          "replacement_ticket": null,
+          "brick_id": "BRK-B01",
+          "fabric_domain": {
+            "value": "fabric_a",
+            "label": "Fabric A"
+          },
+          "failure_domain": {
+            "value": "a",
+            "label": "A"
+          },
+          "alerting_enabled": true,
+          "monitoring_profile": {
+            "value": "network",
+            "label": "Network"
+          },
+          "telemetry_enabled": true,
+          "asset_identity_source": {
+            "value": "simulated",
+            "label": "Simulated (synthetic lab identifier)"
+          },
+          "commissioning_state": {
+            "value": "complete",
+            "label": "Complete"
+          },
+          "health_state": null,
+          "last_health_event": null,
+          "lifecycle_state": {
+            "value": "active",
+            "label": "Active"
+          },
+          "operational_owner": {
+            "value": "network",
+            "label": "Network"
+          },
+          "readiness_state": null,
+          "replacement_state": null,
+          "tt_priority": null,
+          "tt_state": null,
+          "power_redundancy_class": {
+            "value": "dual_a_b",
+            "label": "Dual A B"
+          },
+          "bmc_required": false,
+          "console_required": true,
+          "management_method": {
+            "value": "network_console",
+            "label": "Network Console"
+          },
+          "criticality": {
+            "value": "high",
+            "label": "High"
+          },
+          "service_tier": {
+            "value": "tier_1",
+            "label": "Tier 1"
+          }
+        },
+        "last_updated": "2026-12-05T10:03:48.602043Z"
+      },
+      "outcome": "HTTP_SUCCESS_AND_CONVERGED",
+      "object_type": "dcim.device",
+      "journal_entry": 1174
+    },
+    {
+      "kind": "update",
+      "endpoint": "dcim/devices/",
+      "target": "DUB-B01-R08|dub-b01-r08-tor-b",
+      "payload": {
+        "asset_tag": "SIM-AT-BRK-B01-0018",
+        "custom_fields": {
+          "asset_identity_source": "simulated"
+        }
+      },
+      "previous": {
+        "asset_tag": null,
+        "cf.asset_identity_source": null
+      },
+      "reason": "synthetic asset identity (SIM-AT-*); serial intentionally empty",
+      "http_status": 200,
+      "object_id": 21,
+      "http_response": {
+        "id": 21,
+        "url": "http://localhost:8000/api/dcim/devices/21/",
+        "asset_tag": "SIM-AT-BRK-B01-0018",
+        "custom_fields": {
+          "bgp_asn": {
+            "id": 14,
+            "url": "http://localhost:8000/api/ipam/asns/14/",
+            "display": "AS65122",
+            "asn": 65122,
+            "description": "BRK-B01 ToR ASN - dub-b01-r08-tor-b"
+          },
+          "ansible_managed": false,
+          "automation_owner": {
+            "value": "python",
+            "label": "Python"
+          },
+          "desired_state": {
+            "value": "present",
+            "label": "Present"
+          },
+          "terraform_managed": false,
+          "change_ticket": "CHG-18B-1-OWNERSHIP",
+          "incident_ticket": null,
+          "replacement_authorized": false,
+          "replacement_ticket": null,
+          "brick_id": "BRK-B01",
+          "fabric_domain": {
+            "value": "fabric_b",
+            "label": "Fabric B"
+          },
+          "failure_domain": {
+            "value": "b",
+            "label": "B"
+          },
+          "alerting_enabled": true,
+          "monitoring_profile": {
+            "value": "network",
+            "label": "Network"
+          },
+          "telemetry_enabled": true,
+          "asset_identity_source": {
+            "value": "simulated",
+            "label": "Simulated (synthetic lab identifier)"
+          },
+          "commissioning_state": {
+            "value": "complete",
+            "label": "Complete"
+          },
+          "health_state": null,
+          "last_health_event": null,
+          "lifecycle_state": {
+            "value": "active",
+            "label": "Active"
+          },
+          "operational_owner": {
+            "value": "network",
+            "label": "Network"
+          },
+          "readiness_state": null,
+          "replacement_state": null,
+          "tt_priority": null,
+          "tt_state": null,
+          "power_redundancy_class": {
+            "value": "dual_a_b",
+            "label": "Dual A B"
+          },
+          "bmc_required": false,
+          "console_required": true,
+          "management_method": {
+            "value": "network_console",
+            "label": "Network Console"
+          },
+          "criticality": {
+            "value": "high",
+            "label": "High"
+          },
+          "service_tier": {
+            "value": "tier_1",
+            "label": "Tier 1"
+          }
+        },
+        "last_updated": "2026-12-05T10:03:49.978221Z"
+      },
+      "read_back_http_status": 200,
+      "read_back": {
+        "id": 21,
+        "url": "http://localhost:8000/api/dcim/devices/21/",
+        "asset_tag": "SIM-AT-BRK-B01-0018",
+        "custom_fields": {
+          "bgp_asn": {
+            "id": 14,
+            "url": "http://localhost:8000/api/ipam/asns/14/",
+            "display": "AS65122",
+            "asn": 65122,
+            "description": "BRK-B01 ToR ASN - dub-b01-r08-tor-b"
+          },
+          "ansible_managed": false,
+          "automation_owner": {
+            "value": "python",
+            "label": "Python"
+          },
+          "desired_state": {
+            "value": "present",
+            "label": "Present"
+          },
+          "terraform_managed": false,
+          "change_ticket": "CHG-18B-1-OWNERSHIP",
+          "incident_ticket": null,
+          "replacement_authorized": false,
+          "replacement_ticket": null,
+          "brick_id": "BRK-B01",
+          "fabric_domain": {
+            "value": "fabric_b",
+            "label": "Fabric B"
+          },
+          "failure_domain": {
+            "value": "b",
+            "label": "B"
+          },
+          "alerting_enabled": true,
+          "monitoring_profile": {
+            "value": "network",
+            "label": "Network"
+          },
+          "telemetry_enabled": true,
+          "asset_identity_source": {
+            "value": "simulated",
+            "label": "Simulated (synthetic lab identifier)"
+          },
+          "commissioning_state": {
+            "value": "complete",
+            "label": "Complete"
+          },
+          "health_state": null,
+          "last_health_event": null,
+          "lifecycle_state": {
+            "value": "active",
+            "label": "Active"
+          },
+          "operational_owner": {
+            "value": "network",
+            "label": "Network"
+          },
+          "readiness_state": null,
+          "replacement_state": null,
+          "tt_priority": null,
+          "tt_state": null,
+          "power_redundancy_class": {
+            "value": "dual_a_b",
+            "label": "Dual A B"
+          },
+          "bmc_required": false,
+          "console_required": true,
+          "management_method": {
+            "value": "network_console",
+            "label": "Network Console"
+          },
+          "criticality": {
+            "value": "high",
+            "label": "High"
+          },
+          "service_tier": {
+            "value": "tier_1",
+            "label": "Tier 1"
+          }
+        },
+        "last_updated": "2026-12-05T10:03:49.978221Z"
+      },
+      "outcome": "HTTP_SUCCESS_AND_CONVERGED",
+      "object_type": "dcim.device",
+      "journal_entry": 1175
+    },
+    {
+      "kind": "update",
+      "endpoint": "dcim/devices/",
+      "target": "DUB-B01-R09|dub-b01-r09-tor-a",
+      "payload": {
+        "asset_tag": "SIM-AT-BRK-B01-0019",
+        "custom_fields": {
+          "asset_identity_source": "simulated"
+        }
+      },
+      "previous": {
+        "asset_tag": null,
+        "cf.asset_identity_source": null
+      },
+      "reason": "synthetic asset identity (SIM-AT-*); serial intentionally empty",
+      "http_status": 200,
+      "object_id": 22,
+      "http_response": {
+        "id": 22,
+        "url": "http://localhost:8000/api/dcim/devices/22/",
+        "asset_tag": "SIM-AT-BRK-B01-0019",
+        "custom_fields": {
+          "bgp_asn": {
+            "id": 15,
+            "url": "http://localhost:8000/api/ipam/asns/15/",
+            "display": "AS65123",
+            "asn": 65123,
+            "description": "BRK-B01 ToR ASN - dub-b01-r09-tor-a"
+          },
+          "ansible_managed": false,
+          "automation_owner": {
+            "value": "python",
+            "label": "Python"
+          },
+          "desired_state": {
+            "value": "present",
+            "label": "Present"
+          },
+          "terraform_managed": false,
+          "change_ticket": "CHG-18B-1-OWNERSHIP",
+          "incident_ticket": null,
+          "replacement_authorized": false,
+          "replacement_ticket": null,
+          "brick_id": "BRK-B01",
+          "fabric_domain": {
+            "value": "fabric_a",
+            "label": "Fabric A"
+          },
+          "failure_domain": {
+            "value": "a",
+            "label": "A"
+          },
+          "alerting_enabled": true,
+          "monitoring_profile": {
+            "value": "network",
+            "label": "Network"
+          },
+          "telemetry_enabled": true,
+          "asset_identity_source": {
+            "value": "simulated",
+            "label": "Simulated (synthetic lab identifier)"
+          },
+          "commissioning_state": {
+            "value": "complete",
+            "label": "Complete"
+          },
+          "health_state": null,
+          "last_health_event": null,
+          "lifecycle_state": {
+            "value": "active",
+            "label": "Active"
+          },
+          "operational_owner": {
+            "value": "network",
+            "label": "Network"
+          },
+          "readiness_state": null,
+          "replacement_state": null,
+          "tt_priority": null,
+          "tt_state": null,
+          "power_redundancy_class": {
+            "value": "dual_a_b",
+            "label": "Dual A B"
+          },
+          "bmc_required": false,
+          "console_required": true,
+          "management_method": {
+            "value": "network_console",
+            "label": "Network Console"
+          },
+          "criticality": {
+            "value": "high",
+            "label": "High"
+          },
+          "service_tier": {
+            "value": "tier_1",
+            "label": "Tier 1"
+          }
+        },
+        "last_updated": "2026-12-05T10:03:51.043281Z"
+      },
+      "read_back_http_status": 200,
+      "read_back": {
+        "id": 22,
+        "url": "http://localhost:8000/api/dcim/devices/22/",
+        "asset_tag": "SIM-AT-BRK-B01-0019",
+        "custom_fields": {
+          "bgp_asn": {
+            "id": 15,
+            "url": "http://localhost:8000/api/ipam/asns/15/",
+            "display": "AS65123",
+            "asn": 65123,
+            "description": "BRK-B01 ToR ASN - dub-b01-r09-tor-a"
+          },
+          "ansible_managed": false,
+          "automation_owner": {
+            "value": "python",
+            "label": "Python"
+          },
+          "desired_state": {
+            "value": "present",
+            "label": "Present"
+          },
+          "terraform_managed": false,
+          "change_ticket": "CHG-18B-1-OWNERSHIP",
+          "incident_ticket": null,
+          "replacement_authorized": false,
+          "replacement_ticket": null,
+          "brick_id": "BRK-B01",
+          "fabric_domain": {
+            "value": "fabric_a",
+            "label": "Fabric A"
+          },
+          "failure_domain": {
+            "value": "a",
+            "label": "A"
+          },
+          "alerting_enabled": true,
+          "monitoring_profile": {
+            "value": "network",
+            "label": "Network"
+          },
+          "telemetry_enabled": true,
+          "asset_identity_source": {
+            "value": "simulated",
+            "label": "Simulated (synthetic lab identifier)"
+          },
+          "commissioning_state": {
+            "value": "complete",
+            "label": "Complete"
+          },
+          "health_state": null,
+          "last_health_event": null,
+          "lifecycle_state": {
+            "value": "active",
+            "label": "Active"
+          },
+          "operational_owner": {
+            "value": "network",
+            "label": "Network"
+          },
+          "readiness_state": null,
+          "replacement_state": null,
+          "tt_priority": null,
+          "tt_state": null,
+          "power_redundancy_class": {
+            "value": "dual_a_b",
+            "label": "Dual A B"
+          },
+          "bmc_required": false,
+          "console_required": true,
+          "management_method": {
+            "value": "network_console",
+            "label": "Network Console"
+          },
+          "criticality": {
+            "value": "high",
+            "label": "High"
+          },
+          "service_tier": {
+            "value": "tier_1",
+            "label": "Tier 1"
+          }
+        },
+        "last_updated": "2026-12-05T10:03:51.043281Z"
+      },
+      "outcome": "HTTP_SUCCESS_AND_CONVERGED",
+      "object_type": "dcim.device",
+      "journal_entry": 1176
+    },
+    {
+      "kind": "update",
+      "endpoint": "dcim/devices/",
+      "target": "DUB-B01-R09|dub-b01-r09-tor-b",
+      "payload": {
+        "asset_tag": "SIM-AT-BRK-B01-0020",
+        "custom_fields": {
+          "asset_identity_source": "simulated"
+        }
+      },
+      "previous": {
+        "asset_tag": null,
+        "cf.asset_identity_source": null
+      },
+      "reason": "synthetic asset identity (SIM-AT-*); serial intentionally empty",
+      "http_status": 200,
+      "object_id": 23,
+      "http_response": {
+        "id": 23,
+        "url": "http://localhost:8000/api/dcim/devices/23/",
+        "asset_tag": "SIM-AT-BRK-B01-0020",
+        "custom_fields": {
+          "bgp_asn": {
+            "id": 16,
+            "url": "http://localhost:8000/api/ipam/asns/16/",
+            "display": "AS65124",
+            "asn": 65124,
+            "description": "BRK-B01 ToR ASN - dub-b01-r09-tor-b"
+          },
+          "ansible_managed": false,
+          "automation_owner": {
+            "value": "python",
+            "label": "Python"
+          },
+          "desired_state": {
+            "value": "present",
+            "label": "Present"
+          },
+          "terraform_managed": false,
+          "change_ticket": "CHG-18B-1-OWNERSHIP",
+          "incident_ticket": null,
+          "replacement_authorized": false,
+          "replacement_ticket": null,
+          "brick_id": "BRK-B01",
+          "fabric_domain": {
+            "value": "fabric_b",
+            "label": "Fabric B"
+          },
+          "failure_domain": {
+            "value": "b",
+            "label": "B"
+          },
+          "alerting_enabled": true,
+          "monitoring_profile": {
+            "value": "network",
+            "label": "Network"
+          },
+          "telemetry_enabled": true,
+          "asset_identity_source": {
+            "value": "simulated",
+            "label": "Simulated (synthetic lab identifier)"
+          },
+          "commissioning_state": {
+            "value": "complete",
+            "label": "Complete"
+          },
+          "health_state": null,
+          "last_health_event": null,
+          "lifecycle_state": {
+            "value": "active",
+            "label": "Active"
+          },
+          "operational_owner": {
+            "value": "network",
+            "label": "Network"
+          },
+          "readiness_state": null,
+          "replacement_state": null,
+          "tt_priority": null,
+          "tt_state": null,
+          "power_redundancy_class": {
+            "value": "dual_a_b",
+            "label": "Dual A B"
+          },
+          "bmc_required": false,
+          "console_required": true,
+          "management_method": {
+            "value": "network_console",
+            "label": "Network Console"
+          },
+          "criticality": {
+            "value": "high",
+            "label": "High"
+          },
+          "service_tier": {
+            "value": "tier_1",
+            "label": "Tier 1"
+          }
+        },
+        "last_updated": "2026-12-05T10:03:52.254827Z"
+      },
+      "read_back_http_status": 200,
+      "read_back": {
+        "id": 23,
+        "url": "http://localhost:8000/api/dcim/devices/23/",
+        "asset_tag": "SIM-AT-BRK-B01-0020",
+        "custom_fields": {
+          "bgp_asn": {
+            "id": 16,
+            "url": "http://localhost:8000/api/ipam/asns/16/",
+            "display": "AS65124",
+            "asn": 65124,
+            "description": "BRK-B01 ToR ASN - dub-b01-r09-tor-b"
+          },
+          "ansible_managed": false,
+          "automation_owner": {
+            "value": "python",
+            "label": "Python"
+          },
+          "desired_state": {
+            "value": "present",
+            "label": "Present"
+          },
+          "terraform_managed": false,
+          "change_ticket": "CHG-18B-1-OWNERSHIP",
+          "incident_ticket": null,
+          "replacement_authorized": false,
+          "replacement_ticket": null,
+          "brick_id": "BRK-B01",
+          "fabric_domain": {
+            "value": "fabric_b",
+            "label": "Fabric B"
+          },
+          "failure_domain": {
+            "value": "b",
+            "label": "B"
+          },
+          "alerting_enabled": true,
+          "monitoring_profile": {
+            "value": "network",
+            "label": "Network"
+          },
+          "telemetry_enabled": true,
+          "asset_identity_source": {
+            "value": "simulated",
+            "label": "Simulated (synthetic lab identifier)"
+          },
+          "commissioning_state": {
+            "value": "complete",
+            "label": "Complete"
+          },
+          "health_state": null,
+          "last_health_event": null,
+          "lifecycle_state": {
+            "value": "active",
+            "label": "Active"
+          },
+          "operational_owner": {
+            "value": "network",
+            "label": "Network"
+          },
+          "readiness_state": null,
+          "replacement_state": null,
+          "tt_priority": null,
+          "tt_state": null,
+          "power_redundancy_class": {
+            "value": "dual_a_b",
+            "label": "Dual A B"
+          },
+          "bmc_required": false,
+          "console_required": true,
+          "management_method": {
+            "value": "network_console",
+            "label": "Network Console"
+          },
+          "criticality": {
+            "value": "high",
+            "label": "High"
+          },
+          "service_tier": {
+            "value": "tier_1",
+            "label": "Tier 1"
+          }
+        },
+        "last_updated": "2026-12-05T10:03:52.254827Z"
+      },
+      "outcome": "HTTP_SUCCESS_AND_CONVERGED",
+      "object_type": "dcim.device",
+      "journal_entry": 1177
+    },
+    {
+      "kind": "update",
+      "endpoint": "dcim/devices/",
+      "target": "DUB-B01-R03|dub-b01-r03-sim-cmp-01",
+      "payload": {
+        "asset_tag": "SIM-AT-BRK-B01-0021",
+        "custom_fields": {
+          "asset_identity_source": "simulated"
+        }
+      },
+      "previous": {
+        "asset_tag": null,
+        "cf.asset_identity_source": null
+      },
+      "reason": "synthetic asset identity (SIM-AT-*); serial intentionally empty",
+      "http_status": 200,
+      "object_id": 46,
+      "http_response": {
+        "id": 46,
+        "url": "http://localhost:8000/api/dcim/devices/46/",
+        "asset_tag": "SIM-AT-BRK-B01-0021",
+        "custom_fields": {
+          "bgp_asn": null,
+          "ansible_managed": null,
+          "automation_owner": {
+            "value": "python",
+            "label": "Python"
+          },
+          "desired_state": {
+            "value": "present",
+            "label": "Present"
+          },
+          "terraform_managed": null,
+          "change_ticket": "CHG-18D-2-SIMULATED-TEST-ASSETS",
+          "incident_ticket": null,
+          "replacement_authorized": null,
+          "replacement_ticket": null,
+          "brick_id": "BRK-B01",
+          "fabric_domain": {
+            "value": "not_applicable",
+            "label": "Not Applicable"
+          },
+          "failure_domain": null,
+          "alerting_enabled": true,
+          "monitoring_profile": {
+            "value": "server",
+            "label": "Server"
+          },
+          "telemetry_enabled": null,
+          "asset_identity_source": {
+            "value": "simulated",
+            "label": "Simulated (synthetic lab identifier)"
+          },
+          "commissioning_state": {
+            "value": "complete",
+            "label": "Complete"
+          },
+          "health_state": null,
+          "last_health_event": null,
+          "lifecycle_state": {
+            "value": "active",
+            "label": "Active"
+          },
+          "operational_owner": {
+            "value": "dco",
+            "label": "DCO"
+          },
+          "readiness_state": null,
+          "replacement_state": null,
+          "tt_priority": null,
+          "tt_state": null,
+          "power_redundancy_class": {
+            "value": "dual_a_b",
+            "label": "Dual A B"
+          },
+          "bmc_required": true,
+          "console_required": false,
+          "management_method": {
+            "value": "bmc",
+            "label": "BMC"
+          },
+          "criticality": {
+            "value": "medium",
+            "label": "Medium"
+          },
+          "service_tier": {
+            "value": "tier_2",
+            "label": "Tier 2"
+          }
+        },
+        "last_updated": "2026-12-05T10:03:53.261612Z"
+      },
+      "read_back_http_status": 200,
+      "read_back": {
+        "id": 46,
+        "url": "http://localhost:8000/api/dcim/devices/46/",
+        "asset_tag": "SIM-AT-BRK-B01-0021",
+        "custom_fields": {
+          "bgp_asn": null,
+          "ansible_managed": null,
+          "automation_owner": {
+            "value": "python",
+            "label": "Python"
+          },
+          "desired_state": {
+            "value": "present",
+            "label": "Present"
+          },
+          "terraform_managed": null,
+          "change_ticket": "CHG-18D-2-SIMULATED-TEST-ASSETS",
+          "incident_ticket": null,
+          "replacement_authorized": null,
+          "replacement_ticket": null,
+          "brick_id": "BRK-B01",
+          "fabric_domain": {
+            "value": "not_applicable",
+            "label": "Not Applicable"
+          },
+          "failure_domain": null,
+          "alerting_enabled": true,
+          "monitoring_profile": {
+            "value": "server",
+            "label": "Server"
+          },
+          "telemetry_enabled": null,
+          "asset_identity_source": {
+            "value": "simulated",
+            "label": "Simulated (synthetic lab identifier)"
+          },
+          "commissioning_state": {
+            "value": "complete",
+            "label": "Complete"
+          },
+          "health_state": null,
+          "last_health_event": null,
+          "lifecycle_state": {
+            "value": "active",
+            "label": "Active"
+          },
+          "operational_owner": {
+            "value": "dco",
+            "label": "DCO"
+          },
+          "readiness_state": null,
+          "replacement_state": null,
+          "tt_priority": null,
+          "tt_state": null,
+          "power_redundancy_class": {
+            "value": "dual_a_b",
+            "label": "Dual A B"
+          },
+          "bmc_required": true,
+          "console_required": false,
+          "management_method": {
+            "value": "bmc",
+            "label": "BMC"
+          },
+          "criticality": {
+            "value": "medium",
+            "label": "Medium"
+          },
+          "service_tier": {
+            "value": "tier_2",
+            "label": "Tier 2"
+          }
+        },
+        "last_updated": "2026-12-05T10:03:53.261612Z"
+      },
+      "outcome": "HTTP_SUCCESS_AND_CONVERGED",
+      "object_type": "dcim.device",
+      "journal_entry": 1178
+    },
+    {
+      "kind": "update",
+      "endpoint": "dcim/devices/",
+      "target": "DUB-B01-R04|dub-b01-r04-sim-sto-01",
+      "payload": {
+        "asset_tag": "SIM-AT-BRK-B01-0022",
+        "custom_fields": {
+          "asset_identity_source": "simulated"
+        }
+      },
+      "previous": {
+        "asset_tag": null,
+        "cf.asset_identity_source": null
+      },
+      "reason": "synthetic asset identity (SIM-AT-*); serial intentionally empty",
+      "http_status": 200,
+      "object_id": 47,
+      "http_response": {
+        "id": 47,
+        "url": "http://localhost:8000/api/dcim/devices/47/",
+        "asset_tag": "SIM-AT-BRK-B01-0022",
+        "custom_fields": {
+          "bgp_asn": null,
+          "ansible_managed": null,
+          "automation_owner": {
+            "value": "python",
+            "label": "Python"
+          },
+          "desired_state": {
+            "value": "present",
+            "label": "Present"
+          },
+          "terraform_managed": null,
+          "change_ticket": "CHG-18D-2-SIMULATED-TEST-ASSETS",
+          "incident_ticket": null,
+          "replacement_authorized": null,
+          "replacement_ticket": null,
+          "brick_id": "BRK-B01",
+          "fabric_domain": {
+            "value": "not_applicable",
+            "label": "Not Applicable"
+          },
+          "failure_domain": null,
+          "alerting_enabled": true,
+          "monitoring_profile": {
+            "value": "storage",
+            "label": "Storage"
+          },
+          "telemetry_enabled": null,
+          "asset_identity_source": {
+            "value": "simulated",
+            "label": "Simulated (synthetic lab identifier)"
+          },
+          "commissioning_state": {
+            "value": "complete",
+            "label": "Complete"
+          },
+          "health_state": null,
+          "last_health_event": null,
+          "lifecycle_state": {
+            "value": "active",
+            "label": "Active"
+          },
+          "operational_owner": {
+            "value": "dco",
+            "label": "DCO"
+          },
+          "readiness_state": null,
+          "replacement_state": null,
+          "tt_priority": null,
+          "tt_state": null,
+          "power_redundancy_class": {
+            "value": "dual_a_b",
+            "label": "Dual A B"
+          },
+          "bmc_required": true,
+          "console_required": false,
+          "management_method": {
+            "value": "bmc",
+            "label": "BMC"
+          },
+          "criticality": {
+            "value": "medium",
+            "label": "Medium"
+          },
+          "service_tier": {
+            "value": "tier_2",
+            "label": "Tier 2"
+          }
+        },
+        "last_updated": "2026-12-05T10:03:54.330342Z"
+      },
+      "read_back_http_status": 200,
+      "read_back": {
+        "id": 47,
+        "url": "http://localhost:8000/api/dcim/devices/47/",
+        "asset_tag": "SIM-AT-BRK-B01-0022",
+        "custom_fields": {
+          "bgp_asn": null,
+          "ansible_managed": null,
+          "automation_owner": {
+            "value": "python",
+            "label": "Python"
+          },
+          "desired_state": {
+            "value": "present",
+            "label": "Present"
+          },
+          "terraform_managed": null,
+          "change_ticket": "CHG-18D-2-SIMULATED-TEST-ASSETS",
+          "incident_ticket": null,
+          "replacement_authorized": null,
+          "replacement_ticket": null,
+          "brick_id": "BRK-B01",
+          "fabric_domain": {
+            "value": "not_applicable",
+            "label": "Not Applicable"
+          },
+          "failure_domain": null,
+          "alerting_enabled": true,
+          "monitoring_profile": {
+            "value": "storage",
+            "label": "Storage"
+          },
+          "telemetry_enabled": null,
+          "asset_identity_source": {
+            "value": "simulated",
+            "label": "Simulated (synthetic lab identifier)"
+          },
+          "commissioning_state": {
+            "value": "complete",
+            "label": "Complete"
+          },
+          "health_state": null,
+          "last_health_event": null,
+          "lifecycle_state": {
+            "value": "active",
+            "label": "Active"
+          },
+          "operational_owner": {
+            "value": "dco",
+            "label": "DCO"
+          },
+          "readiness_state": null,
+          "replacement_state": null,
+          "tt_priority": null,
+          "tt_state": null,
+          "power_redundancy_class": {
+            "value": "dual_a_b",
+            "label": "Dual A B"
+          },
+          "bmc_required": true,
+          "console_required": false,
+          "management_method": {
+            "value": "bmc",
+            "label": "BMC"
+          },
+          "criticality": {
+            "value": "medium",
+            "label": "Medium"
+          },
+          "service_tier": {
+            "value": "tier_2",
+            "label": "Tier 2"
+          }
+        },
+        "last_updated": "2026-12-05T10:03:54.330342Z"
+      },
+      "outcome": "HTTP_SUCCESS_AND_CONVERGED",
+      "object_type": "dcim.device",
+      "journal_entry": 1179
+    }
+  ],
+  "remaining_operations": [],
+  "blocked": [],
+  "outcomes": {
+    "HTTP_SUCCESS_AND_CONVERGED": 21,
+    "BLOCKED_BY_POLICY": 0
+  },
+  "constraints": [],
+  "retry_suppressed": [],
+  "max_attempts_per_target_action": 1,
+  "invariants_before": {
+    "canonical_address_set_sha256": "c01f9570e4ad805d681322294f5d35b0c0a4df6afbcf3b37b584559db9c1a286",
+    "canonical_matches_baseline": true,
+    "canonical_count": 120,
+    "canonical_csv_sha256_ok": true,
+    "prefix14_utilisation": 47.2441,
+    "ip_address_count": 221,
+    "cable_count": 126,
+    "changelog_total": 5848,
+    "changelog_deletes": 291,
+    "brownfield_sha256": "4f7ac1e4f19c2a7ddb1a4eb1b347a5b7a4a668f84d78d172d7435ba074a8ac55",
+    "protected_sha256": "8d8ba2474aa23ca79db66769b2fcbf71ca0ac690dfa10f875ca314ce2e139fd5",
+    "protected_component_sha256": {
+      "fabric_cables": "333e7957810fe197",
+      "brk_non_mgmt_interfaces": "9b3469a25a55c02c",
+      "brk_devices_identity": "21aff6c9c1793f8a",
+      "underlay_and_loopback_ips": "6928b3033c6b3fba",
+      "asns": "e86b1fd6bcfde136",
+      "config_contexts": "8689e70c6a463020",
+      "prefixes_semantic": "5486a647e2e03bb6",
+      "vlans": "d06f1b25d0a938b9",
+      "ip_ranges": "7072950bc3af617e",
+      "cisco_dell_device_types": "322a6b75d9b0fb00",
+      "cisco_dell_templates": "a6cc464f33ce97d6",
+      "oob_console_cables": "100d3f4e09282e9b",
+      "oob_ips": "8033e5893aac15c8",
+      "primary_ip4": "7ae6a815b95bcd8a",
+      "power_topology": "c8238f1564825305",
+      "cooling_topology": "6173647fc531a618"
+    },
+    "brownfield_counts": {
+      "devices": 7,
+      "interfaces": 7,
+      "console_ports": 0,
+      "power_ports": 0,
+      "ips": 7
+    },
+    "protected_counts": {
+      "fabric_cables": 28,
+      "brk_non_mgmt_interfaces": 904,
+      "brk_devices_identity": 16,
+      "underlay_and_loopback_ips": 72,
+      "asns": 16,
+      "config_contexts": 1,
+      "prefixes_semantic": 53,
+      "vlans": 10,
+      "ip_ranges": 10,
+      "cisco_dell_device_types": 4,
+      "cisco_dell_templates": 128,
+      "oob_console_cables": 34,
+      "oob_ips": 22,
+      "primary_ip4": 20,
+      "power_topology": 118,
+      "cooling_topology": 40
+    },
+    "preexisting_ips_sha256": "00c889e31ab767d76b6318a8523df7ed98a01c494408c58e850213297ff02397",
+    "preexisting_ip_count": 219,
+    "simulated_asset_ips": [
+      "10.10.10.40/24",
+      "10.10.10.41/24"
+    ],
+    "legacy_18c_protected_sha256": "19c3154664dc5711902246dd0899a8de49ff8f1ff0e3aad8ca616b5c25e922b6",
+    "legacy_18c_protected_component_sha256": {
+      "fabric_cables": "d8b8f100ae573626",
+      "brk_non_mgmt_interfaces": "9b3469a25a55c02c",
+      "brk_devices_identity": "fedafdab5ce4e778",
+      "underlay_and_loopback_ips": "6928b3033c6b3fba",
+      "asns": "e86b1fd6bcfde136",
+      "config_contexts": "8689e70c6a463020",
+      "prefixes": "a14ac67ab2ca63a9",
+      "vlans": "d06f1b25d0a938b9",
+      "ip_ranges": "7072950bc3af617e",
+      "cisco_dell_device_types": "322a6b75d9b0fb00",
+      "cisco_dell_templates": "a6cc464f33ce97d6",
+      "oob_console_cables": "94938f78c0d7ab37",
+      "oob_ips": "875d551519bf8cdf",
+      "primary_ip4": "7ae6a815b95bcd8a"
+    },
+    "legacy_18c_protected_component_sha256_display_reverted": {
+      "fabric_cables": "d8b8f100ae573626",
+      "brk_non_mgmt_interfaces": "9b3469a25a55c02c",
+      "brk_devices_identity": "fedafdab5ce4e778",
+      "underlay_and_loopback_ips": "6928b3033c6b3fba",
+      "asns": "e86b1fd6bcfde136",
+      "config_contexts": "8689e70c6a463020",
+      "prefixes": "a14ac67ab2ca63a9",
+      "vlans": "d06f1b25d0a938b9",
+      "ip_ranges": "7072950bc3af617e",
+      "cisco_dell_device_types": "322a6b75d9b0fb00",
+      "cisco_dell_templates": "a6cc464f33ce97d6",
+      "oob_console_cables": "540d6867f616b6f2",
+      "oob_ips": "875d551519bf8cdf",
+      "primary_ip4": "7ae6a815b95bcd8a"
+    },
+    "protected_definition": "18D-r2 (see stage18d_engine.py docstring)"
+  },
+  "invariants_after": {
+    "canonical_address_set_sha256": "c01f9570e4ad805d681322294f5d35b0c0a4df6afbcf3b37b584559db9c1a286",
+    "canonical_matches_baseline": true,
+    "canonical_count": 120,
+    "canonical_csv_sha256_ok": true,
+    "prefix14_utilisation": 47.2441,
+    "ip_address_count": 221,
+    "cable_count": 126,
+    "changelog_total": 5890,
+    "changelog_deletes": 291,
+    "brownfield_sha256": "4f7ac1e4f19c2a7ddb1a4eb1b347a5b7a4a668f84d78d172d7435ba074a8ac55",
+    "protected_sha256": "8d8ba2474aa23ca79db66769b2fcbf71ca0ac690dfa10f875ca314ce2e139fd5",
+    "protected_component_sha256": {
+      "fabric_cables": "333e7957810fe197",
+      "brk_non_mgmt_interfaces": "9b3469a25a55c02c",
+      "brk_devices_identity": "21aff6c9c1793f8a",
+      "underlay_and_loopback_ips": "6928b3033c6b3fba",
+      "asns": "e86b1fd6bcfde136",
+      "config_contexts": "8689e70c6a463020",
+      "prefixes_semantic": "5486a647e2e03bb6",
+      "vlans": "d06f1b25d0a938b9",
+      "ip_ranges": "7072950bc3af617e",
+      "cisco_dell_device_types": "322a6b75d9b0fb00",
+      "cisco_dell_templates": "a6cc464f33ce97d6",
+      "oob_console_cables": "100d3f4e09282e9b",
+      "oob_ips": "8033e5893aac15c8",
+      "primary_ip4": "7ae6a815b95bcd8a",
+      "power_topology": "c8238f1564825305",
+      "cooling_topology": "6173647fc531a618"
+    },
+    "brownfield_counts": {
+      "devices": 7,
+      "interfaces": 7,
+      "console_ports": 0,
+      "power_ports": 0,
+      "ips": 7
+    },
+    "protected_counts": {
+      "fabric_cables": 28,
+      "brk_non_mgmt_interfaces": 904,
+      "brk_devices_identity": 16,
+      "underlay_and_loopback_ips": 72,
+      "asns": 16,
+      "config_contexts": 1,
+      "prefixes_semantic": 53,
+      "vlans": 10,
+      "ip_ranges": 10,
+      "cisco_dell_device_types": 4,
+      "cisco_dell_templates": 128,
+      "oob_console_cables": 34,
+      "oob_ips": 22,
+      "primary_ip4": 20,
+      "power_topology": 118,
+      "cooling_topology": 40
+    },
+    "preexisting_ips_sha256": "00c889e31ab767d76b6318a8523df7ed98a01c494408c58e850213297ff02397",
+    "preexisting_ip_count": 219,
+    "simulated_asset_ips": [
+      "10.10.10.40/24",
+      "10.10.10.41/24"
+    ],
+    "legacy_18c_protected_sha256": "cfc599d0c9474281a2ac2fcd47bee4af6669f6afd041191b4b20677ff152d4cc",
+    "legacy_18c_protected_component_sha256": {
+      "fabric_cables": "5fe9f66a2e2d38cc",
+      "brk_non_mgmt_interfaces": "9b3469a25a55c02c",
+      "brk_devices_identity": "a595f1be23a0307b",
+      "underlay_and_loopback_ips": "6928b3033c6b3fba",
+      "asns": "e86b1fd6bcfde136",
+      "config_contexts": "8689e70c6a463020",
+      "prefixes": "a14ac67ab2ca63a9",
+      "vlans": "d06f1b25d0a938b9",
+      "ip_ranges": "7072950bc3af617e",
+      "cisco_dell_device_types": "322a6b75d9b0fb00",
+      "cisco_dell_templates": "a6cc464f33ce97d6",
+      "oob_console_cables": "f8351299d3228c24",
+      "oob_ips": "875d551519bf8cdf",
+      "primary_ip4": "7ae6a815b95bcd8a"
+    },
+    "legacy_18c_protected_component_sha256_display_reverted": {
+      "fabric_cables": "d8b8f100ae573626",
+      "brk_non_mgmt_interfaces": "9b3469a25a55c02c",
+      "brk_devices_identity": "a595f1be23a0307b",
+      "underlay_and_loopback_ips": "6928b3033c6b3fba",
+      "asns": "e86b1fd6bcfde136",
+      "config_contexts": "8689e70c6a463020",
+      "prefixes": "a14ac67ab2ca63a9",
+      "vlans": "d06f1b25d0a938b9",
+      "ip_ranges": "7072950bc3af617e",
+      "cisco_dell_device_types": "322a6b75d9b0fb00",
+      "cisco_dell_templates": "a6cc464f33ce97d6",
+      "oob_console_cables": "540d6867f616b6f2",
+      "oob_ips": "875d551519bf8cdf",
+      "primary_ip4": "7ae6a815b95bcd8a"
+    },
+    "protected_definition": "18D-r2 (see stage18d_engine.py docstring)"
+  },
+  "invariant_checks": {
+    "t01_t10": true,
+    "no_deletes": true,
+    "preexisting_ips_unchanged": true,
+    "brownfield_unchanged": true,
+    "protected_unchanged": true
+  },
+  "validation": {
+    "asset_tag_set": "22/22",
+    "asset_identity_source_simulated": "22/22",
+    "serial_empty": "22/22",
+    "pass": true
+  },
+  "canary_targets": [
+    "dub-b01-r01-cs-a"
+  ]
+}

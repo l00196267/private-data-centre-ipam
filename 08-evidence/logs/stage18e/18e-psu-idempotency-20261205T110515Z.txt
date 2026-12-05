@@ -1,0 +1,23 @@
+====================================================================================================
+Stage 18E | scenario=psu | mode=idempotency | 20261205T110515Z | TT TT-18E-0004 | change reference CHG-18E-4-PSU
+====================================================================================================
+  step 02 DUPLICATE_EVENT_DEDUPLICATED               PENDING
+Steps total=13 already_done=12 executed_writes=0 remaining=[] stop=None
+Final state      : {"health_state": "healthy", "readiness_state": "ready", "tt_state": "closed", "incident_ticket": "TT-18E-0004", "replacement_state": "none", "replacement_authorized": false, "lifecycle_state": "active", "commissioning_state": "complete"}
+Inventory        : {}
+Invariant checks : {"t01_t10": true, "no_deletes": true, "preexisting_ips_unchanged": true, "brownfield_unchanged": true, "protected_unchanged": true, "protected_equals_r2_baseline": true}
+  Q WHAT failed?                         psu_input_lost on PSU1 (SIMULATED: PSU1 (A-side) input power lost; device running on PSU2 (B-side) - redundancy lost; source SIMULATED_MONITORING)
+  Q WHERE is it?                         Dublin Private Data Centre / DUB-B01-R02 U39.0 / device dub-b01-r02-cs-b (Console Server, Simulated Console Server 16P)
+  Q WHO owns it?                         Network Engineering (operational_owner=network, criticality=None, tier=None)
+  Q WHAT service/fabric is affected?     brick BRK-B01, Console Server (OOB/console service for the B-side devices); failure domain A power path {'outlet': ('dub-b01-r02-pdu-a', 'Outlet 3'), 'pdu': 'dub-b01-r02-pdu-a', 'feed': 'DUB-B01-R02-FEED-A', 'panel': 'DUB-DHB-PP-A', 'failure_domain': 'a'}; serviceable via {'outlet': ('dub-b01-r02-pdu-b', 'Outlet 3'), 'pdu': 'dub-b01-r02-pdu-b', 'feed': 'DUB
+  Q WHAT is its management IP?           10.10.10.31/24 on mgmt0 via ('dub-b01-r02-oob-sw-b', 'GigabitEthernet1/0/9')
+  Q HOW do I reach console?              N/A (console_required is not true)
+  Q HOW is it powered?                   PSU1->dub-b01-r02-pdu-a/DUB-B01-R02-FEED-A (a); PSU2->dub-b01-r02-pdu-b/DUB-B01-R02-FEED-B (b) (class dual_a_b)
+  Q WHAT ticket exists?                  TT-18E-0004 priority p2 state closed (simulated J5-style TT; 12 journal transitions)
+  Q WHAT is its current health?          healthy
+  Q IS replacement authorized?           not required (no replacement in this scenario; replacement_state none)
+  Q HAS remediation occurred?            yes - SIMULATED_REMEDIATION (no physical hardware action)
+  Q HAS validation passed?               yes - health checks step 12; clear event EVT-18E-0032
+  Q CAN it return to service?            yes - readiness gate ready=True reasons=[]; readiness_state=ready
+RESULT: PASS
+Evidence: 07-testing/raw/stage18e/18e-psu-idempotency-20261205T110515Z.json

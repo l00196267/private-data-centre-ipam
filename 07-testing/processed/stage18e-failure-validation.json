@@ -1,0 +1,543 @@
+{
+  "stage": "18E",
+  "timestamp_utc": "20261205T112153Z",
+  "result": "PASS",
+  "validated_by": "18de-final-validation-20261205T112153Z",
+  "scenarios": {
+    "dimm": {
+      "device": "dub-b01-r03-sim-cmp-01",
+      "component": "DIMM-A1",
+      "ticket": "TT-18E-0001",
+      "replacement_ticket": "RPL-18E-0001",
+      "verify": {
+        "result": "PASS",
+        "evidence": "18e-dimm-verify-20261205T104944Z.json"
+      },
+      "idempotency": {
+        "result": "PASS",
+        "evidence": "18e-dimm-idempotency-20261205T105040Z.json"
+      },
+      "apply_evidence": [
+        "18e-dimm-apply-20261205T104751Z.json"
+      ],
+      "journal_transitions": 14,
+      "transitions": [
+        "[TT-18E-0001] step 01 EVENT_INGESTED_HEALTH_FAILED",
+        "[TT-18E-0001] step 03 TT_OPEN",
+        "[TT-18E-0001] step 04 TT_TRIAGED",
+        "[TT-18E-0001] step 05 TT_ASSIGNED",
+        "[TT-18E-0001] step 06 BREAK_FIX_OPENED_IN_PROGRESS",
+        "[TT-18E-0001] step 07 REPLACEMENT_REQUESTED",
+        "[TT-18E-0001] step 09 REPLACEMENT_AUTHORIZED",
+        "[TT-18E-0001] step 10 REPAIR_OR_REPLACEMENT",
+        "[TT-18E-0001] step 11 VALIDATING",
+        "[TT-18E-0001] step 12 HEALTH_CHECKS_PASS_HEALTHY",
+        "[TT-18E-0001] step 13 READINESS_GATE_PASS_READY",
+        "[TT-18E-0001] step 14 RETURN_TO_SERVICE",
+        "[TT-18E-0001] step 15 TT_RESOLVED",
+        "[TT-18E-0001] step 16 TT_CLOSED"
+      ],
+      "policy_blocks": [
+        {
+          "step": 8,
+          "name": "UNAUTHORISED_REPLACEMENT_ATTEMPT_BLOCKED",
+          "writes": [],
+          "status": "BLOCKED_BY_POLICY",
+          "attempted_payload": {
+            "custom_fields": {
+              "replacement_state": "repair_or_replacement"
+            }
+          },
+          "state_at_attempt": {
+            "replacement_state": "replacement_requested",
+            "replacement_authorized": false,
+            "replacement_ticket": "RPL-18E-0001"
+          },
+          "rule": "repair/replacement requires replacement_authorized=true AND replacement_state=replacement_authorized",
+          "http_calls": 0
+        }
+      ],
+      "deduplication": [
+        {
+          "step": 2,
+          "name": "DUPLICATE_EVENT_DEDUPLICATED",
+          "writes": [],
+          "status": "DEDUPLICATED",
+          "event": "EVT-18E-0002",
+          "correlation_key": "dub-b01-r03-sim-cmp-01|DIMM-A1|memory_ecc",
+          "active_event": "EVT-18E-0001"
+        }
+      ],
+      "serviceable_via_psu_b": null,
+      "health_checks": {
+        "clear_event_observed_healthy": true,
+        "replacement_component_active": true,
+        "failed_component_retained_not_active": true
+      },
+      "readiness_at_return_to_service": {
+        "device": "dub-b01-r03-sim-cmp-01",
+        "ready": true,
+        "checks": {
+          "asset_identity_known": true,
+          "ownership_known": true,
+          "lifecycle_valid": true,
+          "health_healthy": true,
+          "no_open_critical_tt": true,
+          "management_modelled": true,
+          "management_path": true,
+          "console_path": "N/A",
+          "power_a_b": true,
+          "physical_validation": true,
+          "network_metadata_intact": "N/A",
+          "protected_routing_fabric_intact": true
+        },
+        "reasons": [],
+        "applicability": {
+          "asset_identity_known": "applicable",
+          "ownership_known": "applicable",
+          "lifecycle_valid": "applicable",
+          "health_healthy": "applicable",
+          "no_open_critical_tt": "applicable",
+          "management_modelled": "applicable",
+          "management_path": "applicable",
+          "console_path": "not applicable",
+          "power_a_b": "applicable",
+          "physical_validation": "applicable",
+          "network_metadata_intact": "not applicable",
+          "protected_routing_fabric_intact": "applicable"
+        }
+      },
+      "questions_at_failure": {
+        "WHAT failed?": "memory_ecc_uncorrectable on DIMM-A1 (SIMULATED: uncorrectable ECC error threshold exceeded on DIMM-A1; source SIMULATED_MONITORING)",
+        "WHERE is it?": "Dublin Private Data Centre / DUB-B01-R03 U20.0 / device dub-b01-r03-sim-cmp-01 (Hypervisor, Simulated Compute Server 1U)",
+        "WHO owns it?": "DCO Operations (operational_owner=dco, criticality=medium, tier=tier_2)",
+        "WHAT service/fabric is affected?": "brick BRK-B01, Hypervisor service tier tier_2 (fabric not_applicable); component DIMM-A1 role Memory Module",
+        "WHAT is its management IP?": "10.10.10.40/24 on bmc0 via ('dub-b01-r01-oob-sw-a', 'GigabitEthernet1/0/20')",
+        "HOW do I reach console?": "N/A (console_required is not true)",
+        "HOW is it powered?": "PSU1->dub-b01-r03-pdu-a/DUB-B01-R03-FEED-A (a); PSU2->dub-b01-r03-pdu-b/DUB-B01-R03-FEED-B (b) (class dual_a_b)",
+        "WHAT ticket exists?": "None priority None state None (simulated J5-style TT; 1 journal transitions)",
+        "WHAT is its current health?": "failed",
+        "IS replacement authorized?": "no - None authorized=False (state none; authorisation step recorded: False)",
+        "HAS remediation occurred?": "no - SIMULATED_REMEDIATION (no physical hardware action)",
+        "HAS validation passed?": "no - health checks step 12; clear event EVT-18E-0003",
+        "CAN it return to service?": "no - readiness gate ready=False reasons=['health_healthy']; readiness_state=ready"
+      },
+      "questions_now": {
+        "WHAT failed?": "memory_ecc_uncorrectable on DIMM-A1 (SIMULATED: uncorrectable ECC error threshold exceeded on DIMM-A1; source SIMULATED_MONITORING)",
+        "WHERE is it?": "Dublin Private Data Centre / DUB-B01-R03 U20.0 / device dub-b01-r03-sim-cmp-01 (Hypervisor, Simulated Compute Server 1U)",
+        "WHO owns it?": "DCO Operations (operational_owner=dco, criticality=medium, tier=tier_2)",
+        "WHAT service/fabric is affected?": "brick BRK-B01, Hypervisor service tier tier_2 (fabric not_applicable); component DIMM-A1 role Memory Module",
+        "WHAT is its management IP?": "10.10.10.40/24 on bmc0 via ('dub-b01-r01-oob-sw-a', 'GigabitEthernet1/0/20')",
+        "HOW do I reach console?": "N/A (console_required is not true)",
+        "HOW is it powered?": "PSU1->dub-b01-r03-pdu-a/DUB-B01-R03-FEED-A (a); PSU2->dub-b01-r03-pdu-b/DUB-B01-R03-FEED-B (b) (class dual_a_b)",
+        "WHAT ticket exists?": "TT-18E-0001 priority p2 state closed (simulated J5-style TT; 14 journal transitions)",
+        "WHAT is its current health?": "healthy",
+        "IS replacement authorized?": "yes - RPL-18E-0001 authorized=True (state return_to_service; authorisation step recorded: True)",
+        "HAS remediation occurred?": "yes - SIMULATED_REMEDIATION (no physical hardware action)",
+        "HAS validation passed?": "yes - health checks step 12; clear event EVT-18E-0003",
+        "CAN it return to service?": "yes - readiness gate ready=True reasons=[]; readiness_state=ready"
+      },
+      "inventory_items": {
+        "DIMM-A1": "decommissioning",
+        "DIMM-A1-R1": "active",
+        "DIMM-A2": "active",
+        "DIMM-B1": "active",
+        "DIMM-B2": "active"
+      },
+      "final_state": {
+        "health_state": "healthy",
+        "readiness_state": "ready",
+        "tt_state": "closed",
+        "replacement_state": "return_to_service",
+        "replacement_authorized": true
+      }
+    },
+    "media": {
+      "device": "dub-b01-r04-sim-sto-01",
+      "component": "DISK-02",
+      "ticket": "TT-18E-0002",
+      "replacement_ticket": "RPL-18E-0002",
+      "verify": {
+        "result": "PASS",
+        "evidence": "18e-media-verify-20261205T105436Z.json"
+      },
+      "idempotency": {
+        "result": "PASS",
+        "evidence": "18e-media-idempotency-20261205T105534Z.json"
+      },
+      "apply_evidence": [
+        "18e-media-apply-20261205T105245Z.json"
+      ],
+      "journal_transitions": 14,
+      "transitions": [
+        "[TT-18E-0002] step 01 EVENT_INGESTED_HEALTH_DEGRADED",
+        "[TT-18E-0002] step 03 TT_OPEN",
+        "[TT-18E-0002] step 04 TT_TRIAGED",
+        "[TT-18E-0002] step 05 TT_ASSIGNED",
+        "[TT-18E-0002] step 06 BREAK_FIX_OPENED_IN_PROGRESS",
+        "[TT-18E-0002] step 07 REPLACEMENT_REQUESTED",
+        "[TT-18E-0002] step 09 REPLACEMENT_AUTHORIZED",
+        "[TT-18E-0002] step 10 REPAIR_OR_REPLACEMENT",
+        "[TT-18E-0002] step 11 VALIDATING",
+        "[TT-18E-0002] step 12 HEALTH_CHECKS_PASS_HEALTHY",
+        "[TT-18E-0002] step 13 READINESS_GATE_PASS_READY",
+        "[TT-18E-0002] step 14 RETURN_TO_SERVICE",
+        "[TT-18E-0002] step 15 TT_RESOLVED",
+        "[TT-18E-0002] step 16 TT_CLOSED"
+      ],
+      "policy_blocks": [
+        {
+          "step": 8,
+          "name": "UNAUTHORISED_REPLACEMENT_ATTEMPT_BLOCKED",
+          "writes": [],
+          "status": "BLOCKED_BY_POLICY",
+          "attempted_payload": {
+            "custom_fields": {
+              "replacement_state": "repair_or_replacement"
+            }
+          },
+          "state_at_attempt": {
+            "replacement_state": "replacement_requested",
+            "replacement_authorized": false,
+            "replacement_ticket": "RPL-18E-0002"
+          },
+          "rule": "repair/replacement requires replacement_authorized=true AND replacement_state=replacement_authorized",
+          "http_calls": 0
+        }
+      ],
+      "deduplication": [],
+      "serviceable_via_psu_b": null,
+      "health_checks": {
+        "clear_event_observed_healthy": true,
+        "replacement_component_active": true,
+        "failed_component_retained_not_active": true
+      },
+      "readiness_at_return_to_service": {
+        "device": "dub-b01-r04-sim-sto-01",
+        "ready": true,
+        "checks": {
+          "asset_identity_known": true,
+          "ownership_known": true,
+          "lifecycle_valid": true,
+          "health_healthy": true,
+          "no_open_critical_tt": true,
+          "management_modelled": true,
+          "management_path": true,
+          "console_path": "N/A",
+          "power_a_b": true,
+          "physical_validation": true,
+          "network_metadata_intact": "N/A",
+          "protected_routing_fabric_intact": true
+        },
+        "reasons": [],
+        "applicability": {
+          "asset_identity_known": "applicable",
+          "ownership_known": "applicable",
+          "lifecycle_valid": "applicable",
+          "health_healthy": "applicable",
+          "no_open_critical_tt": "applicable",
+          "management_modelled": "applicable",
+          "management_path": "applicable",
+          "console_path": "not applicable",
+          "power_a_b": "applicable",
+          "physical_validation": "applicable",
+          "network_metadata_intact": "not applicable",
+          "protected_routing_fabric_intact": "applicable"
+        }
+      },
+      "questions_at_failure": {
+        "WHAT failed?": "media_error_predictive_failure on DISK-02 (SIMULATED: SMART predictive failure and media errors on DISK-02; source SIMULATED_MONITORING)",
+        "WHERE is it?": "Dublin Private Data Centre / DUB-B01-R04 U20.0 / device dub-b01-r04-sim-sto-01 (Storage, Simulated Storage Server 2U)",
+        "WHO owns it?": "DCO Operations (operational_owner=dco, criticality=medium, tier=tier_2)",
+        "WHAT service/fabric is affected?": "brick BRK-B01, Storage service tier tier_2 (fabric not_applicable); component DISK-02 role Storage Media",
+        "WHAT is its management IP?": "10.10.10.41/24 on bmc0 via ('dub-b01-r02-oob-sw-b', 'GigabitEthernet1/0/20')",
+        "HOW do I reach console?": "N/A (console_required is not true)",
+        "HOW is it powered?": "PSU1->dub-b01-r04-pdu-a/DUB-B01-R04-FEED-A (a); PSU2->dub-b01-r04-pdu-b/DUB-B01-R04-FEED-B (b) (class dual_a_b)",
+        "WHAT ticket exists?": "None priority None state None (simulated J5-style TT; 1 journal transitions)",
+        "WHAT is its current health?": "degraded",
+        "IS replacement authorized?": "no - None authorized=False (state none; authorisation step recorded: False)",
+        "HAS remediation occurred?": "no - SIMULATED_REMEDIATION (no physical hardware action)",
+        "HAS validation passed?": "no - health checks step 12; clear event EVT-18E-0012",
+        "CAN it return to service?": "no - readiness gate ready=False reasons=['health_healthy']; readiness_state=ready"
+      },
+      "questions_now": {
+        "WHAT failed?": "media_error_predictive_failure on DISK-02 (SIMULATED: SMART predictive failure and media errors on DISK-02; source SIMULATED_MONITORING)",
+        "WHERE is it?": "Dublin Private Data Centre / DUB-B01-R04 U20.0 / device dub-b01-r04-sim-sto-01 (Storage, Simulated Storage Server 2U)",
+        "WHO owns it?": "DCO Operations (operational_owner=dco, criticality=medium, tier=tier_2)",
+        "WHAT service/fabric is affected?": "brick BRK-B01, Storage service tier tier_2 (fabric not_applicable); component DISK-02 role Storage Media",
+        "WHAT is its management IP?": "10.10.10.41/24 on bmc0 via ('dub-b01-r02-oob-sw-b', 'GigabitEthernet1/0/20')",
+        "HOW do I reach console?": "N/A (console_required is not true)",
+        "HOW is it powered?": "PSU1->dub-b01-r04-pdu-a/DUB-B01-R04-FEED-A (a); PSU2->dub-b01-r04-pdu-b/DUB-B01-R04-FEED-B (b) (class dual_a_b)",
+        "WHAT ticket exists?": "TT-18E-0002 priority p2 state closed (simulated J5-style TT; 14 journal transitions)",
+        "WHAT is its current health?": "healthy",
+        "IS replacement authorized?": "yes - RPL-18E-0002 authorized=True (state return_to_service; authorisation step recorded: True)",
+        "HAS remediation occurred?": "yes - SIMULATED_REMEDIATION (no physical hardware action)",
+        "HAS validation passed?": "yes - health checks step 12; clear event EVT-18E-0012",
+        "CAN it return to service?": "yes - readiness gate ready=True reasons=[]; readiness_state=ready"
+      },
+      "inventory_items": {
+        "DISK-00": "active",
+        "DISK-01": "active",
+        "DISK-02": "decommissioning",
+        "DISK-02-R1": "active",
+        "DISK-03": "active"
+      },
+      "final_state": {
+        "health_state": "healthy",
+        "readiness_state": "ready",
+        "tt_state": "closed",
+        "replacement_state": "return_to_service",
+        "replacement_authorized": true
+      }
+    },
+    "network": {
+      "device": "dub-b01-r03-tor-a",
+      "component": "Ethernet1/49",
+      "ticket": "TT-18E-0003",
+      "replacement_ticket": null,
+      "verify": {
+        "result": "PASS",
+        "evidence": "18e-network-verify-20261205T105931Z.json"
+      },
+      "idempotency": {
+        "result": "PASS",
+        "evidence": "18e-network-idempotency-20261205T110028Z.json"
+      },
+      "apply_evidence": [
+        "18e-network-apply-20261205T105730Z.json"
+      ],
+      "journal_transitions": 12,
+      "transitions": [
+        "[TT-18E-0003] step 01 EVENT_INGESTED_HEALTH_DEGRADED",
+        "[TT-18E-0003] step 03 TT_OPEN",
+        "[TT-18E-0003] step 04 TT_TRIAGED",
+        "[TT-18E-0003] step 05 TT_ASSIGNED",
+        "[TT-18E-0003] step 06 BREAK_FIX_OPENED_IN_PROGRESS",
+        "[TT-18E-0003] step 10 REPAIR_OR_REPLACEMENT",
+        "[TT-18E-0003] step 11 VALIDATING",
+        "[TT-18E-0003] step 12 HEALTH_CHECKS_PASS_HEALTHY",
+        "[TT-18E-0003] step 13 READINESS_GATE_PASS_READY",
+        "[TT-18E-0003] step 14 RETURN_TO_SERVICE",
+        "[TT-18E-0003] step 15 TT_RESOLVED",
+        "[TT-18E-0003] step 16 TT_CLOSED"
+      ],
+      "policy_blocks": [],
+      "deduplication": [],
+      "serviceable_via_psu_b": null,
+      "health_checks": {
+        "clear_event_observed_healthy": true,
+        "interface_cable_peer_unchanged": true,
+        "fabric_routing_model_unchanged": true
+      },
+      "readiness_at_return_to_service": {
+        "device": "dub-b01-r03-tor-a",
+        "ready": true,
+        "checks": {
+          "asset_identity_known": true,
+          "ownership_known": true,
+          "lifecycle_valid": true,
+          "health_healthy": true,
+          "no_open_critical_tt": true,
+          "management_modelled": true,
+          "management_path": true,
+          "console_path": true,
+          "power_a_b": true,
+          "physical_validation": true,
+          "network_metadata_intact": true,
+          "protected_routing_fabric_intact": true
+        },
+        "reasons": [],
+        "applicability": {
+          "asset_identity_known": "applicable",
+          "ownership_known": "applicable",
+          "lifecycle_valid": "applicable",
+          "health_healthy": "applicable",
+          "no_open_critical_tt": "applicable",
+          "management_modelled": "applicable",
+          "management_path": "applicable",
+          "console_path": "applicable",
+          "power_a_b": "applicable",
+          "physical_validation": "applicable",
+          "network_metadata_intact": "applicable",
+          "protected_routing_fabric_intact": "applicable"
+        }
+      },
+      "questions_at_failure": {
+        "WHAT failed?": "interface_oper_down on Ethernet1/49 (SIMULATED: uplink Ethernet1/49 operationally down, CRC errors before loss of signal; source SIMULATED_MONITORING)",
+        "WHERE is it?": "Dublin Private Data Centre / DUB-B01-R03 U42.0 / device dub-b01-r03-tor-a (ToR Switch, Nexus 93180YC-FX3)",
+        "WHO owns it?": "Network Engineering (operational_owner=network, criticality=high, tier=tier_1)",
+        "WHAT service/fabric is affected?": "brick BRK-B01, fabric fabric_a, ASN 65111, loopback 10.60.254.11/32; link BRK-B01-A-01 -> peer ('dub-b01-spine-a', 'Ethernet1/1') (ASN 65001), /31 10.60.1.64/31 local ['10.60.1.65/31']",
+        "WHAT is its management IP?": "10.10.10.14/24 on mgmt0 via ('dub-b01-r01-oob-sw-a', 'GigabitEthernet1/0/2')",
+        "HOW do I reach console?": "Console -> dub-b01-r01-cs-a:Port 2",
+        "HOW is it powered?": "PSU1->dub-b01-r03-pdu-a/DUB-B01-R03-FEED-A (a); PSU2->dub-b01-r03-pdu-b/DUB-B01-R03-FEED-B (b) (class dual_a_b)",
+        "WHAT ticket exists?": "None priority None state None (simulated J5-style TT; 1 journal transitions)",
+        "WHAT is its current health?": "degraded",
+        "IS replacement authorized?": "not required (no replacement in this scenario; replacement_state none)",
+        "HAS remediation occurred?": "no - SIMULATED_REMEDIATION (no physical hardware action)",
+        "HAS validation passed?": "no - health checks step 12; clear event EVT-18E-0022",
+        "CAN it return to service?": "no - readiness gate ready=False reasons=['health_healthy']; readiness_state=ready"
+      },
+      "questions_now": {
+        "WHAT failed?": "interface_oper_down on Ethernet1/49 (SIMULATED: uplink Ethernet1/49 operationally down, CRC errors before loss of signal; source SIMULATED_MONITORING)",
+        "WHERE is it?": "Dublin Private Data Centre / DUB-B01-R03 U42.0 / device dub-b01-r03-tor-a (ToR Switch, Nexus 93180YC-FX3)",
+        "WHO owns it?": "Network Engineering (operational_owner=network, criticality=high, tier=tier_1)",
+        "WHAT service/fabric is affected?": "brick BRK-B01, fabric fabric_a, ASN 65111, loopback 10.60.254.11/32; link BRK-B01-A-01 -> peer ('dub-b01-spine-a', 'Ethernet1/1') (ASN 65001), /31 10.60.1.64/31 local ['10.60.1.65/31']",
+        "WHAT is its management IP?": "10.10.10.14/24 on mgmt0 via ('dub-b01-r01-oob-sw-a', 'GigabitEthernet1/0/2')",
+        "HOW do I reach console?": "Console -> dub-b01-r01-cs-a:Port 2",
+        "HOW is it powered?": "PSU1->dub-b01-r03-pdu-a/DUB-B01-R03-FEED-A (a); PSU2->dub-b01-r03-pdu-b/DUB-B01-R03-FEED-B (b) (class dual_a_b)",
+        "WHAT ticket exists?": "TT-18E-0003 priority p1 state closed (simulated J5-style TT; 12 journal transitions)",
+        "WHAT is its current health?": "healthy",
+        "IS replacement authorized?": "not required (no replacement in this scenario; replacement_state none)",
+        "HAS remediation occurred?": "yes - SIMULATED_REMEDIATION (no physical hardware action)",
+        "HAS validation passed?": "yes - health checks step 12; clear event EVT-18E-0022",
+        "CAN it return to service?": "yes - readiness gate ready=True reasons=[]; readiness_state=ready"
+      },
+      "inventory_items": {},
+      "final_state": {
+        "health_state": "healthy",
+        "readiness_state": "ready",
+        "tt_state": "closed",
+        "replacement_state": "none",
+        "replacement_authorized": false
+      }
+    },
+    "psu": {
+      "device": "dub-b01-r02-cs-b",
+      "component": "PSU1",
+      "ticket": "TT-18E-0004",
+      "replacement_ticket": null,
+      "verify": {
+        "result": "PASS",
+        "evidence": "18e-psu-verify-20261205T110419Z.json"
+      },
+      "idempotency": {
+        "result": "PASS",
+        "evidence": "18e-psu-idempotency-20261205T110515Z.json"
+      },
+      "apply_evidence": [
+        "18e-psu-apply-20261205T110222Z.json"
+      ],
+      "journal_transitions": 12,
+      "transitions": [
+        "[TT-18E-0004] step 01 EVENT_INGESTED_HEALTH_DEGRADED",
+        "[TT-18E-0004] step 03 TT_OPEN",
+        "[TT-18E-0004] step 04 TT_TRIAGED",
+        "[TT-18E-0004] step 05 TT_ASSIGNED",
+        "[TT-18E-0004] step 06 BREAK_FIX_OPENED_IN_PROGRESS",
+        "[TT-18E-0004] step 10 REPAIR_OR_REPLACEMENT",
+        "[TT-18E-0004] step 11 VALIDATING",
+        "[TT-18E-0004] step 12 HEALTH_CHECKS_PASS_HEALTHY",
+        "[TT-18E-0004] step 13 READINESS_GATE_PASS_READY",
+        "[TT-18E-0004] step 14 RETURN_TO_SERVICE",
+        "[TT-18E-0004] step 15 TT_RESOLVED",
+        "[TT-18E-0004] step 16 TT_CLOSED"
+      ],
+      "policy_blocks": [],
+      "deduplication": [],
+      "serviceable_via_psu_b": true,
+      "health_checks": {
+        "clear_event_observed_healthy": true,
+        "psu1_reaches_feed_a": true,
+        "psu2_reaches_feed_b": true,
+        "power_topology_unchanged_vs_r2_baseline": true
+      },
+      "readiness_at_return_to_service": {
+        "device": "dub-b01-r02-cs-b",
+        "ready": true,
+        "checks": {
+          "asset_identity_known": true,
+          "ownership_known": true,
+          "lifecycle_valid": true,
+          "health_healthy": true,
+          "no_open_critical_tt": true,
+          "management_modelled": true,
+          "management_path": true,
+          "console_path": "N/A",
+          "power_a_b": true,
+          "physical_validation": true,
+          "network_metadata_intact": "N/A",
+          "protected_routing_fabric_intact": true
+        },
+        "reasons": [],
+        "applicability": {
+          "asset_identity_known": "applicable",
+          "ownership_known": "applicable",
+          "lifecycle_valid": "applicable",
+          "health_healthy": "applicable",
+          "no_open_critical_tt": "applicable",
+          "management_modelled": "applicable",
+          "management_path": "applicable",
+          "console_path": "not applicable",
+          "power_a_b": "applicable",
+          "physical_validation": "applicable",
+          "network_metadata_intact": "not applicable",
+          "protected_routing_fabric_intact": "applicable"
+        }
+      },
+      "questions_at_failure": {
+        "WHAT failed?": "psu_input_lost on PSU1 (SIMULATED: PSU1 (A-side) input power lost; device running on PSU2 (B-side) - redundancy lost; source SIMULATED_MONITORING)",
+        "WHERE is it?": "Dublin Private Data Centre / DUB-B01-R02 U39.0 / device dub-b01-r02-cs-b (Console Server, Simulated Console Server 16P)",
+        "WHO owns it?": "Network Engineering (operational_owner=network, criticality=None, tier=None)",
+        "WHAT service/fabric is affected?": "brick BRK-B01, Console Server (OOB/console service for the B-side devices); failure domain A power path {'outlet': ('dub-b01-r02-pdu-a', 'Outlet 3'), 'pdu': 'dub-b01-r02-pdu-a', 'feed': 'DUB-B01-R02-FEED-A', 'panel': 'DUB-DHB-PP-A', 'failure_domain': 'a'}; serviceable via {'outlet': ('dub-b01-r02-pdu-b', 'Outlet 3'), 'pdu': 'dub-b01-r02-pdu-b', 'feed': 'DUB-B01-R02-FEED-B', 'panel': 'DUB-DHB-PP-B', 'failure_domain': 'b'}",
+        "WHAT is its management IP?": "10.10.10.31/24 on mgmt0 via ('dub-b01-r02-oob-sw-b', 'GigabitEthernet1/0/9')",
+        "HOW do I reach console?": "N/A (console_required is not true)",
+        "HOW is it powered?": "PSU1->dub-b01-r02-pdu-a/DUB-B01-R02-FEED-A (a); PSU2->dub-b01-r02-pdu-b/DUB-B01-R02-FEED-B (b) (class dual_a_b)",
+        "WHAT ticket exists?": "None priority None state None (simulated J5-style TT; 1 journal transitions)",
+        "WHAT is its current health?": "degraded",
+        "IS replacement authorized?": "not required (no replacement in this scenario; replacement_state none)",
+        "HAS remediation occurred?": "no - SIMULATED_REMEDIATION (no physical hardware action)",
+        "HAS validation passed?": "no - health checks step 12; clear event EVT-18E-0032",
+        "CAN it return to service?": "no - readiness gate ready=False reasons=['health_healthy']; readiness_state=ready"
+      },
+      "questions_now": {
+        "WHAT failed?": "psu_input_lost on PSU1 (SIMULATED: PSU1 (A-side) input power lost; device running on PSU2 (B-side) - redundancy lost; source SIMULATED_MONITORING)",
+        "WHERE is it?": "Dublin Private Data Centre / DUB-B01-R02 U39.0 / device dub-b01-r02-cs-b (Console Server, Simulated Console Server 16P)",
+        "WHO owns it?": "Network Engineering (operational_owner=network, criticality=None, tier=None)",
+        "WHAT service/fabric is affected?": "brick BRK-B01, Console Server (OOB/console service for the B-side devices); failure domain A power path {'outlet': ('dub-b01-r02-pdu-a', 'Outlet 3'), 'pdu': 'dub-b01-r02-pdu-a', 'feed': 'DUB-B01-R02-FEED-A', 'panel': 'DUB-DHB-PP-A', 'failure_domain': 'a'}; serviceable via {'outlet': ('dub-b01-r02-pdu-b', 'Outlet 3'), 'pdu': 'dub-b01-r02-pdu-b', 'feed': 'DUB-B01-R02-FEED-B', 'panel': 'DUB-DHB-PP-B', 'failure_domain': 'b'}",
+        "WHAT is its management IP?": "10.10.10.31/24 on mgmt0 via ('dub-b01-r02-oob-sw-b', 'GigabitEthernet1/0/9')",
+        "HOW do I reach console?": "N/A (console_required is not true)",
+        "HOW is it powered?": "PSU1->dub-b01-r02-pdu-a/DUB-B01-R02-FEED-A (a); PSU2->dub-b01-r02-pdu-b/DUB-B01-R02-FEED-B (b) (class dual_a_b)",
+        "WHAT ticket exists?": "TT-18E-0004 priority p2 state closed (simulated J5-style TT; 12 journal transitions)",
+        "WHAT is its current health?": "healthy",
+        "IS replacement authorized?": "not required (no replacement in this scenario; replacement_state none)",
+        "HAS remediation occurred?": "yes - SIMULATED_REMEDIATION (no physical hardware action)",
+        "HAS validation passed?": "yes - health checks step 12; clear event EVT-18E-0032",
+        "CAN it return to service?": "yes - readiness gate ready=True reasons=[]; readiness_state=ready"
+      },
+      "inventory_items": {},
+      "final_state": {
+        "health_state": "healthy",
+        "readiness_state": "ready",
+        "tt_state": "closed",
+        "replacement_state": "none",
+        "replacement_authorized": false
+      }
+    }
+  },
+  "checks": {
+    "scenario_dimm_verify_pass": true,
+    "scenario_dimm_idempotency_pass": true,
+    "scenario_dimm_transitions_complete": true,
+    "scenario_dimm_unauthorised_replacement_blocked": true,
+    "scenario_dimm_original_component_retained": true,
+    "scenario_media_verify_pass": true,
+    "scenario_media_idempotency_pass": true,
+    "scenario_media_transitions_complete": true,
+    "scenario_media_unauthorised_replacement_blocked": true,
+    "scenario_media_original_component_retained": true,
+    "scenario_network_verify_pass": true,
+    "scenario_network_idempotency_pass": true,
+    "scenario_network_transitions_complete": true,
+    "scenario_psu_verify_pass": true,
+    "scenario_psu_idempotency_pass": true,
+    "scenario_psu_transitions_complete": true,
+    "scenario_dimm_duplicate_event_deduplicated": true,
+    "scenario_psu_serviceable_via_psu_b": true
+  },
+  "labels": {
+    "monitoring": "SIMULATED_MONITORING",
+    "remediation": "SIMULATED_REMEDIATION",
+    "ticketing": "simulated J5-style priority TT represented in the Source of Truth; no external ITSM",
+    "readiness": "generic Morpheus-style readiness concept (project-defined), not a model of any proprietary system"
+  }
+}

@@ -1,0 +1,3807 @@
+{
+  "stage": "18E",
+  "scenario": "dimm",
+  "mode": "apply",
+  "timestamp_utc": "20261205T104751Z",
+  "result": "PASS",
+  "ticket": "TT-18E-0001",
+  "replacement_ticket": "RPL-18E-0001",
+  "change_reference": "CHG-18E-1-DIMM",
+  "device": "dub-b01-r03-sim-cmp-01",
+  "events": {
+    "failure": {
+      "event_id": "EVT-18E-0001",
+      "timestamp": "2026-12-05T10:00:00Z",
+      "device": "dub-b01-r03-sim-cmp-01",
+      "component": {
+        "kind": "inventory_item",
+        "name": "DIMM-A1"
+      },
+      "event_type": "memory_ecc_uncorrectable",
+      "severity": "major",
+      "observed_state": "failed",
+      "source": "SIMULATED_MONITORING",
+      "correlation_key": "dub-b01-r03-sim-cmp-01|DIMM-A1|memory_ecc",
+      "message": "SIMULATED: uncorrectable ECC error threshold exceeded on DIMM-A1"
+    },
+    "duplicate": {
+      "event_id": "EVT-18E-0002",
+      "timestamp": "2026-12-05T10:00:30Z",
+      "device": "dub-b01-r03-sim-cmp-01",
+      "component": {
+        "kind": "inventory_item",
+        "name": "DIMM-A1"
+      },
+      "event_type": "memory_ecc_uncorrectable",
+      "severity": "major",
+      "observed_state": "failed",
+      "source": "SIMULATED_MONITORING",
+      "correlation_key": "dub-b01-r03-sim-cmp-01|DIMM-A1|memory_ecc",
+      "message": "SIMULATED: repeat of EVT-18E-0001 (same correlation key) - must be de-duplicated, no second TT"
+    },
+    "clear": {
+      "event_id": "EVT-18E-0003",
+      "timestamp": "2026-12-05T11:30:00Z",
+      "device": "dub-b01-r03-sim-cmp-01",
+      "component": {
+        "kind": "inventory_item",
+        "name": "DIMM-A1-R1"
+      },
+      "event_type": "memory_ecc_cleared",
+      "severity": "info",
+      "observed_state": "healthy",
+      "source": "SIMULATED_MONITORING",
+      "correlation_key": "dub-b01-r03-sim-cmp-01|DIMM-A1|memory_ecc",
+      "message": "SIMULATED: no ECC errors on replacement DIMM-A1-R1 during validation window"
+    }
+  },
+  "labels": {
+    "monitoring": "SIMULATED_MONITORING",
+    "remediation": "SIMULATED_REMEDIATION",
+    "ticketing": "simulated J5-style priority TT represented in the Source of Truth (no external ITSM)"
+  },
+  "steps_already_done": [],
+  "records": [
+    {
+      "step": 1,
+      "name": "EVENT_INGESTED_HEALTH_FAILED",
+      "writes": [
+        {
+          "kind": "update",
+          "endpoint": "dcim/devices/",
+          "target": "dub-b01-r03-sim-cmp-01|EVENT_INGESTED_HEALTH_FAILED",
+          "payload": {
+            "custom_fields": {
+              "health_state": "failed",
+              "last_health_event": "EVT-18E-0001"
+            }
+          },
+          "previous": {
+            "health_state": "healthy",
+            "last_health_event": null
+          },
+          "reason": "EVENT_INGESTED_HEALTH_FAILED",
+          "http_status": 200,
+          "object_id": 46,
+          "http_response": {
+            "id": 46,
+            "url": "http://localhost:8000/api/dcim/devices/46/",
+            "custom_fields": {
+              "bgp_asn": null,
+              "ansible_managed": null,
+              "automation_owner": {
+                "value": "python",
+                "label": "Python"
+              },
+              "desired_state": {
+                "value": "present",
+                "label": "Present"
+              },
+              "terraform_managed": null,
+              "change_ticket": "CHG-18D-2-SIMULATED-TEST-ASSETS",
+              "incident_ticket": null,
+              "replacement_authorized": false,
+              "replacement_ticket": null,
+              "brick_id": "BRK-B01",
+              "fabric_domain": {
+                "value": "not_applicable",
+                "label": "Not Applicable"
+              },
+              "failure_domain": null,
+              "alerting_enabled": true,
+              "monitoring_profile": {
+                "value": "server",
+                "label": "Server"
+              },
+              "telemetry_enabled": null,
+              "asset_identity_source": {
+                "value": "simulated",
+                "label": "Simulated (synthetic lab identifier)"
+              },
+              "commissioning_state": {
+                "value": "complete",
+                "label": "Complete"
+              },
+              "health_state": {
+                "value": "failed",
+                "label": "Failed"
+              },
+              "last_health_event": "EVT-18E-0001",
+              "lifecycle_state": {
+                "value": "active",
+                "label": "Active"
+              },
+              "operational_owner": {
+                "value": "dco",
+                "label": "DCO"
+              },
+              "readiness_state": {
+                "value": "ready",
+                "label": "Ready"
+              },
+              "replacement_state": {
+                "value": "none",
+                "label": "None"
+              },
+              "tt_priority": null,
+              "tt_state": null,
+              "power_redundancy_class": {
+                "value": "dual_a_b",
+                "label": "Dual A B"
+              },
+              "bmc_required": true,
+              "console_required": false,
+              "management_method": {
+                "value": "bmc",
+                "label": "BMC"
+              },
+              "criticality": {
+                "value": "medium",
+                "label": "Medium"
+              },
+              "service_tier": {
+                "value": "tier_2",
+                "label": "Tier 2"
+              }
+            },
+            "last_updated": "2026-12-05T10:48:23.540717Z"
+          },
+          "read_back_http_status": 200,
+          "read_back": {
+            "id": 46,
+            "url": "http://localhost:8000/api/dcim/devices/46/",
+            "custom_fields": {
+              "bgp_asn": null,
+              "ansible_managed": null,
+              "automation_owner": {
+                "value": "python",
+                "label": "Python"
+              },
+              "desired_state": {
+                "value": "present",
+                "label": "Present"
+              },
+              "terraform_managed": null,
+              "change_ticket": "CHG-18D-2-SIMULATED-TEST-ASSETS",
+              "incident_ticket": null,
+              "replacement_authorized": false,
+              "replacement_ticket": null,
+              "brick_id": "BRK-B01",
+              "fabric_domain": {
+                "value": "not_applicable",
+                "label": "Not Applicable"
+              },
+              "failure_domain": null,
+              "alerting_enabled": true,
+              "monitoring_profile": {
+                "value": "server",
+                "label": "Server"
+              },
+              "telemetry_enabled": null,
+              "asset_identity_source": {
+                "value": "simulated",
+                "label": "Simulated (synthetic lab identifier)"
+              },
+              "commissioning_state": {
+                "value": "complete",
+                "label": "Complete"
+              },
+              "health_state": {
+                "value": "failed",
+                "label": "Failed"
+              },
+              "last_health_event": "EVT-18E-0001",
+              "lifecycle_state": {
+                "value": "active",
+                "label": "Active"
+              },
+              "operational_owner": {
+                "value": "dco",
+                "label": "DCO"
+              },
+              "readiness_state": {
+                "value": "ready",
+                "label": "Ready"
+              },
+              "replacement_state": {
+                "value": "none",
+                "label": "None"
+              },
+              "tt_priority": null,
+              "tt_state": null,
+              "power_redundancy_class": {
+                "value": "dual_a_b",
+                "label": "Dual A B"
+              },
+              "bmc_required": true,
+              "console_required": false,
+              "management_method": {
+                "value": "bmc",
+                "label": "BMC"
+              },
+              "criticality": {
+                "value": "medium",
+                "label": "Medium"
+              },
+              "service_tier": {
+                "value": "tier_2",
+                "label": "Tier 2"
+              }
+            },
+            "last_updated": "2026-12-05T10:48:23.540717Z"
+          },
+          "outcome": "HTTP_SUCCESS_AND_CONVERGED"
+        },
+        {
+          "kind": "update",
+          "endpoint": "dcim/inventory-items/",
+          "target": "dub-b01-r03-sim-cmp-01|DIMM-A1",
+          "payload": {
+            "status": "failed"
+          },
+          "previous": {
+            "status": "active"
+          },
+          "reason": "EVENT_INGESTED_HEALTH_FAILED",
+          "http_status": 200,
+          "object_id": 1,
+          "http_response": {
+            "id": 1,
+            "url": "http://localhost:8000/api/dcim/inventory-items/1/",
+            "status": {
+              "value": "failed",
+              "label": "Failed"
+            },
+            "last_updated": "2026-12-05T10:48:23.974124Z"
+          },
+          "read_back_http_status": 200,
+          "read_back": {
+            "id": 1,
+            "url": "http://localhost:8000/api/dcim/inventory-items/1/",
+            "status": {
+              "value": "failed",
+              "label": "Failed"
+            },
+            "last_updated": "2026-12-05T10:48:23.974124Z"
+          },
+          "outcome": "HTTP_SUCCESS_AND_CONVERGED"
+        }
+      ],
+      "journal": {
+        "outcome": "HTTP_SUCCESS_AND_CONVERGED",
+        "id": 1230
+      },
+      "state_after": {
+        "health_state": "failed",
+        "readiness_state": "ready",
+        "tt_state": null,
+        "tt_priority": null,
+        "incident_ticket": null,
+        "replacement_state": "none",
+        "replacement_authorized": false,
+        "replacement_ticket": null,
+        "last_health_event": "EVT-18E-0001"
+      },
+      "status": "DONE"
+    },
+    {
+      "step": 2,
+      "name": "DUPLICATE_EVENT_DEDUPLICATED",
+      "writes": [],
+      "status": "DEDUPLICATED",
+      "event": "EVT-18E-0002",
+      "correlation_key": "dub-b01-r03-sim-cmp-01|DIMM-A1|memory_ecc",
+      "active_event": "EVT-18E-0001"
+    },
+    {
+      "step": 3,
+      "name": "TT_OPEN",
+      "writes": [
+        {
+          "kind": "update",
+          "endpoint": "dcim/devices/",
+          "target": "dub-b01-r03-sim-cmp-01|TT_OPEN",
+          "payload": {
+            "custom_fields": {
+              "incident_ticket": "TT-18E-0001",
+              "tt_state": "open",
+              "tt_priority": "p2",
+              "readiness_state": "not_ready"
+            }
+          },
+          "previous": {
+            "incident_ticket": null,
+            "tt_state": null,
+            "tt_priority": null,
+            "readiness_state": "ready"
+          },
+          "reason": "TT_OPEN",
+          "http_status": 200,
+          "object_id": 46,
+          "http_response": {
+            "id": 46,
+            "url": "http://localhost:8000/api/dcim/devices/46/",
+            "custom_fields": {
+              "bgp_asn": null,
+              "ansible_managed": null,
+              "automation_owner": {
+                "value": "python",
+                "label": "Python"
+              },
+              "desired_state": {
+                "value": "present",
+                "label": "Present"
+              },
+              "terraform_managed": null,
+              "change_ticket": "CHG-18D-2-SIMULATED-TEST-ASSETS",
+              "incident_ticket": "TT-18E-0001",
+              "replacement_authorized": false,
+              "replacement_ticket": null,
+              "brick_id": "BRK-B01",
+              "fabric_domain": {
+                "value": "not_applicable",
+                "label": "Not Applicable"
+              },
+              "failure_domain": null,
+              "alerting_enabled": true,
+              "monitoring_profile": {
+                "value": "server",
+                "label": "Server"
+              },
+              "telemetry_enabled": null,
+              "asset_identity_source": {
+                "value": "simulated",
+                "label": "Simulated (synthetic lab identifier)"
+              },
+              "commissioning_state": {
+                "value": "complete",
+                "label": "Complete"
+              },
+              "health_state": {
+                "value": "failed",
+                "label": "Failed"
+              },
+              "last_health_event": "EVT-18E-0001",
+              "lifecycle_state": {
+                "value": "active",
+                "label": "Active"
+              },
+              "operational_owner": {
+                "value": "dco",
+                "label": "DCO"
+              },
+              "readiness_state": {
+                "value": "not_ready",
+                "label": "Not Ready"
+              },
+              "replacement_state": {
+                "value": "none",
+                "label": "None"
+              },
+              "tt_priority": {
+                "value": "p2",
+                "label": "P2 - High"
+              },
+              "tt_state": {
+                "value": "open",
+                "label": "Open"
+              },
+              "power_redundancy_class": {
+                "value": "dual_a_b",
+                "label": "Dual A B"
+              },
+              "bmc_required": true,
+              "console_required": false,
+              "management_method": {
+                "value": "bmc",
+                "label": "BMC"
+              },
+              "criticality": {
+                "value": "medium",
+                "label": "Medium"
+              },
+              "service_tier": {
+                "value": "tier_2",
+                "label": "Tier 2"
+              }
+            },
+            "last_updated": "2026-12-05T10:48:30.016820Z"
+          },
+          "read_back_http_status": 200,
+          "read_back": {
+            "id": 46,
+            "url": "http://localhost:8000/api/dcim/devices/46/",
+            "custom_fields": {
+              "bgp_asn": null,
+              "ansible_managed": null,
+              "automation_owner": {
+                "value": "python",
+                "label": "Python"
+              },
+              "desired_state": {
+                "value": "present",
+                "label": "Present"
+              },
+              "terraform_managed": null,
+              "change_ticket": "CHG-18D-2-SIMULATED-TEST-ASSETS",
+              "incident_ticket": "TT-18E-0001",
+              "replacement_authorized": false,
+              "replacement_ticket": null,
+              "brick_id": "BRK-B01",
+              "fabric_domain": {
+                "value": "not_applicable",
+                "label": "Not Applicable"
+              },
+              "failure_domain": null,
+              "alerting_enabled": true,
+              "monitoring_profile": {
+                "value": "server",
+                "label": "Server"
+              },
+              "telemetry_enabled": null,
+              "asset_identity_source": {
+                "value": "simulated",
+                "label": "Simulated (synthetic lab identifier)"
+              },
+              "commissioning_state": {
+                "value": "complete",
+                "label": "Complete"
+              },
+              "health_state": {
+                "value": "failed",
+                "label": "Failed"
+              },
+              "last_health_event": "EVT-18E-0001",
+              "lifecycle_state": {
+                "value": "active",
+                "label": "Active"
+              },
+              "operational_owner": {
+                "value": "dco",
+                "label": "DCO"
+              },
+              "readiness_state": {
+                "value": "not_ready",
+                "label": "Not Ready"
+              },
+              "replacement_state": {
+                "value": "none",
+                "label": "None"
+              },
+              "tt_priority": {
+                "value": "p2",
+                "label": "P2 - High"
+              },
+              "tt_state": {
+                "value": "open",
+                "label": "Open"
+              },
+              "power_redundancy_class": {
+                "value": "dual_a_b",
+                "label": "Dual A B"
+              },
+              "bmc_required": true,
+              "console_required": false,
+              "management_method": {
+                "value": "bmc",
+                "label": "BMC"
+              },
+              "criticality": {
+                "value": "medium",
+                "label": "Medium"
+              },
+              "service_tier": {
+                "value": "tier_2",
+                "label": "Tier 2"
+              }
+            },
+            "last_updated": "2026-12-05T10:48:30.016820Z"
+          },
+          "outcome": "HTTP_SUCCESS_AND_CONVERGED"
+        }
+      ],
+      "journal": {
+        "outcome": "HTTP_SUCCESS_AND_CONVERGED",
+        "id": 1231
+      },
+      "state_after": {
+        "health_state": "failed",
+        "readiness_state": "not_ready",
+        "tt_state": "open",
+        "tt_priority": "p2",
+        "incident_ticket": "TT-18E-0001",
+        "replacement_state": "none",
+        "replacement_authorized": false,
+        "replacement_ticket": null,
+        "last_health_event": "EVT-18E-0001"
+      },
+      "status": "DONE"
+    },
+    {
+      "step": 4,
+      "name": "TT_TRIAGED",
+      "writes": [
+        {
+          "kind": "update",
+          "endpoint": "dcim/devices/",
+          "target": "dub-b01-r03-sim-cmp-01|TT_TRIAGED",
+          "payload": {
+            "custom_fields": {
+              "tt_state": "triaged"
+            }
+          },
+          "previous": {
+            "tt_state": "open"
+          },
+          "reason": "TT_TRIAGED",
+          "http_status": 200,
+          "object_id": 46,
+          "http_response": {
+            "id": 46,
+            "url": "http://localhost:8000/api/dcim/devices/46/",
+            "custom_fields": {
+              "bgp_asn": null,
+              "ansible_managed": null,
+              "automation_owner": {
+                "value": "python",
+                "label": "Python"
+              },
+              "desired_state": {
+                "value": "present",
+                "label": "Present"
+              },
+              "terraform_managed": null,
+              "change_ticket": "CHG-18D-2-SIMULATED-TEST-ASSETS",
+              "incident_ticket": "TT-18E-0001",
+              "replacement_authorized": false,
+              "replacement_ticket": null,
+              "brick_id": "BRK-B01",
+              "fabric_domain": {
+                "value": "not_applicable",
+                "label": "Not Applicable"
+              },
+              "failure_domain": null,
+              "alerting_enabled": true,
+              "monitoring_profile": {
+                "value": "server",
+                "label": "Server"
+              },
+              "telemetry_enabled": null,
+              "asset_identity_source": {
+                "value": "simulated",
+                "label": "Simulated (synthetic lab identifier)"
+              },
+              "commissioning_state": {
+                "value": "complete",
+                "label": "Complete"
+              },
+              "health_state": {
+                "value": "failed",
+                "label": "Failed"
+              },
+              "last_health_event": "EVT-18E-0001",
+              "lifecycle_state": {
+                "value": "active",
+                "label": "Active"
+              },
+              "operational_owner": {
+                "value": "dco",
+                "label": "DCO"
+              },
+              "readiness_state": {
+                "value": "not_ready",
+                "label": "Not Ready"
+              },
+              "replacement_state": {
+                "value": "none",
+                "label": "None"
+              },
+              "tt_priority": {
+                "value": "p2",
+                "label": "P2 - High"
+              },
+              "tt_state": {
+                "value": "triaged",
+                "label": "Triaged"
+              },
+              "power_redundancy_class": {
+                "value": "dual_a_b",
+                "label": "Dual A B"
+              },
+              "bmc_required": true,
+              "console_required": false,
+              "management_method": {
+                "value": "bmc",
+                "label": "BMC"
+              },
+              "criticality": {
+                "value": "medium",
+                "label": "Medium"
+              },
+              "service_tier": {
+                "value": "tier_2",
+                "label": "Tier 2"
+              }
+            },
+            "last_updated": "2026-12-05T10:48:33.634358Z"
+          },
+          "read_back_http_status": 200,
+          "read_back": {
+            "id": 46,
+            "url": "http://localhost:8000/api/dcim/devices/46/",
+            "custom_fields": {
+              "bgp_asn": null,
+              "ansible_managed": null,
+              "automation_owner": {
+                "value": "python",
+                "label": "Python"
+              },
+              "desired_state": {
+                "value": "present",
+                "label": "Present"
+              },
+              "terraform_managed": null,
+              "change_ticket": "CHG-18D-2-SIMULATED-TEST-ASSETS",
+              "incident_ticket": "TT-18E-0001",
+              "replacement_authorized": false,
+              "replacement_ticket": null,
+              "brick_id": "BRK-B01",
+              "fabric_domain": {
+                "value": "not_applicable",
+                "label": "Not Applicable"
+              },
+              "failure_domain": null,
+              "alerting_enabled": true,
+              "monitoring_profile": {
+                "value": "server",
+                "label": "Server"
+              },
+              "telemetry_enabled": null,
+              "asset_identity_source": {
+                "value": "simulated",
+                "label": "Simulated (synthetic lab identifier)"
+              },
+              "commissioning_state": {
+                "value": "complete",
+                "label": "Complete"
+              },
+              "health_state": {
+                "value": "failed",
+                "label": "Failed"
+              },
+              "last_health_event": "EVT-18E-0001",
+              "lifecycle_state": {
+                "value": "active",
+                "label": "Active"
+              },
+              "operational_owner": {
+                "value": "dco",
+                "label": "DCO"
+              },
+              "readiness_state": {
+                "value": "not_ready",
+                "label": "Not Ready"
+              },
+              "replacement_state": {
+                "value": "none",
+                "label": "None"
+              },
+              "tt_priority": {
+                "value": "p2",
+                "label": "P2 - High"
+              },
+              "tt_state": {
+                "value": "triaged",
+                "label": "Triaged"
+              },
+              "power_redundancy_class": {
+                "value": "dual_a_b",
+                "label": "Dual A B"
+              },
+              "bmc_required": true,
+              "console_required": false,
+              "management_method": {
+                "value": "bmc",
+                "label": "BMC"
+              },
+              "criticality": {
+                "value": "medium",
+                "label": "Medium"
+              },
+              "service_tier": {
+                "value": "tier_2",
+                "label": "Tier 2"
+              }
+            },
+            "last_updated": "2026-12-05T10:48:33.634358Z"
+          },
+          "outcome": "HTTP_SUCCESS_AND_CONVERGED"
+        }
+      ],
+      "journal": {
+        "outcome": "HTTP_SUCCESS_AND_CONVERGED",
+        "id": 1232
+      },
+      "state_after": {
+        "health_state": "failed",
+        "readiness_state": "not_ready",
+        "tt_state": "triaged",
+        "tt_priority": "p2",
+        "incident_ticket": "TT-18E-0001",
+        "replacement_state": "none",
+        "replacement_authorized": false,
+        "replacement_ticket": null,
+        "last_health_event": "EVT-18E-0001"
+      },
+      "status": "DONE"
+    },
+    {
+      "step": 5,
+      "name": "TT_ASSIGNED",
+      "writes": [
+        {
+          "kind": "update",
+          "endpoint": "dcim/devices/",
+          "target": "dub-b01-r03-sim-cmp-01|TT_ASSIGNED",
+          "payload": {
+            "custom_fields": {
+              "tt_state": "assigned"
+            }
+          },
+          "previous": {
+            "tt_state": "triaged"
+          },
+          "reason": "TT_ASSIGNED",
+          "http_status": 200,
+          "object_id": 46,
+          "http_response": {
+            "id": 46,
+            "url": "http://localhost:8000/api/dcim/devices/46/",
+            "custom_fields": {
+              "bgp_asn": null,
+              "ansible_managed": null,
+              "automation_owner": {
+                "value": "python",
+                "label": "Python"
+              },
+              "desired_state": {
+                "value": "present",
+                "label": "Present"
+              },
+              "terraform_managed": null,
+              "change_ticket": "CHG-18D-2-SIMULATED-TEST-ASSETS",
+              "incident_ticket": "TT-18E-0001",
+              "replacement_authorized": false,
+              "replacement_ticket": null,
+              "brick_id": "BRK-B01",
+              "fabric_domain": {
+                "value": "not_applicable",
+                "label": "Not Applicable"
+              },
+              "failure_domain": null,
+              "alerting_enabled": true,
+              "monitoring_profile": {
+                "value": "server",
+                "label": "Server"
+              },
+              "telemetry_enabled": null,
+              "asset_identity_source": {
+                "value": "simulated",
+                "label": "Simulated (synthetic lab identifier)"
+              },
+              "commissioning_state": {
+                "value": "complete",
+                "label": "Complete"
+              },
+              "health_state": {
+                "value": "failed",
+                "label": "Failed"
+              },
+              "last_health_event": "EVT-18E-0001",
+              "lifecycle_state": {
+                "value": "active",
+                "label": "Active"
+              },
+              "operational_owner": {
+                "value": "dco",
+                "label": "DCO"
+              },
+              "readiness_state": {
+                "value": "not_ready",
+                "label": "Not Ready"
+              },
+              "replacement_state": {
+                "value": "none",
+                "label": "None"
+              },
+              "tt_priority": {
+                "value": "p2",
+                "label": "P2 - High"
+              },
+              "tt_state": {
+                "value": "assigned",
+                "label": "Assigned"
+              },
+              "power_redundancy_class": {
+                "value": "dual_a_b",
+                "label": "Dual A B"
+              },
+              "bmc_required": true,
+              "console_required": false,
+              "management_method": {
+                "value": "bmc",
+                "label": "BMC"
+              },
+              "criticality": {
+                "value": "medium",
+                "label": "Medium"
+              },
+              "service_tier": {
+                "value": "tier_2",
+                "label": "Tier 2"
+              }
+            },
+            "last_updated": "2026-12-05T10:48:36.816283Z"
+          },
+          "read_back_http_status": 200,
+          "read_back": {
+            "id": 46,
+            "url": "http://localhost:8000/api/dcim/devices/46/",
+            "custom_fields": {
+              "bgp_asn": null,
+              "ansible_managed": null,
+              "automation_owner": {
+                "value": "python",
+                "label": "Python"
+              },
+              "desired_state": {
+                "value": "present",
+                "label": "Present"
+              },
+              "terraform_managed": null,
+              "change_ticket": "CHG-18D-2-SIMULATED-TEST-ASSETS",
+              "incident_ticket": "TT-18E-0001",
+              "replacement_authorized": false,
+              "replacement_ticket": null,
+              "brick_id": "BRK-B01",
+              "fabric_domain": {
+                "value": "not_applicable",
+                "label": "Not Applicable"
+              },
+              "failure_domain": null,
+              "alerting_enabled": true,
+              "monitoring_profile": {
+                "value": "server",
+                "label": "Server"
+              },
+              "telemetry_enabled": null,
+              "asset_identity_source": {
+                "value": "simulated",
+                "label": "Simulated (synthetic lab identifier)"
+              },
+              "commissioning_state": {
+                "value": "complete",
+                "label": "Complete"
+              },
+              "health_state": {
+                "value": "failed",
+                "label": "Failed"
+              },
+              "last_health_event": "EVT-18E-0001",
+              "lifecycle_state": {
+                "value": "active",
+                "label": "Active"
+              },
+              "operational_owner": {
+                "value": "dco",
+                "label": "DCO"
+              },
+              "readiness_state": {
+                "value": "not_ready",
+                "label": "Not Ready"
+              },
+              "replacement_state": {
+                "value": "none",
+                "label": "None"
+              },
+              "tt_priority": {
+                "value": "p2",
+                "label": "P2 - High"
+              },
+              "tt_state": {
+                "value": "assigned",
+                "label": "Assigned"
+              },
+              "power_redundancy_class": {
+                "value": "dual_a_b",
+                "label": "Dual A B"
+              },
+              "bmc_required": true,
+              "console_required": false,
+              "management_method": {
+                "value": "bmc",
+                "label": "BMC"
+              },
+              "criticality": {
+                "value": "medium",
+                "label": "Medium"
+              },
+              "service_tier": {
+                "value": "tier_2",
+                "label": "Tier 2"
+              }
+            },
+            "last_updated": "2026-12-05T10:48:36.816283Z"
+          },
+          "outcome": "HTTP_SUCCESS_AND_CONVERGED"
+        }
+      ],
+      "journal": {
+        "outcome": "HTTP_SUCCESS_AND_CONVERGED",
+        "id": 1233
+      },
+      "state_after": {
+        "health_state": "failed",
+        "readiness_state": "not_ready",
+        "tt_state": "assigned",
+        "tt_priority": "p2",
+        "incident_ticket": "TT-18E-0001",
+        "replacement_state": "none",
+        "replacement_authorized": false,
+        "replacement_ticket": null,
+        "last_health_event": "EVT-18E-0001"
+      },
+      "status": "DONE"
+    },
+    {
+      "step": 6,
+      "name": "BREAK_FIX_OPENED_IN_PROGRESS",
+      "writes": [
+        {
+          "kind": "update",
+          "endpoint": "dcim/devices/",
+          "target": "dub-b01-r03-sim-cmp-01|BREAK_FIX_OPENED_IN_PROGRESS",
+          "payload": {
+            "custom_fields": {
+              "tt_state": "in_progress"
+            }
+          },
+          "previous": {
+            "tt_state": "assigned"
+          },
+          "reason": "BREAK_FIX_OPENED_IN_PROGRESS",
+          "http_status": 200,
+          "object_id": 46,
+          "http_response": {
+            "id": 46,
+            "url": "http://localhost:8000/api/dcim/devices/46/",
+            "custom_fields": {
+              "bgp_asn": null,
+              "ansible_managed": null,
+              "automation_owner": {
+                "value": "python",
+                "label": "Python"
+              },
+              "desired_state": {
+                "value": "present",
+                "label": "Present"
+              },
+              "terraform_managed": null,
+              "change_ticket": "CHG-18D-2-SIMULATED-TEST-ASSETS",
+              "incident_ticket": "TT-18E-0001",
+              "replacement_authorized": false,
+              "replacement_ticket": null,
+              "brick_id": "BRK-B01",
+              "fabric_domain": {
+                "value": "not_applicable",
+                "label": "Not Applicable"
+              },
+              "failure_domain": null,
+              "alerting_enabled": true,
+              "monitoring_profile": {
+                "value": "server",
+                "label": "Server"
+              },
+              "telemetry_enabled": null,
+              "asset_identity_source": {
+                "value": "simulated",
+                "label": "Simulated (synthetic lab identifier)"
+              },
+              "commissioning_state": {
+                "value": "complete",
+                "label": "Complete"
+              },
+              "health_state": {
+                "value": "failed",
+                "label": "Failed"
+              },
+              "last_health_event": "EVT-18E-0001",
+              "lifecycle_state": {
+                "value": "active",
+                "label": "Active"
+              },
+              "operational_owner": {
+                "value": "dco",
+                "label": "DCO"
+              },
+              "readiness_state": {
+                "value": "not_ready",
+                "label": "Not Ready"
+              },
+              "replacement_state": {
+                "value": "none",
+                "label": "None"
+              },
+              "tt_priority": {
+                "value": "p2",
+                "label": "P2 - High"
+              },
+              "tt_state": {
+                "value": "in_progress",
+                "label": "In Progress"
+              },
+              "power_redundancy_class": {
+                "value": "dual_a_b",
+                "label": "Dual A B"
+              },
+              "bmc_required": true,
+              "console_required": false,
+              "management_method": {
+                "value": "bmc",
+                "label": "BMC"
+              },
+              "criticality": {
+                "value": "medium",
+                "label": "Medium"
+              },
+              "service_tier": {
+                "value": "tier_2",
+                "label": "Tier 2"
+              }
+            },
+            "last_updated": "2026-12-05T10:48:40.008514Z"
+          },
+          "read_back_http_status": 200,
+          "read_back": {
+            "id": 46,
+            "url": "http://localhost:8000/api/dcim/devices/46/",
+            "custom_fields": {
+              "bgp_asn": null,
+              "ansible_managed": null,
+              "automation_owner": {
+                "value": "python",
+                "label": "Python"
+              },
+              "desired_state": {
+                "value": "present",
+                "label": "Present"
+              },
+              "terraform_managed": null,
+              "change_ticket": "CHG-18D-2-SIMULATED-TEST-ASSETS",
+              "incident_ticket": "TT-18E-0001",
+              "replacement_authorized": false,
+              "replacement_ticket": null,
+              "brick_id": "BRK-B01",
+              "fabric_domain": {
+                "value": "not_applicable",
+                "label": "Not Applicable"
+              },
+              "failure_domain": null,
+              "alerting_enabled": true,
+              "monitoring_profile": {
+                "value": "server",
+                "label": "Server"
+              },
+              "telemetry_enabled": null,
+              "asset_identity_source": {
+                "value": "simulated",
+                "label": "Simulated (synthetic lab identifier)"
+              },
+              "commissioning_state": {
+                "value": "complete",
+                "label": "Complete"
+              },
+              "health_state": {
+                "value": "failed",
+                "label": "Failed"
+              },
+              "last_health_event": "EVT-18E-0001",
+              "lifecycle_state": {
+                "value": "active",
+                "label": "Active"
+              },
+              "operational_owner": {
+                "value": "dco",
+                "label": "DCO"
+              },
+              "readiness_state": {
+                "value": "not_ready",
+                "label": "Not Ready"
+              },
+              "replacement_state": {
+                "value": "none",
+                "label": "None"
+              },
+              "tt_priority": {
+                "value": "p2",
+                "label": "P2 - High"
+              },
+              "tt_state": {
+                "value": "in_progress",
+                "label": "In Progress"
+              },
+              "power_redundancy_class": {
+                "value": "dual_a_b",
+                "label": "Dual A B"
+              },
+              "bmc_required": true,
+              "console_required": false,
+              "management_method": {
+                "value": "bmc",
+                "label": "BMC"
+              },
+              "criticality": {
+                "value": "medium",
+                "label": "Medium"
+              },
+              "service_tier": {
+                "value": "tier_2",
+                "label": "Tier 2"
+              }
+            },
+            "last_updated": "2026-12-05T10:48:40.008514Z"
+          },
+          "outcome": "HTTP_SUCCESS_AND_CONVERGED"
+        }
+      ],
+      "journal": {
+        "outcome": "HTTP_SUCCESS_AND_CONVERGED",
+        "id": 1234
+      },
+      "state_after": {
+        "health_state": "failed",
+        "readiness_state": "not_ready",
+        "tt_state": "in_progress",
+        "tt_priority": "p2",
+        "incident_ticket": "TT-18E-0001",
+        "replacement_state": "none",
+        "replacement_authorized": false,
+        "replacement_ticket": null,
+        "last_health_event": "EVT-18E-0001"
+      },
+      "status": "DONE"
+    },
+    {
+      "step": 7,
+      "name": "REPLACEMENT_REQUESTED",
+      "writes": [
+        {
+          "kind": "update",
+          "endpoint": "dcim/devices/",
+          "target": "dub-b01-r03-sim-cmp-01|REPLACEMENT_REQUESTED",
+          "payload": {
+            "custom_fields": {
+              "replacement_state": "replacement_requested",
+              "replacement_ticket": "RPL-18E-0001"
+            }
+          },
+          "previous": {
+            "replacement_state": "none",
+            "replacement_ticket": null
+          },
+          "reason": "REPLACEMENT_REQUESTED",
+          "http_status": 200,
+          "object_id": 46,
+          "http_response": {
+            "id": 46,
+            "url": "http://localhost:8000/api/dcim/devices/46/",
+            "custom_fields": {
+              "bgp_asn": null,
+              "ansible_managed": null,
+              "automation_owner": {
+                "value": "python",
+                "label": "Python"
+              },
+              "desired_state": {
+                "value": "present",
+                "label": "Present"
+              },
+              "terraform_managed": null,
+              "change_ticket": "CHG-18D-2-SIMULATED-TEST-ASSETS",
+              "incident_ticket": "TT-18E-0001",
+              "replacement_authorized": false,
+              "replacement_ticket": "RPL-18E-0001",
+              "brick_id": "BRK-B01",
+              "fabric_domain": {
+                "value": "not_applicable",
+                "label": "Not Applicable"
+              },
+              "failure_domain": null,
+              "alerting_enabled": true,
+              "monitoring_profile": {
+                "value": "server",
+                "label": "Server"
+              },
+              "telemetry_enabled": null,
+              "asset_identity_source": {
+                "value": "simulated",
+                "label": "Simulated (synthetic lab identifier)"
+              },
+              "commissioning_state": {
+                "value": "complete",
+                "label": "Complete"
+              },
+              "health_state": {
+                "value": "failed",
+                "label": "Failed"
+              },
+              "last_health_event": "EVT-18E-0001",
+              "lifecycle_state": {
+                "value": "active",
+                "label": "Active"
+              },
+              "operational_owner": {
+                "value": "dco",
+                "label": "DCO"
+              },
+              "readiness_state": {
+                "value": "not_ready",
+                "label": "Not Ready"
+              },
+              "replacement_state": {
+                "value": "replacement_requested",
+                "label": "Replacement Requested"
+              },
+              "tt_priority": {
+                "value": "p2",
+                "label": "P2 - High"
+              },
+              "tt_state": {
+                "value": "in_progress",
+                "label": "In Progress"
+              },
+              "power_redundancy_class": {
+                "value": "dual_a_b",
+                "label": "Dual A B"
+              },
+              "bmc_required": true,
+              "console_required": false,
+              "management_method": {
+                "value": "bmc",
+                "label": "BMC"
+              },
+              "criticality": {
+                "value": "medium",
+                "label": "Medium"
+              },
+              "service_tier": {
+                "value": "tier_2",
+                "label": "Tier 2"
+              }
+            },
+            "last_updated": "2026-12-05T10:48:43.732994Z"
+          },
+          "read_back_http_status": 200,
+          "read_back": {
+            "id": 46,
+            "url": "http://localhost:8000/api/dcim/devices/46/",
+            "custom_fields": {
+              "bgp_asn": null,
+              "ansible_managed": null,
+              "automation_owner": {
+                "value": "python",
+                "label": "Python"
+              },
+              "desired_state": {
+                "value": "present",
+                "label": "Present"
+              },
+              "terraform_managed": null,
+              "change_ticket": "CHG-18D-2-SIMULATED-TEST-ASSETS",
+              "incident_ticket": "TT-18E-0001",
+              "replacement_authorized": false,
+              "replacement_ticket": "RPL-18E-0001",
+              "brick_id": "BRK-B01",
+              "fabric_domain": {
+                "value": "not_applicable",
+                "label": "Not Applicable"
+              },
+              "failure_domain": null,
+              "alerting_enabled": true,
+              "monitoring_profile": {
+                "value": "server",
+                "label": "Server"
+              },
+              "telemetry_enabled": null,
+              "asset_identity_source": {
+                "value": "simulated",
+                "label": "Simulated (synthetic lab identifier)"
+              },
+              "commissioning_state": {
+                "value": "complete",
+                "label": "Complete"
+              },
+              "health_state": {
+                "value": "failed",
+                "label": "Failed"
+              },
+              "last_health_event": "EVT-18E-0001",
+              "lifecycle_state": {
+                "value": "active",
+                "label": "Active"
+              },
+              "operational_owner": {
+                "value": "dco",
+                "label": "DCO"
+              },
+              "readiness_state": {
+                "value": "not_ready",
+                "label": "Not Ready"
+              },
+              "replacement_state": {
+                "value": "replacement_requested",
+                "label": "Replacement Requested"
+              },
+              "tt_priority": {
+                "value": "p2",
+                "label": "P2 - High"
+              },
+              "tt_state": {
+                "value": "in_progress",
+                "label": "In Progress"
+              },
+              "power_redundancy_class": {
+                "value": "dual_a_b",
+                "label": "Dual A B"
+              },
+              "bmc_required": true,
+              "console_required": false,
+              "management_method": {
+                "value": "bmc",
+                "label": "BMC"
+              },
+              "criticality": {
+                "value": "medium",
+                "label": "Medium"
+              },
+              "service_tier": {
+                "value": "tier_2",
+                "label": "Tier 2"
+              }
+            },
+            "last_updated": "2026-12-05T10:48:43.732994Z"
+          },
+          "outcome": "HTTP_SUCCESS_AND_CONVERGED"
+        }
+      ],
+      "journal": {
+        "outcome": "HTTP_SUCCESS_AND_CONVERGED",
+        "id": 1235
+      },
+      "state_after": {
+        "health_state": "failed",
+        "readiness_state": "not_ready",
+        "tt_state": "in_progress",
+        "tt_priority": "p2",
+        "incident_ticket": "TT-18E-0001",
+        "replacement_state": "replacement_requested",
+        "replacement_authorized": false,
+        "replacement_ticket": "RPL-18E-0001",
+        "last_health_event": "EVT-18E-0001"
+      },
+      "status": "DONE"
+    },
+    {
+      "step": 8,
+      "name": "UNAUTHORISED_REPLACEMENT_ATTEMPT_BLOCKED",
+      "writes": [],
+      "status": "BLOCKED_BY_POLICY",
+      "attempted_payload": {
+        "custom_fields": {
+          "replacement_state": "repair_or_replacement"
+        }
+      },
+      "state_at_attempt": {
+        "replacement_state": "replacement_requested",
+        "replacement_authorized": false,
+        "replacement_ticket": "RPL-18E-0001"
+      },
+      "rule": "repair/replacement requires replacement_authorized=true AND replacement_state=replacement_authorized",
+      "http_calls": 0
+    },
+    {
+      "step": 9,
+      "name": "REPLACEMENT_AUTHORIZED",
+      "writes": [
+        {
+          "kind": "update",
+          "endpoint": "dcim/devices/",
+          "target": "dub-b01-r03-sim-cmp-01|REPLACEMENT_AUTHORIZED",
+          "payload": {
+            "custom_fields": {
+              "replacement_authorized": true,
+              "replacement_state": "replacement_authorized"
+            }
+          },
+          "previous": {
+            "replacement_authorized": false,
+            "replacement_state": "replacement_requested"
+          },
+          "reason": "REPLACEMENT_AUTHORIZED",
+          "http_status": 200,
+          "object_id": 46,
+          "http_response": {
+            "id": 46,
+            "url": "http://localhost:8000/api/dcim/devices/46/",
+            "custom_fields": {
+              "bgp_asn": null,
+              "ansible_managed": null,
+              "automation_owner": {
+                "value": "python",
+                "label": "Python"
+              },
+              "desired_state": {
+                "value": "present",
+                "label": "Present"
+              },
+              "terraform_managed": null,
+              "change_ticket": "CHG-18D-2-SIMULATED-TEST-ASSETS",
+              "incident_ticket": "TT-18E-0001",
+              "replacement_authorized": true,
+              "replacement_ticket": "RPL-18E-0001",
+              "brick_id": "BRK-B01",
+              "fabric_domain": {
+                "value": "not_applicable",
+                "label": "Not Applicable"
+              },
+              "failure_domain": null,
+              "alerting_enabled": true,
+              "monitoring_profile": {
+                "value": "server",
+                "label": "Server"
+              },
+              "telemetry_enabled": null,
+              "asset_identity_source": {
+                "value": "simulated",
+                "label": "Simulated (synthetic lab identifier)"
+              },
+              "commissioning_state": {
+                "value": "complete",
+                "label": "Complete"
+              },
+              "health_state": {
+                "value": "failed",
+                "label": "Failed"
+              },
+              "last_health_event": "EVT-18E-0001",
+              "lifecycle_state": {
+                "value": "active",
+                "label": "Active"
+              },
+              "operational_owner": {
+                "value": "dco",
+                "label": "DCO"
+              },
+              "readiness_state": {
+                "value": "not_ready",
+                "label": "Not Ready"
+              },
+              "replacement_state": {
+                "value": "replacement_authorized",
+                "label": "Replacement Authorized"
+              },
+              "tt_priority": {
+                "value": "p2",
+                "label": "P2 - High"
+              },
+              "tt_state": {
+                "value": "in_progress",
+                "label": "In Progress"
+              },
+              "power_redundancy_class": {
+                "value": "dual_a_b",
+                "label": "Dual A B"
+              },
+              "bmc_required": true,
+              "console_required": false,
+              "management_method": {
+                "value": "bmc",
+                "label": "BMC"
+              },
+              "criticality": {
+                "value": "medium",
+                "label": "Medium"
+              },
+              "service_tier": {
+                "value": "tier_2",
+                "label": "Tier 2"
+              }
+            },
+            "last_updated": "2026-12-05T10:48:48.879224Z"
+          },
+          "read_back_http_status": 200,
+          "read_back": {
+            "id": 46,
+            "url": "http://localhost:8000/api/dcim/devices/46/",
+            "custom_fields": {
+              "bgp_asn": null,
+              "ansible_managed": null,
+              "automation_owner": {
+                "value": "python",
+                "label": "Python"
+              },
+              "desired_state": {
+                "value": "present",
+                "label": "Present"
+              },
+              "terraform_managed": null,
+              "change_ticket": "CHG-18D-2-SIMULATED-TEST-ASSETS",
+              "incident_ticket": "TT-18E-0001",
+              "replacement_authorized": true,
+              "replacement_ticket": "RPL-18E-0001",
+              "brick_id": "BRK-B01",
+              "fabric_domain": {
+                "value": "not_applicable",
+                "label": "Not Applicable"
+              },
+              "failure_domain": null,
+              "alerting_enabled": true,
+              "monitoring_profile": {
+                "value": "server",
+                "label": "Server"
+              },
+              "telemetry_enabled": null,
+              "asset_identity_source": {
+                "value": "simulated",
+                "label": "Simulated (synthetic lab identifier)"
+              },
+              "commissioning_state": {
+                "value": "complete",
+                "label": "Complete"
+              },
+              "health_state": {
+                "value": "failed",
+                "label": "Failed"
+              },
+              "last_health_event": "EVT-18E-0001",
+              "lifecycle_state": {
+                "value": "active",
+                "label": "Active"
+              },
+              "operational_owner": {
+                "value": "dco",
+                "label": "DCO"
+              },
+              "readiness_state": {
+                "value": "not_ready",
+                "label": "Not Ready"
+              },
+              "replacement_state": {
+                "value": "replacement_authorized",
+                "label": "Replacement Authorized"
+              },
+              "tt_priority": {
+                "value": "p2",
+                "label": "P2 - High"
+              },
+              "tt_state": {
+                "value": "in_progress",
+                "label": "In Progress"
+              },
+              "power_redundancy_class": {
+                "value": "dual_a_b",
+                "label": "Dual A B"
+              },
+              "bmc_required": true,
+              "console_required": false,
+              "management_method": {
+                "value": "bmc",
+                "label": "BMC"
+              },
+              "criticality": {
+                "value": "medium",
+                "label": "Medium"
+              },
+              "service_tier": {
+                "value": "tier_2",
+                "label": "Tier 2"
+              }
+            },
+            "last_updated": "2026-12-05T10:48:48.879224Z"
+          },
+          "outcome": "HTTP_SUCCESS_AND_CONVERGED"
+        }
+      ],
+      "journal": {
+        "outcome": "HTTP_SUCCESS_AND_CONVERGED",
+        "id": 1236
+      },
+      "state_after": {
+        "health_state": "failed",
+        "readiness_state": "not_ready",
+        "tt_state": "in_progress",
+        "tt_priority": "p2",
+        "incident_ticket": "TT-18E-0001",
+        "replacement_state": "replacement_authorized",
+        "replacement_authorized": true,
+        "replacement_ticket": "RPL-18E-0001",
+        "last_health_event": "EVT-18E-0001"
+      },
+      "status": "DONE"
+    },
+    {
+      "step": 10,
+      "name": "REPAIR_OR_REPLACEMENT",
+      "writes": [
+        {
+          "kind": "update",
+          "endpoint": "dcim/devices/",
+          "target": "dub-b01-r03-sim-cmp-01|REPAIR_OR_REPLACEMENT",
+          "payload": {
+            "custom_fields": {
+              "health_state": "under_repair",
+              "replacement_state": "repair_or_replacement"
+            }
+          },
+          "previous": {
+            "health_state": "failed",
+            "replacement_state": "replacement_authorized"
+          },
+          "reason": "REPAIR_OR_REPLACEMENT",
+          "http_status": 200,
+          "object_id": 46,
+          "http_response": {
+            "id": 46,
+            "url": "http://localhost:8000/api/dcim/devices/46/",
+            "custom_fields": {
+              "bgp_asn": null,
+              "ansible_managed": null,
+              "automation_owner": {
+                "value": "python",
+                "label": "Python"
+              },
+              "desired_state": {
+                "value": "present",
+                "label": "Present"
+              },
+              "terraform_managed": null,
+              "change_ticket": "CHG-18D-2-SIMULATED-TEST-ASSETS",
+              "incident_ticket": "TT-18E-0001",
+              "replacement_authorized": true,
+              "replacement_ticket": "RPL-18E-0001",
+              "brick_id": "BRK-B01",
+              "fabric_domain": {
+                "value": "not_applicable",
+                "label": "Not Applicable"
+              },
+              "failure_domain": null,
+              "alerting_enabled": true,
+              "monitoring_profile": {
+                "value": "server",
+                "label": "Server"
+              },
+              "telemetry_enabled": null,
+              "asset_identity_source": {
+                "value": "simulated",
+                "label": "Simulated (synthetic lab identifier)"
+              },
+              "commissioning_state": {
+                "value": "complete",
+                "label": "Complete"
+              },
+              "health_state": {
+                "value": "under_repair",
+                "label": "Under Repair"
+              },
+              "last_health_event": "EVT-18E-0001",
+              "lifecycle_state": {
+                "value": "active",
+                "label": "Active"
+              },
+              "operational_owner": {
+                "value": "dco",
+                "label": "DCO"
+              },
+              "readiness_state": {
+                "value": "not_ready",
+                "label": "Not Ready"
+              },
+              "replacement_state": {
+                "value": "repair_or_replacement",
+                "label": "Repair Or Replacement"
+              },
+              "tt_priority": {
+                "value": "p2",
+                "label": "P2 - High"
+              },
+              "tt_state": {
+                "value": "in_progress",
+                "label": "In Progress"
+              },
+              "power_redundancy_class": {
+                "value": "dual_a_b",
+                "label": "Dual A B"
+              },
+              "bmc_required": true,
+              "console_required": false,
+              "management_method": {
+                "value": "bmc",
+                "label": "BMC"
+              },
+              "criticality": {
+                "value": "medium",
+                "label": "Medium"
+              },
+              "service_tier": {
+                "value": "tier_2",
+                "label": "Tier 2"
+              }
+            },
+            "last_updated": "2026-12-05T10:48:51.821849Z"
+          },
+          "read_back_http_status": 200,
+          "read_back": {
+            "id": 46,
+            "url": "http://localhost:8000/api/dcim/devices/46/",
+            "custom_fields": {
+              "bgp_asn": null,
+              "ansible_managed": null,
+              "automation_owner": {
+                "value": "python",
+                "label": "Python"
+              },
+              "desired_state": {
+                "value": "present",
+                "label": "Present"
+              },
+              "terraform_managed": null,
+              "change_ticket": "CHG-18D-2-SIMULATED-TEST-ASSETS",
+              "incident_ticket": "TT-18E-0001",
+              "replacement_authorized": true,
+              "replacement_ticket": "RPL-18E-0001",
+              "brick_id": "BRK-B01",
+              "fabric_domain": {
+                "value": "not_applicable",
+                "label": "Not Applicable"
+              },
+              "failure_domain": null,
+              "alerting_enabled": true,
+              "monitoring_profile": {
+                "value": "server",
+                "label": "Server"
+              },
+              "telemetry_enabled": null,
+              "asset_identity_source": {
+                "value": "simulated",
+                "label": "Simulated (synthetic lab identifier)"
+              },
+              "commissioning_state": {
+                "value": "complete",
+                "label": "Complete"
+              },
+              "health_state": {
+                "value": "under_repair",
+                "label": "Under Repair"
+              },
+              "last_health_event": "EVT-18E-0001",
+              "lifecycle_state": {
+                "value": "active",
+                "label": "Active"
+              },
+              "operational_owner": {
+                "value": "dco",
+                "label": "DCO"
+              },
+              "readiness_state": {
+                "value": "not_ready",
+                "label": "Not Ready"
+              },
+              "replacement_state": {
+                "value": "repair_or_replacement",
+                "label": "Repair Or Replacement"
+              },
+              "tt_priority": {
+                "value": "p2",
+                "label": "P2 - High"
+              },
+              "tt_state": {
+                "value": "in_progress",
+                "label": "In Progress"
+              },
+              "power_redundancy_class": {
+                "value": "dual_a_b",
+                "label": "Dual A B"
+              },
+              "bmc_required": true,
+              "console_required": false,
+              "management_method": {
+                "value": "bmc",
+                "label": "BMC"
+              },
+              "criticality": {
+                "value": "medium",
+                "label": "Medium"
+              },
+              "service_tier": {
+                "value": "tier_2",
+                "label": "Tier 2"
+              }
+            },
+            "last_updated": "2026-12-05T10:48:51.821849Z"
+          },
+          "outcome": "HTTP_SUCCESS_AND_CONVERGED"
+        },
+        {
+          "kind": "create",
+          "endpoint": "dcim/inventory-items/",
+          "target": "dub-b01-r03-sim-cmp-01|DIMM-A1-R1",
+          "payload": {
+            "device": 46,
+            "name": "DIMM-A1-R1",
+            "role": 1,
+            "status": "active",
+            "asset_tag": "SIM-AT-DUB-B01-R03-SIM-CMP-01-DIMM-A1-R1",
+            "discovered": false,
+            "description": "SIMULATED replacement for DIMM-A1 under RPL-18E-0001 (no real hardware)",
+            "custom_fields": {
+              "asset_identity_source": "simulated"
+            }
+          },
+          "previous": null,
+          "reason": "REPAIR_OR_REPLACEMENT",
+          "http_status": 201,
+          "object_id": 9,
+          "http_response": {
+            "id": 9,
+            "url": "http://localhost:8000/api/dcim/inventory-items/9/",
+            "device": {
+              "id": 46,
+              "url": "http://localhost:8000/api/dcim/devices/46/",
+              "display": "dub-b01-r03-sim-cmp-01 (SIM-AT-BRK-B01-0021)",
+              "name": "dub-b01-r03-sim-cmp-01",
+              "description": "SIMULATED test asset for Stage 18E failure scenarios - not real hardware"
+            },
+            "name": "DIMM-A1-R1",
+            "status": {
+              "value": "active",
+              "label": "Active"
+            },
+            "role": {
+              "id": 1,
+              "url": "http://localhost:8000/api/dcim/inventory-item-roles/1/",
+              "display": "Memory Module",
+              "name": "Memory Module",
+              "slug": "memory-module",
+              "description": "Stage 18D component role (SIMULATED assets)"
+            },
+            "asset_tag": "SIM-AT-DUB-B01-R03-SIM-CMP-01-DIMM-A1-R1",
+            "discovered": false,
+            "description": "SIMULATED replacement for DIMM-A1 under RPL-18E-0001 (no real hardware)",
+            "custom_fields": {
+              "asset_identity_source": {
+                "value": "simulated",
+                "label": "Simulated (synthetic lab identifier)"
+              }
+            },
+            "last_updated": "2026-12-05T10:48:52.201445Z"
+          },
+          "read_back_http_status": 200,
+          "read_back": {
+            "id": 9,
+            "url": "http://localhost:8000/api/dcim/inventory-items/9/",
+            "device": {
+              "id": 46,
+              "url": "http://localhost:8000/api/dcim/devices/46/",
+              "display": "dub-b01-r03-sim-cmp-01 (SIM-AT-BRK-B01-0021)",
+              "name": "dub-b01-r03-sim-cmp-01",
+              "description": "SIMULATED test asset for Stage 18E failure scenarios - not real hardware"
+            },
+            "name": "DIMM-A1-R1",
+            "status": {
+              "value": "active",
+              "label": "Active"
+            },
+            "role": {
+              "id": 1,
+              "url": "http://localhost:8000/api/dcim/inventory-item-roles/1/",
+              "display": "Memory Module",
+              "name": "Memory Module",
+              "slug": "memory-module",
+              "description": "Stage 18D component role (SIMULATED assets)"
+            },
+            "asset_tag": "SIM-AT-DUB-B01-R03-SIM-CMP-01-DIMM-A1-R1",
+            "discovered": false,
+            "description": "SIMULATED replacement for DIMM-A1 under RPL-18E-0001 (no real hardware)",
+            "custom_fields": {
+              "asset_identity_source": {
+                "value": "simulated",
+                "label": "Simulated (synthetic lab identifier)"
+              }
+            },
+            "last_updated": "2026-12-05T10:48:52.201445Z"
+          },
+          "outcome": "HTTP_SUCCESS_AND_CONVERGED"
+        },
+        {
+          "kind": "update",
+          "endpoint": "dcim/inventory-items/",
+          "target": "dub-b01-r03-sim-cmp-01|DIMM-A1",
+          "payload": {
+            "status": "decommissioning"
+          },
+          "previous": {
+            "status": "failed"
+          },
+          "reason": "REPAIR_OR_REPLACEMENT",
+          "http_status": 200,
+          "object_id": 1,
+          "http_response": {
+            "id": 1,
+            "url": "http://localhost:8000/api/dcim/inventory-items/1/",
+            "status": {
+              "value": "decommissioning",
+              "label": "Decommissioning"
+            },
+            "last_updated": "2026-12-05T10:48:52.732712Z"
+          },
+          "read_back_http_status": 200,
+          "read_back": {
+            "id": 1,
+            "url": "http://localhost:8000/api/dcim/inventory-items/1/",
+            "status": {
+              "value": "decommissioning",
+              "label": "Decommissioning"
+            },
+            "last_updated": "2026-12-05T10:48:52.732712Z"
+          },
+          "outcome": "HTTP_SUCCESS_AND_CONVERGED"
+        }
+      ],
+      "journal": {
+        "outcome": "HTTP_SUCCESS_AND_CONVERGED",
+        "id": 1237
+      },
+      "state_after": {
+        "health_state": "under_repair",
+        "readiness_state": "not_ready",
+        "tt_state": "in_progress",
+        "tt_priority": "p2",
+        "incident_ticket": "TT-18E-0001",
+        "replacement_state": "repair_or_replacement",
+        "replacement_authorized": true,
+        "replacement_ticket": "RPL-18E-0001",
+        "last_health_event": "EVT-18E-0001"
+      },
+      "status": "DONE"
+    },
+    {
+      "step": 11,
+      "name": "VALIDATING",
+      "writes": [
+        {
+          "kind": "update",
+          "endpoint": "dcim/devices/",
+          "target": "dub-b01-r03-sim-cmp-01|VALIDATING",
+          "payload": {
+            "custom_fields": {
+              "health_state": "validating",
+              "tt_state": "validating",
+              "last_health_event": "EVT-18E-0003",
+              "replacement_state": "validating"
+            }
+          },
+          "previous": {
+            "health_state": "under_repair",
+            "tt_state": "in_progress",
+            "last_health_event": "EVT-18E-0001",
+            "replacement_state": "repair_or_replacement"
+          },
+          "reason": "VALIDATING",
+          "http_status": 200,
+          "object_id": 46,
+          "http_response": {
+            "id": 46,
+            "url": "http://localhost:8000/api/dcim/devices/46/",
+            "custom_fields": {
+              "bgp_asn": null,
+              "ansible_managed": null,
+              "automation_owner": {
+                "value": "python",
+                "label": "Python"
+              },
+              "desired_state": {
+                "value": "present",
+                "label": "Present"
+              },
+              "terraform_managed": null,
+              "change_ticket": "CHG-18D-2-SIMULATED-TEST-ASSETS",
+              "incident_ticket": "TT-18E-0001",
+              "replacement_authorized": true,
+              "replacement_ticket": "RPL-18E-0001",
+              "brick_id": "BRK-B01",
+              "fabric_domain": {
+                "value": "not_applicable",
+                "label": "Not Applicable"
+              },
+              "failure_domain": null,
+              "alerting_enabled": true,
+              "monitoring_profile": {
+                "value": "server",
+                "label": "Server"
+              },
+              "telemetry_enabled": null,
+              "asset_identity_source": {
+                "value": "simulated",
+                "label": "Simulated (synthetic lab identifier)"
+              },
+              "commissioning_state": {
+                "value": "complete",
+                "label": "Complete"
+              },
+              "health_state": {
+                "value": "validating",
+                "label": "Validating"
+              },
+              "last_health_event": "EVT-18E-0003",
+              "lifecycle_state": {
+                "value": "active",
+                "label": "Active"
+              },
+              "operational_owner": {
+                "value": "dco",
+                "label": "DCO"
+              },
+              "readiness_state": {
+                "value": "not_ready",
+                "label": "Not Ready"
+              },
+              "replacement_state": {
+                "value": "validating",
+                "label": "Validating"
+              },
+              "tt_priority": {
+                "value": "p2",
+                "label": "P2 - High"
+              },
+              "tt_state": {
+                "value": "validating",
+                "label": "Validating"
+              },
+              "power_redundancy_class": {
+                "value": "dual_a_b",
+                "label": "Dual A B"
+              },
+              "bmc_required": true,
+              "console_required": false,
+              "management_method": {
+                "value": "bmc",
+                "label": "BMC"
+              },
+              "criticality": {
+                "value": "medium",
+                "label": "Medium"
+              },
+              "service_tier": {
+                "value": "tier_2",
+                "label": "Tier 2"
+              }
+            },
+            "last_updated": "2026-12-05T10:48:56.238642Z"
+          },
+          "read_back_http_status": 200,
+          "read_back": {
+            "id": 46,
+            "url": "http://localhost:8000/api/dcim/devices/46/",
+            "custom_fields": {
+              "bgp_asn": null,
+              "ansible_managed": null,
+              "automation_owner": {
+                "value": "python",
+                "label": "Python"
+              },
+              "desired_state": {
+                "value": "present",
+                "label": "Present"
+              },
+              "terraform_managed": null,
+              "change_ticket": "CHG-18D-2-SIMULATED-TEST-ASSETS",
+              "incident_ticket": "TT-18E-0001",
+              "replacement_authorized": true,
+              "replacement_ticket": "RPL-18E-0001",
+              "brick_id": "BRK-B01",
+              "fabric_domain": {
+                "value": "not_applicable",
+                "label": "Not Applicable"
+              },
+              "failure_domain": null,
+              "alerting_enabled": true,
+              "monitoring_profile": {
+                "value": "server",
+                "label": "Server"
+              },
+              "telemetry_enabled": null,
+              "asset_identity_source": {
+                "value": "simulated",
+                "label": "Simulated (synthetic lab identifier)"
+              },
+              "commissioning_state": {
+                "value": "complete",
+                "label": "Complete"
+              },
+              "health_state": {
+                "value": "validating",
+                "label": "Validating"
+              },
+              "last_health_event": "EVT-18E-0003",
+              "lifecycle_state": {
+                "value": "active",
+                "label": "Active"
+              },
+              "operational_owner": {
+                "value": "dco",
+                "label": "DCO"
+              },
+              "readiness_state": {
+                "value": "not_ready",
+                "label": "Not Ready"
+              },
+              "replacement_state": {
+                "value": "validating",
+                "label": "Validating"
+              },
+              "tt_priority": {
+                "value": "p2",
+                "label": "P2 - High"
+              },
+              "tt_state": {
+                "value": "validating",
+                "label": "Validating"
+              },
+              "power_redundancy_class": {
+                "value": "dual_a_b",
+                "label": "Dual A B"
+              },
+              "bmc_required": true,
+              "console_required": false,
+              "management_method": {
+                "value": "bmc",
+                "label": "BMC"
+              },
+              "criticality": {
+                "value": "medium",
+                "label": "Medium"
+              },
+              "service_tier": {
+                "value": "tier_2",
+                "label": "Tier 2"
+              }
+            },
+            "last_updated": "2026-12-05T10:48:56.238642Z"
+          },
+          "outcome": "HTTP_SUCCESS_AND_CONVERGED"
+        }
+      ],
+      "journal": {
+        "outcome": "HTTP_SUCCESS_AND_CONVERGED",
+        "id": 1238
+      },
+      "state_after": {
+        "health_state": "validating",
+        "readiness_state": "not_ready",
+        "tt_state": "validating",
+        "tt_priority": "p2",
+        "incident_ticket": "TT-18E-0001",
+        "replacement_state": "validating",
+        "replacement_authorized": true,
+        "replacement_ticket": "RPL-18E-0001",
+        "last_health_event": "EVT-18E-0003"
+      },
+      "status": "DONE"
+    },
+    {
+      "step": 12,
+      "name": "HEALTH_CHECKS_PASS_HEALTHY",
+      "writes": [
+        {
+          "kind": "update",
+          "endpoint": "dcim/devices/",
+          "target": "dub-b01-r03-sim-cmp-01|HEALTH_CHECKS_PASS_HEALTHY",
+          "payload": {
+            "custom_fields": {
+              "health_state": "healthy"
+            }
+          },
+          "previous": {
+            "health_state": "validating"
+          },
+          "reason": "HEALTH_CHECKS_PASS_HEALTHY",
+          "http_status": 200,
+          "object_id": 46,
+          "http_response": {
+            "id": 46,
+            "url": "http://localhost:8000/api/dcim/devices/46/",
+            "custom_fields": {
+              "bgp_asn": null,
+              "ansible_managed": null,
+              "automation_owner": {
+                "value": "python",
+                "label": "Python"
+              },
+              "desired_state": {
+                "value": "present",
+                "label": "Present"
+              },
+              "terraform_managed": null,
+              "change_ticket": "CHG-18D-2-SIMULATED-TEST-ASSETS",
+              "incident_ticket": "TT-18E-0001",
+              "replacement_authorized": true,
+              "replacement_ticket": "RPL-18E-0001",
+              "brick_id": "BRK-B01",
+              "fabric_domain": {
+                "value": "not_applicable",
+                "label": "Not Applicable"
+              },
+              "failure_domain": null,
+              "alerting_enabled": true,
+              "monitoring_profile": {
+                "value": "server",
+                "label": "Server"
+              },
+              "telemetry_enabled": null,
+              "asset_identity_source": {
+                "value": "simulated",
+                "label": "Simulated (synthetic lab identifier)"
+              },
+              "commissioning_state": {
+                "value": "complete",
+                "label": "Complete"
+              },
+              "health_state": {
+                "value": "healthy",
+                "label": "Healthy"
+              },
+              "last_health_event": "EVT-18E-0003",
+              "lifecycle_state": {
+                "value": "active",
+                "label": "Active"
+              },
+              "operational_owner": {
+                "value": "dco",
+                "label": "DCO"
+              },
+              "readiness_state": {
+                "value": "not_ready",
+                "label": "Not Ready"
+              },
+              "replacement_state": {
+                "value": "validating",
+                "label": "Validating"
+              },
+              "tt_priority": {
+                "value": "p2",
+                "label": "P2 - High"
+              },
+              "tt_state": {
+                "value": "validating",
+                "label": "Validating"
+              },
+              "power_redundancy_class": {
+                "value": "dual_a_b",
+                "label": "Dual A B"
+              },
+              "bmc_required": true,
+              "console_required": false,
+              "management_method": {
+                "value": "bmc",
+                "label": "BMC"
+              },
+              "criticality": {
+                "value": "medium",
+                "label": "Medium"
+              },
+              "service_tier": {
+                "value": "tier_2",
+                "label": "Tier 2"
+              }
+            },
+            "last_updated": "2026-12-05T10:48:59.591460Z"
+          },
+          "read_back_http_status": 200,
+          "read_back": {
+            "id": 46,
+            "url": "http://localhost:8000/api/dcim/devices/46/",
+            "custom_fields": {
+              "bgp_asn": null,
+              "ansible_managed": null,
+              "automation_owner": {
+                "value": "python",
+                "label": "Python"
+              },
+              "desired_state": {
+                "value": "present",
+                "label": "Present"
+              },
+              "terraform_managed": null,
+              "change_ticket": "CHG-18D-2-SIMULATED-TEST-ASSETS",
+              "incident_ticket": "TT-18E-0001",
+              "replacement_authorized": true,
+              "replacement_ticket": "RPL-18E-0001",
+              "brick_id": "BRK-B01",
+              "fabric_domain": {
+                "value": "not_applicable",
+                "label": "Not Applicable"
+              },
+              "failure_domain": null,
+              "alerting_enabled": true,
+              "monitoring_profile": {
+                "value": "server",
+                "label": "Server"
+              },
+              "telemetry_enabled": null,
+              "asset_identity_source": {
+                "value": "simulated",
+                "label": "Simulated (synthetic lab identifier)"
+              },
+              "commissioning_state": {
+                "value": "complete",
+                "label": "Complete"
+              },
+              "health_state": {
+                "value": "healthy",
+                "label": "Healthy"
+              },
+              "last_health_event": "EVT-18E-0003",
+              "lifecycle_state": {
+                "value": "active",
+                "label": "Active"
+              },
+              "operational_owner": {
+                "value": "dco",
+                "label": "DCO"
+              },
+              "readiness_state": {
+                "value": "not_ready",
+                "label": "Not Ready"
+              },
+              "replacement_state": {
+                "value": "validating",
+                "label": "Validating"
+              },
+              "tt_priority": {
+                "value": "p2",
+                "label": "P2 - High"
+              },
+              "tt_state": {
+                "value": "validating",
+                "label": "Validating"
+              },
+              "power_redundancy_class": {
+                "value": "dual_a_b",
+                "label": "Dual A B"
+              },
+              "bmc_required": true,
+              "console_required": false,
+              "management_method": {
+                "value": "bmc",
+                "label": "BMC"
+              },
+              "criticality": {
+                "value": "medium",
+                "label": "Medium"
+              },
+              "service_tier": {
+                "value": "tier_2",
+                "label": "Tier 2"
+              }
+            },
+            "last_updated": "2026-12-05T10:48:59.591460Z"
+          },
+          "outcome": "HTTP_SUCCESS_AND_CONVERGED"
+        }
+      ],
+      "health_checks": {
+        "clear_event_observed_healthy": true,
+        "replacement_component_active": true,
+        "failed_component_retained_not_active": true
+      },
+      "journal": {
+        "outcome": "HTTP_SUCCESS_AND_CONVERGED",
+        "id": 1239
+      },
+      "state_after": {
+        "health_state": "healthy",
+        "readiness_state": "not_ready",
+        "tt_state": "validating",
+        "tt_priority": "p2",
+        "incident_ticket": "TT-18E-0001",
+        "replacement_state": "validating",
+        "replacement_authorized": true,
+        "replacement_ticket": "RPL-18E-0001",
+        "last_health_event": "EVT-18E-0003"
+      },
+      "status": "DONE"
+    },
+    {
+      "step": 13,
+      "name": "READINESS_GATE_PASS_READY",
+      "writes": [
+        {
+          "kind": "update",
+          "endpoint": "dcim/devices/",
+          "target": "dub-b01-r03-sim-cmp-01|READINESS_GATE_PASS_READY",
+          "payload": {
+            "custom_fields": {
+              "readiness_state": "ready"
+            }
+          },
+          "previous": {
+            "readiness_state": "not_ready"
+          },
+          "reason": "READINESS_GATE_PASS_READY",
+          "http_status": 200,
+          "object_id": 46,
+          "http_response": {
+            "id": 46,
+            "url": "http://localhost:8000/api/dcim/devices/46/",
+            "custom_fields": {
+              "bgp_asn": null,
+              "ansible_managed": null,
+              "automation_owner": {
+                "value": "python",
+                "label": "Python"
+              },
+              "desired_state": {
+                "value": "present",
+                "label": "Present"
+              },
+              "terraform_managed": null,
+              "change_ticket": "CHG-18D-2-SIMULATED-TEST-ASSETS",
+              "incident_ticket": "TT-18E-0001",
+              "replacement_authorized": true,
+              "replacement_ticket": "RPL-18E-0001",
+              "brick_id": "BRK-B01",
+              "fabric_domain": {
+                "value": "not_applicable",
+                "label": "Not Applicable"
+              },
+              "failure_domain": null,
+              "alerting_enabled": true,
+              "monitoring_profile": {
+                "value": "server",
+                "label": "Server"
+              },
+              "telemetry_enabled": null,
+              "asset_identity_source": {
+                "value": "simulated",
+                "label": "Simulated (synthetic lab identifier)"
+              },
+              "commissioning_state": {
+                "value": "complete",
+                "label": "Complete"
+              },
+              "health_state": {
+                "value": "healthy",
+                "label": "Healthy"
+              },
+              "last_health_event": "EVT-18E-0003",
+              "lifecycle_state": {
+                "value": "active",
+                "label": "Active"
+              },
+              "operational_owner": {
+                "value": "dco",
+                "label": "DCO"
+              },
+              "readiness_state": {
+                "value": "ready",
+                "label": "Ready"
+              },
+              "replacement_state": {
+                "value": "validating",
+                "label": "Validating"
+              },
+              "tt_priority": {
+                "value": "p2",
+                "label": "P2 - High"
+              },
+              "tt_state": {
+                "value": "validating",
+                "label": "Validating"
+              },
+              "power_redundancy_class": {
+                "value": "dual_a_b",
+                "label": "Dual A B"
+              },
+              "bmc_required": true,
+              "console_required": false,
+              "management_method": {
+                "value": "bmc",
+                "label": "BMC"
+              },
+              "criticality": {
+                "value": "medium",
+                "label": "Medium"
+              },
+              "service_tier": {
+                "value": "tier_2",
+                "label": "Tier 2"
+              }
+            },
+            "last_updated": "2026-12-05T10:49:03.078760Z"
+          },
+          "read_back_http_status": 200,
+          "read_back": {
+            "id": 46,
+            "url": "http://localhost:8000/api/dcim/devices/46/",
+            "custom_fields": {
+              "bgp_asn": null,
+              "ansible_managed": null,
+              "automation_owner": {
+                "value": "python",
+                "label": "Python"
+              },
+              "desired_state": {
+                "value": "present",
+                "label": "Present"
+              },
+              "terraform_managed": null,
+              "change_ticket": "CHG-18D-2-SIMULATED-TEST-ASSETS",
+              "incident_ticket": "TT-18E-0001",
+              "replacement_authorized": true,
+              "replacement_ticket": "RPL-18E-0001",
+              "brick_id": "BRK-B01",
+              "fabric_domain": {
+                "value": "not_applicable",
+                "label": "Not Applicable"
+              },
+              "failure_domain": null,
+              "alerting_enabled": true,
+              "monitoring_profile": {
+                "value": "server",
+                "label": "Server"
+              },
+              "telemetry_enabled": null,
+              "asset_identity_source": {
+                "value": "simulated",
+                "label": "Simulated (synthetic lab identifier)"
+              },
+              "commissioning_state": {
+                "value": "complete",
+                "label": "Complete"
+              },
+              "health_state": {
+                "value": "healthy",
+                "label": "Healthy"
+              },
+              "last_health_event": "EVT-18E-0003",
+              "lifecycle_state": {
+                "value": "active",
+                "label": "Active"
+              },
+              "operational_owner": {
+                "value": "dco",
+                "label": "DCO"
+              },
+              "readiness_state": {
+                "value": "ready",
+                "label": "Ready"
+              },
+              "replacement_state": {
+                "value": "validating",
+                "label": "Validating"
+              },
+              "tt_priority": {
+                "value": "p2",
+                "label": "P2 - High"
+              },
+              "tt_state": {
+                "value": "validating",
+                "label": "Validating"
+              },
+              "power_redundancy_class": {
+                "value": "dual_a_b",
+                "label": "Dual A B"
+              },
+              "bmc_required": true,
+              "console_required": false,
+              "management_method": {
+                "value": "bmc",
+                "label": "BMC"
+              },
+              "criticality": {
+                "value": "medium",
+                "label": "Medium"
+              },
+              "service_tier": {
+                "value": "tier_2",
+                "label": "Tier 2"
+              }
+            },
+            "last_updated": "2026-12-05T10:49:03.078760Z"
+          },
+          "outcome": "HTTP_SUCCESS_AND_CONVERGED"
+        }
+      ],
+      "readiness": {
+        "device": "dub-b01-r03-sim-cmp-01",
+        "ready": true,
+        "checks": {
+          "asset_identity_known": true,
+          "ownership_known": true,
+          "lifecycle_valid": true,
+          "health_healthy": true,
+          "no_open_critical_tt": true,
+          "management_modelled": true,
+          "management_path": true,
+          "console_path": "N/A",
+          "power_a_b": true,
+          "physical_validation": true,
+          "network_metadata_intact": "N/A",
+          "protected_routing_fabric_intact": true
+        },
+        "reasons": [],
+        "applicability": {
+          "asset_identity_known": "applicable",
+          "ownership_known": "applicable",
+          "lifecycle_valid": "applicable",
+          "health_healthy": "applicable",
+          "no_open_critical_tt": "applicable",
+          "management_modelled": "applicable",
+          "management_path": "applicable",
+          "console_path": "not applicable",
+          "power_a_b": "applicable",
+          "physical_validation": "applicable",
+          "network_metadata_intact": "not applicable",
+          "protected_routing_fabric_intact": "applicable"
+        }
+      },
+      "journal": {
+        "outcome": "HTTP_SUCCESS_AND_CONVERGED",
+        "id": 1240
+      },
+      "state_after": {
+        "health_state": "healthy",
+        "readiness_state": "ready",
+        "tt_state": "validating",
+        "tt_priority": "p2",
+        "incident_ticket": "TT-18E-0001",
+        "replacement_state": "validating",
+        "replacement_authorized": true,
+        "replacement_ticket": "RPL-18E-0001",
+        "last_health_event": "EVT-18E-0003"
+      },
+      "status": "DONE"
+    },
+    {
+      "step": 14,
+      "name": "RETURN_TO_SERVICE",
+      "writes": [
+        {
+          "kind": "update",
+          "endpoint": "dcim/devices/",
+          "target": "dub-b01-r03-sim-cmp-01|RETURN_TO_SERVICE",
+          "payload": {
+            "custom_fields": {
+              "replacement_state": "return_to_service"
+            }
+          },
+          "previous": {
+            "replacement_state": "validating"
+          },
+          "reason": "RETURN_TO_SERVICE",
+          "http_status": 200,
+          "object_id": 46,
+          "http_response": {
+            "id": 46,
+            "url": "http://localhost:8000/api/dcim/devices/46/",
+            "custom_fields": {
+              "bgp_asn": null,
+              "ansible_managed": null,
+              "automation_owner": {
+                "value": "python",
+                "label": "Python"
+              },
+              "desired_state": {
+                "value": "present",
+                "label": "Present"
+              },
+              "terraform_managed": null,
+              "change_ticket": "CHG-18D-2-SIMULATED-TEST-ASSETS",
+              "incident_ticket": "TT-18E-0001",
+              "replacement_authorized": true,
+              "replacement_ticket": "RPL-18E-0001",
+              "brick_id": "BRK-B01",
+              "fabric_domain": {
+                "value": "not_applicable",
+                "label": "Not Applicable"
+              },
+              "failure_domain": null,
+              "alerting_enabled": true,
+              "monitoring_profile": {
+                "value": "server",
+                "label": "Server"
+              },
+              "telemetry_enabled": null,
+              "asset_identity_source": {
+                "value": "simulated",
+                "label": "Simulated (synthetic lab identifier)"
+              },
+              "commissioning_state": {
+                "value": "complete",
+                "label": "Complete"
+              },
+              "health_state": {
+                "value": "healthy",
+                "label": "Healthy"
+              },
+              "last_health_event": "EVT-18E-0003",
+              "lifecycle_state": {
+                "value": "active",
+                "label": "Active"
+              },
+              "operational_owner": {
+                "value": "dco",
+                "label": "DCO"
+              },
+              "readiness_state": {
+                "value": "ready",
+                "label": "Ready"
+              },
+              "replacement_state": {
+                "value": "return_to_service",
+                "label": "Return To Service"
+              },
+              "tt_priority": {
+                "value": "p2",
+                "label": "P2 - High"
+              },
+              "tt_state": {
+                "value": "validating",
+                "label": "Validating"
+              },
+              "power_redundancy_class": {
+                "value": "dual_a_b",
+                "label": "Dual A B"
+              },
+              "bmc_required": true,
+              "console_required": false,
+              "management_method": {
+                "value": "bmc",
+                "label": "BMC"
+              },
+              "criticality": {
+                "value": "medium",
+                "label": "Medium"
+              },
+              "service_tier": {
+                "value": "tier_2",
+                "label": "Tier 2"
+              }
+            },
+            "last_updated": "2026-12-05T10:49:06.211462Z"
+          },
+          "read_back_http_status": 200,
+          "read_back": {
+            "id": 46,
+            "url": "http://localhost:8000/api/dcim/devices/46/",
+            "custom_fields": {
+              "bgp_asn": null,
+              "ansible_managed": null,
+              "automation_owner": {
+                "value": "python",
+                "label": "Python"
+              },
+              "desired_state": {
+                "value": "present",
+                "label": "Present"
+              },
+              "terraform_managed": null,
+              "change_ticket": "CHG-18D-2-SIMULATED-TEST-ASSETS",
+              "incident_ticket": "TT-18E-0001",
+              "replacement_authorized": true,
+              "replacement_ticket": "RPL-18E-0001",
+              "brick_id": "BRK-B01",
+              "fabric_domain": {
+                "value": "not_applicable",
+                "label": "Not Applicable"
+              },
+              "failure_domain": null,
+              "alerting_enabled": true,
+              "monitoring_profile": {
+                "value": "server",
+                "label": "Server"
+              },
+              "telemetry_enabled": null,
+              "asset_identity_source": {
+                "value": "simulated",
+                "label": "Simulated (synthetic lab identifier)"
+              },
+              "commissioning_state": {
+                "value": "complete",
+                "label": "Complete"
+              },
+              "health_state": {
+                "value": "healthy",
+                "label": "Healthy"
+              },
+              "last_health_event": "EVT-18E-0003",
+              "lifecycle_state": {
+                "value": "active",
+                "label": "Active"
+              },
+              "operational_owner": {
+                "value": "dco",
+                "label": "DCO"
+              },
+              "readiness_state": {
+                "value": "ready",
+                "label": "Ready"
+              },
+              "replacement_state": {
+                "value": "return_to_service",
+                "label": "Return To Service"
+              },
+              "tt_priority": {
+                "value": "p2",
+                "label": "P2 - High"
+              },
+              "tt_state": {
+                "value": "validating",
+                "label": "Validating"
+              },
+              "power_redundancy_class": {
+                "value": "dual_a_b",
+                "label": "Dual A B"
+              },
+              "bmc_required": true,
+              "console_required": false,
+              "management_method": {
+                "value": "bmc",
+                "label": "BMC"
+              },
+              "criticality": {
+                "value": "medium",
+                "label": "Medium"
+              },
+              "service_tier": {
+                "value": "tier_2",
+                "label": "Tier 2"
+              }
+            },
+            "last_updated": "2026-12-05T10:49:06.211462Z"
+          },
+          "outcome": "HTTP_SUCCESS_AND_CONVERGED"
+        }
+      ],
+      "journal": {
+        "outcome": "HTTP_SUCCESS_AND_CONVERGED",
+        "id": 1241
+      },
+      "state_after": {
+        "health_state": "healthy",
+        "readiness_state": "ready",
+        "tt_state": "validating",
+        "tt_priority": "p2",
+        "incident_ticket": "TT-18E-0001",
+        "replacement_state": "return_to_service",
+        "replacement_authorized": true,
+        "replacement_ticket": "RPL-18E-0001",
+        "last_health_event": "EVT-18E-0003"
+      },
+      "status": "DONE"
+    },
+    {
+      "step": 15,
+      "name": "TT_RESOLVED",
+      "writes": [
+        {
+          "kind": "update",
+          "endpoint": "dcim/devices/",
+          "target": "dub-b01-r03-sim-cmp-01|TT_RESOLVED",
+          "payload": {
+            "custom_fields": {
+              "tt_state": "resolved"
+            }
+          },
+          "previous": {
+            "tt_state": "validating"
+          },
+          "reason": "TT_RESOLVED",
+          "http_status": 200,
+          "object_id": 46,
+          "http_response": {
+            "id": 46,
+            "url": "http://localhost:8000/api/dcim/devices/46/",
+            "custom_fields": {
+              "bgp_asn": null,
+              "ansible_managed": null,
+              "automation_owner": {
+                "value": "python",
+                "label": "Python"
+              },
+              "desired_state": {
+                "value": "present",
+                "label": "Present"
+              },
+              "terraform_managed": null,
+              "change_ticket": "CHG-18D-2-SIMULATED-TEST-ASSETS",
+              "incident_ticket": "TT-18E-0001",
+              "replacement_authorized": true,
+              "replacement_ticket": "RPL-18E-0001",
+              "brick_id": "BRK-B01",
+              "fabric_domain": {
+                "value": "not_applicable",
+                "label": "Not Applicable"
+              },
+              "failure_domain": null,
+              "alerting_enabled": true,
+              "monitoring_profile": {
+                "value": "server",
+                "label": "Server"
+              },
+              "telemetry_enabled": null,
+              "asset_identity_source": {
+                "value": "simulated",
+                "label": "Simulated (synthetic lab identifier)"
+              },
+              "commissioning_state": {
+                "value": "complete",
+                "label": "Complete"
+              },
+              "health_state": {
+                "value": "healthy",
+                "label": "Healthy"
+              },
+              "last_health_event": "EVT-18E-0003",
+              "lifecycle_state": {
+                "value": "active",
+                "label": "Active"
+              },
+              "operational_owner": {
+                "value": "dco",
+                "label": "DCO"
+              },
+              "readiness_state": {
+                "value": "ready",
+                "label": "Ready"
+              },
+              "replacement_state": {
+                "value": "return_to_service",
+                "label": "Return To Service"
+              },
+              "tt_priority": {
+                "value": "p2",
+                "label": "P2 - High"
+              },
+              "tt_state": {
+                "value": "resolved",
+                "label": "Resolved"
+              },
+              "power_redundancy_class": {
+                "value": "dual_a_b",
+                "label": "Dual A B"
+              },
+              "bmc_required": true,
+              "console_required": false,
+              "management_method": {
+                "value": "bmc",
+                "label": "BMC"
+              },
+              "criticality": {
+                "value": "medium",
+                "label": "Medium"
+              },
+              "service_tier": {
+                "value": "tier_2",
+                "label": "Tier 2"
+              }
+            },
+            "last_updated": "2026-12-05T10:49:09.749187Z"
+          },
+          "read_back_http_status": 200,
+          "read_back": {
+            "id": 46,
+            "url": "http://localhost:8000/api/dcim/devices/46/",
+            "custom_fields": {
+              "bgp_asn": null,
+              "ansible_managed": null,
+              "automation_owner": {
+                "value": "python",
+                "label": "Python"
+              },
+              "desired_state": {
+                "value": "present",
+                "label": "Present"
+              },
+              "terraform_managed": null,
+              "change_ticket": "CHG-18D-2-SIMULATED-TEST-ASSETS",
+              "incident_ticket": "TT-18E-0001",
+              "replacement_authorized": true,
+              "replacement_ticket": "RPL-18E-0001",
+              "brick_id": "BRK-B01",
+              "fabric_domain": {
+                "value": "not_applicable",
+                "label": "Not Applicable"
+              },
+              "failure_domain": null,
+              "alerting_enabled": true,
+              "monitoring_profile": {
+                "value": "server",
+                "label": "Server"
+              },
+              "telemetry_enabled": null,
+              "asset_identity_source": {
+                "value": "simulated",
+                "label": "Simulated (synthetic lab identifier)"
+              },
+              "commissioning_state": {
+                "value": "complete",
+                "label": "Complete"
+              },
+              "health_state": {
+                "value": "healthy",
+                "label": "Healthy"
+              },
+              "last_health_event": "EVT-18E-0003",
+              "lifecycle_state": {
+                "value": "active",
+                "label": "Active"
+              },
+              "operational_owner": {
+                "value": "dco",
+                "label": "DCO"
+              },
+              "readiness_state": {
+                "value": "ready",
+                "label": "Ready"
+              },
+              "replacement_state": {
+                "value": "return_to_service",
+                "label": "Return To Service"
+              },
+              "tt_priority": {
+                "value": "p2",
+                "label": "P2 - High"
+              },
+              "tt_state": {
+                "value": "resolved",
+                "label": "Resolved"
+              },
+              "power_redundancy_class": {
+                "value": "dual_a_b",
+                "label": "Dual A B"
+              },
+              "bmc_required": true,
+              "console_required": false,
+              "management_method": {
+                "value": "bmc",
+                "label": "BMC"
+              },
+              "criticality": {
+                "value": "medium",
+                "label": "Medium"
+              },
+              "service_tier": {
+                "value": "tier_2",
+                "label": "Tier 2"
+              }
+            },
+            "last_updated": "2026-12-05T10:49:09.749187Z"
+          },
+          "outcome": "HTTP_SUCCESS_AND_CONVERGED"
+        }
+      ],
+      "journal": {
+        "outcome": "HTTP_SUCCESS_AND_CONVERGED",
+        "id": 1242
+      },
+      "state_after": {
+        "health_state": "healthy",
+        "readiness_state": "ready",
+        "tt_state": "resolved",
+        "tt_priority": "p2",
+        "incident_ticket": "TT-18E-0001",
+        "replacement_state": "return_to_service",
+        "replacement_authorized": true,
+        "replacement_ticket": "RPL-18E-0001",
+        "last_health_event": "EVT-18E-0003"
+      },
+      "status": "DONE"
+    },
+    {
+      "step": 16,
+      "name": "TT_CLOSED",
+      "writes": [
+        {
+          "kind": "update",
+          "endpoint": "dcim/devices/",
+          "target": "dub-b01-r03-sim-cmp-01|TT_CLOSED",
+          "payload": {
+            "custom_fields": {
+              "tt_state": "closed"
+            }
+          },
+          "previous": {
+            "tt_state": "resolved"
+          },
+          "reason": "TT_CLOSED",
+          "http_status": 200,
+          "object_id": 46,
+          "http_response": {
+            "id": 46,
+            "url": "http://localhost:8000/api/dcim/devices/46/",
+            "custom_fields": {
+              "bgp_asn": null,
+              "ansible_managed": null,
+              "automation_owner": {
+                "value": "python",
+                "label": "Python"
+              },
+              "desired_state": {
+                "value": "present",
+                "label": "Present"
+              },
+              "terraform_managed": null,
+              "change_ticket": "CHG-18D-2-SIMULATED-TEST-ASSETS",
+              "incident_ticket": "TT-18E-0001",
+              "replacement_authorized": true,
+              "replacement_ticket": "RPL-18E-0001",
+              "brick_id": "BRK-B01",
+              "fabric_domain": {
+                "value": "not_applicable",
+                "label": "Not Applicable"
+              },
+              "failure_domain": null,
+              "alerting_enabled": true,
+              "monitoring_profile": {
+                "value": "server",
+                "label": "Server"
+              },
+              "telemetry_enabled": null,
+              "asset_identity_source": {
+                "value": "simulated",
+                "label": "Simulated (synthetic lab identifier)"
+              },
+              "commissioning_state": {
+                "value": "complete",
+                "label": "Complete"
+              },
+              "health_state": {
+                "value": "healthy",
+                "label": "Healthy"
+              },
+              "last_health_event": "EVT-18E-0003",
+              "lifecycle_state": {
+                "value": "active",
+                "label": "Active"
+              },
+              "operational_owner": {
+                "value": "dco",
+                "label": "DCO"
+              },
+              "readiness_state": {
+                "value": "ready",
+                "label": "Ready"
+              },
+              "replacement_state": {
+                "value": "return_to_service",
+                "label": "Return To Service"
+              },
+              "tt_priority": {
+                "value": "p2",
+                "label": "P2 - High"
+              },
+              "tt_state": {
+                "value": "closed",
+                "label": "Closed"
+              },
+              "power_redundancy_class": {
+                "value": "dual_a_b",
+                "label": "Dual A B"
+              },
+              "bmc_required": true,
+              "console_required": false,
+              "management_method": {
+                "value": "bmc",
+                "label": "BMC"
+              },
+              "criticality": {
+                "value": "medium",
+                "label": "Medium"
+              },
+              "service_tier": {
+                "value": "tier_2",
+                "label": "Tier 2"
+              }
+            },
+            "last_updated": "2026-12-05T10:49:13.314487Z"
+          },
+          "read_back_http_status": 200,
+          "read_back": {
+            "id": 46,
+            "url": "http://localhost:8000/api/dcim/devices/46/",
+            "custom_fields": {
+              "bgp_asn": null,
+              "ansible_managed": null,
+              "automation_owner": {
+                "value": "python",
+                "label": "Python"
+              },
+              "desired_state": {
+                "value": "present",
+                "label": "Present"
+              },
+              "terraform_managed": null,
+              "change_ticket": "CHG-18D-2-SIMULATED-TEST-ASSETS",
+              "incident_ticket": "TT-18E-0001",
+              "replacement_authorized": true,
+              "replacement_ticket": "RPL-18E-0001",
+              "brick_id": "BRK-B01",
+              "fabric_domain": {
+                "value": "not_applicable",
+                "label": "Not Applicable"
+              },
+              "failure_domain": null,
+              "alerting_enabled": true,
+              "monitoring_profile": {
+                "value": "server",
+                "label": "Server"
+              },
+              "telemetry_enabled": null,
+              "asset_identity_source": {
+                "value": "simulated",
+                "label": "Simulated (synthetic lab identifier)"
+              },
+              "commissioning_state": {
+                "value": "complete",
+                "label": "Complete"
+              },
+              "health_state": {
+                "value": "healthy",
+                "label": "Healthy"
+              },
+              "last_health_event": "EVT-18E-0003",
+              "lifecycle_state": {
+                "value": "active",
+                "label": "Active"
+              },
+              "operational_owner": {
+                "value": "dco",
+                "label": "DCO"
+              },
+              "readiness_state": {
+                "value": "ready",
+                "label": "Ready"
+              },
+              "replacement_state": {
+                "value": "return_to_service",
+                "label": "Return To Service"
+              },
+              "tt_priority": {
+                "value": "p2",
+                "label": "P2 - High"
+              },
+              "tt_state": {
+                "value": "closed",
+                "label": "Closed"
+              },
+              "power_redundancy_class": {
+                "value": "dual_a_b",
+                "label": "Dual A B"
+              },
+              "bmc_required": true,
+              "console_required": false,
+              "management_method": {
+                "value": "bmc",
+                "label": "BMC"
+              },
+              "criticality": {
+                "value": "medium",
+                "label": "Medium"
+              },
+              "service_tier": {
+                "value": "tier_2",
+                "label": "Tier 2"
+              }
+            },
+            "last_updated": "2026-12-05T10:49:13.314487Z"
+          },
+          "outcome": "HTTP_SUCCESS_AND_CONVERGED"
+        }
+      ],
+      "journal": {
+        "outcome": "HTTP_SUCCESS_AND_CONVERGED",
+        "id": 1243
+      },
+      "state_after": {
+        "health_state": "healthy",
+        "readiness_state": "ready",
+        "tt_state": "closed",
+        "tt_priority": "p2",
+        "incident_ticket": "TT-18E-0001",
+        "replacement_state": "return_to_service",
+        "replacement_authorized": true,
+        "replacement_ticket": "RPL-18E-0001",
+        "last_health_event": "EVT-18E-0003"
+      },
+      "status": "DONE"
+    }
+  ],
+  "policy_blocks": [
+    {
+      "step": 8,
+      "name": "UNAUTHORISED_REPLACEMENT_ATTEMPT_BLOCKED",
+      "writes": [],
+      "status": "BLOCKED_BY_POLICY",
+      "attempted_payload": {
+        "custom_fields": {
+          "replacement_state": "repair_or_replacement"
+        }
+      },
+      "state_at_attempt": {
+        "replacement_state": "replacement_requested",
+        "replacement_authorized": false,
+        "replacement_ticket": "RPL-18E-0001"
+      },
+      "rule": "repair/replacement requires replacement_authorized=true AND replacement_state=replacement_authorized",
+      "http_calls": 0
+    }
+  ],
+  "deduplication": [
+    {
+      "step": 2,
+      "name": "DUPLICATE_EVENT_DEDUPLICATED",
+      "writes": [],
+      "status": "DEDUPLICATED",
+      "event": "EVT-18E-0002",
+      "correlation_key": "dub-b01-r03-sim-cmp-01|DIMM-A1|memory_ecc",
+      "active_event": "EVT-18E-0001"
+    }
+  ],
+  "blocked": [],
+  "stop": null,
+  "remaining_steps": [],
+  "final_state": {
+    "health_state": "healthy",
+    "readiness_state": "ready",
+    "tt_state": "closed",
+    "incident_ticket": "TT-18E-0001",
+    "replacement_state": "return_to_service",
+    "replacement_authorized": true,
+    "lifecycle_state": "active",
+    "commissioning_state": "complete"
+  },
+  "expected_final_state": {
+    "health_state": "healthy",
+    "readiness_state": "ready",
+    "tt_state": "closed",
+    "incident_ticket": "TT-18E-0001",
+    "replacement_state": "return_to_service",
+    "lifecycle_state": "active"
+  },
+  "final_state_ok": true,
+  "inventory_items": {
+    "DIMM-A1": "decommissioning",
+    "DIMM-A1-R1": "active",
+    "DIMM-A2": "active",
+    "DIMM-B1": "active",
+    "DIMM-B2": "active"
+  },
+  "snapshots": {
+    "sot_lookup_at_failure_before_write": {
+      "device": "dub-b01-r03-sim-cmp-01",
+      "role": "Hypervisor",
+      "device_type": "Simulated Compute Server 1U",
+      "asset_tag": "SIM-AT-BRK-B01-0021",
+      "serial": null,
+      "asset_identity_source": "simulated",
+      "site": "Dublin Private Data Centre",
+      "rack": "DUB-B01-R03",
+      "position_u": 20.0,
+      "owner": "DCO Operations",
+      "operational_owner": "dco",
+      "criticality": "medium",
+      "service_tier": "tier_2",
+      "brick": "BRK-B01",
+      "fabric_domain": "not_applicable",
+      "failure_domain": null,
+      "bgp_asn": null,
+      "loopback": null,
+      "management_interface": "bmc0",
+      "management_ip": "10.10.10.40/24",
+      "management_switch": [
+        "dub-b01-r01-oob-sw-a",
+        "GigabitEthernet1/0/20"
+      ],
+      "console": "N/A (console_required is not true)",
+      "power": {
+        "PSU1": {
+          "outlet": [
+            "dub-b01-r03-pdu-a",
+            "Outlet 3"
+          ],
+          "pdu": "dub-b01-r03-pdu-a",
+          "feed": "DUB-B01-R03-FEED-A",
+          "panel": "DUB-DHB-PP-A",
+          "failure_domain": "a"
+        },
+        "PSU2": {
+          "outlet": [
+            "dub-b01-r03-pdu-b",
+            "Outlet 3"
+          ],
+          "pdu": "dub-b01-r03-pdu-b",
+          "feed": "DUB-B01-R03-FEED-B",
+          "panel": "DUB-DHB-PP-B",
+          "failure_domain": "b"
+        }
+      },
+      "power_redundancy_class": "dual_a_b",
+      "cooling_feeds": [
+        "DUB-B01-R03-COOL-A",
+        "DUB-B01-R03-COOL-B"
+      ],
+      "cooling_method": "air",
+      "lifecycle_state": "active",
+      "commissioning_state": "complete",
+      "health_state": "healthy",
+      "readiness_state": "ready",
+      "ticket": {
+        "id": null,
+        "state": null,
+        "priority": null
+      },
+      "replacement": {
+        "state": "none",
+        "authorized": false,
+        "ticket": null
+      },
+      "last_health_event": null,
+      "component": {
+        "kind": "inventory_item",
+        "name": "DIMM-A1",
+        "exists": true,
+        "status": "active",
+        "role": "Memory Module",
+        "asset_tag": "SIM-AT-DUB-B01-R03-SIM-CMP-01-DIMM-A1"
+      }
+    },
+    "questions_at_failure": {
+      "WHAT failed?": "memory_ecc_uncorrectable on DIMM-A1 (SIMULATED: uncorrectable ECC error threshold exceeded on DIMM-A1; source SIMULATED_MONITORING)",
+      "WHERE is it?": "Dublin Private Data Centre / DUB-B01-R03 U20.0 / device dub-b01-r03-sim-cmp-01 (Hypervisor, Simulated Compute Server 1U)",
+      "WHO owns it?": "DCO Operations (operational_owner=dco, criticality=medium, tier=tier_2)",
+      "WHAT service/fabric is affected?": "brick BRK-B01, Hypervisor service tier tier_2 (fabric not_applicable); component DIMM-A1 role Memory Module",
+      "WHAT is its management IP?": "10.10.10.40/24 on bmc0 via ('dub-b01-r01-oob-sw-a', 'GigabitEthernet1/0/20')",
+      "HOW do I reach console?": "N/A (console_required is not true)",
+      "HOW is it powered?": "PSU1->dub-b01-r03-pdu-a/DUB-B01-R03-FEED-A (a); PSU2->dub-b01-r03-pdu-b/DUB-B01-R03-FEED-B (b) (class dual_a_b)",
+      "WHAT ticket exists?": "None priority None state None (simulated J5-style TT; 1 journal transitions)",
+      "WHAT is its current health?": "failed",
+      "IS replacement authorized?": "no - None authorized=False (state none; authorisation step recorded: False)",
+      "HAS remediation occurred?": "no - SIMULATED_REMEDIATION (no physical hardware action)",
+      "HAS validation passed?": "no - health checks step 12; clear event EVT-18E-0003",
+      "CAN it return to service?": "no - readiness gate ready=False reasons=['health_healthy']; readiness_state=ready"
+    }
+  },
+  "questions": {
+    "WHAT failed?": "memory_ecc_uncorrectable on DIMM-A1 (SIMULATED: uncorrectable ECC error threshold exceeded on DIMM-A1; source SIMULATED_MONITORING)",
+    "WHERE is it?": "Dublin Private Data Centre / DUB-B01-R03 U20.0 / device dub-b01-r03-sim-cmp-01 (Hypervisor, Simulated Compute Server 1U)",
+    "WHO owns it?": "DCO Operations (operational_owner=dco, criticality=medium, tier=tier_2)",
+    "WHAT service/fabric is affected?": "brick BRK-B01, Hypervisor service tier tier_2 (fabric not_applicable); component DIMM-A1 role Memory Module",
+    "WHAT is its management IP?": "10.10.10.40/24 on bmc0 via ('dub-b01-r01-oob-sw-a', 'GigabitEthernet1/0/20')",
+    "HOW do I reach console?": "N/A (console_required is not true)",
+    "HOW is it powered?": "PSU1->dub-b01-r03-pdu-a/DUB-B01-R03-FEED-A (a); PSU2->dub-b01-r03-pdu-b/DUB-B01-R03-FEED-B (b) (class dual_a_b)",
+    "WHAT ticket exists?": "TT-18E-0001 priority p2 state closed (simulated J5-style TT; 14 journal transitions)",
+    "WHAT is its current health?": "healthy",
+    "IS replacement authorized?": "yes - RPL-18E-0001 authorized=True (state return_to_service; authorisation step recorded: True)",
+    "HAS remediation occurred?": "yes - SIMULATED_REMEDIATION (no physical hardware action)",
+    "HAS validation passed?": "yes - health checks step 12; clear event EVT-18E-0003",
+    "CAN it return to service?": "yes - readiness gate ready=True reasons=[]; readiness_state=ready"
+  },
+  "journal_transitions": [
+    {
+      "id": 1230,
+      "kind": "danger",
+      "created": "2026-12-05T10:48:24.948409Z",
+      "comments": "[TT-18E-0001] step 01 EVENT_INGESTED_HEALTH_FAILED [P2] SIMULATED_MONITORING EVT-18E-0001 memory_ecc_uncorrectable severity=major on DIMM-A1: health healthy -> failed. Correlation key dub-b01-r03-sim-cmp-01|DIMM-A1|memory_ecc. Change CHG-18E-1-DIMM. Actor 05-automation/64-stage18e-failure-workflows.py (shared API identity). Evidence 07-testing/raw/stage18e/18e-dimm-apply-20261205T104751Z.json"
+    },
+    {
+      "id": 1231,
+      "kind": "warning",
+      "created": "2026-12-05T10:48:31.776813Z",
+      "comments": "[TT-18E-0001] step 03 TT_OPEN [P2] J5-style priority TT TT-18E-0001 OPEN priority=P2 (severity major x criticality medium); readiness gate -> not_ready (health_healthy). Change CHG-18E-1-DIMM. Actor 05-automation/64-stage18e-failure-workflows.py (shared API identity). Evidence 07-testing/raw/stage18e/18e-dimm-apply-20261205T104751Z.json"
+    },
+    {
+      "id": 1232,
+      "kind": "info",
+      "created": "2026-12-05T10:48:34.952505Z",
+      "comments": "[TT-18E-0001] step 04 TT_TRIAGED [P2] TRIAGED via NetBox SoT lookup: rack DUB-B01-R03 U20.0, owner DCO Operations, mgmt 10.10.10.40/24, power PSU1->dub-b01-r03-pdu-a/DUB-B01-R03-FEED-A (a); PSU2->dub-b01-r03-pdu-b/DUB-B01-R03-FEED-B (b), console N/A (console_required is not true). Change CHG-18E-1-DIMM. Actor 05-automation/64-stage18e-failure-workflows.py (shared API identity). Evidence 07-testing/raw/stage18e/18e-dimm-apply-20261205T104751Z.json"
+    },
+    {
+      "id": 1233,
+      "kind": "info",
+      "created": "2026-12-05T10:48:38.036328Z",
+      "comments": "[TT-18E-0001] step 05 TT_ASSIGNED [P2] ASSIGNED to native owner DCO Operations (operational_owner=dco). Change CHG-18E-1-DIMM. Actor 05-automation/64-stage18e-failure-workflows.py (shared API identity). Evidence 07-testing/raw/stage18e/18e-dimm-apply-20261205T104751Z.json"
+    },
+    {
+      "id": 1234,
+      "kind": "info",
+      "created": "2026-12-05T10:48:42.006974Z",
+      "comments": "[TT-18E-0001] step 06 BREAK_FIX_OPENED_IN_PROGRESS [P2] Break-Fix opened under TT-18E-0001. Diagnosis: DIMM-A1 uncorrectable ECC above threshold -> component replacement required. Change CHG-18E-1-DIMM. Actor 05-automation/64-stage18e-failure-workflows.py (shared API identity). Evidence 07-testing/raw/stage18e/18e-dimm-apply-20261205T104751Z.json"
+    },
+    {
+      "id": 1235,
+      "kind": "warning",
+      "created": "2026-12-05T10:48:45.213119Z",
+      "comments": "[TT-18E-0001] step 07 REPLACEMENT_REQUESTED [P2] REPLACEMENT_REQUESTED RPL-18E-0001 for DIMM-A1; repair is BLOCKED until explicit authorisation. Change CHG-18E-1-DIMM. Actor 05-automation/64-stage18e-failure-workflows.py (shared API identity). Evidence 07-testing/raw/stage18e/18e-dimm-apply-20261205T104751Z.json"
+    },
+    {
+      "id": 1236,
+      "kind": "success",
+      "created": "2026-12-05T10:48:49.990559Z",
+      "comments": "[TT-18E-0001] step 09 REPLACEMENT_AUTHORIZED [P2] REPLACEMENT_AUTHORIZED RPL-18E-0001 by DCO Operations (simulated approver role) (explicit authorisation state recorded). Change CHG-18E-1-DIMM. Actor 05-automation/64-stage18e-failure-workflows.py (shared API identity). Evidence 07-testing/raw/stage18e/18e-dimm-apply-20261205T104751Z.json"
+    },
+    {
+      "id": 1237,
+      "kind": "info",
+      "created": "2026-12-05T10:48:53.748196Z",
+      "comments": "[TT-18E-0001] step 10 REPAIR_OR_REPLACEMENT [P2] SIMULATED_REMEDIATION: DIMM-A1 removed (retained as decommissioning), DIMM-A1-R1 installed. Change CHG-18E-1-DIMM. Actor 05-automation/64-stage18e-failure-workflows.py (shared API identity). Evidence 07-testing/raw/stage18e/18e-dimm-apply-20261205T104751Z.json"
+    },
+    {
+      "id": 1238,
+      "kind": "info",
+      "created": "2026-12-05T10:48:57.403347Z",
+      "comments": "[TT-18E-0001] step 11 VALIDATING [P2] VALIDATING: SIMULATED_MONITORING EVT-18E-0003 memory_ecc_cleared observed_state=healthy. Change CHG-18E-1-DIMM. Actor 05-automation/64-stage18e-failure-workflows.py (shared API identity). Evidence 07-testing/raw/stage18e/18e-dimm-apply-20261205T104751Z.json"
+    },
+    {
+      "id": 1239,
+      "kind": "success",
+      "created": "2026-12-05T10:49:01.000206Z",
+      "comments": "[TT-18E-0001] step 12 HEALTH_CHECKS_PASS_HEALTHY [P2] Health checks PASS: {\"clear_event_observed_healthy\": true, \"replacement_component_active\": true, \"failed_component_retained_not_active\": true}. Change CHG-18E-1-DIMM. Actor 05-automation/64-stage18e-failure-workflows.py (shared API identity). Evidence 07-testing/raw/stage18e/18e-dimm-apply-20261205T104751Z.json"
+    },
+    {
+      "id": 1240,
+      "kind": "success",
+      "created": "2026-12-05T10:49:04.388492Z",
+      "comments": "[TT-18E-0001] step 13 READINESS_GATE_PASS_READY [P2] Readiness gate PASS (allowing own validating TT TT-18E-0001): {\"asset_identity_known\": true, \"ownership_known\": true, \"lifecycle_valid\": true, \"health_healthy\": true, \"no_open_critical_tt\": true, \"management_modelled\": true, \"management_path\": true, \"console_path\": \"N/A\", \"power_a_b\": true, \"physical_validation\": true, \"network_metadata_intact\": \"N/A\", \"protected_routing_fabric_intact\": true}. Change CHG-18E-1-DIMM. Actor 05-automation/64-stage18e-failure-workflows.py (shared API identity). Evidence 07-testing/raw/stage18e/18e-dimm-apply-20261205T104751Z.json"
+    },
+    {
+      "id": 1241,
+      "kind": "success",
+      "created": "2026-12-05T10:49:07.344253Z",
+      "comments": "[TT-18E-0001] step 14 RETURN_TO_SERVICE [P2] RETURN_TO_SERVICE: asset READY/HEALTHY; replacement RPL-18E-0001 complete. Change CHG-18E-1-DIMM. Actor 05-automation/64-stage18e-failure-workflows.py (shared API identity). Evidence 07-testing/raw/stage18e/18e-dimm-apply-20261205T104751Z.json"
+    },
+    {
+      "id": 1242,
+      "kind": "info",
+      "created": "2026-12-05T10:49:11.262467Z",
+      "comments": "[TT-18E-0001] step 15 TT_RESOLVED [P2] TT TT-18E-0001 RESOLVED. Change CHG-18E-1-DIMM. Actor 05-automation/64-stage18e-failure-workflows.py (shared API identity). Evidence 07-testing/raw/stage18e/18e-dimm-apply-20261205T104751Z.json"
+    },
+    {
+      "id": 1243,
+      "kind": "success",
+      "created": "2026-12-05T10:49:14.940703Z",
+      "comments": "[TT-18E-0001] step 16 TT_CLOSED [P2] TT TT-18E-0001 CLOSED. Lifecycle state untouched (active). Change CHG-18E-1-DIMM. Actor 05-automation/64-stage18e-failure-workflows.py (shared API identity). Evidence 07-testing/raw/stage18e/18e-dimm-apply-20261205T104751Z.json"
+    }
+  ],
+  "invariants_before": {
+    "canonical_address_set_sha256": "c01f9570e4ad805d681322294f5d35b0c0a4df6afbcf3b37b584559db9c1a286",
+    "canonical_matches_baseline": true,
+    "canonical_count": 120,
+    "canonical_csv_sha256_ok": true,
+    "prefix14_utilisation": 47.2441,
+    "ip_address_count": 221,
+    "cable_count": 126,
+    "changelog_total": 5990,
+    "changelog_deletes": 291,
+    "brownfield_sha256": "4f7ac1e4f19c2a7ddb1a4eb1b347a5b7a4a668f84d78d172d7435ba074a8ac55",
+    "protected_sha256": "8d8ba2474aa23ca79db66769b2fcbf71ca0ac690dfa10f875ca314ce2e139fd5",
+    "protected_component_sha256": {
+      "fabric_cables": "333e7957810fe197",
+      "brk_non_mgmt_interfaces": "9b3469a25a55c02c",
+      "brk_devices_identity": "21aff6c9c1793f8a",
+      "underlay_and_loopback_ips": "6928b3033c6b3fba",
+      "asns": "e86b1fd6bcfde136",
+      "config_contexts": "8689e70c6a463020",
+      "prefixes_semantic": "5486a647e2e03bb6",
+      "vlans": "d06f1b25d0a938b9",
+      "ip_ranges": "7072950bc3af617e",
+      "cisco_dell_device_types": "322a6b75d9b0fb00",
+      "cisco_dell_templates": "a6cc464f33ce97d6",
+      "oob_console_cables": "100d3f4e09282e9b",
+      "oob_ips": "8033e5893aac15c8",
+      "primary_ip4": "7ae6a815b95bcd8a",
+      "power_topology": "c8238f1564825305",
+      "cooling_topology": "6173647fc531a618"
+    },
+    "brownfield_counts": {
+      "devices": 7,
+      "interfaces": 7,
+      "console_ports": 0,
+      "power_ports": 0,
+      "ips": 7
+    },
+    "protected_counts": {
+      "fabric_cables": 28,
+      "brk_non_mgmt_interfaces": 904,
+      "brk_devices_identity": 16,
+      "underlay_and_loopback_ips": 72,
+      "asns": 16,
+      "config_contexts": 1,
+      "prefixes_semantic": 53,
+      "vlans": 10,
+      "ip_ranges": 10,
+      "cisco_dell_device_types": 4,
+      "cisco_dell_templates": 128,
+      "oob_console_cables": 34,
+      "oob_ips": 22,
+      "primary_ip4": 20,
+      "power_topology": 118,
+      "cooling_topology": 40
+    },
+    "preexisting_ips_sha256": "00c889e31ab767d76b6318a8523df7ed98a01c494408c58e850213297ff02397",
+    "preexisting_ip_count": 219,
+    "simulated_asset_ips": [
+      "10.10.10.40/24",
+      "10.10.10.41/24"
+    ],
+    "legacy_18c_protected_sha256": "603b6411833f9d7f264a574bf2ddb7f50da37f9a991ea0a4a75bbdb019eccdda",
+    "legacy_18c_protected_component_sha256": {
+      "fabric_cables": "5fe9f66a2e2d38cc",
+      "brk_non_mgmt_interfaces": "9b3469a25a55c02c",
+      "brk_devices_identity": "8559fcc66207187d",
+      "underlay_and_loopback_ips": "6928b3033c6b3fba",
+      "asns": "e86b1fd6bcfde136",
+      "config_contexts": "8689e70c6a463020",
+      "prefixes": "a14ac67ab2ca63a9",
+      "vlans": "d06f1b25d0a938b9",
+      "ip_ranges": "7072950bc3af617e",
+      "cisco_dell_device_types": "322a6b75d9b0fb00",
+      "cisco_dell_templates": "a6cc464f33ce97d6",
+      "oob_console_cables": "f8351299d3228c24",
+      "oob_ips": "875d551519bf8cdf",
+      "primary_ip4": "7ae6a815b95bcd8a"
+    },
+    "legacy_18c_protected_component_sha256_display_reverted": {
+      "fabric_cables": "d8b8f100ae573626",
+      "brk_non_mgmt_interfaces": "9b3469a25a55c02c",
+      "brk_devices_identity": "8559fcc66207187d",
+      "underlay_and_loopback_ips": "6928b3033c6b3fba",
+      "asns": "e86b1fd6bcfde136",
+      "config_contexts": "8689e70c6a463020",
+      "prefixes": "a14ac67ab2ca63a9",
+      "vlans": "d06f1b25d0a938b9",
+      "ip_ranges": "7072950bc3af617e",
+      "cisco_dell_device_types": "322a6b75d9b0fb00",
+      "cisco_dell_templates": "a6cc464f33ce97d6",
+      "oob_console_cables": "540d6867f616b6f2",
+      "oob_ips": "875d551519bf8cdf",
+      "primary_ip4": "7ae6a815b95bcd8a"
+    },
+    "protected_definition": "18D-r2 (see stage18d_engine.py docstring)"
+  },
+  "invariants_after": {
+    "canonical_address_set_sha256": "c01f9570e4ad805d681322294f5d35b0c0a4df6afbcf3b37b584559db9c1a286",
+    "canonical_matches_baseline": true,
+    "canonical_count": 120,
+    "canonical_csv_sha256_ok": true,
+    "prefix14_utilisation": 47.2441,
+    "ip_address_count": 221,
+    "cable_count": 126,
+    "changelog_total": 6021,
+    "changelog_deletes": 291,
+    "brownfield_sha256": "4f7ac1e4f19c2a7ddb1a4eb1b347a5b7a4a668f84d78d172d7435ba074a8ac55",
+    "protected_sha256": "8d8ba2474aa23ca79db66769b2fcbf71ca0ac690dfa10f875ca314ce2e139fd5",
+    "protected_component_sha256": {
+      "fabric_cables": "333e7957810fe197",
+      "brk_non_mgmt_interfaces": "9b3469a25a55c02c",
+      "brk_devices_identity": "21aff6c9c1793f8a",
+      "underlay_and_loopback_ips": "6928b3033c6b3fba",
+      "asns": "e86b1fd6bcfde136",
+      "config_contexts": "8689e70c6a463020",
+      "prefixes_semantic": "5486a647e2e03bb6",
+      "vlans": "d06f1b25d0a938b9",
+      "ip_ranges": "7072950bc3af617e",
+      "cisco_dell_device_types": "322a6b75d9b0fb00",
+      "cisco_dell_templates": "a6cc464f33ce97d6",
+      "oob_console_cables": "100d3f4e09282e9b",
+      "oob_ips": "8033e5893aac15c8",
+      "primary_ip4": "7ae6a815b95bcd8a",
+      "power_topology": "c8238f1564825305",
+      "cooling_topology": "6173647fc531a618"
+    },
+    "brownfield_counts": {
+      "devices": 7,
+      "interfaces": 7,
+      "console_ports": 0,
+      "power_ports": 0,
+      "ips": 7
+    },
+    "protected_counts": {
+      "fabric_cables": 28,
+      "brk_non_mgmt_interfaces": 904,
+      "brk_devices_identity": 16,
+      "underlay_and_loopback_ips": 72,
+      "asns": 16,
+      "config_contexts": 1,
+      "prefixes_semantic": 53,
+      "vlans": 10,
+      "ip_ranges": 10,
+      "cisco_dell_device_types": 4,
+      "cisco_dell_templates": 128,
+      "oob_console_cables": 34,
+      "oob_ips": 22,
+      "primary_ip4": 20,
+      "power_topology": 118,
+      "cooling_topology": 40
+    },
+    "preexisting_ips_sha256": "00c889e31ab767d76b6318a8523df7ed98a01c494408c58e850213297ff02397",
+    "preexisting_ip_count": 219,
+    "simulated_asset_ips": [
+      "10.10.10.40/24",
+      "10.10.10.41/24"
+    ],
+    "legacy_18c_protected_sha256": "603b6411833f9d7f264a574bf2ddb7f50da37f9a991ea0a4a75bbdb019eccdda",
+    "legacy_18c_protected_component_sha256": {
+      "fabric_cables": "5fe9f66a2e2d38cc",
+      "brk_non_mgmt_interfaces": "9b3469a25a55c02c",
+      "brk_devices_identity": "8559fcc66207187d",
+      "underlay_and_loopback_ips": "6928b3033c6b3fba",
+      "asns": "e86b1fd6bcfde136",
+      "config_contexts": "8689e70c6a463020",
+      "prefixes": "a14ac67ab2ca63a9",
+      "vlans": "d06f1b25d0a938b9",
+      "ip_ranges": "7072950bc3af617e",
+      "cisco_dell_device_types": "322a6b75d9b0fb00",
+      "cisco_dell_templates": "a6cc464f33ce97d6",
+      "oob_console_cables": "f8351299d3228c24",
+      "oob_ips": "875d551519bf8cdf",
+      "primary_ip4": "7ae6a815b95bcd8a"
+    },
+    "legacy_18c_protected_component_sha256_display_reverted": {
+      "fabric_cables": "d8b8f100ae573626",
+      "brk_non_mgmt_interfaces": "9b3469a25a55c02c",
+      "brk_devices_identity": "8559fcc66207187d",
+      "underlay_and_loopback_ips": "6928b3033c6b3fba",
+      "asns": "e86b1fd6bcfde136",
+      "config_contexts": "8689e70c6a463020",
+      "prefixes": "a14ac67ab2ca63a9",
+      "vlans": "d06f1b25d0a938b9",
+      "ip_ranges": "7072950bc3af617e",
+      "cisco_dell_device_types": "322a6b75d9b0fb00",
+      "cisco_dell_templates": "a6cc464f33ce97d6",
+      "oob_console_cables": "540d6867f616b6f2",
+      "oob_ips": "875d551519bf8cdf",
+      "primary_ip4": "7ae6a815b95bcd8a"
+    },
+    "protected_definition": "18D-r2 (see stage18d_engine.py docstring)"
+  },
+  "invariant_checks": {
+    "t01_t10": true,
+    "no_deletes": true,
+    "preexisting_ips_unchanged": true,
+    "brownfield_unchanged": true,
+    "protected_unchanged": true,
+    "protected_equals_r2_baseline": true
+  },
+  "max_attempts_per_target_action": 1
+}

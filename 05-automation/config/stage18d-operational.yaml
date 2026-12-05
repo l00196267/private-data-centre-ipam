@@ -1,0 +1,200 @@
+# Stage 18D (operational detection and ticketing) + 18D-0 (last P0 governance gap): declarative desired state.
+# Consumed by 61-stage18d0-prefix-governance.py, 62-stage18d-operational-foundation.py, 63-stage18d-readiness-gate.py
+# and 64-stage18e-failure-workflows.py. Change references and ticket ids are internal prototype records; there is no
+# external ITSM system: the ticket workflow is SIMULATED and represented in the Source of Truth for research reproducibility.
+
+brick: BRK-B01
+order_18d0: [P, D0]
+order_18d: [P, D1, D2, D3, D4]
+
+change_references:
+  D0: CHG-18D-0-PREFIX-ENVIRONMENT
+  D1: CHG-18D-1-OPERATIONAL-SCHEMA
+  D2: CHG-18D-2-SIMULATED-TEST-ASSETS
+  D3: CHG-18D-3-ASSET-IDENTITY
+  D4: CHG-18D-4-HEALTH-BASELINE
+  G: CHG-18D-5-READINESS-GATE
+
+# ------------------------------------------------------------------ 18D-0 prefix environment
+# Source of the value: 05-automation/config/topology.yaml and brick-architecture.yaml declare `environment: simulated`.
+# The prototype has exactly ONE deployment environment; no production/non-production split is invented.
+# Tenancy: NOT created. The prototype is one organisation with one administrative domain, already modelled natively
+# by the owner group "Dublin Private DC" (18B-1) that every prefix owner belongs to. Creating tenants would only fill
+# a menu (no tenant-scoped permission, billing or separation exists to justify them).
+prefix_environment:
+  choice_set: Deployment Environment
+  choices:
+    - [simulated_lab, Simulated lab (research prototype)]
+    - [production, Production]
+    - [non_production, Non-production]
+  field:
+    label: Environment
+    type: select
+    object_types: [ipam.prefix]
+    description: "Deployment environment of the address space. This prototype has one environment (simulated_lab), from config/topology.yaml project.environment=simulated."
+  value: simulated_lab
+  canary_prefix: 10.10.10.0/24
+  administrative_domain: Dublin Private DC        # native owner group
+
+# ------------------------------------------------------------------ 18D-1 operational schema
+# Concept separation (no duplication of existing fields):
+#   lifecycle_state      (existing)  asset lifecycle: planned/staging/active/.../decommissioned  -> NOT touched by workflows
+#   commissioning_state  (existing)  deployment readiness of a build                          -> NOT touched by workflows
+#   health_state         (NEW)       operational condition reported by monitoring / repair
+#   readiness_state      (NEW)       result of the readiness gate (63), written by the gate only
+#   tt_state/tt_priority (NEW)       J5-style priority TT state on the asset (one active TT per asset)
+#   replacement_state    (NEW)       replacement lifecycle; replacement_authorized/replacement_ticket (existing) reused
+#   incident_ticket      (existing)  TT id;  asset_tag (NATIVE) synthetic asset id;  serial (NATIVE) stays empty
+choice_sets:
+  Health State:
+    - [healthy, Healthy]
+    - [degraded, Degraded]
+    - [failed, Failed]
+    - [under_repair, Under Repair]
+    - [validating, Validating]
+  Readiness State:
+    - [ready, Ready]
+    - [not_ready, Not Ready]
+  TT State:
+    - [open, Open]
+    - [triaged, Triaged]
+    - [assigned, Assigned]
+    - [in_progress, In Progress]
+    - [validating, Validating]
+    - [resolved, Resolved]
+    - [closed, Closed]
+  TT Priority:
+    - [p1, P1 - Critical]
+    - [p2, P2 - High]
+    - [p3, P3 - Medium]
+    - [p4, P4 - Low]
+  Replacement State:
+    - [none, None]
+    - [replacement_requested, Replacement Requested]
+    - [replacement_authorized, Replacement Authorized]
+    - [repair_or_replacement, Repair Or Replacement]
+    - [validating, Validating]
+    - [return_to_service, Return To Service]
+  Asset Identity Source:
+    - [simulated, Simulated (synthetic lab identifier)]
+    - [vendor_serial, Vendor serial (verified)]
+
+custom_fields:
+  asset_identity_source:
+    label: Asset Identity Source
+    type: select
+    choice_set: Asset Identity Source
+    object_types: [dcim.device, dcim.inventoryitem]
+    group: Operations
+    description: "Origin of asset_tag. 'simulated' = synthetic SIM-* lab identifier, NOT a hardware serial (serial left empty)."
+  health_state:
+    label: Health State
+    type: select
+    choice_set: Health State
+    object_types: [dcim.device]
+    group: Operations
+    description: "Operational condition (monitoring/repair). Separate from lifecycle_state (asset) and commissioning_state (deployment)."
+  readiness_state:
+    label: Readiness State
+    type: select
+    choice_set: Readiness State
+    object_types: [dcim.device]
+    group: Operations
+    description: "Result of the readiness gate (05-automation/63-stage18d-readiness-gate.py). Written by the gate only."
+  tt_state:
+    label: TT State
+    type: select
+    choice_set: TT State
+    object_types: [dcim.device]
+    group: Operations
+    description: "State of the active J5-style priority TT (simulated ticket workflow, id in incident_ticket)."
+  tt_priority:
+    label: TT Priority
+    type: select
+    choice_set: TT Priority
+    object_types: [dcim.device]
+    group: Operations
+    description: "Priority of the active TT, from the priority matrix in config/stage18d-operational.yaml."
+  replacement_state:
+    label: Replacement State
+    type: select
+    choice_set: Replacement State
+    object_types: [dcim.device]
+    group: Operations
+    description: "Replacement lifecycle. Repair/replacement is BLOCKED unless replacement_authorized=true and state=replacement_authorized."
+  last_health_event:
+    label: Last Health Event
+    type: text
+    object_types: [dcim.device]
+    group: Operations
+    description: "event_id of the last SIMULATED_MONITORING event applied to this asset."
+
+tags:
+  simulated-test-asset: {name: Simulated Test Asset, color: 9e9e9e, description: "Synthetic asset created for Stage 18E failure scenarios; not real hardware"}
+
+inventory_roles:
+  memory-module: {name: Memory Module, color: 3f51b5}
+  storage-media: {name: Storage Media, color: 795548}
+
+# ------------------------------------------------------------------ 18D-2 simulated test assets
+# Brownfield hypervisors/storage are protected, so the DIMM and media scenarios use clearly simulated test assets.
+# brick_id BRK-B01 is set so they are NOT counted as brownfield; role is a server role, so they are outside the 20 operational
+# network/OOB devices validated by 18C-4.
+device_types:
+  simulated-compute-server-1u:
+    model: Simulated Compute Server 1U
+    u_height: 1
+    airflow: front-to-rear
+    comments: "SIMULATED device type for Stage 18E failure scenarios. Not a real product."
+    power_ports: [PSU1, PSU2]
+    interfaces: [{name: bmc0, type: 1000base-t, mgmt_only: true}]
+  simulated-storage-server-2u:
+    model: Simulated Storage Server 2U
+    u_height: 2
+    airflow: front-to-rear
+    comments: "SIMULATED device type for Stage 18E failure scenarios. Not a real product."
+    power_ports: [PSU1, PSU2]
+    interfaces: [{name: bmc0, type: 1000base-t, mgmt_only: true}]
+
+sim_assets:
+  dub-b01-r03-sim-cmp-01:
+    type: simulated-compute-server-1u
+    role: hypervisor
+    rack: DUB-B01-R03
+    position: 20
+    owner: DCO Operations
+    operational_owner: dco
+    criticality: medium
+    service_tier: tier_2
+    monitoring_profile: server
+    bmc_ip: 10.10.10.40/24
+    oob_switch: [dub-b01-r01-oob-sw-a, GigabitEthernet1/0/20]
+    pdus: [dub-b01-r03-pdu-a, dub-b01-r03-pdu-b]
+    pdu_outlet: Outlet 3
+    inventory: {role: memory-module, items: [DIMM-A1, DIMM-A2, DIMM-B1, DIMM-B2], description: "SIMULATED 32 GB DDR4 RDIMM"}
+  dub-b01-r04-sim-sto-01:
+    type: simulated-storage-server-2u
+    role: storage
+    rack: DUB-B01-R04
+    position: 20
+    owner: DCO Operations
+    operational_owner: dco
+    criticality: medium
+    service_tier: tier_2
+    monitoring_profile: storage
+    bmc_ip: 10.10.10.41/24
+    oob_switch: [dub-b01-r02-oob-sw-b, GigabitEthernet1/0/20]
+    pdus: [dub-b01-r04-pdu-a, dub-b01-r04-pdu-b]
+    pdu_outlet: Outlet 3
+    inventory: {role: storage-media, items: [DISK-00, DISK-01, DISK-02, DISK-03], description: "SIMULATED 3.84 TB SAS SSD"}
+
+# ------------------------------------------------------------------ 18D-3 asset identity
+asset_tag_format: "SIM-AT-{brick}-{n:04d}"      # synthetic; never written to serial
+
+# ------------------------------------------------------------------ 18D-4 J5-style priority matrix (project-defined)
+# priority = f(event severity, asset criticality). Project-defined, inspired by hyperscale DC operations; not an AWS system.
+priority_matrix:
+  critical: {critical: p1, high: p1, medium: p2, low: p3}
+  major:    {critical: p1, high: p2, medium: p2, low: p3}
+  minor:    {critical: p2, high: p3, medium: p3, low: p4}
+  warning:  {critical: p3, high: p3, medium: p4, low: p4}

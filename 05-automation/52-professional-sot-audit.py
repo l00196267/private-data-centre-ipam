@@ -408,6 +408,11 @@ aggs = all_("ipam/aggregates/")
 glob_reserved = {p["prefix"] for p in prefixes if not p.get("vrf") and p["status"]["value"] == "reserved"}
 underlay_pf = [p for p in prefixes if nm(p, "vrf")]
 brk_pf = [p for p in underlay_pf if "BRK-B01" in (p.get("description") or "")]
+def cfval_(o, f):
+    v = (o.get("custom_fields") or {}).get(f)
+    return v.get("value") if isinstance(v, dict) else v
+
+
 gov18 = {
     "owners": [o["name"] for o in owners], "owner_groups": counts["users/owner-groups"],
     "contact_roles": counts["tenancy/contact-roles"], "contacts": counts["tenancy/contacts"],
@@ -425,6 +430,11 @@ gov18 = {
     "underlay_prefixes_with_fabric": f"{sum(filled(p, 'fabric_domain') for p in underlay_pf)}/{len(underlay_pf)}",
     "brk_prefixes_with_brick_id": f"{sum(filled(p, 'brick_id') for p in brk_pf)}/{len(brk_pf)}",
     "prefixes_with_change_ticket": sum(filled(p, "change_ticket") for p in prefixes),
+    "prefixes_with_environment": sum(filled(p, "environment") for p in prefixes),
+    "prefix_environments": dict(C(cfval_(p, "environment") for p in prefixes)),
+    "prefixes_with_valid_lifecycle_status": sum(1 for p in prefixes if p["status"]["value"] in ("container", "active", "reserved", "deprecated")),
+    "prefix_owners_in_owner_group": sum(1 for p in prefixes if p.get("owner") and
+                                        (next((o for o in owners if o["id"] == p["owner"]["id"]), {}).get("group") or {}).get("name")),
     "devices_with_bgp_asn": sum(filled(d, "bgp_asn") for d in devices),
     "brownfield_missing_lifecycle_or_owner": [d["name"] for d in brown if not filled(d, "lifecycle_state") or not d.get("owner")],
     "devices_missing_criticality": [d["name"] for d in devices if not filled(d, "criticality")],
@@ -676,8 +686,23 @@ setrow("Underlay space vs corporate root", "IMPLEMENTED" if not O18["underlay_un
 setrow("Prefix role / purpose", "IMPLEMENTED" if n_role >= n_pf - 1 else ("PARTIAL" if n_role else "MISSING"),
        f"roles defined {counts['ipam/roles']}; prefixes with role {n_role}/{n_pf} (root 10.0.0.0/8 intentionally role-less); "
        f"VLANs with role {I_['vlans_with_role']}/{I_['vlans']}")
-setrow("Prefix ownership / tenant / environment", "PARTIAL" if O18["prefixes_with_owner"] else "MISSING",
-       f"prefixes with native owner {O18['prefixes_with_owner']}/{n_pf}; environment only via role / VLAN name; tenants {org['tenants']}")
+# Stage 18D-0: the 18B rule was a fixed ceiling ("PARTIAL if any owner") that never measured environment, lifecycle or change
+# reference. The rule now measures every dimension of the chain prefix -> role -> environment -> owner -> administrative
+# domain -> lifecycle -> change reference. Tenancy is NOT required: single organisation, administrative domain = native owner group.
+pf_dims = {"owner": O18["prefixes_with_owner"], "administrative_domain (owner group)": O18["prefix_owners_in_owner_group"],
+           "environment": O18["prefixes_with_environment"], "lifecycle (native status)": O18["prefixes_with_valid_lifecycle_status"],
+           "change reference": O18["prefixes_with_change_ticket"]}
+pf_full = all(v == n_pf for v in pf_dims.values()) and n_role >= n_pf - 1
+setrow("Prefix ownership / tenant / environment",
+       "IMPLEMENTED" if pf_full else ("PARTIAL" if O18["prefixes_with_owner"] else "MISSING"),
+       "; ".join(f"{k} {v}/{n_pf}" for k, v in pf_dims.items()) + f"; role {n_role}/{n_pf} (root intentionally role-less); "
+       f"environments {O18['prefix_environments']}; tenants {org['tenants']} (tenancy NOT REQUIRED: single administrative domain = native owner group)")
+if pf_full:
+    next(g for g in gaps if g["component"] == "Prefix ownership / tenant / environment").update(
+        evidence="prefix.owner + owner.group; prefix custom field environment; prefix.status; change_ticket; "
+                 "07-testing/raw/stage18d/18d0-*",
+        risk="Single environment (simulated_lab): the field is ready for production/non-production when they exist",
+        action="-", stage="18D-0")
 setrow("Prefix scope (site / location)",
        "IMPLEMENTED" if I_["prefixes_with_scope"] == n_pf else ("PARTIAL" if I_["prefixes_with_scope"] else "MISSING"),
        f"prefixes with scope {I_['prefixes_with_scope']}/{n_pf}")
@@ -820,6 +845,82 @@ gap("OOB upstream", "Physical", "OOB switches uplinked to an OOB router/firewall
     "FUTURE", "03-architecture/stage18c-physical-connectivity.md", "OOB reachability beyond the two OOB switches is not modelled",
     "Model OOB router/firewall and uplinks", "P2")
 
+# ----------------------------------------------------------------- Stage 18D/18E operational re-assessment (rules over live facts)
+# Live device fields + the read-only final validation of 65 (07-testing/processed/stage18d-operational-validation.json and
+# stage18e-failure-validation.json). Every promotion below requires BOTH the live state and a PASS validation.
+D_EVID = PROJECT / "07-testing/processed/stage18d-operational-validation.json"
+E_EVID = PROJECT / "07-testing/processed/stage18e-failure-validation.json"
+v18d = json.loads(D_EVID.read_text(encoding="utf-8")) if D_EVID.exists() else {}
+v18e = json.loads(E_EVID.read_text(encoding="utf-8")) if E_EVID.exists() else {}
+op_scope = [d for d in devices if cfval(d, "brick_id") == "BRK-B01" and ((d.get("role") or {}).get("slug") in
+            ("spine-switch", "tor-switch", "management-switch", "console-server")
+            or any(t.get("slug") == "simulated-test-asset" for t in d.get("tags") or []))]
+sims = [d for d in op_scope if any(t.get("slug") == "simulated-test-asset" for t in d.get("tags") or [])]
+scen = v18e.get("scenarios", {})
+sc_ok = {k: (v.get("verify") or {}).get("result") == "PASS" for k, v in scen.items()}
+ec = v18e.get("checks", {})
+c18de = {
+    "operational_scope_devices": len(op_scope), "simulated_test_assets": [d["name"] for d in sims],
+    "synthetic_asset_tag": f"{sum(1 for d in op_scope if str(d.get('asset_tag') or '').startswith('SIM-AT-'))}/{len(op_scope)}",
+    "asset_identity_source_simulated": f"{sum(1 for d in op_scope if cfval(d, 'asset_identity_source') == 'simulated')}/{len(op_scope)}",
+    "real_serials_all_devices": f"{sum(1 for d in devices if d.get('serial'))}/{len(devices)}",
+    "asset_tag_all_devices": f"{sum(1 for d in devices if d.get('asset_tag'))}/{len(devices)}",
+    "health_state": f"{sum(1 for d in op_scope if cfval(d, 'health_state'))}/{len(op_scope)}",
+    "health_healthy": f"{sum(1 for d in op_scope if cfval(d, 'health_state') == 'healthy')}/{len(op_scope)}",
+    "readiness_ready": f"{sum(1 for d in op_scope if cfval(d, 'readiness_state') == 'ready')}/{len(op_scope)}",
+    "tickets_on_devices": sorted(filter(None, (cfval(d, "incident_ticket") for d in devices))),
+    "open_tickets": sorted(d["name"] for d in devices if cfval(d, "tt_state") not in (None, "closed")),
+    "validation_18d": {"result": v18d.get("result"), "timestamp_utc": v18d.get("timestamp_utc")},
+    "validation_18e": {"result": v18e.get("result"), "timestamp_utc": v18e.get("timestamp_utc"), "scenarios_verified": sc_ok},
+}
+facts["stage18de"] = c18de
+vd_ok, ve_ok = v18d.get("result") == "PASS", v18e.get("result") == "PASS"
+ident_ok = vd_ok and full(c18de["synthetic_asset_tag"]) and full(c18de["asset_identity_source_simulated"])
+health_ok = vd_ok and full(c18de["health_state"])
+wf_ok = ve_ok and len(sc_ok) == 4 and all(sc_ok.values())
+auth_ok = wf_ok and ec.get("scenario_dimm_unauthorised_replacement_blocked") and ec.get("scenario_media_unauthorised_replacement_blocked")
+EV18DE = ("07-testing/raw/stage18d/ (18d0-*, 18d-*, 18d5-*), 07-testing/raw/stage18e/ (18e-*, 18de-final-validation-*); "
+          "07-testing/processed/stage18d-operational-validation.json, stage18e-failure-validation.json")
+SIMNOTE = " SIMULATED: synthetic monitoring fixture, simulated J5-style TT in the SoT (no ITSM), SIMULATED_REMEDIATION."
+row = next(g for g in gaps if g["component"] == "Asset identity")
+row.update(current=f"operational scope (20 BRK-B01 operational + {len(sims)} simulated test assets): native asset_tag synthetic SIM-AT-* "
+                   f"{c18de['synthetic_asset_tag']}, asset_identity_source=simulated {c18de['asset_identity_source_simulated']}; real serials "
+                   f"{c18de['real_serials_all_devices']} (never faked); all devices with asset tag {c18de['asset_tag_all_devices']} "
+                   f"(brownfield + PDUs without identity)")
+if ident_ok:
+    row.update(status="PARTIAL", evidence=EV18DE, risk="Identity is synthetic: RMA cannot reference a real unit; brownfield/PDUs have none",
+               action="Real vendor serials when hardware exists; asset identity for brownfield and PDUs", stage="18D")
+for comp_, ok_, cur in (
+        ("Operational health state", health_ok, f"health_state on {c18de['health_state']} operational-scope assets (healthy "
+                                                 f"{c18de['health_healthy']}); transitions driven by the 18E workflows; separate from "
+                                                 f"lifecycle_state and commissioning_state; brownfield not in scope"),
+        ("Break-Fix TT", wf_ok, f"Break-Fix opened/diagnosed/remediated/validated in 4 scenarios; tickets {c18de['tickets_on_devices']}; open {c18de['open_tickets']}"),
+        ("J5-style priority TT", wf_ok, "project-defined priority TT (severity x criticality matrix, states OPEN..CLOSED), one journal entry per transition"),
+        ("Morpheus-style readiness gate", wf_ok and vd_ok, f"generic readiness gate (10 applicability-aware checks); READY {c18de['readiness_ready']}; "
+                                                          f"gate blocked READY while TT open/health not healthy"),
+        ("DIMM failure workflow", sc_ok.get("dimm"), "SIMULATED DIMM ECC on simulated compute asset: failure -> TT -> authorised replacement -> RTS -> closed"),
+        ("Media failure workflow", sc_ok.get("media"), "SIMULATED media failure on simulated storage asset: degraded -> TT -> authorised replacement -> RTS -> closed"),
+        ("Network failure workflow", sc_ok.get("network"), "SIMULATED uplink failure signal on one BRK-B01 ToR: SoT correlation interface->cable->peer->ASN->/31; "
+                                                          "no cabling/routing/config change"),
+        ("Replacement lifecycle", auth_ok, "REQUESTED -> AUTHORIZED -> REPAIR_OR_REPLACEMENT -> VALIDATING -> RETURN_TO_SERVICE; unauthorised attempt "
+                                          "BLOCKED_BY_POLICY with 0 HTTP calls; originals retained (decommissioning), never deleted"),
+        ("Return-to-service validation", wf_ok, "health checks + readiness gate PASS required before RETURN_TO_SERVICE, TT RESOLVED, TT CLOSED")):
+    if ok_:
+        next(g for g in gaps if g["component"] == comp_).update(status="IMPLEMENTED", current=cur + "." + SIMNOTE, evidence=EV18DE,
+                                                                risk="Simulation: inputs and tickets are synthetic", action="-", stage="18D/18E")
+gap("PSU / power-redundancy failure workflow", "Operations", "Single-PSU failure handled with failure-domain awareness",
+    "SIMULATED PSU-A input loss on a dual A/B device: serviceable via PSU-B, health degraded, readiness not_ready until A/B "
+    "redundancy restored and validated; Power A/B topology unchanged." + SIMNOTE if sc_ok.get("psu") else "not exercised",
+    "IMPLEMENTED" if sc_ok.get("psu") else "MISSING", EV18DE, "Simulation only", "-", "P1")
+if wf_ok:
+    next(g for g in gaps if g["component"] == "Monitoring integration").update(
+        status="PARTIAL", stage="18D",
+        current=("deterministic SIMULATED_MONITORING event model (event_id, timestamp, device, component, event_type, severity, "
+                 "observed_state, source, correlation_key) ingested into SoT health/TT with de-duplication by correlation key; "
+                 "no live monitoring system or telemetry"),
+        evidence="05-automation/config/stage18e-monitoring-events.json; " + EV18DE,
+        risk="No live signal: health reflects fixtures only", action="Connect a real monitoring source (alerts -> event model)")
+
 # ----------------------------------------------------------------- implementation stage per gap
 STAGE_BY_COMPONENT = {
     "Asset identity": "18D", "Event-driven automation": "18D", "Patch panels": "18C",
@@ -905,7 +1006,8 @@ QA = {
     "Who owns it?": ("YES" if O18["devices_with_owner"] == D["total"] and O18["prefixes_with_owner"] == n_pf else "PARTIAL",
                      f"native owner: devices {O18['devices_with_owner']}/{D['total']}, prefixes {O18['prefixes_with_owner']}/{n_pf}, "
                      f"racks {O18['racks_with_owner']}/{racks_f['total']}; contacts {O18['contacts']}"),
-    "What service/environment uses it?": ("PARTIAL", f"prefix/VLAN roles {n_role}/{n_pf}; no service objects; environment via VLAN name"),
+    "What service/environment uses it?": ("PARTIAL", f"prefix/VLAN roles {n_role}/{n_pf}; prefix environment {O18['prefixes_with_environment']}/{n_pf} "
+                                                     f"{O18['prefix_environments']}; no service objects / service catalogue"),
     "Which site/location/rack/device?": ("YES" if I_["prefixes_with_scope"] == n_pf else "PARTIAL",
                                          f"devices placed; prefixes scoped {I_['prefixes_with_scope']}/{n_pf}"),
     "Which Brick?": ("YES" if racks_f["b01_racks_with_brick_id"] == racks_f["b01_racks"] and full(O18["brk_prefixes_with_brick_id"]) else "PARTIAL",
@@ -933,12 +1035,18 @@ SCORE = [list(s) for s in SCORE]
 for s in SCORE:
     if s[0] == "IPAM" and ipam4:
         s[1:] = [4, "Automated: all IPAM P0 governance rows implemented and reconciled by idempotent automation.",
-                 "Not 5: no event-driven integration or operational consumption of IPAM data.", "Event-driven sync and operational workflows."]
+                 "Not 5: no event-driven integration of IPAM data; IP-level ownership/DNS still MISSING (P1); single (simulated) environment. "
+                 "(Level-4 criterion defined in Stage 18B: all IPAM P0 rows IMPLEMENTED and reconciled by idempotent automation; "
+                 "met after 18D-0 closed the environment dimension.)",
+                 "IP-level ownership/DNS; event-driven sync; enforce required prefix metadata at write time."]
     elif s[0] == "IPAM" and O18["prefixes_with_owner"]:
         s[1:] = [3, "Controlled: hierarchy with aggregate, roles, native owners, scope, reservations, corrected container states, "
                     "uniqueness at write, history and reproducibility (T01-T10).",
-                 "Not 4: P0 rows still open: " + ", ".join(g["component"] for g in gaps if g["area"] == "IPAM" and g["priority"] == "P0" and g["status"] != "IMPLEMENTED"),
-                 "Close the remaining P0 rows (environment dimension), then IP-level ownership/DNS."]
+                 ("Not 4: P0 rows still open: " + ", ".join(open_ipam_p0) if (open_ipam_p0 := [g["component"] for g in gaps if g["area"] == "IPAM" and g["priority"] == "P0" and g["status"] != "IMPLEMENTED"])
+                  else "Not 4: all IPAM P0 rows closed (18D-0 environment dimension), but IP-level ownership/DNS is MISSING (P1), "
+                       "governance fields are validated by report rather than enforced, and there is a single (simulated) environment."),
+                 "Close the remaining P0 rows (environment dimension), then IP-level ownership/DNS." if open_ipam_p0
+                 else "IP-level ownership/DNS; enforce required prefix metadata at write time."]
     elif s[0] == "DCIM" and dcim3:
         s[1:] = [3, "Controlled: every device has a native owner and functional contact, brownfield lifecycle/owner filled without overwrite, "
                     "BRK-B01 racks carry Brick/owner/commissioning metadata; governance validation report in 53.",
@@ -960,16 +1068,31 @@ for s in SCORE:
                  "Not 4: brownfield devices not cabled/powered, OOB upstream not modelled, no patch panels, electrical/thermal values simulated, "
                  "validation runs on demand (not continuous / event-driven).",
                  "Brownfield physical model, OOB upstream, continuous trace validation (scheduled or event-driven)."]
+    elif s[0] == "Operations" and wf_ok and auth_ok and health_ok and vd_ok:
+        s[1:] = [3, "Controlled: executable failure -> J5-style priority TT -> Break-Fix -> authorised replacement -> validation -> "
+                    "readiness gate -> return-to-service workflow, exercised in 4 scenarios (DIMM, storage media, network link, PSU) with compare-and-set "
+                    "transitions, read-back on every write, one journal entry per transition, replacement blocked without explicit "
+                    "authorisation, duplicate-event suppression and verified idempotency (second apply = 0 writes)." + SIMNOTE,
+                 "Not 4: events come from a deterministic fixture (no live monitoring), tickets are simulated in the SoT (no ITSM "
+                 "integration), workflows run on demand (not event-driven), single shared API identity, BFC undefined.",
+                 "Live monitoring source -> event rules/webhooks -> TT; external ITSM; per-operator identity."]
     elif s[0] == "Operations":
         s[3] = (f"Not 2: no executable operational workflow, 0 tickets, no health state, BFC undefined "
                 f"(journal entries {G_['journal_entries']} record governance changes, not operational events).")
+    elif s[0] == "Monitoring/Observability" and wf_ok:
+        s[1:] = [1, "Basic: health_state per operational asset and a reproducible SIMULATED_MONITORING event model mapped to SoT objects "
+                    "(device, component, correlation key) and consumed by the 18E workflows.",
+                 "Not 2: no live monitoring system, telemetry or alert source; health reflects synthetic fixtures only.",
+                 "Integrate a real monitoring source and map its alerts to the event model."]
 for s in SCORE:
     if s[0] == "DCIM" and s[1] == 3 and console_ok and power_ok:
         s[2] = s[2] + (" Stage 18C: BRK-B01 OOB/console servers, PDUs, power panels/feeds" +
                        (", cooling sources/feeds" if cooling_ok else "") + " placed, owned and traced.")
-        s[3] = "Not 4: no serial/asset identity, brownfield criticality pending, brownfield physical components missing."
-        s[4] = "Asset identity (18D) + brownfield physical model under automation."
-    if s[0] == "Operations" and console_ok and power_ok:
+        s[3] = ("Not 4: asset identity synthetic only (SIM-AT-* on the 22 operational-scope assets, no real serials), brownfield "
+                "criticality pending, brownfield physical components and identity missing." if ident_ok else
+                "Not 4: no serial/asset identity, brownfield criticality pending, brownfield physical components missing.")
+        s[4] = "Real asset identity + brownfield physical model under automation."
+    if s[0] == "Operations" and console_ok and power_ok and s[1] < 3:
         s[3] = s[3] + (" Stage 18C adds the physical prerequisites for break-fix (traced OOB/console/power paths), "
                        "but no operational workflow uses them yet.")
 SCORE = [tuple(s) for s in SCORE]

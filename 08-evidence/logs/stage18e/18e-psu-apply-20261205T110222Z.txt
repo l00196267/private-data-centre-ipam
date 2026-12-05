@@ -1,0 +1,35 @@
+====================================================================================================
+Stage 18E | scenario=psu | mode=apply | 20261205T110222Z | TT TT-18E-0004 | change reference CHG-18E-4-PSU
+====================================================================================================
+  step 01 EVENT_INGESTED_HEALTH_DEGRADED             DONE         {"health_state": "degraded", "readiness_state": "ready", "replacement_state": "none", "replacement_authorized": false, "last_health_event": "EVT-18E-0
+  step 03 TT_OPEN                                    DONE         {"health_state": "degraded", "readiness_state": "not_ready", "tt_state": "open", "tt_priority": "p2", "incident_ticket": "TT-18E-0004", "replacement_s
+  step 04 TT_TRIAGED                                 DONE         {"health_state": "degraded", "readiness_state": "not_ready", "tt_state": "triaged", "tt_priority": "p2", "incident_ticket": "TT-18E-0004", "replacemen
+  step 05 TT_ASSIGNED                                DONE         {"health_state": "degraded", "readiness_state": "not_ready", "tt_state": "assigned", "tt_priority": "p2", "incident_ticket": "TT-18E-0004", "replaceme
+  step 06 BREAK_FIX_OPENED_IN_PROGRESS               DONE         {"health_state": "degraded", "readiness_state": "not_ready", "tt_state": "in_progress", "tt_priority": "p2", "incident_ticket": "TT-18E-0004", "replac
+  step 10 REPAIR_OR_REPLACEMENT                      DONE         {"health_state": "under_repair", "readiness_state": "not_ready", "tt_state": "in_progress", "tt_priority": "p2", "incident_ticket": "TT-18E-0004", "re
+  step 11 VALIDATING                                 DONE         {"health_state": "validating", "readiness_state": "not_ready", "tt_state": "validating", "tt_priority": "p2", "incident_ticket": "TT-18E-0004", "repla
+  step 12 HEALTH_CHECKS_PASS_HEALTHY                 DONE         {"health_state": "healthy", "readiness_state": "not_ready", "tt_state": "validating", "tt_priority": "p2", "incident_ticket": "TT-18E-0004", "replacem
+  step 13 READINESS_GATE_PASS_READY                  DONE         {"health_state": "healthy", "readiness_state": "ready", "tt_state": "validating", "tt_priority": "p2", "incident_ticket": "TT-18E-0004", "replacement_
+  step 14 RETURN_TO_SERVICE                          DONE         {"health_state": "healthy", "readiness_state": "ready", "tt_state": "validating", "tt_priority": "p2", "incident_ticket": "TT-18E-0004", "replacement_
+  step 15 TT_RESOLVED                                DONE         {"health_state": "healthy", "readiness_state": "ready", "tt_state": "resolved", "tt_priority": "p2", "incident_ticket": "TT-18E-0004", "replacement_st
+  step 16 TT_CLOSED                                  DONE         {"health_state": "healthy", "readiness_state": "ready", "tt_state": "closed", "tt_priority": "p2", "incident_ticket": "TT-18E-0004", "replacement_stat
+  step 02 DUPLICATE_EVENT_DEDUPLICATED               NOT_APPLICABLE (fixture has no duplicate for this scenario)
+Steps total=13 already_done=0 executed_writes=23 remaining=[] stop=None
+Final state      : {"health_state": "healthy", "readiness_state": "ready", "tt_state": "closed", "incident_ticket": "TT-18E-0004", "replacement_state": "none", "replacement_authorized": false, "lifecycle_state": "active", "commissioning_state": "complete"}
+Inventory        : {}
+Invariant checks : {"t01_t10": true, "no_deletes": true, "preexisting_ips_unchanged": true, "brownfield_unchanged": true, "protected_unchanged": true, "protected_equals_r2_baseline": true}
+  Q WHAT failed?                         psu_input_lost on PSU1 (SIMULATED: PSU1 (A-side) input power lost; device running on PSU2 (B-side) - redundancy lost; source SIMULATED_MONITORING)
+  Q WHERE is it?                         Dublin Private Data Centre / DUB-B01-R02 U39.0 / device dub-b01-r02-cs-b (Console Server, Simulated Console Server 16P)
+  Q WHO owns it?                         Network Engineering (operational_owner=network, criticality=None, tier=None)
+  Q WHAT service/fabric is affected?     brick BRK-B01, Console Server (OOB/console service for the B-side devices); failure domain A power path {'outlet': ('dub-b01-r02-pdu-a', 'Outlet 3'), 'pdu': 'dub-b01-r02-pdu-a', 'feed': 'DUB-B01-R02-FEED-A', 'panel': 'DUB-DHB-PP-A', 'failure_domain': 'a'}; serviceable via {'outlet': ('dub-b01-r02-pdu-b', 'Outlet 3'), 'pdu': 'dub-b01-r02-pdu-b', 'feed': 'DUB
+  Q WHAT is its management IP?           10.10.10.31/24 on mgmt0 via ('dub-b01-r02-oob-sw-b', 'GigabitEthernet1/0/9')
+  Q HOW do I reach console?              N/A (console_required is not true)
+  Q HOW is it powered?                   PSU1->dub-b01-r02-pdu-a/DUB-B01-R02-FEED-A (a); PSU2->dub-b01-r02-pdu-b/DUB-B01-R02-FEED-B (b) (class dual_a_b)
+  Q WHAT ticket exists?                  TT-18E-0004 priority p2 state closed (simulated J5-style TT; 12 journal transitions)
+  Q WHAT is its current health?          healthy
+  Q IS replacement authorized?           not required (no replacement in this scenario; replacement_state none)
+  Q HAS remediation occurred?            yes - SIMULATED_REMEDIATION (no physical hardware action)
+  Q HAS validation passed?               yes - health checks step 12; clear event EVT-18E-0032
+  Q CAN it return to service?            yes - readiness gate ready=True reasons=[]; readiness_state=ready
+RESULT: PASS
+Evidence: 07-testing/raw/stage18e/18e-psu-apply-20261205T110222Z.json

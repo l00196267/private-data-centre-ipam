@@ -1,0 +1,47 @@
+====================================================================================================
+Stage 18D | substage=P | mode=precheck | 20261205T093242Z | change reference -
+====================================================================================================
+Invariants before: {"canonical_address_set_sha256": "c01f9570e4ad805d681322294f5d35b0c0a4df6afbcf3b37b584559db9c1a286", "canonical_matches_baseline": true, "canonical_count": 120, "canonical_csv_sha256_ok": true, "prefix14_utilisation": 47.2441, "ip_address_count": 219, "cable_count": 120, "changelog_total": 5744, "changelog_deletes": 291, "brownfield_sha256": "4f7ac1e4f19c2a7ddb1a4eb1b347a5b7a4a668f84d78d172d7435ba074a8ac55", "protected_sha256": "0e6ce24ffed88d367505bbf6dced2a20cfe0264eb8fc9960a678140cf19ec558", "protected_component_sha256": {"fabric_cables": "d8b8f100ae573626", "brk_non_mgmt_interfaces": "9b3469a25a55c02c", "brk_devices_identity": "21aff6c9c1793f8a", "underlay_and_loopback_ips": "6928b3033c6b3fba", "asns": "e86b1fd6bcfde136", "config_contexts": "8689e70c6a463020", "prefixes_semantic": "5486a647e2e03bb6", "vlans": "d06f1b25d0a938b9", "ip_ranges": "7072950bc3af617e", "cisco_dell_device_types": "322a6b75d9b0fb00", "cisco_dell_templates": "a6cc464f33ce97d6", "oob_console_cables": "540d6867f616b6f2", "oob_ips": "8033e5893aac15c8", "primary_ip4": "7ae6a815b95bcd8a", "power_topology": "31f0ab03b225259e", "cooling_topology": "6173647fc531a618"}, "preexisting_ips_sha256": "00c889e31ab767d76b6318a8523df7ed98a01c494408c58e850213297ff02397", "preexisting_ip_count": 219, "simulated_asset_ips": [], "legacy_18c_protected_sha256": "c87dc9307a5d5b787f097df6a88412ae04a7cbc067b61b9c9674ab6f8765bb38", "legacy_18c_protected_component_sha256": {"fabric_cables": "d8b8f100ae573626", "brk_non_mgmt_interfaces": "9b3469a25a55c02c", "brk_devices_identity": "c4a038c4a34da494", "underlay_and_loopback_ips": "6928b3033c6b3fba", "asns": "e86b1fd6bcfde136", "config_contexts": "8689e70c6a463020", "prefixes": "a14ac67ab2ca63a9", "vlans": "d06f1b25d0a938b9", "ip_ranges": "7072950bc3af617e", "cisco_dell_device_types": "322a6b75d9b0fb00", "cisco_dell_templates": "a6cc464f33ce97d6", "oob_console_cables": "540d6867f616b6f2", "oob_ips": "8033e5893aac15c8", "primary_ip4": "7ae6a815b95bcd8a"}, "protected_definition": "18D (see stage18d_engine.py docstring)"}
+  PASS  operational_devices_20
+  PASS  no_serials_on_scope
+  PASS  no_asset_tags_yet_or_sim
+  PASS  sim_names_free_or_sim
+  PASS  bmc_ips_free
+  PASS  terminations_free_or_sim
+  PASS  rack_u_free
+Facts: {
+ "bmc_ips": {
+  "dub-b01-r03-sim-cmp-01": "10.10.10.40/24",
+  "dub-b01-r04-sim-sto-01": "10.10.10.41/24"
+ },
+ "termination_state": {
+  "dub-b01-r01-oob-sw-a:GigabitEthernet1/0/20": null,
+  "dub-b01-r03-pdu-a:Outlet 3": null,
+  "dub-b01-r03-pdu-b:Outlet 3": null,
+  "dub-b01-r02-oob-sw-b:GigabitEthernet1/0/20": null,
+  "dub-b01-r04-pdu-a:Outlet 3": null,
+  "dub-b01-r04-pdu-b:Outlet 3": null
+ },
+ "rack_u_conflicts": {
+  "dub-b01-r03-sim-cmp-01": [],
+  "dub-b01-r04-sim-sto-01": []
+ },
+ "existing_conflicting_fields": [],
+ "reused_existing_fields": [
+  "incident_ticket (TT id)",
+  "replacement_ticket",
+  "replacement_authorized",
+  "lifecycle_state (untouched)",
+  "commissioning_state (untouched)",
+  "native asset_tag",
+  "native serial (kept empty)"
+ ],
+ "existing_choice_sets_reconciled": {
+  "DC Lifecycle State": "asset lifecycle - has 'degraded'/'maintenance' but is asset lifecycle, not condition -> not reused for health",
+  "DC Commissioning State": "deployment readiness of a build -> not reused for readiness gate result",
+  "Desired State": "intent (present/drained) -> not changed by workflows"
+ }
+}
+T01-T10 invariants hold: True
+RESULT: PASS
+Evidence: 07-testing/raw/stage18d/18d-P-precheck-20261205T093242Z.json

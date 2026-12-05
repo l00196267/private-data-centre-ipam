@@ -1,0 +1,24 @@
+====================================================================================================
+Stage 18E | scenario=media | mode=verify | 20261205T105436Z | TT TT-18E-0002 | change reference CHG-18E-2-MEDIA
+====================================================================================================
+  step 02 DUPLICATE_EVENT_DEDUPLICATED               PENDING
+  step 08 UNAUTHORISED_REPLACEMENT_ATTEMPT_BLOCKED   PENDING
+Steps total=16 already_done=14 executed_writes=0 remaining=[] stop=None
+Final state      : {"health_state": "healthy", "readiness_state": "ready", "tt_state": "closed", "incident_ticket": "TT-18E-0002", "replacement_state": "return_to_service", "replacement_authorized": true, "lifecycle_state": "active", "commissioning_state": "complete"}
+Inventory        : {"DISK-00": "active", "DISK-01": "active", "DISK-02": "decommissioning", "DISK-02-R1": "active", "DISK-03": "active"}
+Invariant checks : {"t01_t10": true, "no_deletes": true, "preexisting_ips_unchanged": true, "brownfield_unchanged": true, "protected_unchanged": true, "protected_equals_r2_baseline": true}
+  Q WHAT failed?                         media_error_predictive_failure on DISK-02 (SIMULATED: SMART predictive failure and media errors on DISK-02; source SIMULATED_MONITORING)
+  Q WHERE is it?                         Dublin Private Data Centre / DUB-B01-R04 U20.0 / device dub-b01-r04-sim-sto-01 (Storage, Simulated Storage Server 2U)
+  Q WHO owns it?                         DCO Operations (operational_owner=dco, criticality=medium, tier=tier_2)
+  Q WHAT service/fabric is affected?     brick BRK-B01, Storage service tier tier_2 (fabric not_applicable); component DISK-02 role Storage Media
+  Q WHAT is its management IP?           10.10.10.41/24 on bmc0 via ('dub-b01-r02-oob-sw-b', 'GigabitEthernet1/0/20')
+  Q HOW do I reach console?              N/A (console_required is not true)
+  Q HOW is it powered?                   PSU1->dub-b01-r04-pdu-a/DUB-B01-R04-FEED-A (a); PSU2->dub-b01-r04-pdu-b/DUB-B01-R04-FEED-B (b) (class dual_a_b)
+  Q WHAT ticket exists?                  TT-18E-0002 priority p2 state closed (simulated J5-style TT; 14 journal transitions)
+  Q WHAT is its current health?          healthy
+  Q IS replacement authorized?           yes - RPL-18E-0002 authorized=True (state return_to_service; authorisation step recorded: True)
+  Q HAS remediation occurred?            yes - SIMULATED_REMEDIATION (no physical hardware action)
+  Q HAS validation passed?               yes - health checks step 12; clear event EVT-18E-0012
+  Q CAN it return to service?            yes - readiness gate ready=True reasons=[]; readiness_state=ready
+RESULT: PASS
+Evidence: 07-testing/raw/stage18e/18e-media-verify-20261205T105436Z.json
