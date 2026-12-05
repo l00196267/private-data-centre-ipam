@@ -1,0 +1,35 @@
+{
+  "label": "SIMULATED",
+  "fixture_notice": "SIMULATED fixture values chosen only for demonstration. NOT live telemetry, NOT measured, NOT taken from any vendor datasheet. Values are deliberately coarse (whole dBm / dB).",
+  "source": "SIMULATED_MONITORING",
+  "selected_link": {
+    "description": "Patching-canary optical link of DCI path A (local client side)",
+    "a": ["sim-dci-rtr-a", "qsfp28-0/0/0"],
+    "b": ["sim-otn-a", "client-1"],
+    "optic_class": "100G-LR4-CLASS",
+    "expected_neighbour_rule": "LLDP neighbour of a DCI router uplink = the far-end DCI router uplink of the same path (client signal assumed transparent through the muxponders - CONCEPTUAL ASSUMPTION)"
+  },
+  "expected_range": {"label": "SIMULATED", "tx_dbm": [-3, 3], "rx_dbm": [-8, 2], "max_link_loss_db": 4},
+  "measurement_sets": {
+    "baseline": {"label": "SIMULATED", "tx_dbm": 0, "rx_dbm": -3, "link_loss_db": 2, "connector_inspection": "PASS", "polarity": "PASS",
+                 "lldp_observed": ["sim-remote-dci-rtr-a", "qsfp28-0/0/0"]},
+    "failure": {"label": "SIMULATED", "tx_dbm": -9, "rx_dbm": -14, "link_loss_db": 2, "connector_inspection": "PASS", "polarity": "PASS",
+                "lldp_observed": null},
+    "after_remediation": {"label": "SIMULATED", "tx_dbm": 0, "rx_dbm": -3, "link_loss_db": 2, "connector_inspection": "PASS", "polarity": "PASS",
+                          "lldp_observed": ["sim-remote-dci-rtr-a", "qsfp28-0/0/0"]}
+  },
+  "events": [
+    {"event_id": "EVT-18F-0001", "timestamp": "2026-12-05T13:00:00Z", "device": "sim-dci-rtr-a", "component": "OPT-qsfp28-0/0/0",
+     "event_type": "optic_tx_rx_power_low", "severity": "major", "observed_state": "degraded", "source": "SIMULATED_MONITORING",
+     "correlation_key": "sim-dci-rtr-a:qsfp28-0/0/0:optic", "measurement_set": "failure",
+     "message": "SIMULATED: local optic TX and far-end RX below expected range; LLDP neighbour lost on DCI path A"},
+    {"event_id": "EVT-18F-0002", "timestamp": "2026-12-05T13:00:30Z", "device": "sim-dci-rtr-a", "component": "OPT-qsfp28-0/0/0",
+     "event_type": "optic_tx_rx_power_low", "severity": "major", "observed_state": "degraded", "source": "SIMULATED_MONITORING",
+     "correlation_key": "sim-dci-rtr-a:qsfp28-0/0/0:optic", "measurement_set": "failure",
+     "message": "SIMULATED duplicate alarm for the same optic (must be de-duplicated)"},
+    {"event_id": "EVT-18F-0003", "timestamp": "2026-12-05T13:40:00Z", "device": "sim-dci-rtr-a", "component": "OPT-qsfp28-0/0/0-R1",
+     "event_type": "optic_tx_rx_power_normal", "severity": "info", "observed_state": "healthy", "source": "SIMULATED_MONITORING",
+     "correlation_key": "sim-dci-rtr-a:qsfp28-0/0/0:optic", "measurement_set": "after_remediation",
+     "message": "SIMULATED: TX/RX within expected range after optic replacement; LLDP expected neighbour observed"}
+  ]
+}

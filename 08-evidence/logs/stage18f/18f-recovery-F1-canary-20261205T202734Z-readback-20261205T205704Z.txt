@@ -1,0 +1,13 @@
+====================================================================================================
+Stage 18F | READ-ONLY recovery read-back of interrupted 18f-F1-canary-20261205T202734Z | 20261205T205704Z
+====================================================================================================
+Intended F1 objects: 37 | present 37 | converged 37 | missing []
+Port-template mappings correct: 16/16
+Duplicates: {"device_types": [], "roles": [], "front_port_templates": [], "rear_port_templates": []}
+Unexpected: {"templates_on_18f_types_not_in_spec": [], "devices_18f_already_present": [], "front_rear_ports_on_devices": 0, "circuits": []}
+Change log in canary window (detailed): {"extras.tag:create": 1, "dcim.devicerole:create": 3, "extras.journalentry:create": 9, "dcim.inventoryitemrole:create": 1, "circuits.circuittype:create": 1, "dcim.devicetype:create": 4, "circuits.provider:create": 1, "dcim.site:create": 1, "dcim.interfacetemplate:create": 7, "dcim.rearporttemplate:create": 2, "dcim.frontporttemplate:create": 16}
+Change-log scope: {"filters": {"time_after": "2026-12-05T20:27:34Z"}, "detailed_change_records_inspected": 46, "records_in_scope_total_count": 62, "change_log_serializer_exclusions_for_detail_only": {"dcim.portmapping": 49, "dcim.porttemplatemapping": 69}, "excluded_from_detail_count": 16}
+Change log totals: object_changes_total_count=6162 object_changes_delete_count=291
+Invariants vs last pre-canary evidence: {"t01_t10": true, "no_deletes": true, "preexisting_ips_unchanged": true, "brownfield_unchanged": true, "protected_unchanged": true, "protected_equals_r2_baseline": true, "ip_address_count_unchanged": true}
+F1 validator (read-only): pass=True scope={'unit': 'F1 model objects', 'expected': 13, 'current': 13}
+OUTCOME: A_CANARY_RECOVERED

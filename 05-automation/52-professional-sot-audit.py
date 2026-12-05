@@ -72,7 +72,22 @@ def all_(path, **params):
 
 
 def count(path, **params):
+    if path.rstrip("/") == "core/object-changes":
+        params["ordering"] = "id"     # count-only, see change-log adapter note in stage18c_engine (NetBox 4.7.1 SerializerNotFound)
     return int(get(path, limit=1, **params)["count"])
+
+
+def object_changes_detail():
+    """Change records for the governance facts. Observed NetBox 4.7.1 serialization limitation: pages containing internal
+    port-mapping change records (dcim.portmapping / dcim.porttemplatemapping) return HTTP 500. Those types are excluded from
+    DETAILED serialization only (ids resolved live); the server-side total count still includes them."""
+    excl = {}
+    for model in ("portmapping", "porttemplatemapping"):
+        for o in get("core/object-types/", app_label="dcim", model=model)["results"]:
+            if o.get("model") == model:
+                excl[f"dcim.{model}"] = o["id"]
+    rows = all_("core/object-changes/", ordering="id", **({"changed_object_type_id__n": sorted(excl.values())} if excl else {}))
+    return rows, excl
 
 
 def nm(obj, key):
@@ -383,9 +398,11 @@ config = {
 }
 
 # ----------------------------------------------------------------- governance
-oc = all_("core/object-changes/")
+oc, oc_excl = object_changes_detail()
+oc_total = count("core/object-changes/")
 governance = {
-    "object_changes": len(oc), "change_actions": dict(C(o["action"]["value"] for o in oc)),
+    "object_changes": oc_total, "object_changes_detail_inspected": len(oc),
+    "change_log_serializer_exclusions_for_detail_only": {"types": oc_excl, "records": oc_total - len(oc)}, "change_actions": dict(C(o["action"]["value"] for o in oc)),
     "change_users": len({o.get("user_name") for o in oc}), "change_requests": len({o["request_id"] for o in oc}),
     "ipaddress_deletes_logged": sum(1 for o in oc if o["changed_object_type"] == "ipam.ipaddress" and o["action"]["value"] == "delete"),
     "journal_entries": counts["extras/journal-entries"],
@@ -921,6 +938,62 @@ if wf_ok:
         evidence="05-automation/config/stage18e-monitoring-events.json; " + EV18DE,
         risk="No live signal: health reflects fixtures only", action="Connect a real monitoring source (alerts -> event model)")
 
+# ----------------------------------------------------------------- Stage 18F physical media / optical / DCI re-assessment (rules over evidence)
+# Every promotion requires the PASS read-only final validation of 68 (07-testing/processed/stage18f-physical-media-dci-validation.json)
+# AND the specific check it relies on. Objects existing is never enough; simulated / conceptual parts are capped at PARTIAL.
+F_EVID = PROJECT / "07-testing/processed/stage18f-physical-media-dci-validation.json"
+v18f = json.loads(F_EVID.read_text(encoding="utf-8")) if F_EVID.exists() else {}
+fck = v18f.get("checks", {})
+f_ok = v18f.get("result") == "PASS"
+fchk = lambda k: f_ok and fck.get(k) is True  # noqa: E731
+EV18F = ("07-testing/raw/stage18f/ (18f-*, 18f-final-validation-*); 07-testing/processed/stage18f-physical-media-dci-validation.json; "
+         "03-architecture/stage18f-physical-media-optical-dci.md")
+SIMF = " SIMULATED / CONCEPTUAL academic model (fictitious provider, synthetic channels, fixture measurements)."
+facts["stage18f"] = {"validation": {"result": v18f.get("result"), "timestamp_utc": v18f.get("timestamp_utc")},
+                     "checks_passed": f"{sum(1 for v in fck.values() if v is True)}/{len(fck)}"}
+media_ok = fchk("media_audit_no_findings_brk_b01_and_18f") and fchk("media_model_maps_to_native_netbox_enumerations")
+patch_ok = fchk("patch_canary_trace_end_to_end")
+dci_ok = fchk("dci_primary_path_valid") and fchk("dci_secondary_path_valid") and fchk("provider_circuit_demarcation_traceability") \
+    and fchk("paths_independent_no_shared_device_or_circuit")
+dwdm_ok = fchk("dwdm_channels_mapped_to_line_positions") and fchk("optical_transport_traces_pass_channel_and_circuit")
+optval_ok = fchk("synthetic_measurements_labelled_simulated") and fchk("expected_neighbour_validation_represented")
+opticwf_ok = all(fchk(k) for k in ("optic_scenario_verify_pass", "optic_scenario_idempotency_pass", "optic_unauthorised_replacement_blocked_0_http",
+                                   "optic_scenario_closed", "readiness_restored_all_18f_devices"))
+if patch_ok:
+    next(g for g in gaps if g["component"] == "Patch panels").update(
+        status="PARTIAL", current="one SIMULATED patching canary (SIM-PP-A / SIM-PP-B, 12xLC front -> MPO-12 rear, single-mode backbone); native "
+                                  "trace interface -> front -> rear -> rear -> front -> interface; production fabric links not retrofitted." + SIMF,
+        evidence=EV18F, risk="Only one structured path; fabric cabling records stay point-to-point",
+        action="Structured patching for production links when real cabling records exist", stage="18F")
+for comp_, area_, exp_, ok_, cur_, st_, risk_, act_, pr_ in (
+        ("Physical media model", "Physical Media", "Interface / cable / connector media typed natively and coherent", media_ok,
+         "media classes (RJ45 copper, serial console, DAC, AOC, SFP+/SFP28/QSFP+/QSFP28, 400G-class OSFP concept, LC, MPO, SMF, MMF) mapped to native "
+         "NetBox enumerations; media audit of BRK-B01 + 18F: no RJ45 on production links, no speed/media mismatch, no generic types",
+         "IMPLEMENTED", "Interface speed and fabric optic/length not recorded (protected objects not touched)", "-", "P2"),
+        ("Pluggable optics inventory", "Physical Media", "Optics recorded per interface with class/connector/media", fchk("F5_live_validation_pass"),
+         "generic-class optics (100G-LR4-CLASS, 400G-COHERENT-DWDM-CLASS) as inventory items linked natively to the 12 DCI path interfaces; no SKU/serial",
+         "PARTIAL", "Simulated classes only; BRK-B01 fabric optics not modelled", "Real optic inventory from vendor data; fabric optics", "P2"),
+        ("DCI provider circuits / cross-connect", "Optical/DCI", "Provider, circuits, A/Z terminations, demarcation and cross-connect", dci_ok,
+         "provider SIM-CARRIER-A, circuits SIM-DCI-PRIMARY / SIM-DCI-SECONDARY, site-terminated A/Z with native xconnect_id / pp_info, cabled to "
+         "DWDM line ports" + SIMF, "IMPLEMENTED", "Simulation: no real carrier data", "-", "P2"),
+        ("Dual-path DCI traceability", "Optical/DCI", "Two independently traceable DCI paths", dci_ok,
+         "paths A/B traced natively (router -> patching -> muxponder -> DWDM channel -> circuit -> remote end), no shared device/circuit/channel; "
+         "route diversity is a simulated assumption" + SIMF, "IMPLEMENTED", "Diversity assumed, not engineered", "-", "P2"),
+        ("Optical transport (DWDM concept)", "Optical/DCI", "Muxponder / mux-demux / channel representation", dwdm_ok,
+         "passive mux/demux with 4 synthetic channel front ports mapped to LINE rear-port positions; muxponder 4x100G client / 400G-class line; "
+         "client<->line association declared (NetBox trace stops at active devices)", "PARTIAL", "Conceptual: no optical engineering (power budget, ITU grid)",
+         "Only if a real optical design becomes in scope", "P3"),
+        ("Optical validation metadata", "Optical/DCI", "TX/RX, range, inspection, polarity, loss, expected vs observed neighbour", optval_ok,
+         "one link: SIMULATED fixture values (TX/RX/range/loss/inspection/polarity) + expected neighbour derived from the SoT path vs fixture LLDP "
+         "observation; never live telemetry", "PARTIAL", "Fixture values only", "Ingest real DOM/LLDP data", "P2"),
+        ("High-speed optic failure workflow", "Operations", "Optic failure -> TT -> authorised replacement -> validation -> RTS", opticwf_ok,
+         "SIMULATED optic degradation on DCI path A: SoT correlation (interface/optic/patch/circuit/remote end), serviceable via path B, unauthorised "
+         "replacement BLOCKED (0 HTTP calls), authorised replacement, TX/RX fixture + expected neighbour + path traces validated, READY, RTS, CLOSED "
+         "(18E state machine reused)" + SIMF, "IMPLEMENTED", "Simulation only", "-", "P2")):
+    gap(comp_, area_, exp_, cur_ if ok_ else "not demonstrated", st_ if ok_ else "MISSING", EV18F if ok_ else "-", risk_, act_, pr_)
+    if ok_:
+        gaps[-1]["stage"] = "18F"
+
 # ----------------------------------------------------------------- implementation stage per gap
 STAGE_BY_COMPONENT = {
     "Asset identity": "18D", "Event-driven automation": "18D", "Patch panels": "18C",
@@ -1095,6 +1168,22 @@ for s in SCORE:
     if s[0] == "Operations" and console_ok and power_ok and s[1] < 3:
         s[3] = s[3] + (" Stage 18C adds the physical prerequisites for break-fix (traced OOB/console/power paths), "
                        "but no operational workflow uses them yet.")
+SCORE.append(["Physical Media", 2 if (media_ok and patch_ok and fchk("F5_live_validation_pass")) else 1,
+              ("Structured: media classes mapped to native interface/cable/connector types and audited coherent across BRK-B01 and 18F "
+               "(no RJ45 on production links, no speed/media mismatch); generic-class optics recorded per DCI interface; one structured "
+               "patching canary traced natively.") if (media_ok and patch_ok) else
+              "Basic: native interface and cable types set on cabled links (18C).",
+              "Not 3: optics and lengths only on the 12 simulated DCI interfaces; fabric optics, interface speed and structured patching of "
+              "production links not recorded; no media lifecycle workflow.",
+              "Optic/length records for production links (from real data), structured patching beyond the canary, media checks in CI."])
+SCORE.append(["Optical/DCI", 2 if (dci_ok and dwdm_ok and optval_ok and opticwf_ok) else 0,
+              ("Structured: two independently traceable SIMULATED DCI paths with native provider/circuit/termination/cross-connect objects, "
+               "a conceptual DWDM channel model traced through rear-port positions and the circuit, labelled fixture optical validation with "
+               "expected-neighbour derivation, and a gated optic failure workflow returning the path to READY.") if dci_ok else
+              "Absent: no circuits or DCI paths.",
+              "Not 3: conceptual and fixture-driven (fictitious carrier, synthetic channels, no live DOM/LLDP, no DCI addressing/routing intent, "
+              "diversity assumed).",
+              "Real circuit records, telemetry ingestion and DCI routing intent, if ever in scope."])
 SCORE = [tuple(s) for s in SCORE]
 
 BFC = {

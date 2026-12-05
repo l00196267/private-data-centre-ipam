@@ -1,0 +1,3590 @@
+{
+  "stage": "18F physical media / DCI",
+  "substage": "F4",
+  "mode": "apply",
+  "change_reference": "CHG-18F-4-DCI-CIRCUITS",
+  "timestamp_utc": "20261205T213950Z",
+  "result": "PASS",
+  "validation_scope": "FULL_SCOPE",
+  "validation": {
+    "full_scope_expected": 17,
+    "full_scope_current": 17,
+    "full_scope_pass": true,
+    "full_scope_pass_required_in_this_mode": true
+  },
+  "result_rule": "Pure function: the ONLY place a Stage 18D run result is decided. Never PASS because HTTP calls succeeded.\n\n      plan         PLANNED  if plan generated and invariants hold (else FAIL)\n      canary       PASS     iff canary target converged + canary postconditions + invariants (full scope NOT required)\n      apply        PASS     iff all intended scope converged (nothing remaining/failed/blocked) + FULL-SCOPE validation + invariants\n      verify       PASS     iff zero corrective writes required + FULL-SCOPE validation + invariants\n      idempotency  PASS     iff planned writes = 0 AND executed writes = 0 AND FULL-SCOPE validation + invariants",
+  "plan": {
+    "operations": [
+      {
+        "kind": "create",
+        "endpoint": "circuits/circuits/",
+        "target": "SIM-DCI-SECONDARY|circuit",
+        "payload": {
+          "cid": "SIM-DCI-SECONDARY",
+          "provider": 1,
+          "type": 1,
+          "status": "active",
+          "description": "SIMULATED DCI path B: separate dark-fibre span carrying synthetic DWDM channel SIM-CH-02 (diversity is a simulated assumption)",
+          "owner": 1,
+          "tags": [
+            17
+          ],
+          "custom_fields": {
+            "criticality": "high",
+            "operational_owner": "network",
+            "change_ticket": "CHG-18F-4-DCI-CIRCUITS"
+          }
+        },
+        "reason": "SIMULATED circuit SIM-DCI-SECONDARY",
+        "definitional": false
+      },
+      {
+        "kind": "create",
+        "endpoint": "dcim/cables/",
+        "target": "SIM-DCI-A-OPT-01|cable",
+        "payload": {
+          "a_terminations": [
+            {
+              "object_type": "dcim.interface",
+              "object_id": 990
+            }
+          ],
+          "b_terminations": [
+            {
+              "object_type": "dcim.frontport",
+              "object_id": 25
+            }
+          ],
+          "type": "smf-os2",
+          "status": "connected",
+          "label": "SIM-DCI-A-OPT-01",
+          "owner": 3,
+          "tags": [
+            17
+          ],
+          "description": "SIMULATED coherent line to DWDM channel SIM-CH-01",
+          "custom_fields": {
+            "change_ticket": "CHG-18F-4-DCI-CIRCUITS"
+          },
+          "length": 2,
+          "length_unit": "m"
+        },
+        "reason": "SIMULATED coherent line to DWDM channel SIM-CH-01",
+        "definitional": false
+      },
+      {
+        "kind": "create",
+        "endpoint": "dcim/cables/",
+        "target": "SIM-DCI-A-XC-01|cable",
+        "payload": {
+          "a_terminations": [
+            {
+              "object_type": "dcim.rearport",
+              "object_id": 3
+            }
+          ],
+          "b_terminations": [
+            {
+              "object_type": "circuits.circuittermination",
+              "object_id": 1
+            }
+          ],
+          "type": "smf-os2",
+          "status": "connected",
+          "label": "SIM-DCI-A-XC-01",
+          "owner": 3,
+          "tags": [
+            17
+          ],
+          "description": "SIMULATED cross-connect DWDM line -> demarcation A (meet-me room, conceptual)",
+          "custom_fields": {
+            "change_ticket": "CHG-18F-4-DCI-CIRCUITS"
+          }
+        },
+        "reason": "SIMULATED cross-connect DWDM line -> demarcation A (meet-me room, conceptual)",
+        "definitional": false
+      },
+      {
+        "kind": "create",
+        "endpoint": "dcim/cables/",
+        "target": "SIM-DCI-A-XC-Z1|cable",
+        "payload": {
+          "a_terminations": [
+            {
+              "object_type": "circuits.circuittermination",
+              "object_id": 2
+            }
+          ],
+          "b_terminations": [
+            {
+              "object_type": "dcim.rearport",
+              "object_id": 5
+            }
+          ],
+          "type": "smf-os2",
+          "status": "connected",
+          "label": "SIM-DCI-A-XC-Z1",
+          "owner": 3,
+          "tags": [
+            17
+          ],
+          "description": "SIMULATED remote cross-connect demarcation Z -> remote DWDM line",
+          "custom_fields": {
+            "change_ticket": "CHG-18F-4-DCI-CIRCUITS"
+          }
+        },
+        "reason": "SIMULATED remote cross-connect demarcation Z -> remote DWDM line",
+        "definitional": false
+      },
+      {
+        "kind": "create",
+        "endpoint": "dcim/cables/",
+        "target": "SIM-DCI-A-OPT-Z1|cable",
+        "payload": {
+          "a_terminations": [
+            {
+              "object_type": "dcim.frontport",
+              "object_id": 33
+            }
+          ],
+          "b_terminations": [
+            {
+              "object_type": "dcim.interface",
+              "object_id": 1000
+            }
+          ],
+          "type": "smf-os2",
+          "status": "connected",
+          "label": "SIM-DCI-A-OPT-Z1",
+          "owner": 3,
+          "tags": [
+            17
+          ],
+          "description": "SIMULATED remote DWDM channel SIM-CH-01 to coherent line",
+          "custom_fields": {
+            "change_ticket": "CHG-18F-4-DCI-CIRCUITS"
+          },
+          "length": 2,
+          "length_unit": "m"
+        },
+        "reason": "SIMULATED remote DWDM channel SIM-CH-01 to coherent line",
+        "definitional": false
+      },
+      {
+        "kind": "create",
+        "endpoint": "dcim/cables/",
+        "target": "SIM-DCI-A-PL-Z1|cable",
+        "payload": {
+          "a_terminations": [
+            {
+              "object_type": "dcim.interface",
+              "object_id": 996
+            }
+          ],
+          "b_terminations": [
+            {
+              "object_type": "dcim.interface",
+              "object_id": 1006
+            }
+          ],
+          "type": "smf-os2",
+          "status": "connected",
+          "label": "SIM-DCI-A-PL-Z1",
+          "owner": 3,
+          "tags": [
+            17
+          ],
+          "description": "SIMULATED remote client patch lead",
+          "custom_fields": {
+            "change_ticket": "CHG-18F-4-DCI-CIRCUITS"
+          },
+          "length": 3,
+          "length_unit": "m"
+        },
+        "reason": "SIMULATED remote client patch lead",
+        "definitional": false
+      },
+      {
+        "kind": "create",
+        "endpoint": "dcim/cables/",
+        "target": "SIM-DCI-B-PL-01|cable",
+        "payload": {
+          "a_terminations": [
+            {
+              "object_type": "dcim.interface",
+              "object_id": 984
+            }
+          ],
+          "b_terminations": [
+            {
+              "object_type": "dcim.interface",
+              "object_id": 991
+            }
+          ],
+          "type": "smf-os2",
+          "status": "connected",
+          "label": "SIM-DCI-B-PL-01",
+          "owner": 3,
+          "tags": [
+            17
+          ],
+          "description": "SIMULATED direct inter-rack patch lead (no structured patching on path B)",
+          "custom_fields": {
+            "change_ticket": "CHG-18F-4-DCI-CIRCUITS"
+          },
+          "length": 15,
+          "length_unit": "m"
+        },
+        "reason": "SIMULATED direct inter-rack patch lead (no structured patching on path B)",
+        "definitional": false
+      },
+      {
+        "kind": "create",
+        "endpoint": "dcim/cables/",
+        "target": "SIM-DCI-B-OPT-01|cable",
+        "payload": {
+          "a_terminations": [
+            {
+              "object_type": "dcim.interface",
+              "object_id": 995
+            }
+          ],
+          "b_terminations": [
+            {
+              "object_type": "dcim.frontport",
+              "object_id": 30
+            }
+          ],
+          "type": "smf-os2",
+          "status": "connected",
+          "label": "SIM-DCI-B-OPT-01",
+          "owner": 3,
+          "tags": [
+            17
+          ],
+          "description": "SIMULATED coherent line to DWDM channel SIM-CH-02",
+          "custom_fields": {
+            "change_ticket": "CHG-18F-4-DCI-CIRCUITS"
+          },
+          "length": 2,
+          "length_unit": "m"
+        },
+        "reason": "SIMULATED coherent line to DWDM channel SIM-CH-02",
+        "definitional": false
+      },
+      {
+        "kind": "create",
+        "endpoint": "dcim/cables/",
+        "target": "SIM-DCI-B-OPT-Z1|cable",
+        "payload": {
+          "a_terminations": [
+            {
+              "object_type": "dcim.frontport",
+              "object_id": 38
+            }
+          ],
+          "b_terminations": [
+            {
+              "object_type": "dcim.interface",
+              "object_id": 1005
+            }
+          ],
+          "type": "smf-os2",
+          "status": "connected",
+          "label": "SIM-DCI-B-OPT-Z1",
+          "owner": 3,
+          "tags": [
+            17
+          ],
+          "description": "SIMULATED remote DWDM channel SIM-CH-02 to coherent line",
+          "custom_fields": {
+            "change_ticket": "CHG-18F-4-DCI-CIRCUITS"
+          },
+          "length": 2,
+          "length_unit": "m"
+        },
+        "reason": "SIMULATED remote DWDM channel SIM-CH-02 to coherent line",
+        "definitional": false
+      },
+      {
+        "kind": "create",
+        "endpoint": "dcim/cables/",
+        "target": "SIM-DCI-B-PL-Z1|cable",
+        "payload": {
+          "a_terminations": [
+            {
+              "object_type": "dcim.interface",
+              "object_id": 1001
+            }
+          ],
+          "b_terminations": [
+            {
+              "object_type": "dcim.interface",
+              "object_id": 1008
+            }
+          ],
+          "type": "smf-os2",
+          "status": "connected",
+          "label": "SIM-DCI-B-PL-Z1",
+          "owner": 3,
+          "tags": [
+            17
+          ],
+          "description": "SIMULATED remote client patch lead",
+          "custom_fields": {
+            "change_ticket": "CHG-18F-4-DCI-CIRCUITS"
+          },
+          "length": 3,
+          "length_unit": "m"
+        },
+        "reason": "SIMULATED remote client patch lead",
+        "definitional": false
+      }
+    ],
+    "blocked": []
+  },
+  "executed": [
+    {
+      "kind": "create",
+      "endpoint": "circuits/circuits/",
+      "target": "SIM-DCI-SECONDARY|circuit",
+      "payload": {
+        "cid": "SIM-DCI-SECONDARY",
+        "provider": 1,
+        "type": 1,
+        "status": "active",
+        "description": "SIMULATED DCI path B: separate dark-fibre span carrying synthetic DWDM channel SIM-CH-02 (diversity is a simulated assumption)",
+        "owner": 1,
+        "tags": [
+          17
+        ],
+        "custom_fields": {
+          "criticality": "high",
+          "operational_owner": "network",
+          "change_ticket": "CHG-18F-4-DCI-CIRCUITS"
+        }
+      },
+      "previous": null,
+      "reason": "SIMULATED circuit SIM-DCI-SECONDARY",
+      "http_status": 201,
+      "object_id": 2,
+      "http_response": {
+        "id": 2,
+        "url": "http://localhost:8000/api/circuits/circuits/2/",
+        "cid": "SIM-DCI-SECONDARY",
+        "provider": {
+          "id": 1,
+          "url": "http://localhost:8000/api/circuits/providers/1/",
+          "display": "SIM-CARRIER-A",
+          "name": "SIM-CARRIER-A",
+          "slug": "sim-carrier-a",
+          "description": "SIMULATED fictitious carrier - no real carrier or customer data"
+        },
+        "type": {
+          "id": 1,
+          "url": "http://localhost:8000/api/circuits/circuit-types/1/",
+          "display": "Dark Fibre (simulated)",
+          "name": "Dark Fibre (simulated)",
+          "slug": "sim-dark-fibre",
+          "description": "SIMULATED leased dark-fibre span carrying DWDM channels"
+        },
+        "status": {
+          "value": "active",
+          "label": "Active"
+        },
+        "description": "SIMULATED DCI path B: separate dark-fibre span carrying synthetic DWDM channel SIM-CH-02 (diversity is a simulated assumption)",
+        "owner": {
+          "id": 1,
+          "url": "http://localhost:8000/api/users/owners/1/",
+          "display": "Network Engineering",
+          "name": "Network Engineering",
+          "description": "Owns address space, VLANs, ASNs and the operation of network devices"
+        },
+        "tags": [
+          {
+            "id": 17,
+            "url": "http://localhost:8000/api/extras/tags/17/",
+            "display_url": "http://localhost:8000/extras/tags/17/",
+            "display": "SIM DCI",
+            "name": "SIM DCI",
+            "slug": "sim-dci",
+            "color": "673ab7"
+          }
+        ],
+        "custom_fields": {
+          "change_ticket": "CHG-18F-4-DCI-CIRCUITS",
+          "incident_ticket": null,
+          "operational_owner": {
+            "value": "network",
+            "label": "Network"
+          },
+          "criticality": {
+            "value": "high",
+            "label": "High"
+          }
+        },
+        "last_updated": "2026-12-05T21:41:25.326832Z"
+      },
+      "read_back_http_status": 200,
+      "read_back": {
+        "id": 2,
+        "url": "http://localhost:8000/api/circuits/circuits/2/",
+        "cid": "SIM-DCI-SECONDARY",
+        "provider": {
+          "id": 1,
+          "url": "http://localhost:8000/api/circuits/providers/1/",
+          "display": "SIM-CARRIER-A",
+          "name": "SIM-CARRIER-A",
+          "slug": "sim-carrier-a",
+          "description": "SIMULATED fictitious carrier - no real carrier or customer data"
+        },
+        "type": {
+          "id": 1,
+          "url": "http://localhost:8000/api/circuits/circuit-types/1/",
+          "display": "Dark Fibre (simulated)",
+          "name": "Dark Fibre (simulated)",
+          "slug": "sim-dark-fibre",
+          "description": "SIMULATED leased dark-fibre span carrying DWDM channels"
+        },
+        "status": {
+          "value": "active",
+          "label": "Active"
+        },
+        "description": "SIMULATED DCI path B: separate dark-fibre span carrying synthetic DWDM channel SIM-CH-02 (diversity is a simulated assumption)",
+        "owner": {
+          "id": 1,
+          "url": "http://localhost:8000/api/users/owners/1/",
+          "display": "Network Engineering",
+          "name": "Network Engineering",
+          "description": "Owns address space, VLANs, ASNs and the operation of network devices"
+        },
+        "tags": [
+          {
+            "id": 17,
+            "url": "http://localhost:8000/api/extras/tags/17/",
+            "display_url": "http://localhost:8000/extras/tags/17/",
+            "display": "SIM DCI",
+            "name": "SIM DCI",
+            "slug": "sim-dci",
+            "color": "673ab7"
+          }
+        ],
+        "custom_fields": {
+          "change_ticket": "CHG-18F-4-DCI-CIRCUITS",
+          "incident_ticket": null,
+          "operational_owner": {
+            "value": "network",
+            "label": "Network"
+          },
+          "criticality": {
+            "value": "high",
+            "label": "High"
+          }
+        },
+        "last_updated": "2026-12-05T21:41:25.326832Z"
+      },
+      "outcome": "HTTP_SUCCESS_AND_CONVERGED",
+      "object_type": "circuits.circuit",
+      "journal_entry": 1309
+    },
+    {
+      "kind": "create",
+      "endpoint": "dcim/cables/",
+      "target": "SIM-DCI-A-OPT-01|cable",
+      "payload": {
+        "a_terminations": [
+          {
+            "object_type": "dcim.interface",
+            "object_id": 990
+          }
+        ],
+        "b_terminations": [
+          {
+            "object_type": "dcim.frontport",
+            "object_id": 25
+          }
+        ],
+        "type": "smf-os2",
+        "status": "connected",
+        "label": "SIM-DCI-A-OPT-01",
+        "owner": 3,
+        "tags": [
+          17
+        ],
+        "description": "SIMULATED coherent line to DWDM channel SIM-CH-01",
+        "custom_fields": {
+          "change_ticket": "CHG-18F-4-DCI-CIRCUITS"
+        },
+        "length": 2,
+        "length_unit": "m"
+      },
+      "previous": null,
+      "reason": "SIMULATED coherent line to DWDM channel SIM-CH-01",
+      "http_status": 201,
+      "object_id": 130,
+      "http_response": {
+        "id": 130,
+        "url": "http://localhost:8000/api/dcim/cables/130/",
+        "type": "smf-os2",
+        "a_terminations": [
+          {
+            "object_type": "dcim.interface",
+            "object_id": 990,
+            "object": {
+              "id": 990,
+              "url": "http://localhost:8000/api/dcim/interfaces/990/",
+              "display": "line-1",
+              "device": {
+                "id": 52,
+                "url": "http://localhost:8000/api/dcim/devices/52/",
+                "display": "sim-otn-a (SIM-AT-DCI-0005)",
+                "name": "sim-otn-a",
+                "description": "SIMULATED Stage 18F DCI path A object - not real hardware"
+              },
+              "name": "line-1",
+              "description": "",
+              "cable": {
+                "id": 130,
+                "url": "http://localhost:8000/api/dcim/cables/130/",
+                "display": "SIM-DCI-A-OPT-01",
+                "label": "SIM-DCI-A-OPT-01",
+                "description": "SIMULATED coherent line to DWDM channel SIM-CH-01"
+              },
+              "_occupied": true
+            }
+          }
+        ],
+        "b_terminations": [
+          {
+            "object_type": "dcim.frontport",
+            "object_id": 25,
+            "object": {
+              "id": 25,
+              "url": "http://localhost:8000/api/dcim/front-ports/25/",
+              "display": "SIM-CH-01",
+              "device": {
+                "id": 54,
+                "url": "http://localhost:8000/api/dcim/devices/54/",
+                "display": "sim-dwdm-a (SIM-AT-DCI-0007)",
+                "name": "sim-dwdm-a",
+                "description": "SIMULATED Stage 18F DCI path A object - not real hardware"
+              },
+              "name": "SIM-CH-01",
+              "description": "",
+              "cable": {
+                "id": 130,
+                "url": "http://localhost:8000/api/dcim/cables/130/",
+                "display": "SIM-DCI-A-OPT-01",
+                "label": "SIM-DCI-A-OPT-01",
+                "description": "SIMULATED coherent line to DWDM channel SIM-CH-01"
+              },
+              "_occupied": true
+            }
+          }
+        ],
+        "status": {
+          "value": "connected",
+          "label": "Connected"
+        },
+        "label": "SIM-DCI-A-OPT-01",
+        "length": 2.0,
+        "length_unit": {
+          "value": "m",
+          "label": "Meters"
+        },
+        "description": "SIMULATED coherent line to DWDM channel SIM-CH-01",
+        "owner": {
+          "id": 3,
+          "url": "http://localhost:8000/api/users/owners/3/",
+          "display": "DCO Operations",
+          "name": "DCO Operations",
+          "description": "Operates racks, physical infrastructure and server/storage hardware"
+        },
+        "tags": [
+          {
+            "id": 17,
+            "url": "http://localhost:8000/api/extras/tags/17/",
+            "display_url": "http://localhost:8000/extras/tags/17/",
+            "display": "SIM DCI",
+            "name": "SIM DCI",
+            "slug": "sim-dci",
+            "color": "673ab7"
+          }
+        ],
+        "custom_fields": {
+          "change_ticket": "CHG-18F-4-DCI-CIRCUITS"
+        },
+        "last_updated": "2026-12-05T21:41:26.364375Z"
+      },
+      "read_back_http_status": 200,
+      "read_back": {
+        "id": 130,
+        "url": "http://localhost:8000/api/dcim/cables/130/",
+        "type": "smf-os2",
+        "a_terminations": [
+          {
+            "object_type": "dcim.interface",
+            "object_id": 990,
+            "object": {
+              "id": 990,
+              "url": "http://localhost:8000/api/dcim/interfaces/990/",
+              "display": "line-1",
+              "device": {
+                "id": 52,
+                "url": "http://localhost:8000/api/dcim/devices/52/",
+                "display": "sim-otn-a (SIM-AT-DCI-0005)",
+                "name": "sim-otn-a",
+                "description": "SIMULATED Stage 18F DCI path A object - not real hardware"
+              },
+              "name": "line-1",
+              "description": "",
+              "cable": {
+                "id": 130,
+                "url": "http://localhost:8000/api/dcim/cables/130/",
+                "display": "SIM-DCI-A-OPT-01",
+                "label": "SIM-DCI-A-OPT-01",
+                "description": "SIMULATED coherent line to DWDM channel SIM-CH-01"
+              },
+              "_occupied": true
+            }
+          }
+        ],
+        "b_terminations": [
+          {
+            "object_type": "dcim.frontport",
+            "object_id": 25,
+            "object": {
+              "id": 25,
+              "url": "http://localhost:8000/api/dcim/front-ports/25/",
+              "display": "SIM-CH-01",
+              "device": {
+                "id": 54,
+                "url": "http://localhost:8000/api/dcim/devices/54/",
+                "display": "sim-dwdm-a (SIM-AT-DCI-0007)",
+                "name": "sim-dwdm-a",
+                "description": "SIMULATED Stage 18F DCI path A object - not real hardware"
+              },
+              "name": "SIM-CH-01",
+              "description": "",
+              "cable": {
+                "id": 130,
+                "url": "http://localhost:8000/api/dcim/cables/130/",
+                "display": "SIM-DCI-A-OPT-01",
+                "label": "SIM-DCI-A-OPT-01",
+                "description": "SIMULATED coherent line to DWDM channel SIM-CH-01"
+              },
+              "_occupied": true
+            }
+          }
+        ],
+        "status": {
+          "value": "connected",
+          "label": "Connected"
+        },
+        "label": "SIM-DCI-A-OPT-01",
+        "length": 2.0,
+        "length_unit": {
+          "value": "m",
+          "label": "Meters"
+        },
+        "description": "SIMULATED coherent line to DWDM channel SIM-CH-01",
+        "owner": {
+          "id": 3,
+          "url": "http://localhost:8000/api/users/owners/3/",
+          "display": "DCO Operations",
+          "name": "DCO Operations",
+          "description": "Operates racks, physical infrastructure and server/storage hardware"
+        },
+        "tags": [
+          {
+            "id": 17,
+            "url": "http://localhost:8000/api/extras/tags/17/",
+            "display_url": "http://localhost:8000/extras/tags/17/",
+            "display": "SIM DCI",
+            "name": "SIM DCI",
+            "slug": "sim-dci",
+            "color": "673ab7"
+          }
+        ],
+        "custom_fields": {
+          "change_ticket": "CHG-18F-4-DCI-CIRCUITS"
+        },
+        "last_updated": "2026-12-05T21:41:26.364375Z"
+      },
+      "outcome": "HTTP_SUCCESS_AND_CONVERGED",
+      "object_type": "dcim.cable",
+      "journal_entry": 1310
+    },
+    {
+      "kind": "create",
+      "endpoint": "dcim/cables/",
+      "target": "SIM-DCI-A-XC-01|cable",
+      "payload": {
+        "a_terminations": [
+          {
+            "object_type": "dcim.rearport",
+            "object_id": 3
+          }
+        ],
+        "b_terminations": [
+          {
+            "object_type": "circuits.circuittermination",
+            "object_id": 1
+          }
+        ],
+        "type": "smf-os2",
+        "status": "connected",
+        "label": "SIM-DCI-A-XC-01",
+        "owner": 3,
+        "tags": [
+          17
+        ],
+        "description": "SIMULATED cross-connect DWDM line -> demarcation A (meet-me room, conceptual)",
+        "custom_fields": {
+          "change_ticket": "CHG-18F-4-DCI-CIRCUITS"
+        }
+      },
+      "previous": null,
+      "reason": "SIMULATED cross-connect DWDM line -> demarcation A (meet-me room, conceptual)",
+      "http_status": 201,
+      "object_id": 131,
+      "http_response": {
+        "id": 131,
+        "url": "http://localhost:8000/api/dcim/cables/131/",
+        "type": "smf-os2",
+        "a_terminations": [
+          {
+            "object_type": "dcim.rearport",
+            "object_id": 3,
+            "object": {
+              "id": 3,
+              "url": "http://localhost:8000/api/dcim/rear-ports/3/",
+              "display": "LINE",
+              "device": {
+                "id": 54,
+                "url": "http://localhost:8000/api/dcim/devices/54/",
+                "display": "sim-dwdm-a (SIM-AT-DCI-0007)",
+                "name": "sim-dwdm-a",
+                "description": "SIMULATED Stage 18F DCI path A object - not real hardware"
+              },
+              "name": "LINE",
+              "description": "",
+              "cable": {
+                "id": 131,
+                "url": "http://localhost:8000/api/dcim/cables/131/",
+                "display": "SIM-DCI-A-XC-01",
+                "label": "SIM-DCI-A-XC-01",
+                "description": "SIMULATED cross-connect DWDM line -> demarcation A (meet-me room, conceptual)"
+              },
+              "_occupied": true
+            }
+          }
+        ],
+        "b_terminations": [
+          {
+            "object_type": "circuits.circuittermination",
+            "object_id": 1,
+            "object": {
+              "id": 1,
+              "url": "http://localhost:8000/api/circuits/circuit-terminations/1/",
+              "display": "SIM-DCI-PRIMARY: Termination A",
+              "circuit": {
+                "id": 1,
+                "url": "http://localhost:8000/api/circuits/circuits/1/",
+                "display": "SIM-DCI-PRIMARY",
+                "cid": "SIM-DCI-PRIMARY",
+                "provider": {
+                  "id": 1,
+                  "url": "http://localhost:8000/api/circuits/providers/1/",
+                  "display": "SIM-CARRIER-A",
+                  "name": "SIM-CARRIER-A",
+                  "slug": "sim-carrier-a",
+                  "description": "SIMULATED fictitious carrier - no real carrier or customer data"
+                },
+                "description": "SIMULATED DCI path A: dark-fibre span carrying synthetic DWDM channel SIM-CH-01 (conceptual; not a real carrier circuit)"
+              },
+              "term_side": "A",
+              "description": "SIMULATED local demarcation of SIM-DCI-PRIMARY",
+              "cable": {
+                "id": 131,
+                "url": "http://localhost:8000/api/dcim/cables/131/",
+                "display": "SIM-DCI-A-XC-01",
+                "label": "SIM-DCI-A-XC-01",
+                "description": "SIMULATED cross-connect DWDM line -> demarcation A (meet-me room, conceptual)"
+              },
+              "_occupied": true
+            }
+          }
+        ],
+        "status": {
+          "value": "connected",
+          "label": "Connected"
+        },
+        "label": "SIM-DCI-A-XC-01",
+        "description": "SIMULATED cross-connect DWDM line -> demarcation A (meet-me room, conceptual)",
+        "owner": {
+          "id": 3,
+          "url": "http://localhost:8000/api/users/owners/3/",
+          "display": "DCO Operations",
+          "name": "DCO Operations",
+          "description": "Operates racks, physical infrastructure and server/storage hardware"
+        },
+        "tags": [
+          {
+            "id": 17,
+            "url": "http://localhost:8000/api/extras/tags/17/",
+            "display_url": "http://localhost:8000/extras/tags/17/",
+            "display": "SIM DCI",
+            "name": "SIM DCI",
+            "slug": "sim-dci",
+            "color": "673ab7"
+          }
+        ],
+        "custom_fields": {
+          "change_ticket": "CHG-18F-4-DCI-CIRCUITS"
+        },
+        "last_updated": "2026-12-05T21:41:28.020730Z"
+      },
+      "read_back_http_status": 200,
+      "read_back": {
+        "id": 131,
+        "url": "http://localhost:8000/api/dcim/cables/131/",
+        "type": "smf-os2",
+        "a_terminations": [
+          {
+            "object_type": "dcim.rearport",
+            "object_id": 3,
+            "object": {
+              "id": 3,
+              "url": "http://localhost:8000/api/dcim/rear-ports/3/",
+              "display": "LINE",
+              "device": {
+                "id": 54,
+                "url": "http://localhost:8000/api/dcim/devices/54/",
+                "display": "sim-dwdm-a (SIM-AT-DCI-0007)",
+                "name": "sim-dwdm-a",
+                "description": "SIMULATED Stage 18F DCI path A object - not real hardware"
+              },
+              "name": "LINE",
+              "description": "",
+              "cable": {
+                "id": 131,
+                "url": "http://localhost:8000/api/dcim/cables/131/",
+                "display": "SIM-DCI-A-XC-01",
+                "label": "SIM-DCI-A-XC-01",
+                "description": "SIMULATED cross-connect DWDM line -> demarcation A (meet-me room, conceptual)"
+              },
+              "_occupied": true
+            }
+          }
+        ],
+        "b_terminations": [
+          {
+            "object_type": "circuits.circuittermination",
+            "object_id": 1,
+            "object": {
+              "id": 1,
+              "url": "http://localhost:8000/api/circuits/circuit-terminations/1/",
+              "display": "SIM-DCI-PRIMARY: Termination A",
+              "circuit": {
+                "id": 1,
+                "url": "http://localhost:8000/api/circuits/circuits/1/",
+                "display": "SIM-DCI-PRIMARY",
+                "cid": "SIM-DCI-PRIMARY",
+                "provider": {
+                  "id": 1,
+                  "url": "http://localhost:8000/api/circuits/providers/1/",
+                  "display": "SIM-CARRIER-A",
+                  "name": "SIM-CARRIER-A",
+                  "slug": "sim-carrier-a",
+                  "description": "SIMULATED fictitious carrier - no real carrier or customer data"
+                },
+                "description": "SIMULATED DCI path A: dark-fibre span carrying synthetic DWDM channel SIM-CH-01 (conceptual; not a real carrier circuit)"
+              },
+              "term_side": "A",
+              "description": "SIMULATED local demarcation of SIM-DCI-PRIMARY",
+              "cable": {
+                "id": 131,
+                "url": "http://localhost:8000/api/dcim/cables/131/",
+                "display": "SIM-DCI-A-XC-01",
+                "label": "SIM-DCI-A-XC-01",
+                "description": "SIMULATED cross-connect DWDM line -> demarcation A (meet-me room, conceptual)"
+              },
+              "_occupied": true
+            }
+          }
+        ],
+        "status": {
+          "value": "connected",
+          "label": "Connected"
+        },
+        "label": "SIM-DCI-A-XC-01",
+        "description": "SIMULATED cross-connect DWDM line -> demarcation A (meet-me room, conceptual)",
+        "owner": {
+          "id": 3,
+          "url": "http://localhost:8000/api/users/owners/3/",
+          "display": "DCO Operations",
+          "name": "DCO Operations",
+          "description": "Operates racks, physical infrastructure and server/storage hardware"
+        },
+        "tags": [
+          {
+            "id": 17,
+            "url": "http://localhost:8000/api/extras/tags/17/",
+            "display_url": "http://localhost:8000/extras/tags/17/",
+            "display": "SIM DCI",
+            "name": "SIM DCI",
+            "slug": "sim-dci",
+            "color": "673ab7"
+          }
+        ],
+        "custom_fields": {
+          "change_ticket": "CHG-18F-4-DCI-CIRCUITS"
+        },
+        "last_updated": "2026-12-05T21:41:28.020730Z"
+      },
+      "outcome": "HTTP_SUCCESS_AND_CONVERGED",
+      "object_type": "dcim.cable",
+      "journal_entry": 1311
+    },
+    {
+      "kind": "create",
+      "endpoint": "dcim/cables/",
+      "target": "SIM-DCI-A-XC-Z1|cable",
+      "payload": {
+        "a_terminations": [
+          {
+            "object_type": "circuits.circuittermination",
+            "object_id": 2
+          }
+        ],
+        "b_terminations": [
+          {
+            "object_type": "dcim.rearport",
+            "object_id": 5
+          }
+        ],
+        "type": "smf-os2",
+        "status": "connected",
+        "label": "SIM-DCI-A-XC-Z1",
+        "owner": 3,
+        "tags": [
+          17
+        ],
+        "description": "SIMULATED remote cross-connect demarcation Z -> remote DWDM line",
+        "custom_fields": {
+          "change_ticket": "CHG-18F-4-DCI-CIRCUITS"
+        }
+      },
+      "previous": null,
+      "reason": "SIMULATED remote cross-connect demarcation Z -> remote DWDM line",
+      "http_status": 201,
+      "object_id": 132,
+      "http_response": {
+        "id": 132,
+        "url": "http://localhost:8000/api/dcim/cables/132/",
+        "type": "smf-os2",
+        "a_terminations": [
+          {
+            "object_type": "circuits.circuittermination",
+            "object_id": 2,
+            "object": {
+              "id": 2,
+              "url": "http://localhost:8000/api/circuits/circuit-terminations/2/",
+              "display": "SIM-DCI-PRIMARY: Termination Z",
+              "circuit": {
+                "id": 1,
+                "url": "http://localhost:8000/api/circuits/circuits/1/",
+                "display": "SIM-DCI-PRIMARY",
+                "cid": "SIM-DCI-PRIMARY",
+                "provider": {
+                  "id": 1,
+                  "url": "http://localhost:8000/api/circuits/providers/1/",
+                  "display": "SIM-CARRIER-A",
+                  "name": "SIM-CARRIER-A",
+                  "slug": "sim-carrier-a",
+                  "description": "SIMULATED fictitious carrier - no real carrier or customer data"
+                },
+                "description": "SIMULATED DCI path A: dark-fibre span carrying synthetic DWDM channel SIM-CH-01 (conceptual; not a real carrier circuit)"
+              },
+              "term_side": "Z",
+              "description": "SIMULATED remote demarcation of SIM-DCI-PRIMARY",
+              "cable": {
+                "id": 132,
+                "url": "http://localhost:8000/api/dcim/cables/132/",
+                "display": "SIM-DCI-A-XC-Z1",
+                "label": "SIM-DCI-A-XC-Z1",
+                "description": "SIMULATED remote cross-connect demarcation Z -> remote DWDM line"
+              },
+              "_occupied": true
+            }
+          }
+        ],
+        "b_terminations": [
+          {
+            "object_type": "dcim.rearport",
+            "object_id": 5,
+            "object": {
+              "id": 5,
+              "url": "http://localhost:8000/api/dcim/rear-ports/5/",
+              "display": "LINE",
+              "device": {
+                "id": 56,
+                "url": "http://localhost:8000/api/dcim/devices/56/",
+                "display": "sim-remote-dwdm-a (SIM-AT-DCI-0009)",
+                "name": "sim-remote-dwdm-a",
+                "description": "SIMULATED Stage 18F DCI path A object - not real hardware"
+              },
+              "name": "LINE",
+              "description": "",
+              "cable": {
+                "id": 132,
+                "url": "http://localhost:8000/api/dcim/cables/132/",
+                "display": "SIM-DCI-A-XC-Z1",
+                "label": "SIM-DCI-A-XC-Z1",
+                "description": "SIMULATED remote cross-connect demarcation Z -> remote DWDM line"
+              },
+              "_occupied": true
+            }
+          }
+        ],
+        "status": {
+          "value": "connected",
+          "label": "Connected"
+        },
+        "label": "SIM-DCI-A-XC-Z1",
+        "description": "SIMULATED remote cross-connect demarcation Z -> remote DWDM line",
+        "owner": {
+          "id": 3,
+          "url": "http://localhost:8000/api/users/owners/3/",
+          "display": "DCO Operations",
+          "name": "DCO Operations",
+          "description": "Operates racks, physical infrastructure and server/storage hardware"
+        },
+        "tags": [
+          {
+            "id": 17,
+            "url": "http://localhost:8000/api/extras/tags/17/",
+            "display_url": "http://localhost:8000/extras/tags/17/",
+            "display": "SIM DCI",
+            "name": "SIM DCI",
+            "slug": "sim-dci",
+            "color": "673ab7"
+          }
+        ],
+        "custom_fields": {
+          "change_ticket": "CHG-18F-4-DCI-CIRCUITS"
+        },
+        "last_updated": "2026-12-05T21:41:30.284529Z"
+      },
+      "read_back_http_status": 200,
+      "read_back": {
+        "id": 132,
+        "url": "http://localhost:8000/api/dcim/cables/132/",
+        "type": "smf-os2",
+        "a_terminations": [
+          {
+            "object_type": "circuits.circuittermination",
+            "object_id": 2,
+            "object": {
+              "id": 2,
+              "url": "http://localhost:8000/api/circuits/circuit-terminations/2/",
+              "display": "SIM-DCI-PRIMARY: Termination Z",
+              "circuit": {
+                "id": 1,
+                "url": "http://localhost:8000/api/circuits/circuits/1/",
+                "display": "SIM-DCI-PRIMARY",
+                "cid": "SIM-DCI-PRIMARY",
+                "provider": {
+                  "id": 1,
+                  "url": "http://localhost:8000/api/circuits/providers/1/",
+                  "display": "SIM-CARRIER-A",
+                  "name": "SIM-CARRIER-A",
+                  "slug": "sim-carrier-a",
+                  "description": "SIMULATED fictitious carrier - no real carrier or customer data"
+                },
+                "description": "SIMULATED DCI path A: dark-fibre span carrying synthetic DWDM channel SIM-CH-01 (conceptual; not a real carrier circuit)"
+              },
+              "term_side": "Z",
+              "description": "SIMULATED remote demarcation of SIM-DCI-PRIMARY",
+              "cable": {
+                "id": 132,
+                "url": "http://localhost:8000/api/dcim/cables/132/",
+                "display": "SIM-DCI-A-XC-Z1",
+                "label": "SIM-DCI-A-XC-Z1",
+                "description": "SIMULATED remote cross-connect demarcation Z -> remote DWDM line"
+              },
+              "_occupied": true
+            }
+          }
+        ],
+        "b_terminations": [
+          {
+            "object_type": "dcim.rearport",
+            "object_id": 5,
+            "object": {
+              "id": 5,
+              "url": "http://localhost:8000/api/dcim/rear-ports/5/",
+              "display": "LINE",
+              "device": {
+                "id": 56,
+                "url": "http://localhost:8000/api/dcim/devices/56/",
+                "display": "sim-remote-dwdm-a (SIM-AT-DCI-0009)",
+                "name": "sim-remote-dwdm-a",
+                "description": "SIMULATED Stage 18F DCI path A object - not real hardware"
+              },
+              "name": "LINE",
+              "description": "",
+              "cable": {
+                "id": 132,
+                "url": "http://localhost:8000/api/dcim/cables/132/",
+                "display": "SIM-DCI-A-XC-Z1",
+                "label": "SIM-DCI-A-XC-Z1",
+                "description": "SIMULATED remote cross-connect demarcation Z -> remote DWDM line"
+              },
+              "_occupied": true
+            }
+          }
+        ],
+        "status": {
+          "value": "connected",
+          "label": "Connected"
+        },
+        "label": "SIM-DCI-A-XC-Z1",
+        "description": "SIMULATED remote cross-connect demarcation Z -> remote DWDM line",
+        "owner": {
+          "id": 3,
+          "url": "http://localhost:8000/api/users/owners/3/",
+          "display": "DCO Operations",
+          "name": "DCO Operations",
+          "description": "Operates racks, physical infrastructure and server/storage hardware"
+        },
+        "tags": [
+          {
+            "id": 17,
+            "url": "http://localhost:8000/api/extras/tags/17/",
+            "display_url": "http://localhost:8000/extras/tags/17/",
+            "display": "SIM DCI",
+            "name": "SIM DCI",
+            "slug": "sim-dci",
+            "color": "673ab7"
+          }
+        ],
+        "custom_fields": {
+          "change_ticket": "CHG-18F-4-DCI-CIRCUITS"
+        },
+        "last_updated": "2026-12-05T21:41:30.284529Z"
+      },
+      "outcome": "HTTP_SUCCESS_AND_CONVERGED",
+      "object_type": "dcim.cable",
+      "journal_entry": 1312
+    },
+    {
+      "kind": "create",
+      "endpoint": "dcim/cables/",
+      "target": "SIM-DCI-A-OPT-Z1|cable",
+      "payload": {
+        "a_terminations": [
+          {
+            "object_type": "dcim.frontport",
+            "object_id": 33
+          }
+        ],
+        "b_terminations": [
+          {
+            "object_type": "dcim.interface",
+            "object_id": 1000
+          }
+        ],
+        "type": "smf-os2",
+        "status": "connected",
+        "label": "SIM-DCI-A-OPT-Z1",
+        "owner": 3,
+        "tags": [
+          17
+        ],
+        "description": "SIMULATED remote DWDM channel SIM-CH-01 to coherent line",
+        "custom_fields": {
+          "change_ticket": "CHG-18F-4-DCI-CIRCUITS"
+        },
+        "length": 2,
+        "length_unit": "m"
+      },
+      "previous": null,
+      "reason": "SIMULATED remote DWDM channel SIM-CH-01 to coherent line",
+      "http_status": 201,
+      "object_id": 133,
+      "http_response": {
+        "id": 133,
+        "url": "http://localhost:8000/api/dcim/cables/133/",
+        "type": "smf-os2",
+        "a_terminations": [
+          {
+            "object_type": "dcim.frontport",
+            "object_id": 33,
+            "object": {
+              "id": 33,
+              "url": "http://localhost:8000/api/dcim/front-ports/33/",
+              "display": "SIM-CH-01",
+              "device": {
+                "id": 56,
+                "url": "http://localhost:8000/api/dcim/devices/56/",
+                "display": "sim-remote-dwdm-a (SIM-AT-DCI-0009)",
+                "name": "sim-remote-dwdm-a",
+                "description": "SIMULATED Stage 18F DCI path A object - not real hardware"
+              },
+              "name": "SIM-CH-01",
+              "description": "",
+              "cable": {
+                "id": 133,
+                "url": "http://localhost:8000/api/dcim/cables/133/",
+                "display": "SIM-DCI-A-OPT-Z1",
+                "label": "SIM-DCI-A-OPT-Z1",
+                "description": "SIMULATED remote DWDM channel SIM-CH-01 to coherent line"
+              },
+              "_occupied": true
+            }
+          }
+        ],
+        "b_terminations": [
+          {
+            "object_type": "dcim.interface",
+            "object_id": 1000,
+            "object": {
+              "id": 1000,
+              "url": "http://localhost:8000/api/dcim/interfaces/1000/",
+              "display": "line-1",
+              "device": {
+                "id": 58,
+                "url": "http://localhost:8000/api/dcim/devices/58/",
+                "display": "sim-remote-otn-a (SIM-AT-DCI-0011)",
+                "name": "sim-remote-otn-a",
+                "description": "SIMULATED Stage 18F DCI path A object - not real hardware"
+              },
+              "name": "line-1",
+              "description": "",
+              "cable": {
+                "id": 133,
+                "url": "http://localhost:8000/api/dcim/cables/133/",
+                "display": "SIM-DCI-A-OPT-Z1",
+                "label": "SIM-DCI-A-OPT-Z1",
+                "description": "SIMULATED remote DWDM channel SIM-CH-01 to coherent line"
+              },
+              "_occupied": true
+            }
+          }
+        ],
+        "status": {
+          "value": "connected",
+          "label": "Connected"
+        },
+        "label": "SIM-DCI-A-OPT-Z1",
+        "length": 2.0,
+        "length_unit": {
+          "value": "m",
+          "label": "Meters"
+        },
+        "description": "SIMULATED remote DWDM channel SIM-CH-01 to coherent line",
+        "owner": {
+          "id": 3,
+          "url": "http://localhost:8000/api/users/owners/3/",
+          "display": "DCO Operations",
+          "name": "DCO Operations",
+          "description": "Operates racks, physical infrastructure and server/storage hardware"
+        },
+        "tags": [
+          {
+            "id": 17,
+            "url": "http://localhost:8000/api/extras/tags/17/",
+            "display_url": "http://localhost:8000/extras/tags/17/",
+            "display": "SIM DCI",
+            "name": "SIM DCI",
+            "slug": "sim-dci",
+            "color": "673ab7"
+          }
+        ],
+        "custom_fields": {
+          "change_ticket": "CHG-18F-4-DCI-CIRCUITS"
+        },
+        "last_updated": "2026-12-05T21:41:32.182844Z"
+      },
+      "read_back_http_status": 200,
+      "read_back": {
+        "id": 133,
+        "url": "http://localhost:8000/api/dcim/cables/133/",
+        "type": "smf-os2",
+        "a_terminations": [
+          {
+            "object_type": "dcim.frontport",
+            "object_id": 33,
+            "object": {
+              "id": 33,
+              "url": "http://localhost:8000/api/dcim/front-ports/33/",
+              "display": "SIM-CH-01",
+              "device": {
+                "id": 56,
+                "url": "http://localhost:8000/api/dcim/devices/56/",
+                "display": "sim-remote-dwdm-a (SIM-AT-DCI-0009)",
+                "name": "sim-remote-dwdm-a",
+                "description": "SIMULATED Stage 18F DCI path A object - not real hardware"
+              },
+              "name": "SIM-CH-01",
+              "description": "",
+              "cable": {
+                "id": 133,
+                "url": "http://localhost:8000/api/dcim/cables/133/",
+                "display": "SIM-DCI-A-OPT-Z1",
+                "label": "SIM-DCI-A-OPT-Z1",
+                "description": "SIMULATED remote DWDM channel SIM-CH-01 to coherent line"
+              },
+              "_occupied": true
+            }
+          }
+        ],
+        "b_terminations": [
+          {
+            "object_type": "dcim.interface",
+            "object_id": 1000,
+            "object": {
+              "id": 1000,
+              "url": "http://localhost:8000/api/dcim/interfaces/1000/",
+              "display": "line-1",
+              "device": {
+                "id": 58,
+                "url": "http://localhost:8000/api/dcim/devices/58/",
+                "display": "sim-remote-otn-a (SIM-AT-DCI-0011)",
+                "name": "sim-remote-otn-a",
+                "description": "SIMULATED Stage 18F DCI path A object - not real hardware"
+              },
+              "name": "line-1",
+              "description": "",
+              "cable": {
+                "id": 133,
+                "url": "http://localhost:8000/api/dcim/cables/133/",
+                "display": "SIM-DCI-A-OPT-Z1",
+                "label": "SIM-DCI-A-OPT-Z1",
+                "description": "SIMULATED remote DWDM channel SIM-CH-01 to coherent line"
+              },
+              "_occupied": true
+            }
+          }
+        ],
+        "status": {
+          "value": "connected",
+          "label": "Connected"
+        },
+        "label": "SIM-DCI-A-OPT-Z1",
+        "length": 2.0,
+        "length_unit": {
+          "value": "m",
+          "label": "Meters"
+        },
+        "description": "SIMULATED remote DWDM channel SIM-CH-01 to coherent line",
+        "owner": {
+          "id": 3,
+          "url": "http://localhost:8000/api/users/owners/3/",
+          "display": "DCO Operations",
+          "name": "DCO Operations",
+          "description": "Operates racks, physical infrastructure and server/storage hardware"
+        },
+        "tags": [
+          {
+            "id": 17,
+            "url": "http://localhost:8000/api/extras/tags/17/",
+            "display_url": "http://localhost:8000/extras/tags/17/",
+            "display": "SIM DCI",
+            "name": "SIM DCI",
+            "slug": "sim-dci",
+            "color": "673ab7"
+          }
+        ],
+        "custom_fields": {
+          "change_ticket": "CHG-18F-4-DCI-CIRCUITS"
+        },
+        "last_updated": "2026-12-05T21:41:32.182844Z"
+      },
+      "outcome": "HTTP_SUCCESS_AND_CONVERGED",
+      "object_type": "dcim.cable",
+      "journal_entry": 1313
+    },
+    {
+      "kind": "create",
+      "endpoint": "dcim/cables/",
+      "target": "SIM-DCI-A-PL-Z1|cable",
+      "payload": {
+        "a_terminations": [
+          {
+            "object_type": "dcim.interface",
+            "object_id": 996
+          }
+        ],
+        "b_terminations": [
+          {
+            "object_type": "dcim.interface",
+            "object_id": 1006
+          }
+        ],
+        "type": "smf-os2",
+        "status": "connected",
+        "label": "SIM-DCI-A-PL-Z1",
+        "owner": 3,
+        "tags": [
+          17
+        ],
+        "description": "SIMULATED remote client patch lead",
+        "custom_fields": {
+          "change_ticket": "CHG-18F-4-DCI-CIRCUITS"
+        },
+        "length": 3,
+        "length_unit": "m"
+      },
+      "previous": null,
+      "reason": "SIMULATED remote client patch lead",
+      "http_status": 201,
+      "object_id": 134,
+      "http_response": {
+        "id": 134,
+        "url": "http://localhost:8000/api/dcim/cables/134/",
+        "type": "smf-os2",
+        "a_terminations": [
+          {
+            "object_type": "dcim.interface",
+            "object_id": 996,
+            "object": {
+              "id": 996,
+              "url": "http://localhost:8000/api/dcim/interfaces/996/",
+              "display": "client-1",
+              "device": {
+                "id": 58,
+                "url": "http://localhost:8000/api/dcim/devices/58/",
+                "display": "sim-remote-otn-a (SIM-AT-DCI-0011)",
+                "name": "sim-remote-otn-a",
+                "description": "SIMULATED Stage 18F DCI path A object - not real hardware"
+              },
+              "name": "client-1",
+              "description": "",
+              "cable": {
+                "id": 134,
+                "url": "http://localhost:8000/api/dcim/cables/134/",
+                "display": "SIM-DCI-A-PL-Z1",
+                "label": "SIM-DCI-A-PL-Z1",
+                "description": "SIMULATED remote client patch lead"
+              },
+              "_occupied": true
+            }
+          }
+        ],
+        "b_terminations": [
+          {
+            "object_type": "dcim.interface",
+            "object_id": 1006,
+            "object": {
+              "id": 1006,
+              "url": "http://localhost:8000/api/dcim/interfaces/1006/",
+              "display": "qsfp28-0/0/0",
+              "device": {
+                "id": 60,
+                "url": "http://localhost:8000/api/dcim/devices/60/",
+                "display": "sim-remote-dci-rtr-a (SIM-AT-DCI-0013)",
+                "name": "sim-remote-dci-rtr-a",
+                "description": "SIMULATED Stage 18F DCI path A object - not real hardware"
+              },
+              "name": "qsfp28-0/0/0",
+              "description": "",
+              "cable": {
+                "id": 134,
+                "url": "http://localhost:8000/api/dcim/cables/134/",
+                "display": "SIM-DCI-A-PL-Z1",
+                "label": "SIM-DCI-A-PL-Z1",
+                "description": "SIMULATED remote client patch lead"
+              },
+              "_occupied": true
+            }
+          }
+        ],
+        "status": {
+          "value": "connected",
+          "label": "Connected"
+        },
+        "label": "SIM-DCI-A-PL-Z1",
+        "length": 3.0,
+        "length_unit": {
+          "value": "m",
+          "label": "Meters"
+        },
+        "description": "SIMULATED remote client patch lead",
+        "owner": {
+          "id": 3,
+          "url": "http://localhost:8000/api/users/owners/3/",
+          "display": "DCO Operations",
+          "name": "DCO Operations",
+          "description": "Operates racks, physical infrastructure and server/storage hardware"
+        },
+        "tags": [
+          {
+            "id": 17,
+            "url": "http://localhost:8000/api/extras/tags/17/",
+            "display_url": "http://localhost:8000/extras/tags/17/",
+            "display": "SIM DCI",
+            "name": "SIM DCI",
+            "slug": "sim-dci",
+            "color": "673ab7"
+          }
+        ],
+        "custom_fields": {
+          "change_ticket": "CHG-18F-4-DCI-CIRCUITS"
+        },
+        "last_updated": "2026-12-05T21:41:34.669536Z"
+      },
+      "read_back_http_status": 200,
+      "read_back": {
+        "id": 134,
+        "url": "http://localhost:8000/api/dcim/cables/134/",
+        "type": "smf-os2",
+        "a_terminations": [
+          {
+            "object_type": "dcim.interface",
+            "object_id": 996,
+            "object": {
+              "id": 996,
+              "url": "http://localhost:8000/api/dcim/interfaces/996/",
+              "display": "client-1",
+              "device": {
+                "id": 58,
+                "url": "http://localhost:8000/api/dcim/devices/58/",
+                "display": "sim-remote-otn-a (SIM-AT-DCI-0011)",
+                "name": "sim-remote-otn-a",
+                "description": "SIMULATED Stage 18F DCI path A object - not real hardware"
+              },
+              "name": "client-1",
+              "description": "",
+              "cable": {
+                "id": 134,
+                "url": "http://localhost:8000/api/dcim/cables/134/",
+                "display": "SIM-DCI-A-PL-Z1",
+                "label": "SIM-DCI-A-PL-Z1",
+                "description": "SIMULATED remote client patch lead"
+              },
+              "_occupied": true
+            }
+          }
+        ],
+        "b_terminations": [
+          {
+            "object_type": "dcim.interface",
+            "object_id": 1006,
+            "object": {
+              "id": 1006,
+              "url": "http://localhost:8000/api/dcim/interfaces/1006/",
+              "display": "qsfp28-0/0/0",
+              "device": {
+                "id": 60,
+                "url": "http://localhost:8000/api/dcim/devices/60/",
+                "display": "sim-remote-dci-rtr-a (SIM-AT-DCI-0013)",
+                "name": "sim-remote-dci-rtr-a",
+                "description": "SIMULATED Stage 18F DCI path A object - not real hardware"
+              },
+              "name": "qsfp28-0/0/0",
+              "description": "",
+              "cable": {
+                "id": 134,
+                "url": "http://localhost:8000/api/dcim/cables/134/",
+                "display": "SIM-DCI-A-PL-Z1",
+                "label": "SIM-DCI-A-PL-Z1",
+                "description": "SIMULATED remote client patch lead"
+              },
+              "_occupied": true
+            }
+          }
+        ],
+        "status": {
+          "value": "connected",
+          "label": "Connected"
+        },
+        "label": "SIM-DCI-A-PL-Z1",
+        "length": 3.0,
+        "length_unit": {
+          "value": "m",
+          "label": "Meters"
+        },
+        "description": "SIMULATED remote client patch lead",
+        "owner": {
+          "id": 3,
+          "url": "http://localhost:8000/api/users/owners/3/",
+          "display": "DCO Operations",
+          "name": "DCO Operations",
+          "description": "Operates racks, physical infrastructure and server/storage hardware"
+        },
+        "tags": [
+          {
+            "id": 17,
+            "url": "http://localhost:8000/api/extras/tags/17/",
+            "display_url": "http://localhost:8000/extras/tags/17/",
+            "display": "SIM DCI",
+            "name": "SIM DCI",
+            "slug": "sim-dci",
+            "color": "673ab7"
+          }
+        ],
+        "custom_fields": {
+          "change_ticket": "CHG-18F-4-DCI-CIRCUITS"
+        },
+        "last_updated": "2026-12-05T21:41:34.669536Z"
+      },
+      "outcome": "HTTP_SUCCESS_AND_CONVERGED",
+      "object_type": "dcim.cable",
+      "journal_entry": 1314
+    },
+    {
+      "kind": "create",
+      "endpoint": "dcim/cables/",
+      "target": "SIM-DCI-B-PL-01|cable",
+      "payload": {
+        "a_terminations": [
+          {
+            "object_type": "dcim.interface",
+            "object_id": 984
+          }
+        ],
+        "b_terminations": [
+          {
+            "object_type": "dcim.interface",
+            "object_id": 991
+          }
+        ],
+        "type": "smf-os2",
+        "status": "connected",
+        "label": "SIM-DCI-B-PL-01",
+        "owner": 3,
+        "tags": [
+          17
+        ],
+        "description": "SIMULATED direct inter-rack patch lead (no structured patching on path B)",
+        "custom_fields": {
+          "change_ticket": "CHG-18F-4-DCI-CIRCUITS"
+        },
+        "length": 15,
+        "length_unit": "m"
+      },
+      "previous": null,
+      "reason": "SIMULATED direct inter-rack patch lead (no structured patching on path B)",
+      "http_status": 201,
+      "object_id": 135,
+      "http_response": {
+        "id": 135,
+        "url": "http://localhost:8000/api/dcim/cables/135/",
+        "type": "smf-os2",
+        "a_terminations": [
+          {
+            "object_type": "dcim.interface",
+            "object_id": 984,
+            "object": {
+              "id": 984,
+              "url": "http://localhost:8000/api/dcim/interfaces/984/",
+              "display": "qsfp28-0/0/0",
+              "device": {
+                "id": 49,
+                "url": "http://localhost:8000/api/dcim/devices/49/",
+                "display": "sim-dci-rtr-b (SIM-AT-DCI-0002)",
+                "name": "sim-dci-rtr-b",
+                "description": "SIMULATED Stage 18F DCI path B object - not real hardware"
+              },
+              "name": "qsfp28-0/0/0",
+              "description": "",
+              "cable": {
+                "id": 135,
+                "url": "http://localhost:8000/api/dcim/cables/135/",
+                "display": "SIM-DCI-B-PL-01",
+                "label": "SIM-DCI-B-PL-01",
+                "description": "SIMULATED direct inter-rack patch lead (no structured patching on path B)"
+              },
+              "_occupied": true
+            }
+          }
+        ],
+        "b_terminations": [
+          {
+            "object_type": "dcim.interface",
+            "object_id": 991,
+            "object": {
+              "id": 991,
+              "url": "http://localhost:8000/api/dcim/interfaces/991/",
+              "display": "client-1",
+              "device": {
+                "id": 53,
+                "url": "http://localhost:8000/api/dcim/devices/53/",
+                "display": "sim-otn-b (SIM-AT-DCI-0006)",
+                "name": "sim-otn-b",
+                "description": "SIMULATED Stage 18F DCI path B object - not real hardware"
+              },
+              "name": "client-1",
+              "description": "",
+              "cable": {
+                "id": 135,
+                "url": "http://localhost:8000/api/dcim/cables/135/",
+                "display": "SIM-DCI-B-PL-01",
+                "label": "SIM-DCI-B-PL-01",
+                "description": "SIMULATED direct inter-rack patch lead (no structured patching on path B)"
+              },
+              "_occupied": true
+            }
+          }
+        ],
+        "status": {
+          "value": "connected",
+          "label": "Connected"
+        },
+        "label": "SIM-DCI-B-PL-01",
+        "length": 15.0,
+        "length_unit": {
+          "value": "m",
+          "label": "Meters"
+        },
+        "description": "SIMULATED direct inter-rack patch lead (no structured patching on path B)",
+        "owner": {
+          "id": 3,
+          "url": "http://localhost:8000/api/users/owners/3/",
+          "display": "DCO Operations",
+          "name": "DCO Operations",
+          "description": "Operates racks, physical infrastructure and server/storage hardware"
+        },
+        "tags": [
+          {
+            "id": 17,
+            "url": "http://localhost:8000/api/extras/tags/17/",
+            "display_url": "http://localhost:8000/extras/tags/17/",
+            "display": "SIM DCI",
+            "name": "SIM DCI",
+            "slug": "sim-dci",
+            "color": "673ab7"
+          }
+        ],
+        "custom_fields": {
+          "change_ticket": "CHG-18F-4-DCI-CIRCUITS"
+        },
+        "last_updated": "2026-12-05T21:41:36.464640Z"
+      },
+      "read_back_http_status": 200,
+      "read_back": {
+        "id": 135,
+        "url": "http://localhost:8000/api/dcim/cables/135/",
+        "type": "smf-os2",
+        "a_terminations": [
+          {
+            "object_type": "dcim.interface",
+            "object_id": 984,
+            "object": {
+              "id": 984,
+              "url": "http://localhost:8000/api/dcim/interfaces/984/",
+              "display": "qsfp28-0/0/0",
+              "device": {
+                "id": 49,
+                "url": "http://localhost:8000/api/dcim/devices/49/",
+                "display": "sim-dci-rtr-b (SIM-AT-DCI-0002)",
+                "name": "sim-dci-rtr-b",
+                "description": "SIMULATED Stage 18F DCI path B object - not real hardware"
+              },
+              "name": "qsfp28-0/0/0",
+              "description": "",
+              "cable": {
+                "id": 135,
+                "url": "http://localhost:8000/api/dcim/cables/135/",
+                "display": "SIM-DCI-B-PL-01",
+                "label": "SIM-DCI-B-PL-01",
+                "description": "SIMULATED direct inter-rack patch lead (no structured patching on path B)"
+              },
+              "_occupied": true
+            }
+          }
+        ],
+        "b_terminations": [
+          {
+            "object_type": "dcim.interface",
+            "object_id": 991,
+            "object": {
+              "id": 991,
+              "url": "http://localhost:8000/api/dcim/interfaces/991/",
+              "display": "client-1",
+              "device": {
+                "id": 53,
+                "url": "http://localhost:8000/api/dcim/devices/53/",
+                "display": "sim-otn-b (SIM-AT-DCI-0006)",
+                "name": "sim-otn-b",
+                "description": "SIMULATED Stage 18F DCI path B object - not real hardware"
+              },
+              "name": "client-1",
+              "description": "",
+              "cable": {
+                "id": 135,
+                "url": "http://localhost:8000/api/dcim/cables/135/",
+                "display": "SIM-DCI-B-PL-01",
+                "label": "SIM-DCI-B-PL-01",
+                "description": "SIMULATED direct inter-rack patch lead (no structured patching on path B)"
+              },
+              "_occupied": true
+            }
+          }
+        ],
+        "status": {
+          "value": "connected",
+          "label": "Connected"
+        },
+        "label": "SIM-DCI-B-PL-01",
+        "length": 15.0,
+        "length_unit": {
+          "value": "m",
+          "label": "Meters"
+        },
+        "description": "SIMULATED direct inter-rack patch lead (no structured patching on path B)",
+        "owner": {
+          "id": 3,
+          "url": "http://localhost:8000/api/users/owners/3/",
+          "display": "DCO Operations",
+          "name": "DCO Operations",
+          "description": "Operates racks, physical infrastructure and server/storage hardware"
+        },
+        "tags": [
+          {
+            "id": 17,
+            "url": "http://localhost:8000/api/extras/tags/17/",
+            "display_url": "http://localhost:8000/extras/tags/17/",
+            "display": "SIM DCI",
+            "name": "SIM DCI",
+            "slug": "sim-dci",
+            "color": "673ab7"
+          }
+        ],
+        "custom_fields": {
+          "change_ticket": "CHG-18F-4-DCI-CIRCUITS"
+        },
+        "last_updated": "2026-12-05T21:41:36.464640Z"
+      },
+      "outcome": "HTTP_SUCCESS_AND_CONVERGED",
+      "object_type": "dcim.cable",
+      "journal_entry": 1315
+    },
+    {
+      "kind": "create",
+      "endpoint": "dcim/cables/",
+      "target": "SIM-DCI-B-OPT-01|cable",
+      "payload": {
+        "a_terminations": [
+          {
+            "object_type": "dcim.interface",
+            "object_id": 995
+          }
+        ],
+        "b_terminations": [
+          {
+            "object_type": "dcim.frontport",
+            "object_id": 30
+          }
+        ],
+        "type": "smf-os2",
+        "status": "connected",
+        "label": "SIM-DCI-B-OPT-01",
+        "owner": 3,
+        "tags": [
+          17
+        ],
+        "description": "SIMULATED coherent line to DWDM channel SIM-CH-02",
+        "custom_fields": {
+          "change_ticket": "CHG-18F-4-DCI-CIRCUITS"
+        },
+        "length": 2,
+        "length_unit": "m"
+      },
+      "previous": null,
+      "reason": "SIMULATED coherent line to DWDM channel SIM-CH-02",
+      "http_status": 201,
+      "object_id": 136,
+      "http_response": {
+        "id": 136,
+        "url": "http://localhost:8000/api/dcim/cables/136/",
+        "type": "smf-os2",
+        "a_terminations": [
+          {
+            "object_type": "dcim.interface",
+            "object_id": 995,
+            "object": {
+              "id": 995,
+              "url": "http://localhost:8000/api/dcim/interfaces/995/",
+              "display": "line-1",
+              "device": {
+                "id": 53,
+                "url": "http://localhost:8000/api/dcim/devices/53/",
+                "display": "sim-otn-b (SIM-AT-DCI-0006)",
+                "name": "sim-otn-b",
+                "description": "SIMULATED Stage 18F DCI path B object - not real hardware"
+              },
+              "name": "line-1",
+              "description": "",
+              "cable": {
+                "id": 136,
+                "url": "http://localhost:8000/api/dcim/cables/136/",
+                "display": "SIM-DCI-B-OPT-01",
+                "label": "SIM-DCI-B-OPT-01",
+                "description": "SIMULATED coherent line to DWDM channel SIM-CH-02"
+              },
+              "_occupied": true
+            }
+          }
+        ],
+        "b_terminations": [
+          {
+            "object_type": "dcim.frontport",
+            "object_id": 30,
+            "object": {
+              "id": 30,
+              "url": "http://localhost:8000/api/dcim/front-ports/30/",
+              "display": "SIM-CH-02",
+              "device": {
+                "id": 55,
+                "url": "http://localhost:8000/api/dcim/devices/55/",
+                "display": "sim-dwdm-b (SIM-AT-DCI-0008)",
+                "name": "sim-dwdm-b",
+                "description": "SIMULATED Stage 18F DCI path B object - not real hardware"
+              },
+              "name": "SIM-CH-02",
+              "description": "",
+              "cable": {
+                "id": 136,
+                "url": "http://localhost:8000/api/dcim/cables/136/",
+                "display": "SIM-DCI-B-OPT-01",
+                "label": "SIM-DCI-B-OPT-01",
+                "description": "SIMULATED coherent line to DWDM channel SIM-CH-02"
+              },
+              "_occupied": true
+            }
+          }
+        ],
+        "status": {
+          "value": "connected",
+          "label": "Connected"
+        },
+        "label": "SIM-DCI-B-OPT-01",
+        "length": 2.0,
+        "length_unit": {
+          "value": "m",
+          "label": "Meters"
+        },
+        "description": "SIMULATED coherent line to DWDM channel SIM-CH-02",
+        "owner": {
+          "id": 3,
+          "url": "http://localhost:8000/api/users/owners/3/",
+          "display": "DCO Operations",
+          "name": "DCO Operations",
+          "description": "Operates racks, physical infrastructure and server/storage hardware"
+        },
+        "tags": [
+          {
+            "id": 17,
+            "url": "http://localhost:8000/api/extras/tags/17/",
+            "display_url": "http://localhost:8000/extras/tags/17/",
+            "display": "SIM DCI",
+            "name": "SIM DCI",
+            "slug": "sim-dci",
+            "color": "673ab7"
+          }
+        ],
+        "custom_fields": {
+          "change_ticket": "CHG-18F-4-DCI-CIRCUITS"
+        },
+        "last_updated": "2026-12-05T21:41:38.105526Z"
+      },
+      "read_back_http_status": 200,
+      "read_back": {
+        "id": 136,
+        "url": "http://localhost:8000/api/dcim/cables/136/",
+        "type": "smf-os2",
+        "a_terminations": [
+          {
+            "object_type": "dcim.interface",
+            "object_id": 995,
+            "object": {
+              "id": 995,
+              "url": "http://localhost:8000/api/dcim/interfaces/995/",
+              "display": "line-1",
+              "device": {
+                "id": 53,
+                "url": "http://localhost:8000/api/dcim/devices/53/",
+                "display": "sim-otn-b (SIM-AT-DCI-0006)",
+                "name": "sim-otn-b",
+                "description": "SIMULATED Stage 18F DCI path B object - not real hardware"
+              },
+              "name": "line-1",
+              "description": "",
+              "cable": {
+                "id": 136,
+                "url": "http://localhost:8000/api/dcim/cables/136/",
+                "display": "SIM-DCI-B-OPT-01",
+                "label": "SIM-DCI-B-OPT-01",
+                "description": "SIMULATED coherent line to DWDM channel SIM-CH-02"
+              },
+              "_occupied": true
+            }
+          }
+        ],
+        "b_terminations": [
+          {
+            "object_type": "dcim.frontport",
+            "object_id": 30,
+            "object": {
+              "id": 30,
+              "url": "http://localhost:8000/api/dcim/front-ports/30/",
+              "display": "SIM-CH-02",
+              "device": {
+                "id": 55,
+                "url": "http://localhost:8000/api/dcim/devices/55/",
+                "display": "sim-dwdm-b (SIM-AT-DCI-0008)",
+                "name": "sim-dwdm-b",
+                "description": "SIMULATED Stage 18F DCI path B object - not real hardware"
+              },
+              "name": "SIM-CH-02",
+              "description": "",
+              "cable": {
+                "id": 136,
+                "url": "http://localhost:8000/api/dcim/cables/136/",
+                "display": "SIM-DCI-B-OPT-01",
+                "label": "SIM-DCI-B-OPT-01",
+                "description": "SIMULATED coherent line to DWDM channel SIM-CH-02"
+              },
+              "_occupied": true
+            }
+          }
+        ],
+        "status": {
+          "value": "connected",
+          "label": "Connected"
+        },
+        "label": "SIM-DCI-B-OPT-01",
+        "length": 2.0,
+        "length_unit": {
+          "value": "m",
+          "label": "Meters"
+        },
+        "description": "SIMULATED coherent line to DWDM channel SIM-CH-02",
+        "owner": {
+          "id": 3,
+          "url": "http://localhost:8000/api/users/owners/3/",
+          "display": "DCO Operations",
+          "name": "DCO Operations",
+          "description": "Operates racks, physical infrastructure and server/storage hardware"
+        },
+        "tags": [
+          {
+            "id": 17,
+            "url": "http://localhost:8000/api/extras/tags/17/",
+            "display_url": "http://localhost:8000/extras/tags/17/",
+            "display": "SIM DCI",
+            "name": "SIM DCI",
+            "slug": "sim-dci",
+            "color": "673ab7"
+          }
+        ],
+        "custom_fields": {
+          "change_ticket": "CHG-18F-4-DCI-CIRCUITS"
+        },
+        "last_updated": "2026-12-05T21:41:38.105526Z"
+      },
+      "outcome": "HTTP_SUCCESS_AND_CONVERGED",
+      "object_type": "dcim.cable",
+      "journal_entry": 1316
+    },
+    {
+      "kind": "create",
+      "endpoint": "dcim/cables/",
+      "target": "SIM-DCI-B-OPT-Z1|cable",
+      "payload": {
+        "a_terminations": [
+          {
+            "object_type": "dcim.frontport",
+            "object_id": 38
+          }
+        ],
+        "b_terminations": [
+          {
+            "object_type": "dcim.interface",
+            "object_id": 1005
+          }
+        ],
+        "type": "smf-os2",
+        "status": "connected",
+        "label": "SIM-DCI-B-OPT-Z1",
+        "owner": 3,
+        "tags": [
+          17
+        ],
+        "description": "SIMULATED remote DWDM channel SIM-CH-02 to coherent line",
+        "custom_fields": {
+          "change_ticket": "CHG-18F-4-DCI-CIRCUITS"
+        },
+        "length": 2,
+        "length_unit": "m"
+      },
+      "previous": null,
+      "reason": "SIMULATED remote DWDM channel SIM-CH-02 to coherent line",
+      "http_status": 201,
+      "object_id": 137,
+      "http_response": {
+        "id": 137,
+        "url": "http://localhost:8000/api/dcim/cables/137/",
+        "type": "smf-os2",
+        "a_terminations": [
+          {
+            "object_type": "dcim.frontport",
+            "object_id": 38,
+            "object": {
+              "id": 38,
+              "url": "http://localhost:8000/api/dcim/front-ports/38/",
+              "display": "SIM-CH-02",
+              "device": {
+                "id": 57,
+                "url": "http://localhost:8000/api/dcim/devices/57/",
+                "display": "sim-remote-dwdm-b (SIM-AT-DCI-0010)",
+                "name": "sim-remote-dwdm-b",
+                "description": "SIMULATED Stage 18F DCI path B object - not real hardware"
+              },
+              "name": "SIM-CH-02",
+              "description": "",
+              "cable": {
+                "id": 137,
+                "url": "http://localhost:8000/api/dcim/cables/137/",
+                "display": "SIM-DCI-B-OPT-Z1",
+                "label": "SIM-DCI-B-OPT-Z1",
+                "description": "SIMULATED remote DWDM channel SIM-CH-02 to coherent line"
+              },
+              "_occupied": true
+            }
+          }
+        ],
+        "b_terminations": [
+          {
+            "object_type": "dcim.interface",
+            "object_id": 1005,
+            "object": {
+              "id": 1005,
+              "url": "http://localhost:8000/api/dcim/interfaces/1005/",
+              "display": "line-1",
+              "device": {
+                "id": 59,
+                "url": "http://localhost:8000/api/dcim/devices/59/",
+                "display": "sim-remote-otn-b (SIM-AT-DCI-0012)",
+                "name": "sim-remote-otn-b",
+                "description": "SIMULATED Stage 18F DCI path B object - not real hardware"
+              },
+              "name": "line-1",
+              "description": "",
+              "cable": {
+                "id": 137,
+                "url": "http://localhost:8000/api/dcim/cables/137/",
+                "display": "SIM-DCI-B-OPT-Z1",
+                "label": "SIM-DCI-B-OPT-Z1",
+                "description": "SIMULATED remote DWDM channel SIM-CH-02 to coherent line"
+              },
+              "_occupied": true
+            }
+          }
+        ],
+        "status": {
+          "value": "connected",
+          "label": "Connected"
+        },
+        "label": "SIM-DCI-B-OPT-Z1",
+        "length": 2.0,
+        "length_unit": {
+          "value": "m",
+          "label": "Meters"
+        },
+        "description": "SIMULATED remote DWDM channel SIM-CH-02 to coherent line",
+        "owner": {
+          "id": 3,
+          "url": "http://localhost:8000/api/users/owners/3/",
+          "display": "DCO Operations",
+          "name": "DCO Operations",
+          "description": "Operates racks, physical infrastructure and server/storage hardware"
+        },
+        "tags": [
+          {
+            "id": 17,
+            "url": "http://localhost:8000/api/extras/tags/17/",
+            "display_url": "http://localhost:8000/extras/tags/17/",
+            "display": "SIM DCI",
+            "name": "SIM DCI",
+            "slug": "sim-dci",
+            "color": "673ab7"
+          }
+        ],
+        "custom_fields": {
+          "change_ticket": "CHG-18F-4-DCI-CIRCUITS"
+        },
+        "last_updated": "2026-12-05T21:41:40.536417Z"
+      },
+      "read_back_http_status": 200,
+      "read_back": {
+        "id": 137,
+        "url": "http://localhost:8000/api/dcim/cables/137/",
+        "type": "smf-os2",
+        "a_terminations": [
+          {
+            "object_type": "dcim.frontport",
+            "object_id": 38,
+            "object": {
+              "id": 38,
+              "url": "http://localhost:8000/api/dcim/front-ports/38/",
+              "display": "SIM-CH-02",
+              "device": {
+                "id": 57,
+                "url": "http://localhost:8000/api/dcim/devices/57/",
+                "display": "sim-remote-dwdm-b (SIM-AT-DCI-0010)",
+                "name": "sim-remote-dwdm-b",
+                "description": "SIMULATED Stage 18F DCI path B object - not real hardware"
+              },
+              "name": "SIM-CH-02",
+              "description": "",
+              "cable": {
+                "id": 137,
+                "url": "http://localhost:8000/api/dcim/cables/137/",
+                "display": "SIM-DCI-B-OPT-Z1",
+                "label": "SIM-DCI-B-OPT-Z1",
+                "description": "SIMULATED remote DWDM channel SIM-CH-02 to coherent line"
+              },
+              "_occupied": true
+            }
+          }
+        ],
+        "b_terminations": [
+          {
+            "object_type": "dcim.interface",
+            "object_id": 1005,
+            "object": {
+              "id": 1005,
+              "url": "http://localhost:8000/api/dcim/interfaces/1005/",
+              "display": "line-1",
+              "device": {
+                "id": 59,
+                "url": "http://localhost:8000/api/dcim/devices/59/",
+                "display": "sim-remote-otn-b (SIM-AT-DCI-0012)",
+                "name": "sim-remote-otn-b",
+                "description": "SIMULATED Stage 18F DCI path B object - not real hardware"
+              },
+              "name": "line-1",
+              "description": "",
+              "cable": {
+                "id": 137,
+                "url": "http://localhost:8000/api/dcim/cables/137/",
+                "display": "SIM-DCI-B-OPT-Z1",
+                "label": "SIM-DCI-B-OPT-Z1",
+                "description": "SIMULATED remote DWDM channel SIM-CH-02 to coherent line"
+              },
+              "_occupied": true
+            }
+          }
+        ],
+        "status": {
+          "value": "connected",
+          "label": "Connected"
+        },
+        "label": "SIM-DCI-B-OPT-Z1",
+        "length": 2.0,
+        "length_unit": {
+          "value": "m",
+          "label": "Meters"
+        },
+        "description": "SIMULATED remote DWDM channel SIM-CH-02 to coherent line",
+        "owner": {
+          "id": 3,
+          "url": "http://localhost:8000/api/users/owners/3/",
+          "display": "DCO Operations",
+          "name": "DCO Operations",
+          "description": "Operates racks, physical infrastructure and server/storage hardware"
+        },
+        "tags": [
+          {
+            "id": 17,
+            "url": "http://localhost:8000/api/extras/tags/17/",
+            "display_url": "http://localhost:8000/extras/tags/17/",
+            "display": "SIM DCI",
+            "name": "SIM DCI",
+            "slug": "sim-dci",
+            "color": "673ab7"
+          }
+        ],
+        "custom_fields": {
+          "change_ticket": "CHG-18F-4-DCI-CIRCUITS"
+        },
+        "last_updated": "2026-12-05T21:41:40.536417Z"
+      },
+      "outcome": "HTTP_SUCCESS_AND_CONVERGED",
+      "object_type": "dcim.cable",
+      "journal_entry": 1317
+    },
+    {
+      "kind": "create",
+      "endpoint": "dcim/cables/",
+      "target": "SIM-DCI-B-PL-Z1|cable",
+      "payload": {
+        "a_terminations": [
+          {
+            "object_type": "dcim.interface",
+            "object_id": 1001
+          }
+        ],
+        "b_terminations": [
+          {
+            "object_type": "dcim.interface",
+            "object_id": 1008
+          }
+        ],
+        "type": "smf-os2",
+        "status": "connected",
+        "label": "SIM-DCI-B-PL-Z1",
+        "owner": 3,
+        "tags": [
+          17
+        ],
+        "description": "SIMULATED remote client patch lead",
+        "custom_fields": {
+          "change_ticket": "CHG-18F-4-DCI-CIRCUITS"
+        },
+        "length": 3,
+        "length_unit": "m"
+      },
+      "previous": null,
+      "reason": "SIMULATED remote client patch lead",
+      "http_status": 201,
+      "object_id": 138,
+      "http_response": {
+        "id": 138,
+        "url": "http://localhost:8000/api/dcim/cables/138/",
+        "type": "smf-os2",
+        "a_terminations": [
+          {
+            "object_type": "dcim.interface",
+            "object_id": 1001,
+            "object": {
+              "id": 1001,
+              "url": "http://localhost:8000/api/dcim/interfaces/1001/",
+              "display": "client-1",
+              "device": {
+                "id": 59,
+                "url": "http://localhost:8000/api/dcim/devices/59/",
+                "display": "sim-remote-otn-b (SIM-AT-DCI-0012)",
+                "name": "sim-remote-otn-b",
+                "description": "SIMULATED Stage 18F DCI path B object - not real hardware"
+              },
+              "name": "client-1",
+              "description": "",
+              "cable": {
+                "id": 138,
+                "url": "http://localhost:8000/api/dcim/cables/138/",
+                "display": "SIM-DCI-B-PL-Z1",
+                "label": "SIM-DCI-B-PL-Z1",
+                "description": "SIMULATED remote client patch lead"
+              },
+              "_occupied": true
+            }
+          }
+        ],
+        "b_terminations": [
+          {
+            "object_type": "dcim.interface",
+            "object_id": 1008,
+            "object": {
+              "id": 1008,
+              "url": "http://localhost:8000/api/dcim/interfaces/1008/",
+              "display": "qsfp28-0/0/0",
+              "device": {
+                "id": 61,
+                "url": "http://localhost:8000/api/dcim/devices/61/",
+                "display": "sim-remote-dci-rtr-b (SIM-AT-DCI-0014)",
+                "name": "sim-remote-dci-rtr-b",
+                "description": "SIMULATED Stage 18F DCI path B object - not real hardware"
+              },
+              "name": "qsfp28-0/0/0",
+              "description": "",
+              "cable": {
+                "id": 138,
+                "url": "http://localhost:8000/api/dcim/cables/138/",
+                "display": "SIM-DCI-B-PL-Z1",
+                "label": "SIM-DCI-B-PL-Z1",
+                "description": "SIMULATED remote client patch lead"
+              },
+              "_occupied": true
+            }
+          }
+        ],
+        "status": {
+          "value": "connected",
+          "label": "Connected"
+        },
+        "label": "SIM-DCI-B-PL-Z1",
+        "length": 3.0,
+        "length_unit": {
+          "value": "m",
+          "label": "Meters"
+        },
+        "description": "SIMULATED remote client patch lead",
+        "owner": {
+          "id": 3,
+          "url": "http://localhost:8000/api/users/owners/3/",
+          "display": "DCO Operations",
+          "name": "DCO Operations",
+          "description": "Operates racks, physical infrastructure and server/storage hardware"
+        },
+        "tags": [
+          {
+            "id": 17,
+            "url": "http://localhost:8000/api/extras/tags/17/",
+            "display_url": "http://localhost:8000/extras/tags/17/",
+            "display": "SIM DCI",
+            "name": "SIM DCI",
+            "slug": "sim-dci",
+            "color": "673ab7"
+          }
+        ],
+        "custom_fields": {
+          "change_ticket": "CHG-18F-4-DCI-CIRCUITS"
+        },
+        "last_updated": "2026-12-05T21:41:41.708055Z"
+      },
+      "read_back_http_status": 200,
+      "read_back": {
+        "id": 138,
+        "url": "http://localhost:8000/api/dcim/cables/138/",
+        "type": "smf-os2",
+        "a_terminations": [
+          {
+            "object_type": "dcim.interface",
+            "object_id": 1001,
+            "object": {
+              "id": 1001,
+              "url": "http://localhost:8000/api/dcim/interfaces/1001/",
+              "display": "client-1",
+              "device": {
+                "id": 59,
+                "url": "http://localhost:8000/api/dcim/devices/59/",
+                "display": "sim-remote-otn-b (SIM-AT-DCI-0012)",
+                "name": "sim-remote-otn-b",
+                "description": "SIMULATED Stage 18F DCI path B object - not real hardware"
+              },
+              "name": "client-1",
+              "description": "",
+              "cable": {
+                "id": 138,
+                "url": "http://localhost:8000/api/dcim/cables/138/",
+                "display": "SIM-DCI-B-PL-Z1",
+                "label": "SIM-DCI-B-PL-Z1",
+                "description": "SIMULATED remote client patch lead"
+              },
+              "_occupied": true
+            }
+          }
+        ],
+        "b_terminations": [
+          {
+            "object_type": "dcim.interface",
+            "object_id": 1008,
+            "object": {
+              "id": 1008,
+              "url": "http://localhost:8000/api/dcim/interfaces/1008/",
+              "display": "qsfp28-0/0/0",
+              "device": {
+                "id": 61,
+                "url": "http://localhost:8000/api/dcim/devices/61/",
+                "display": "sim-remote-dci-rtr-b (SIM-AT-DCI-0014)",
+                "name": "sim-remote-dci-rtr-b",
+                "description": "SIMULATED Stage 18F DCI path B object - not real hardware"
+              },
+              "name": "qsfp28-0/0/0",
+              "description": "",
+              "cable": {
+                "id": 138,
+                "url": "http://localhost:8000/api/dcim/cables/138/",
+                "display": "SIM-DCI-B-PL-Z1",
+                "label": "SIM-DCI-B-PL-Z1",
+                "description": "SIMULATED remote client patch lead"
+              },
+              "_occupied": true
+            }
+          }
+        ],
+        "status": {
+          "value": "connected",
+          "label": "Connected"
+        },
+        "label": "SIM-DCI-B-PL-Z1",
+        "length": 3.0,
+        "length_unit": {
+          "value": "m",
+          "label": "Meters"
+        },
+        "description": "SIMULATED remote client patch lead",
+        "owner": {
+          "id": 3,
+          "url": "http://localhost:8000/api/users/owners/3/",
+          "display": "DCO Operations",
+          "name": "DCO Operations",
+          "description": "Operates racks, physical infrastructure and server/storage hardware"
+        },
+        "tags": [
+          {
+            "id": 17,
+            "url": "http://localhost:8000/api/extras/tags/17/",
+            "display_url": "http://localhost:8000/extras/tags/17/",
+            "display": "SIM DCI",
+            "name": "SIM DCI",
+            "slug": "sim-dci",
+            "color": "673ab7"
+          }
+        ],
+        "custom_fields": {
+          "change_ticket": "CHG-18F-4-DCI-CIRCUITS"
+        },
+        "last_updated": "2026-12-05T21:41:41.708055Z"
+      },
+      "outcome": "HTTP_SUCCESS_AND_CONVERGED",
+      "object_type": "dcim.cable",
+      "journal_entry": 1318
+    },
+    {
+      "kind": "create",
+      "endpoint": "circuits/circuit-terminations/",
+      "target": "SIM-DCI-SECONDARY|term-A",
+      "payload": {
+        "circuit": 2,
+        "term_side": "A",
+        "termination_type": "dcim.site",
+        "termination_id": 1,
+        "xconnect_id": "SIM-XC-A-0002",
+        "pp_info": "SIM-DEMARC-B port 1 (meet-me room, conceptual)",
+        "tags": [
+          17
+        ],
+        "description": "SIMULATED local demarcation of SIM-DCI-SECONDARY"
+      },
+      "previous": null,
+      "reason": "circuit termination SIM-DCI-SECONDARY A",
+      "http_status": 201,
+      "object_id": 3,
+      "http_response": {
+        "id": 3,
+        "url": "http://localhost:8000/api/circuits/circuit-terminations/3/",
+        "circuit": {
+          "id": 2,
+          "url": "http://localhost:8000/api/circuits/circuits/2/",
+          "display": "SIM-DCI-SECONDARY",
+          "cid": "SIM-DCI-SECONDARY",
+          "provider": {
+            "id": 1,
+            "url": "http://localhost:8000/api/circuits/providers/1/",
+            "display": "SIM-CARRIER-A",
+            "name": "SIM-CARRIER-A",
+            "slug": "sim-carrier-a",
+            "description": "SIMULATED fictitious carrier - no real carrier or customer data"
+          },
+          "description": "SIMULATED DCI path B: separate dark-fibre span carrying synthetic DWDM channel SIM-CH-02 (diversity is a simulated assumption)"
+        },
+        "term_side": "A",
+        "termination_type": "dcim.site",
+        "termination_id": 1,
+        "xconnect_id": "SIM-XC-A-0002",
+        "pp_info": "SIM-DEMARC-B port 1 (meet-me room, conceptual)",
+        "description": "SIMULATED local demarcation of SIM-DCI-SECONDARY",
+        "tags": [
+          {
+            "id": 17,
+            "url": "http://localhost:8000/api/extras/tags/17/",
+            "display_url": "http://localhost:8000/extras/tags/17/",
+            "display": "SIM DCI",
+            "name": "SIM DCI",
+            "slug": "sim-dci",
+            "color": "673ab7"
+          }
+        ],
+        "last_updated": "2026-12-05T21:42:54.490650Z"
+      },
+      "read_back_http_status": 200,
+      "read_back": {
+        "id": 3,
+        "url": "http://localhost:8000/api/circuits/circuit-terminations/3/",
+        "circuit": {
+          "id": 2,
+          "url": "http://localhost:8000/api/circuits/circuits/2/",
+          "display": "SIM-DCI-SECONDARY",
+          "cid": "SIM-DCI-SECONDARY",
+          "provider": {
+            "id": 1,
+            "url": "http://localhost:8000/api/circuits/providers/1/",
+            "display": "SIM-CARRIER-A",
+            "name": "SIM-CARRIER-A",
+            "slug": "sim-carrier-a",
+            "description": "SIMULATED fictitious carrier - no real carrier or customer data"
+          },
+          "description": "SIMULATED DCI path B: separate dark-fibre span carrying synthetic DWDM channel SIM-CH-02 (diversity is a simulated assumption)"
+        },
+        "term_side": "A",
+        "termination_type": "dcim.site",
+        "termination_id": 1,
+        "xconnect_id": "SIM-XC-A-0002",
+        "pp_info": "SIM-DEMARC-B port 1 (meet-me room, conceptual)",
+        "description": "SIMULATED local demarcation of SIM-DCI-SECONDARY",
+        "tags": [
+          {
+            "id": 17,
+            "url": "http://localhost:8000/api/extras/tags/17/",
+            "display_url": "http://localhost:8000/extras/tags/17/",
+            "display": "SIM DCI",
+            "name": "SIM DCI",
+            "slug": "sim-dci",
+            "color": "673ab7"
+          }
+        ],
+        "last_updated": "2026-12-05T21:42:54.490650Z"
+      },
+      "outcome": "HTTP_SUCCESS_AND_CONVERGED",
+      "object_type": "circuits.circuittermination",
+      "journal_entry": null
+    },
+    {
+      "kind": "create",
+      "endpoint": "circuits/circuit-terminations/",
+      "target": "SIM-DCI-SECONDARY|term-Z",
+      "payload": {
+        "circuit": 2,
+        "term_side": "Z",
+        "termination_type": "dcim.site",
+        "termination_id": 2,
+        "xconnect_id": "SIM-XC-Z-0002",
+        "pp_info": "SIM-REMOTE-DEMARC-B port 1 (conceptual)",
+        "tags": [
+          17
+        ],
+        "description": "SIMULATED remote demarcation of SIM-DCI-SECONDARY"
+      },
+      "previous": null,
+      "reason": "circuit termination SIM-DCI-SECONDARY Z",
+      "http_status": 201,
+      "object_id": 4,
+      "http_response": {
+        "id": 4,
+        "url": "http://localhost:8000/api/circuits/circuit-terminations/4/",
+        "circuit": {
+          "id": 2,
+          "url": "http://localhost:8000/api/circuits/circuits/2/",
+          "display": "SIM-DCI-SECONDARY",
+          "cid": "SIM-DCI-SECONDARY",
+          "provider": {
+            "id": 1,
+            "url": "http://localhost:8000/api/circuits/providers/1/",
+            "display": "SIM-CARRIER-A",
+            "name": "SIM-CARRIER-A",
+            "slug": "sim-carrier-a",
+            "description": "SIMULATED fictitious carrier - no real carrier or customer data"
+          },
+          "description": "SIMULATED DCI path B: separate dark-fibre span carrying synthetic DWDM channel SIM-CH-02 (diversity is a simulated assumption)"
+        },
+        "term_side": "Z",
+        "termination_type": "dcim.site",
+        "termination_id": 2,
+        "xconnect_id": "SIM-XC-Z-0002",
+        "pp_info": "SIM-REMOTE-DEMARC-B port 1 (conceptual)",
+        "description": "SIMULATED remote demarcation of SIM-DCI-SECONDARY",
+        "tags": [
+          {
+            "id": 17,
+            "url": "http://localhost:8000/api/extras/tags/17/",
+            "display_url": "http://localhost:8000/extras/tags/17/",
+            "display": "SIM DCI",
+            "name": "SIM DCI",
+            "slug": "sim-dci",
+            "color": "673ab7"
+          }
+        ],
+        "last_updated": "2026-12-05T21:42:55.154278Z"
+      },
+      "read_back_http_status": 200,
+      "read_back": {
+        "id": 4,
+        "url": "http://localhost:8000/api/circuits/circuit-terminations/4/",
+        "circuit": {
+          "id": 2,
+          "url": "http://localhost:8000/api/circuits/circuits/2/",
+          "display": "SIM-DCI-SECONDARY",
+          "cid": "SIM-DCI-SECONDARY",
+          "provider": {
+            "id": 1,
+            "url": "http://localhost:8000/api/circuits/providers/1/",
+            "display": "SIM-CARRIER-A",
+            "name": "SIM-CARRIER-A",
+            "slug": "sim-carrier-a",
+            "description": "SIMULATED fictitious carrier - no real carrier or customer data"
+          },
+          "description": "SIMULATED DCI path B: separate dark-fibre span carrying synthetic DWDM channel SIM-CH-02 (diversity is a simulated assumption)"
+        },
+        "term_side": "Z",
+        "termination_type": "dcim.site",
+        "termination_id": 2,
+        "xconnect_id": "SIM-XC-Z-0002",
+        "pp_info": "SIM-REMOTE-DEMARC-B port 1 (conceptual)",
+        "description": "SIMULATED remote demarcation of SIM-DCI-SECONDARY",
+        "tags": [
+          {
+            "id": 17,
+            "url": "http://localhost:8000/api/extras/tags/17/",
+            "display_url": "http://localhost:8000/extras/tags/17/",
+            "display": "SIM DCI",
+            "name": "SIM DCI",
+            "slug": "sim-dci",
+            "color": "673ab7"
+          }
+        ],
+        "last_updated": "2026-12-05T21:42:55.154278Z"
+      },
+      "outcome": "HTTP_SUCCESS_AND_CONVERGED",
+      "object_type": "circuits.circuittermination",
+      "journal_entry": null
+    },
+    {
+      "kind": "create",
+      "endpoint": "dcim/cables/",
+      "target": "SIM-DCI-B-XC-01|cable",
+      "payload": {
+        "a_terminations": [
+          {
+            "object_type": "dcim.rearport",
+            "object_id": 4
+          }
+        ],
+        "b_terminations": [
+          {
+            "object_type": "circuits.circuittermination",
+            "object_id": 3
+          }
+        ],
+        "type": "smf-os2",
+        "status": "connected",
+        "label": "SIM-DCI-B-XC-01",
+        "owner": 3,
+        "tags": [
+          17
+        ],
+        "description": "SIMULATED cross-connect DWDM line -> demarcation B (meet-me room, conceptual)",
+        "custom_fields": {
+          "change_ticket": "CHG-18F-4-DCI-CIRCUITS"
+        }
+      },
+      "previous": null,
+      "reason": "SIMULATED cross-connect DWDM line -> demarcation B (meet-me room, conceptual)",
+      "http_status": 201,
+      "object_id": 139,
+      "http_response": {
+        "id": 139,
+        "url": "http://localhost:8000/api/dcim/cables/139/",
+        "type": "smf-os2",
+        "a_terminations": [
+          {
+            "object_type": "dcim.rearport",
+            "object_id": 4,
+            "object": {
+              "id": 4,
+              "url": "http://localhost:8000/api/dcim/rear-ports/4/",
+              "display": "LINE",
+              "device": {
+                "id": 55,
+                "url": "http://localhost:8000/api/dcim/devices/55/",
+                "display": "sim-dwdm-b (SIM-AT-DCI-0008)",
+                "name": "sim-dwdm-b",
+                "description": "SIMULATED Stage 18F DCI path B object - not real hardware"
+              },
+              "name": "LINE",
+              "description": "",
+              "cable": {
+                "id": 139,
+                "url": "http://localhost:8000/api/dcim/cables/139/",
+                "display": "SIM-DCI-B-XC-01",
+                "label": "SIM-DCI-B-XC-01",
+                "description": "SIMULATED cross-connect DWDM line -> demarcation B (meet-me room, conceptual)"
+              },
+              "_occupied": true
+            }
+          }
+        ],
+        "b_terminations": [
+          {
+            "object_type": "circuits.circuittermination",
+            "object_id": 3,
+            "object": {
+              "id": 3,
+              "url": "http://localhost:8000/api/circuits/circuit-terminations/3/",
+              "display": "SIM-DCI-SECONDARY: Termination A",
+              "circuit": {
+                "id": 2,
+                "url": "http://localhost:8000/api/circuits/circuits/2/",
+                "display": "SIM-DCI-SECONDARY",
+                "cid": "SIM-DCI-SECONDARY",
+                "provider": {
+                  "id": 1,
+                  "url": "http://localhost:8000/api/circuits/providers/1/",
+                  "display": "SIM-CARRIER-A",
+                  "name": "SIM-CARRIER-A",
+                  "slug": "sim-carrier-a",
+                  "description": "SIMULATED fictitious carrier - no real carrier or customer data"
+                },
+                "description": "SIMULATED DCI path B: separate dark-fibre span carrying synthetic DWDM channel SIM-CH-02 (diversity is a simulated assumption)"
+              },
+              "term_side": "A",
+              "description": "SIMULATED local demarcation of SIM-DCI-SECONDARY",
+              "cable": {
+                "id": 139,
+                "url": "http://localhost:8000/api/dcim/cables/139/",
+                "display": "SIM-DCI-B-XC-01",
+                "label": "SIM-DCI-B-XC-01",
+                "description": "SIMULATED cross-connect DWDM line -> demarcation B (meet-me room, conceptual)"
+              },
+              "_occupied": true
+            }
+          }
+        ],
+        "status": {
+          "value": "connected",
+          "label": "Connected"
+        },
+        "label": "SIM-DCI-B-XC-01",
+        "description": "SIMULATED cross-connect DWDM line -> demarcation B (meet-me room, conceptual)",
+        "owner": {
+          "id": 3,
+          "url": "http://localhost:8000/api/users/owners/3/",
+          "display": "DCO Operations",
+          "name": "DCO Operations",
+          "description": "Operates racks, physical infrastructure and server/storage hardware"
+        },
+        "tags": [
+          {
+            "id": 17,
+            "url": "http://localhost:8000/api/extras/tags/17/",
+            "display_url": "http://localhost:8000/extras/tags/17/",
+            "display": "SIM DCI",
+            "name": "SIM DCI",
+            "slug": "sim-dci",
+            "color": "673ab7"
+          }
+        ],
+        "custom_fields": {
+          "change_ticket": "CHG-18F-4-DCI-CIRCUITS"
+        },
+        "last_updated": "2026-12-05T21:44:01.664269Z"
+      },
+      "read_back_http_status": 200,
+      "read_back": {
+        "id": 139,
+        "url": "http://localhost:8000/api/dcim/cables/139/",
+        "type": "smf-os2",
+        "a_terminations": [
+          {
+            "object_type": "dcim.rearport",
+            "object_id": 4,
+            "object": {
+              "id": 4,
+              "url": "http://localhost:8000/api/dcim/rear-ports/4/",
+              "display": "LINE",
+              "device": {
+                "id": 55,
+                "url": "http://localhost:8000/api/dcim/devices/55/",
+                "display": "sim-dwdm-b (SIM-AT-DCI-0008)",
+                "name": "sim-dwdm-b",
+                "description": "SIMULATED Stage 18F DCI path B object - not real hardware"
+              },
+              "name": "LINE",
+              "description": "",
+              "cable": {
+                "id": 139,
+                "url": "http://localhost:8000/api/dcim/cables/139/",
+                "display": "SIM-DCI-B-XC-01",
+                "label": "SIM-DCI-B-XC-01",
+                "description": "SIMULATED cross-connect DWDM line -> demarcation B (meet-me room, conceptual)"
+              },
+              "_occupied": true
+            }
+          }
+        ],
+        "b_terminations": [
+          {
+            "object_type": "circuits.circuittermination",
+            "object_id": 3,
+            "object": {
+              "id": 3,
+              "url": "http://localhost:8000/api/circuits/circuit-terminations/3/",
+              "display": "SIM-DCI-SECONDARY: Termination A",
+              "circuit": {
+                "id": 2,
+                "url": "http://localhost:8000/api/circuits/circuits/2/",
+                "display": "SIM-DCI-SECONDARY",
+                "cid": "SIM-DCI-SECONDARY",
+                "provider": {
+                  "id": 1,
+                  "url": "http://localhost:8000/api/circuits/providers/1/",
+                  "display": "SIM-CARRIER-A",
+                  "name": "SIM-CARRIER-A",
+                  "slug": "sim-carrier-a",
+                  "description": "SIMULATED fictitious carrier - no real carrier or customer data"
+                },
+                "description": "SIMULATED DCI path B: separate dark-fibre span carrying synthetic DWDM channel SIM-CH-02 (diversity is a simulated assumption)"
+              },
+              "term_side": "A",
+              "description": "SIMULATED local demarcation of SIM-DCI-SECONDARY",
+              "cable": {
+                "id": 139,
+                "url": "http://localhost:8000/api/dcim/cables/139/",
+                "display": "SIM-DCI-B-XC-01",
+                "label": "SIM-DCI-B-XC-01",
+                "description": "SIMULATED cross-connect DWDM line -> demarcation B (meet-me room, conceptual)"
+              },
+              "_occupied": true
+            }
+          }
+        ],
+        "status": {
+          "value": "connected",
+          "label": "Connected"
+        },
+        "label": "SIM-DCI-B-XC-01",
+        "description": "SIMULATED cross-connect DWDM line -> demarcation B (meet-me room, conceptual)",
+        "owner": {
+          "id": 3,
+          "url": "http://localhost:8000/api/users/owners/3/",
+          "display": "DCO Operations",
+          "name": "DCO Operations",
+          "description": "Operates racks, physical infrastructure and server/storage hardware"
+        },
+        "tags": [
+          {
+            "id": 17,
+            "url": "http://localhost:8000/api/extras/tags/17/",
+            "display_url": "http://localhost:8000/extras/tags/17/",
+            "display": "SIM DCI",
+            "name": "SIM DCI",
+            "slug": "sim-dci",
+            "color": "673ab7"
+          }
+        ],
+        "custom_fields": {
+          "change_ticket": "CHG-18F-4-DCI-CIRCUITS"
+        },
+        "last_updated": "2026-12-05T21:44:01.664269Z"
+      },
+      "outcome": "HTTP_SUCCESS_AND_CONVERGED",
+      "object_type": "dcim.cable",
+      "journal_entry": 1319
+    },
+    {
+      "kind": "create",
+      "endpoint": "dcim/cables/",
+      "target": "SIM-DCI-B-XC-Z1|cable",
+      "payload": {
+        "a_terminations": [
+          {
+            "object_type": "circuits.circuittermination",
+            "object_id": 4
+          }
+        ],
+        "b_terminations": [
+          {
+            "object_type": "dcim.rearport",
+            "object_id": 6
+          }
+        ],
+        "type": "smf-os2",
+        "status": "connected",
+        "label": "SIM-DCI-B-XC-Z1",
+        "owner": 3,
+        "tags": [
+          17
+        ],
+        "description": "SIMULATED remote cross-connect demarcation Z -> remote DWDM line",
+        "custom_fields": {
+          "change_ticket": "CHG-18F-4-DCI-CIRCUITS"
+        }
+      },
+      "previous": null,
+      "reason": "SIMULATED remote cross-connect demarcation Z -> remote DWDM line",
+      "http_status": 201,
+      "object_id": 140,
+      "http_response": {
+        "id": 140,
+        "url": "http://localhost:8000/api/dcim/cables/140/",
+        "type": "smf-os2",
+        "a_terminations": [
+          {
+            "object_type": "circuits.circuittermination",
+            "object_id": 4,
+            "object": {
+              "id": 4,
+              "url": "http://localhost:8000/api/circuits/circuit-terminations/4/",
+              "display": "SIM-DCI-SECONDARY: Termination Z",
+              "circuit": {
+                "id": 2,
+                "url": "http://localhost:8000/api/circuits/circuits/2/",
+                "display": "SIM-DCI-SECONDARY",
+                "cid": "SIM-DCI-SECONDARY",
+                "provider": {
+                  "id": 1,
+                  "url": "http://localhost:8000/api/circuits/providers/1/",
+                  "display": "SIM-CARRIER-A",
+                  "name": "SIM-CARRIER-A",
+                  "slug": "sim-carrier-a",
+                  "description": "SIMULATED fictitious carrier - no real carrier or customer data"
+                },
+                "description": "SIMULATED DCI path B: separate dark-fibre span carrying synthetic DWDM channel SIM-CH-02 (diversity is a simulated assumption)"
+              },
+              "term_side": "Z",
+              "description": "SIMULATED remote demarcation of SIM-DCI-SECONDARY",
+              "cable": {
+                "id": 140,
+                "url": "http://localhost:8000/api/dcim/cables/140/",
+                "display": "SIM-DCI-B-XC-Z1",
+                "label": "SIM-DCI-B-XC-Z1",
+                "description": "SIMULATED remote cross-connect demarcation Z -> remote DWDM line"
+              },
+              "_occupied": true
+            }
+          }
+        ],
+        "b_terminations": [
+          {
+            "object_type": "dcim.rearport",
+            "object_id": 6,
+            "object": {
+              "id": 6,
+              "url": "http://localhost:8000/api/dcim/rear-ports/6/",
+              "display": "LINE",
+              "device": {
+                "id": 57,
+                "url": "http://localhost:8000/api/dcim/devices/57/",
+                "display": "sim-remote-dwdm-b (SIM-AT-DCI-0010)",
+                "name": "sim-remote-dwdm-b",
+                "description": "SIMULATED Stage 18F DCI path B object - not real hardware"
+              },
+              "name": "LINE",
+              "description": "",
+              "cable": {
+                "id": 140,
+                "url": "http://localhost:8000/api/dcim/cables/140/",
+                "display": "SIM-DCI-B-XC-Z1",
+                "label": "SIM-DCI-B-XC-Z1",
+                "description": "SIMULATED remote cross-connect demarcation Z -> remote DWDM line"
+              },
+              "_occupied": true
+            }
+          }
+        ],
+        "status": {
+          "value": "connected",
+          "label": "Connected"
+        },
+        "label": "SIM-DCI-B-XC-Z1",
+        "description": "SIMULATED remote cross-connect demarcation Z -> remote DWDM line",
+        "owner": {
+          "id": 3,
+          "url": "http://localhost:8000/api/users/owners/3/",
+          "display": "DCO Operations",
+          "name": "DCO Operations",
+          "description": "Operates racks, physical infrastructure and server/storage hardware"
+        },
+        "tags": [
+          {
+            "id": 17,
+            "url": "http://localhost:8000/api/extras/tags/17/",
+            "display_url": "http://localhost:8000/extras/tags/17/",
+            "display": "SIM DCI",
+            "name": "SIM DCI",
+            "slug": "sim-dci",
+            "color": "673ab7"
+          }
+        ],
+        "custom_fields": {
+          "change_ticket": "CHG-18F-4-DCI-CIRCUITS"
+        },
+        "last_updated": "2026-12-05T21:44:03.612662Z"
+      },
+      "read_back_http_status": 200,
+      "read_back": {
+        "id": 140,
+        "url": "http://localhost:8000/api/dcim/cables/140/",
+        "type": "smf-os2",
+        "a_terminations": [
+          {
+            "object_type": "circuits.circuittermination",
+            "object_id": 4,
+            "object": {
+              "id": 4,
+              "url": "http://localhost:8000/api/circuits/circuit-terminations/4/",
+              "display": "SIM-DCI-SECONDARY: Termination Z",
+              "circuit": {
+                "id": 2,
+                "url": "http://localhost:8000/api/circuits/circuits/2/",
+                "display": "SIM-DCI-SECONDARY",
+                "cid": "SIM-DCI-SECONDARY",
+                "provider": {
+                  "id": 1,
+                  "url": "http://localhost:8000/api/circuits/providers/1/",
+                  "display": "SIM-CARRIER-A",
+                  "name": "SIM-CARRIER-A",
+                  "slug": "sim-carrier-a",
+                  "description": "SIMULATED fictitious carrier - no real carrier or customer data"
+                },
+                "description": "SIMULATED DCI path B: separate dark-fibre span carrying synthetic DWDM channel SIM-CH-02 (diversity is a simulated assumption)"
+              },
+              "term_side": "Z",
+              "description": "SIMULATED remote demarcation of SIM-DCI-SECONDARY",
+              "cable": {
+                "id": 140,
+                "url": "http://localhost:8000/api/dcim/cables/140/",
+                "display": "SIM-DCI-B-XC-Z1",
+                "label": "SIM-DCI-B-XC-Z1",
+                "description": "SIMULATED remote cross-connect demarcation Z -> remote DWDM line"
+              },
+              "_occupied": true
+            }
+          }
+        ],
+        "b_terminations": [
+          {
+            "object_type": "dcim.rearport",
+            "object_id": 6,
+            "object": {
+              "id": 6,
+              "url": "http://localhost:8000/api/dcim/rear-ports/6/",
+              "display": "LINE",
+              "device": {
+                "id": 57,
+                "url": "http://localhost:8000/api/dcim/devices/57/",
+                "display": "sim-remote-dwdm-b (SIM-AT-DCI-0010)",
+                "name": "sim-remote-dwdm-b",
+                "description": "SIMULATED Stage 18F DCI path B object - not real hardware"
+              },
+              "name": "LINE",
+              "description": "",
+              "cable": {
+                "id": 140,
+                "url": "http://localhost:8000/api/dcim/cables/140/",
+                "display": "SIM-DCI-B-XC-Z1",
+                "label": "SIM-DCI-B-XC-Z1",
+                "description": "SIMULATED remote cross-connect demarcation Z -> remote DWDM line"
+              },
+              "_occupied": true
+            }
+          }
+        ],
+        "status": {
+          "value": "connected",
+          "label": "Connected"
+        },
+        "label": "SIM-DCI-B-XC-Z1",
+        "description": "SIMULATED remote cross-connect demarcation Z -> remote DWDM line",
+        "owner": {
+          "id": 3,
+          "url": "http://localhost:8000/api/users/owners/3/",
+          "display": "DCO Operations",
+          "name": "DCO Operations",
+          "description": "Operates racks, physical infrastructure and server/storage hardware"
+        },
+        "tags": [
+          {
+            "id": 17,
+            "url": "http://localhost:8000/api/extras/tags/17/",
+            "display_url": "http://localhost:8000/extras/tags/17/",
+            "display": "SIM DCI",
+            "name": "SIM DCI",
+            "slug": "sim-dci",
+            "color": "673ab7"
+          }
+        ],
+        "custom_fields": {
+          "change_ticket": "CHG-18F-4-DCI-CIRCUITS"
+        },
+        "last_updated": "2026-12-05T21:44:03.612662Z"
+      },
+      "outcome": "HTTP_SUCCESS_AND_CONVERGED",
+      "object_type": "dcim.cable",
+      "journal_entry": 1320
+    }
+  ],
+  "remaining_operations": [],
+  "blocked": [],
+  "outcomes": {
+    "HTTP_SUCCESS_AND_CONVERGED": 14,
+    "BLOCKED_BY_POLICY": 0
+  },
+  "constraints": [],
+  "retry_suppressed": [],
+  "max_attempts_per_target_action": 1,
+  "invariants_before": {
+    "canonical_address_set_sha256": "c01f9570e4ad805d681322294f5d35b0c0a4df6afbcf3b37b584559db9c1a286",
+    "canonical_matches_baseline": true,
+    "canonical_count": 120,
+    "canonical_csv_sha256_ok": true,
+    "prefix14_utilisation": 47.2441,
+    "ip_address_count": 221,
+    "cable_count": 129,
+    "changelog_total": 6303,
+    "changelog_deletes": 291,
+    "brownfield_sha256": "4f7ac1e4f19c2a7ddb1a4eb1b347a5b7a4a668f84d78d172d7435ba074a8ac55",
+    "protected_sha256": "8d8ba2474aa23ca79db66769b2fcbf71ca0ac690dfa10f875ca314ce2e139fd5",
+    "protected_component_sha256": {
+      "fabric_cables": "333e7957810fe197",
+      "brk_non_mgmt_interfaces": "9b3469a25a55c02c",
+      "brk_devices_identity": "21aff6c9c1793f8a",
+      "underlay_and_loopback_ips": "6928b3033c6b3fba",
+      "asns": "e86b1fd6bcfde136",
+      "config_contexts": "8689e70c6a463020",
+      "prefixes_semantic": "5486a647e2e03bb6",
+      "vlans": "d06f1b25d0a938b9",
+      "ip_ranges": "7072950bc3af617e",
+      "cisco_dell_device_types": "322a6b75d9b0fb00",
+      "cisco_dell_templates": "a6cc464f33ce97d6",
+      "oob_console_cables": "100d3f4e09282e9b",
+      "oob_ips": "8033e5893aac15c8",
+      "primary_ip4": "7ae6a815b95bcd8a",
+      "power_topology": "c8238f1564825305",
+      "cooling_topology": "6173647fc531a618"
+    },
+    "brownfield_counts": {
+      "devices": 7,
+      "interfaces": 7,
+      "console_ports": 0,
+      "power_ports": 0,
+      "ips": 7
+    },
+    "protected_counts": {
+      "fabric_cables": 28,
+      "brk_non_mgmt_interfaces": 904,
+      "brk_devices_identity": 16,
+      "underlay_and_loopback_ips": 72,
+      "asns": 16,
+      "config_contexts": 1,
+      "prefixes_semantic": 53,
+      "vlans": 10,
+      "ip_ranges": 10,
+      "cisco_dell_device_types": 4,
+      "cisco_dell_templates": 128,
+      "oob_console_cables": 34,
+      "oob_ips": 22,
+      "primary_ip4": 20,
+      "power_topology": 118,
+      "cooling_topology": 40
+    },
+    "preexisting_ips_sha256": "00c889e31ab767d76b6318a8523df7ed98a01c494408c58e850213297ff02397",
+    "preexisting_ip_count": 219,
+    "simulated_asset_ips": [
+      "10.10.10.40/24",
+      "10.10.10.41/24"
+    ],
+    "legacy_18c_protected_sha256": "6a21baf3c0b4b76038ce478e1682c7a013b704ee474f7927226c9b0aa08bfdac",
+    "legacy_18c_protected_component_sha256": {
+      "fabric_cables": "5fe9f66a2e2d38cc",
+      "brk_non_mgmt_interfaces": "9b3469a25a55c02c",
+      "brk_devices_identity": "be72376d823d0a8d",
+      "underlay_and_loopback_ips": "6928b3033c6b3fba",
+      "asns": "e86b1fd6bcfde136",
+      "config_contexts": "8689e70c6a463020",
+      "prefixes": "a14ac67ab2ca63a9",
+      "vlans": "d06f1b25d0a938b9",
+      "ip_ranges": "7072950bc3af617e",
+      "cisco_dell_device_types": "322a6b75d9b0fb00",
+      "cisco_dell_templates": "a6cc464f33ce97d6",
+      "oob_console_cables": "f8351299d3228c24",
+      "oob_ips": "875d551519bf8cdf",
+      "primary_ip4": "7ae6a815b95bcd8a"
+    },
+    "legacy_18c_protected_component_sha256_display_reverted": {
+      "fabric_cables": "d8b8f100ae573626",
+      "brk_non_mgmt_interfaces": "9b3469a25a55c02c",
+      "brk_devices_identity": "be72376d823d0a8d",
+      "underlay_and_loopback_ips": "6928b3033c6b3fba",
+      "asns": "e86b1fd6bcfde136",
+      "config_contexts": "8689e70c6a463020",
+      "prefixes": "a14ac67ab2ca63a9",
+      "vlans": "d06f1b25d0a938b9",
+      "ip_ranges": "7072950bc3af617e",
+      "cisco_dell_device_types": "322a6b75d9b0fb00",
+      "cisco_dell_templates": "a6cc464f33ce97d6",
+      "oob_console_cables": "540d6867f616b6f2",
+      "oob_ips": "875d551519bf8cdf",
+      "primary_ip4": "7ae6a815b95bcd8a"
+    },
+    "protected_definition": "18D-r2 (see stage18d_engine.py docstring)"
+  },
+  "invariants_after": {
+    "canonical_address_set_sha256": "c01f9570e4ad805d681322294f5d35b0c0a4df6afbcf3b37b584559db9c1a286",
+    "canonical_matches_baseline": true,
+    "canonical_count": 120,
+    "canonical_csv_sha256_ok": true,
+    "prefix14_utilisation": 47.2441,
+    "ip_address_count": 221,
+    "cable_count": 140,
+    "changelog_total": 6384,
+    "changelog_deletes": 291,
+    "brownfield_sha256": "4f7ac1e4f19c2a7ddb1a4eb1b347a5b7a4a668f84d78d172d7435ba074a8ac55",
+    "protected_sha256": "8d8ba2474aa23ca79db66769b2fcbf71ca0ac690dfa10f875ca314ce2e139fd5",
+    "protected_component_sha256": {
+      "fabric_cables": "333e7957810fe197",
+      "brk_non_mgmt_interfaces": "9b3469a25a55c02c",
+      "brk_devices_identity": "21aff6c9c1793f8a",
+      "underlay_and_loopback_ips": "6928b3033c6b3fba",
+      "asns": "e86b1fd6bcfde136",
+      "config_contexts": "8689e70c6a463020",
+      "prefixes_semantic": "5486a647e2e03bb6",
+      "vlans": "d06f1b25d0a938b9",
+      "ip_ranges": "7072950bc3af617e",
+      "cisco_dell_device_types": "322a6b75d9b0fb00",
+      "cisco_dell_templates": "a6cc464f33ce97d6",
+      "oob_console_cables": "100d3f4e09282e9b",
+      "oob_ips": "8033e5893aac15c8",
+      "primary_ip4": "7ae6a815b95bcd8a",
+      "power_topology": "c8238f1564825305",
+      "cooling_topology": "6173647fc531a618"
+    },
+    "brownfield_counts": {
+      "devices": 7,
+      "interfaces": 7,
+      "console_ports": 0,
+      "power_ports": 0,
+      "ips": 7
+    },
+    "protected_counts": {
+      "fabric_cables": 28,
+      "brk_non_mgmt_interfaces": 904,
+      "brk_devices_identity": 16,
+      "underlay_and_loopback_ips": 72,
+      "asns": 16,
+      "config_contexts": 1,
+      "prefixes_semantic": 53,
+      "vlans": 10,
+      "ip_ranges": 10,
+      "cisco_dell_device_types": 4,
+      "cisco_dell_templates": 128,
+      "oob_console_cables": 34,
+      "oob_ips": 22,
+      "primary_ip4": 20,
+      "power_topology": 118,
+      "cooling_topology": 40
+    },
+    "preexisting_ips_sha256": "00c889e31ab767d76b6318a8523df7ed98a01c494408c58e850213297ff02397",
+    "preexisting_ip_count": 219,
+    "simulated_asset_ips": [
+      "10.10.10.40/24",
+      "10.10.10.41/24"
+    ],
+    "legacy_18c_protected_sha256": "6a21baf3c0b4b76038ce478e1682c7a013b704ee474f7927226c9b0aa08bfdac",
+    "legacy_18c_protected_component_sha256": {
+      "fabric_cables": "5fe9f66a2e2d38cc",
+      "brk_non_mgmt_interfaces": "9b3469a25a55c02c",
+      "brk_devices_identity": "be72376d823d0a8d",
+      "underlay_and_loopback_ips": "6928b3033c6b3fba",
+      "asns": "e86b1fd6bcfde136",
+      "config_contexts": "8689e70c6a463020",
+      "prefixes": "a14ac67ab2ca63a9",
+      "vlans": "d06f1b25d0a938b9",
+      "ip_ranges": "7072950bc3af617e",
+      "cisco_dell_device_types": "322a6b75d9b0fb00",
+      "cisco_dell_templates": "a6cc464f33ce97d6",
+      "oob_console_cables": "f8351299d3228c24",
+      "oob_ips": "875d551519bf8cdf",
+      "primary_ip4": "7ae6a815b95bcd8a"
+    },
+    "legacy_18c_protected_component_sha256_display_reverted": {
+      "fabric_cables": "d8b8f100ae573626",
+      "brk_non_mgmt_interfaces": "9b3469a25a55c02c",
+      "brk_devices_identity": "be72376d823d0a8d",
+      "underlay_and_loopback_ips": "6928b3033c6b3fba",
+      "asns": "e86b1fd6bcfde136",
+      "config_contexts": "8689e70c6a463020",
+      "prefixes": "a14ac67ab2ca63a9",
+      "vlans": "d06f1b25d0a938b9",
+      "ip_ranges": "7072950bc3af617e",
+      "cisco_dell_device_types": "322a6b75d9b0fb00",
+      "cisco_dell_templates": "a6cc464f33ce97d6",
+      "oob_console_cables": "540d6867f616b6f2",
+      "oob_ips": "875d551519bf8cdf",
+      "primary_ip4": "7ae6a815b95bcd8a"
+    },
+    "protected_definition": "18D-r2 (see stage18d_engine.py docstring)"
+  },
+  "invariant_checks": {
+    "t01_t10": true,
+    "no_deletes": true,
+    "preexisting_ips_unchanged": true,
+    "brownfield_unchanged": true,
+    "protected_unchanged": true,
+    "protected_equals_r2_baseline": true,
+    "ip_address_count_unchanged": true
+  },
+  "validation_detail": {
+    "transport_trace_A": {
+      "hops": [
+        [
+          "sim-otn-a",
+          "interface",
+          "line-1"
+        ],
+        [
+          "sim-dwdm-a",
+          "frontport",
+          "SIM-CH-01"
+        ],
+        [
+          "sim-dwdm-a",
+          "rearport",
+          "LINE"
+        ],
+        [
+          "circuit",
+          "SIM-DCI-PRIMARY",
+          "A"
+        ],
+        [
+          "circuit",
+          "SIM-DCI-PRIMARY",
+          "Z"
+        ],
+        [
+          "sim-remote-dwdm-a",
+          "rearport",
+          "LINE"
+        ],
+        [
+          "sim-remote-dwdm-a",
+          "frontport",
+          "SIM-CH-01"
+        ],
+        [
+          "sim-remote-otn-a",
+          "interface",
+          "line-1"
+        ]
+      ],
+      "cables": [
+        {
+          "label": "SIM-DCI-A-OPT-01",
+          "type": "smf-os2"
+        },
+        {
+          "label": "SIM-DCI-A-XC-01",
+          "type": "smf-os2"
+        },
+        {
+          "label": "SIM-DCI-A-XC-Z1",
+          "type": "smf-os2"
+        },
+        {
+          "label": "SIM-DCI-A-OPT-Z1",
+          "type": "smf-os2"
+        }
+      ],
+      "far_end": [
+        "sim-remote-otn-a",
+        "interface",
+        "line-1"
+      ]
+    },
+    "transport_trace_B": {
+      "hops": [
+        [
+          "sim-otn-b",
+          "interface",
+          "line-1"
+        ],
+        [
+          "sim-dwdm-b",
+          "frontport",
+          "SIM-CH-02"
+        ],
+        [
+          "sim-dwdm-b",
+          "rearport",
+          "LINE"
+        ],
+        [
+          "circuit",
+          "SIM-DCI-SECONDARY",
+          "A"
+        ],
+        [
+          "circuit",
+          "SIM-DCI-SECONDARY",
+          "Z"
+        ],
+        [
+          "sim-remote-dwdm-b",
+          "rearport",
+          "LINE"
+        ],
+        [
+          "sim-remote-dwdm-b",
+          "frontport",
+          "SIM-CH-02"
+        ],
+        [
+          "sim-remote-otn-b",
+          "interface",
+          "line-1"
+        ]
+      ],
+      "cables": [
+        {
+          "label": "SIM-DCI-B-OPT-01",
+          "type": "smf-os2"
+        },
+        {
+          "label": "SIM-DCI-B-XC-01",
+          "type": "smf-os2"
+        },
+        {
+          "label": "SIM-DCI-B-XC-Z1",
+          "type": "smf-os2"
+        },
+        {
+          "label": "SIM-DCI-B-OPT-Z1",
+          "type": "smf-os2"
+        }
+      ],
+      "far_end": [
+        "sim-remote-otn-b",
+        "interface",
+        "line-1"
+      ]
+    },
+    "items": {
+      "SIM-DCI-A-OPT-01": true,
+      "SIM-DCI-A-XC-01": true,
+      "SIM-DCI-A-XC-Z1": true,
+      "SIM-DCI-A-OPT-Z1": true,
+      "SIM-DCI-A-PL-Z1": true,
+      "SIM-DCI-B-PL-01": true,
+      "SIM-DCI-B-OPT-01": true,
+      "SIM-DCI-B-XC-01": true,
+      "SIM-DCI-B-XC-Z1": true,
+      "SIM-DCI-B-OPT-Z1": true,
+      "SIM-DCI-B-PL-Z1": true,
+      "SIM-DCI-PRIMARY:A": true,
+      "SIM-DCI-PRIMARY:Z": true,
+      "SIM-DCI-SECONDARY:A": true,
+      "SIM-DCI-SECONDARY:Z": true,
+      "transport_trace_A": true,
+      "transport_trace_B": true
+    },
+    "scope": {
+      "unit": "F4 cables/terminations/traces valid",
+      "expected": 17,
+      "current": 17
+    },
+    "pass": true
+  },
+  "canary_targets": [
+    "SIM-DCI-PRIMARY"
+  ],
+  "protected_baseline": {
+    "artifact": null
+  }
+}

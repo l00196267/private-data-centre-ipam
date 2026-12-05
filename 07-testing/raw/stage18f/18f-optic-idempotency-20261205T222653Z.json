@@ -1,0 +1,467 @@
+{
+  "stage": "18F-8",
+  "scenario": "optic",
+  "mode": "idempotency",
+  "timestamp_utc": "20261205T222653Z",
+  "result": "PASS",
+  "ticket": "TT-18F-0001",
+  "replacement_ticket": "RPL-18F-0001",
+  "change_reference": "CHG-18F-8-OPTIC-FAILURE",
+  "device": "sim-dci-rtr-a",
+  "events": {
+    "failure": {
+      "event_id": "EVT-18F-0001",
+      "timestamp": "2026-12-05T13:00:00Z",
+      "device": "sim-dci-rtr-a",
+      "component": "OPT-qsfp28-0/0/0",
+      "event_type": "optic_tx_rx_power_low",
+      "severity": "major",
+      "observed_state": "degraded",
+      "source": "SIMULATED_MONITORING",
+      "correlation_key": "sim-dci-rtr-a:qsfp28-0/0/0:optic",
+      "measurement_set": "failure",
+      "message": "SIMULATED: local optic TX and far-end RX below expected range; LLDP neighbour lost on DCI path A"
+    },
+    "duplicate": {
+      "event_id": "EVT-18F-0002",
+      "timestamp": "2026-12-05T13:00:30Z",
+      "device": "sim-dci-rtr-a",
+      "component": "OPT-qsfp28-0/0/0",
+      "event_type": "optic_tx_rx_power_low",
+      "severity": "major",
+      "observed_state": "degraded",
+      "source": "SIMULATED_MONITORING",
+      "correlation_key": "sim-dci-rtr-a:qsfp28-0/0/0:optic",
+      "measurement_set": "failure",
+      "message": "SIMULATED duplicate alarm for the same optic (must be de-duplicated)"
+    },
+    "clear": {
+      "event_id": "EVT-18F-0003",
+      "timestamp": "2026-12-05T13:40:00Z",
+      "device": "sim-dci-rtr-a",
+      "component": "OPT-qsfp28-0/0/0-R1",
+      "event_type": "optic_tx_rx_power_normal",
+      "severity": "info",
+      "observed_state": "healthy",
+      "source": "SIMULATED_MONITORING",
+      "correlation_key": "sim-dci-rtr-a:qsfp28-0/0/0:optic",
+      "measurement_set": "after_remediation",
+      "message": "SIMULATED: TX/RX within expected range after optic replacement; LLDP expected neighbour observed"
+    }
+  },
+  "labels": {
+    "monitoring": "SIMULATED_MONITORING",
+    "remediation": "SIMULATED_REMEDIATION",
+    "measurements": "SIMULATED fixture values (config/stage18f-optical-fixtures.json), never live telemetry",
+    "ticketing": "simulated priority TT represented in the Source of Truth (no external ITSM)"
+  },
+  "state_machine": "64-stage18e-failure-workflows.steps() (18E transition table, reused unchanged)",
+  "steps_already_done": [
+    1,
+    3,
+    4,
+    5,
+    6,
+    7,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16
+  ],
+  "records": [
+    {
+      "step": 2,
+      "name": "DUPLICATE_EVENT_DEDUPLICATED",
+      "status": "PENDING"
+    },
+    {
+      "step": 8,
+      "name": "UNAUTHORISED_REPLACEMENT_ATTEMPT_BLOCKED",
+      "status": "PENDING"
+    }
+  ],
+  "policy_blocks": [],
+  "deduplication": [],
+  "blocked": [],
+  "stop": null,
+  "remaining_steps": [],
+  "final_state": {
+    "health_state": "healthy",
+    "readiness_state": "ready",
+    "tt_state": "closed",
+    "incident_ticket": "TT-18F-0001",
+    "replacement_state": "return_to_service",
+    "replacement_authorized": true,
+    "lifecycle_state": "active",
+    "commissioning_state": "complete"
+  },
+  "expected_final_state": {
+    "health_state": "healthy",
+    "readiness_state": "ready",
+    "tt_state": "closed",
+    "incident_ticket": "TT-18F-0001",
+    "replacement_state": "return_to_service",
+    "lifecycle_state": "active"
+  },
+  "final_state_ok": true,
+  "optics": {
+    "OPT-qsfp28-0/0/0": "decommissioning",
+    "OPT-qsfp28-0/0/0-R1": "active"
+  },
+  "path_A": {
+    "ready": true,
+    "reasons": [],
+    "checks": {
+      "segment_local-client_traced": true,
+      "segment_optical-transport_traced": true,
+      "segment_remote-client_traced": true,
+      "circuit_active": true,
+      "circuit_provider_sim": true,
+      "circuit_terminations_a_z_cabled": true,
+      "demarcation_xconnect_recorded": true,
+      "transport_passes_channel_and_circuit": true,
+      "optics_present_on_every_path_interface": true,
+      "devices_present": true,
+      "devices_lifecycle_active": true,
+      "devices_healthy": true,
+      "no_open_tt": true,
+      "owner_known": true,
+      "optical_tx_rx_in_simulated_range": true,
+      "lldp_expected_neighbour_observed": true
+    },
+    "measurement_set": "after_remediation"
+  },
+  "path_B": {
+    "ready": true,
+    "reasons": [],
+    "checks": {
+      "segment_local-client_traced": true,
+      "segment_optical-transport_traced": true,
+      "segment_remote-client_traced": true,
+      "circuit_active": true,
+      "circuit_provider_sim": true,
+      "circuit_terminations_a_z_cabled": true,
+      "demarcation_xconnect_recorded": true,
+      "transport_passes_channel_and_circuit": true,
+      "optics_present_on_every_path_interface": true,
+      "devices_present": true,
+      "devices_lifecycle_active": true,
+      "devices_healthy": true,
+      "no_open_tt": true,
+      "owner_known": true,
+      "optical_tx_rx_in_simulated_range": "N/A",
+      "lldp_expected_neighbour_observed": "N/A"
+    }
+  },
+  "snapshots": {},
+  "questions": {
+    "WHAT failed?": "EVT-18F-0001 optic_tx_rx_power_low on OPT-qsfp28-0/0/0 (SIMULATED: local optic TX and far-end RX below expected range; LLDP neighbour lost on DCI path A; source SIMULATED_MONITORING); cleared by EVT-18F-0003 (optic_tx_rx_power_normal)",
+    "WHERE is it?": "Dublin Private Data Centre / DUB-A01-R02 U40.0 / sim-dci-rtr-a",
+    "WHO owns it?": "Network Engineering (operational_owner=network, criticality=high)",
+    "WHAT interface?": "sim-dci-rtr-a:qsfp28-0/0/0 (100gbase-x-qsfp28)",
+    "WHAT optic/media?": "OPT-qsfp28-0/0/0 [100G-LR4-CLASS] status=decommissioning; OPT-qsfp28-0/0/0-R1 [100G-LR4-CLASS] status=active | cable media ['smf-os2', 'smf-os2', 'smf-os2']",
+    "WHAT connector?": "LC duplex (patch leads / front ports), MPO-12 (backbone rear ports), LC (DWDM line)",
+    "WHAT patch path?": "sim-dci-rtr-a:qsfp28-0/0/0 -> SIM-PP-A:LC-01 -> SIM-PP-A:MPO-1 -> SIM-PP-B:MPO-1 -> SIM-PP-B:LC-01 -> sim-otn-a:client-1",
+    "WHAT physical path?": "cables ['SIM-DCI-A-PL-01', 'SIM-DCI-A-BB-01', 'SIM-DCI-A-PL-02', 'SIM-DCI-A-OPT-01', 'SIM-DCI-A-XC-01', 'SIM-DCI-A-XC-Z1', 'SIM-DCI-A-OPT-Z1']",
+    "WHAT circuit?": "SIM-DCI-PRIMARY status=active A xconnect SIM-XC-A-0001 (SIM-DEMARC-A port 1 (meet-me room, conceptual)) / Z xconnect SIM-XC-Z-0001; channel SIM-CH-01 (synthetic)",
+    "WHAT provider?": "SIM-CARRIER-A (SIMULATED, fictitious)",
+    "WHAT remote endpoint?": "sim-remote-dci-rtr-a:qsfp28-0/0/0 at SIM Remote Data Centre (via ('sim-remote-otn-a', 'interface', 'line-1'))",
+    "WHAT expected neighbour?": "sim-remote-dci-rtr-a:qsfp28-0/0/0 (derived from the SoT path; LLDP observed ['sim-remote-dci-rtr-a', 'qsfp28-0/0/0'] - SIMULATED fixture 'after_remediation')",
+    "WHAT simulated TX/RX result?": "SIMULATED fixture 'after_remediation': TX 0 dBm, RX -3 dBm, range TX [-3, 3] RX [-8, 2] -> IN RANGE",
+    "WHAT incident?": "TT-18F-0001 state=closed priority=p2 (simulated priority TT in the SoT)",
+    "WHAT health?": "device healthy; path A ready; path B ready",
+    "WHAT readiness?": "readiness_state=ready; active optic ['OPT-qsfp28-0/0/0-R1']"
+  },
+  "journal_transitions": [
+    {
+      "id": 1347,
+      "kind": "danger",
+      "created": "2026-12-05T22:23:03.806075Z",
+      "comments": "[TT-18F-0001] step 01 EVENT_INGESTED_HEALTH_DEGRADED [P2] SIMULATED_MONITORING EVT-18F-0001 optic_tx_rx_power_low severity=major on OPT-qsfp28-0/0/0: health healthy -> degraded. Correlation key sim-dci-rtr-a:qsfp28-0/0/0:optic. Change CHG-18F-8-OPTIC-FAILURE. Actor 05-automation/67-stage18f-optic-failure-workflow.py (shared API identity). Evidence 07-testing/raw/stage18f/18f-optic-apply-20261205T222219Z.json"
+    },
+    {
+      "id": 1348,
+      "kind": "warning",
+      "created": "2026-12-05T22:23:13.030058Z",
+      "comments": "[TT-18F-0001] step 03 TT_OPEN [P2] J5-style priority TT TT-18F-0001 OPEN priority=P2 (severity major x criticality high); readiness gate -> not_ready (optics_present_on_every_path_interface, devices_healthy, optical_tx_rx_in_simulated_range, lldp_expected_neighbour_observed). Change CHG-18F-8-OPTIC-FAILURE. Actor 05-automation/67-stage18f-optic-failure-workflow.py (shared API identity). Evidence 07-testing/raw/stage18f/18f-optic-apply-20261205T222219Z.json"
+    },
+    {
+      "id": 1349,
+      "kind": "info",
+      "created": "2026-12-05T22:23:18.683163Z",
+      "comments": "[TT-18F-0001] step 04 TT_TRIAGED [P2] TRIAGED via NetBox SoT lookup: Dublin Private Data Centre / DUB-A01-R02 U40.0 / sim-dci-rtr-a; interface qsfp28-0/0/0; optic ['OPT-qsfp28-0/0/0']; patch path sim-dci-rtr-a:qsfp28-0/0/0 -> SIM-PP-A:LC-01 -> SIM-PP-A:MPO-1 -> SIM-PP-B:MPO-1 -> SIM-PP-B:LC-01 -> sim-otn-a:client-1; circuit SIM-DCI-PRIMARY (provider SIM-CARRIER-A); remote end ['sim-remote-dci-rtr-a', 'qsfp28-0/0/0']; owner Network Engineering; DCI serviceable via path B: True. Change CHG-18F-8-OPTIC-FAILURE. Actor 05-automation/67-stage18f-optic-failure-workflow.py (shared API identity). Evidence 07-testing/raw/stage18f/18f-optic-apply-20261205T222219Z.json"
+    },
+    {
+      "id": 1350,
+      "kind": "info",
+      "created": "2026-12-05T22:23:24.505199Z",
+      "comments": "[TT-18F-0001] step 05 TT_ASSIGNED [P2] ASSIGNED to native owner Network Engineering (operational_owner=network). Change CHG-18F-8-OPTIC-FAILURE. Actor 05-automation/67-stage18f-optic-failure-workflow.py (shared API identity). Evidence 07-testing/raw/stage18f/18f-optic-apply-20261205T222219Z.json"
+    },
+    {
+      "id": 1351,
+      "kind": "info",
+      "created": "2026-12-05T22:23:29.180475Z",
+      "comments": "[TT-18F-0001] step 06 BREAK_FIX_OPENED_IN_PROGRESS [P2] Break-Fix opened under TT-18F-0001. Diagnosis: SIMULATED diagnostic: local optic TX below range, far-end RX below range, connector inspection and polarity PASS, link loss within budget -> fault isolated to the local 100G optic; replacement required. Change CHG-18F-8-OPTIC-FAILURE. Actor 05-automation/67-stage18f-optic-failure-workflow.py (shared API identity). Evidence 07-testing/raw/stage18f/18f-optic-apply-20261205T222219Z.json"
+    },
+    {
+      "id": 1352,
+      "kind": "warning",
+      "created": "2026-12-05T22:23:35.028389Z",
+      "comments": "[TT-18F-0001] step 07 REPLACEMENT_REQUESTED [P2] REPLACEMENT_REQUESTED RPL-18F-0001 for OPT-qsfp28-0/0/0; repair is BLOCKED until explicit authorisation. Change CHG-18F-8-OPTIC-FAILURE. Actor 05-automation/67-stage18f-optic-failure-workflow.py (shared API identity). Evidence 07-testing/raw/stage18f/18f-optic-apply-20261205T222219Z.json"
+    },
+    {
+      "id": 1353,
+      "kind": "success",
+      "created": "2026-12-05T22:23:43.537683Z",
+      "comments": "[TT-18F-0001] step 09 REPLACEMENT_AUTHORIZED [P2] REPLACEMENT_AUTHORIZED RPL-18F-0001 by Network Engineering (simulated approver role) (explicit authorisation state recorded). Change CHG-18F-8-OPTIC-FAILURE. Actor 05-automation/67-stage18f-optic-failure-workflow.py (shared API identity). Evidence 07-testing/raw/stage18f/18f-optic-apply-20261205T222219Z.json"
+    },
+    {
+      "id": 1354,
+      "kind": "info",
+      "created": "2026-12-05T22:23:49.348914Z",
+      "comments": "[TT-18F-0001] step 10 REPAIR_OR_REPLACEMENT [P2] SIMULATED_REMEDIATION: OPT-qsfp28-0/0/0 removed (retained as decommissioning), OPT-qsfp28-0/0/0-R1 (same generic class 100G-LR4-CLASS) installed on sim-dci-rtr-a qsfp28-0/0/0; no cabling, circuit or configuration change. Change CHG-18F-8-OPTIC-FAILURE. Actor 05-automation/67-stage18f-optic-failure-workflow.py (shared API identity). Evidence 07-testing/raw/stage18f/18f-optic-apply-20261205T222219Z.json"
+    },
+    {
+      "id": 1355,
+      "kind": "info",
+      "created": "2026-12-05T22:23:54.781586Z",
+      "comments": "[TT-18F-0001] step 11 VALIDATING [P2] VALIDATING: SIMULATED_MONITORING EVT-18F-0003 optic_tx_rx_power_normal observed_state=healthy. Change CHG-18F-8-OPTIC-FAILURE. Actor 05-automation/67-stage18f-optic-failure-workflow.py (shared API identity). Evidence 07-testing/raw/stage18f/18f-optic-apply-20261205T222219Z.json"
+    },
+    {
+      "id": 1356,
+      "kind": "success",
+      "created": "2026-12-05T22:24:22.186801Z",
+      "comments": "[TT-18F-0001] step 12 HEALTH_CHECKS_PASS_HEALTHY [P2] Health checks PASS: {\"clear_event_observed_healthy\": true, \"replacement_optic_active_on_same_interface\": true, \"failed_optic_retained_decommissioning\": true, \"simulated_tx_rx_in_range\": true, \"connector_inspection_and_polarity_pass\": true, \"lldp_expected_neighbour_observed\": true, \"path_a_traced_end_to_end\": true, \"path_b_unaffected\": true, \"circuits_unchanged_active\": true, \"protected_set_equals_r2_baseline\": true}. Change CHG-18F-8-OPTIC-FAILURE. Actor 05-automation/67-stage18f-optic-failure-workflow.py (shared API identity). Evidence 07-testing/raw/stage18f/18f-optic-apply-20261205T222219Z.json"
+    },
+    {
+      "id": 1357,
+      "kind": "success",
+      "created": "2026-12-05T22:24:27.479139Z",
+      "comments": "[TT-18F-0001] step 13 READINESS_GATE_PASS_READY [P2] Readiness gate PASS (allowing own validating TT TT-18F-0001): {\"segment_local-client_traced\": true, \"segment_optical-transport_traced\": true, \"segment_remote-client_traced\": true, \"circuit_active\": true, \"circuit_provider_sim\": true, \"circuit_terminations_a_z_cabled\": true, \"demarcation_xconnect_recorded\": true, \"transport_passes_channel_and_circuit\": true, \"optics_present_on_every_path_interface\": true, \"devices_present\": true, \"devices_lifecycle_active\": true, \"devices_healthy\": true, \"no_open_tt\": true, \"owner_known\": true, \"optical_tx_rx_in_simulated_range\": true, \"lldp_expected_neighbour_observed\": true}. Change CHG-18F-8-OPTIC-FAILURE. Actor 05-automation/67-stage18f-optic-failure-workflow.py (shared API identity). Evidence 07-testing/raw/stage18f/18f-optic-apply-20261205T222219Z.json"
+    },
+    {
+      "id": 1358,
+      "kind": "success",
+      "created": "2026-12-05T22:24:32.141106Z",
+      "comments": "[TT-18F-0001] step 14 RETURN_TO_SERVICE [P2] RETURN_TO_SERVICE: asset READY/HEALTHY; replacement RPL-18F-0001 complete. Change CHG-18F-8-OPTIC-FAILURE. Actor 05-automation/67-stage18f-optic-failure-workflow.py (shared API identity). Evidence 07-testing/raw/stage18f/18f-optic-apply-20261205T222219Z.json"
+    },
+    {
+      "id": 1359,
+      "kind": "info",
+      "created": "2026-12-05T22:24:37.837763Z",
+      "comments": "[TT-18F-0001] step 15 TT_RESOLVED [P2] TT TT-18F-0001 RESOLVED. Change CHG-18F-8-OPTIC-FAILURE. Actor 05-automation/67-stage18f-optic-failure-workflow.py (shared API identity). Evidence 07-testing/raw/stage18f/18f-optic-apply-20261205T222219Z.json"
+    },
+    {
+      "id": 1360,
+      "kind": "success",
+      "created": "2026-12-05T22:24:43.084360Z",
+      "comments": "[TT-18F-0001] step 16 TT_CLOSED [P2] TT TT-18F-0001 CLOSED. Lifecycle state untouched (active). Change CHG-18F-8-OPTIC-FAILURE. Actor 05-automation/67-stage18f-optic-failure-workflow.py (shared API identity). Evidence 07-testing/raw/stage18f/18f-optic-apply-20261205T222219Z.json"
+    }
+  ],
+  "invariants_before": {
+    "canonical_address_set_sha256": "c01f9570e4ad805d681322294f5d35b0c0a4df6afbcf3b37b584559db9c1a286",
+    "canonical_matches_baseline": true,
+    "canonical_count": 120,
+    "canonical_csv_sha256_ok": true,
+    "prefix14_utilisation": 47.2441,
+    "ip_address_count": 221,
+    "cable_count": 140,
+    "changelog_total": 6467,
+    "changelog_deletes": 291,
+    "brownfield_sha256": "4f7ac1e4f19c2a7ddb1a4eb1b347a5b7a4a668f84d78d172d7435ba074a8ac55",
+    "protected_sha256": "8d8ba2474aa23ca79db66769b2fcbf71ca0ac690dfa10f875ca314ce2e139fd5",
+    "protected_component_sha256": {
+      "fabric_cables": "333e7957810fe197",
+      "brk_non_mgmt_interfaces": "9b3469a25a55c02c",
+      "brk_devices_identity": "21aff6c9c1793f8a",
+      "underlay_and_loopback_ips": "6928b3033c6b3fba",
+      "asns": "e86b1fd6bcfde136",
+      "config_contexts": "8689e70c6a463020",
+      "prefixes_semantic": "5486a647e2e03bb6",
+      "vlans": "d06f1b25d0a938b9",
+      "ip_ranges": "7072950bc3af617e",
+      "cisco_dell_device_types": "322a6b75d9b0fb00",
+      "cisco_dell_templates": "a6cc464f33ce97d6",
+      "oob_console_cables": "100d3f4e09282e9b",
+      "oob_ips": "8033e5893aac15c8",
+      "primary_ip4": "7ae6a815b95bcd8a",
+      "power_topology": "c8238f1564825305",
+      "cooling_topology": "6173647fc531a618"
+    },
+    "brownfield_counts": {
+      "devices": 7,
+      "interfaces": 7,
+      "console_ports": 0,
+      "power_ports": 0,
+      "ips": 7
+    },
+    "protected_counts": {
+      "fabric_cables": 28,
+      "brk_non_mgmt_interfaces": 904,
+      "brk_devices_identity": 16,
+      "underlay_and_loopback_ips": 72,
+      "asns": 16,
+      "config_contexts": 1,
+      "prefixes_semantic": 53,
+      "vlans": 10,
+      "ip_ranges": 10,
+      "cisco_dell_device_types": 4,
+      "cisco_dell_templates": 128,
+      "oob_console_cables": 34,
+      "oob_ips": 22,
+      "primary_ip4": 20,
+      "power_topology": 118,
+      "cooling_topology": 40
+    },
+    "preexisting_ips_sha256": "00c889e31ab767d76b6318a8523df7ed98a01c494408c58e850213297ff02397",
+    "preexisting_ip_count": 219,
+    "simulated_asset_ips": [
+      "10.10.10.40/24",
+      "10.10.10.41/24"
+    ],
+    "legacy_18c_protected_sha256": "6a21baf3c0b4b76038ce478e1682c7a013b704ee474f7927226c9b0aa08bfdac",
+    "legacy_18c_protected_component_sha256": {
+      "fabric_cables": "5fe9f66a2e2d38cc",
+      "brk_non_mgmt_interfaces": "9b3469a25a55c02c",
+      "brk_devices_identity": "be72376d823d0a8d",
+      "underlay_and_loopback_ips": "6928b3033c6b3fba",
+      "asns": "e86b1fd6bcfde136",
+      "config_contexts": "8689e70c6a463020",
+      "prefixes": "a14ac67ab2ca63a9",
+      "vlans": "d06f1b25d0a938b9",
+      "ip_ranges": "7072950bc3af617e",
+      "cisco_dell_device_types": "322a6b75d9b0fb00",
+      "cisco_dell_templates": "a6cc464f33ce97d6",
+      "oob_console_cables": "f8351299d3228c24",
+      "oob_ips": "875d551519bf8cdf",
+      "primary_ip4": "7ae6a815b95bcd8a"
+    },
+    "legacy_18c_protected_component_sha256_display_reverted": {
+      "fabric_cables": "d8b8f100ae573626",
+      "brk_non_mgmt_interfaces": "9b3469a25a55c02c",
+      "brk_devices_identity": "be72376d823d0a8d",
+      "underlay_and_loopback_ips": "6928b3033c6b3fba",
+      "asns": "e86b1fd6bcfde136",
+      "config_contexts": "8689e70c6a463020",
+      "prefixes": "a14ac67ab2ca63a9",
+      "vlans": "d06f1b25d0a938b9",
+      "ip_ranges": "7072950bc3af617e",
+      "cisco_dell_device_types": "322a6b75d9b0fb00",
+      "cisco_dell_templates": "a6cc464f33ce97d6",
+      "oob_console_cables": "540d6867f616b6f2",
+      "oob_ips": "875d551519bf8cdf",
+      "primary_ip4": "7ae6a815b95bcd8a"
+    },
+    "protected_definition": "18D-r2 (see stage18d_engine.py docstring)"
+  },
+  "invariants_after": {
+    "canonical_address_set_sha256": "c01f9570e4ad805d681322294f5d35b0c0a4df6afbcf3b37b584559db9c1a286",
+    "canonical_matches_baseline": true,
+    "canonical_count": 120,
+    "canonical_csv_sha256_ok": true,
+    "prefix14_utilisation": 47.2441,
+    "ip_address_count": 221,
+    "cable_count": 140,
+    "changelog_total": 6467,
+    "changelog_deletes": 291,
+    "brownfield_sha256": "4f7ac1e4f19c2a7ddb1a4eb1b347a5b7a4a668f84d78d172d7435ba074a8ac55",
+    "protected_sha256": "8d8ba2474aa23ca79db66769b2fcbf71ca0ac690dfa10f875ca314ce2e139fd5",
+    "protected_component_sha256": {
+      "fabric_cables": "333e7957810fe197",
+      "brk_non_mgmt_interfaces": "9b3469a25a55c02c",
+      "brk_devices_identity": "21aff6c9c1793f8a",
+      "underlay_and_loopback_ips": "6928b3033c6b3fba",
+      "asns": "e86b1fd6bcfde136",
+      "config_contexts": "8689e70c6a463020",
+      "prefixes_semantic": "5486a647e2e03bb6",
+      "vlans": "d06f1b25d0a938b9",
+      "ip_ranges": "7072950bc3af617e",
+      "cisco_dell_device_types": "322a6b75d9b0fb00",
+      "cisco_dell_templates": "a6cc464f33ce97d6",
+      "oob_console_cables": "100d3f4e09282e9b",
+      "oob_ips": "8033e5893aac15c8",
+      "primary_ip4": "7ae6a815b95bcd8a",
+      "power_topology": "c8238f1564825305",
+      "cooling_topology": "6173647fc531a618"
+    },
+    "brownfield_counts": {
+      "devices": 7,
+      "interfaces": 7,
+      "console_ports": 0,
+      "power_ports": 0,
+      "ips": 7
+    },
+    "protected_counts": {
+      "fabric_cables": 28,
+      "brk_non_mgmt_interfaces": 904,
+      "brk_devices_identity": 16,
+      "underlay_and_loopback_ips": 72,
+      "asns": 16,
+      "config_contexts": 1,
+      "prefixes_semantic": 53,
+      "vlans": 10,
+      "ip_ranges": 10,
+      "cisco_dell_device_types": 4,
+      "cisco_dell_templates": 128,
+      "oob_console_cables": 34,
+      "oob_ips": 22,
+      "primary_ip4": 20,
+      "power_topology": 118,
+      "cooling_topology": 40
+    },
+    "preexisting_ips_sha256": "00c889e31ab767d76b6318a8523df7ed98a01c494408c58e850213297ff02397",
+    "preexisting_ip_count": 219,
+    "simulated_asset_ips": [
+      "10.10.10.40/24",
+      "10.10.10.41/24"
+    ],
+    "legacy_18c_protected_sha256": "6a21baf3c0b4b76038ce478e1682c7a013b704ee474f7927226c9b0aa08bfdac",
+    "legacy_18c_protected_component_sha256": {
+      "fabric_cables": "5fe9f66a2e2d38cc",
+      "brk_non_mgmt_interfaces": "9b3469a25a55c02c",
+      "brk_devices_identity": "be72376d823d0a8d",
+      "underlay_and_loopback_ips": "6928b3033c6b3fba",
+      "asns": "e86b1fd6bcfde136",
+      "config_contexts": "8689e70c6a463020",
+      "prefixes": "a14ac67ab2ca63a9",
+      "vlans": "d06f1b25d0a938b9",
+      "ip_ranges": "7072950bc3af617e",
+      "cisco_dell_device_types": "322a6b75d9b0fb00",
+      "cisco_dell_templates": "a6cc464f33ce97d6",
+      "oob_console_cables": "f8351299d3228c24",
+      "oob_ips": "875d551519bf8cdf",
+      "primary_ip4": "7ae6a815b95bcd8a"
+    },
+    "legacy_18c_protected_component_sha256_display_reverted": {
+      "fabric_cables": "d8b8f100ae573626",
+      "brk_non_mgmt_interfaces": "9b3469a25a55c02c",
+      "brk_devices_identity": "be72376d823d0a8d",
+      "underlay_and_loopback_ips": "6928b3033c6b3fba",
+      "asns": "e86b1fd6bcfde136",
+      "config_contexts": "8689e70c6a463020",
+      "prefixes": "a14ac67ab2ca63a9",
+      "vlans": "d06f1b25d0a938b9",
+      "ip_ranges": "7072950bc3af617e",
+      "cisco_dell_device_types": "322a6b75d9b0fb00",
+      "cisco_dell_templates": "a6cc464f33ce97d6",
+      "oob_console_cables": "540d6867f616b6f2",
+      "oob_ips": "875d551519bf8cdf",
+      "primary_ip4": "7ae6a815b95bcd8a"
+    },
+    "protected_definition": "18D-r2 (see stage18d_engine.py docstring)"
+  },
+  "invariant_checks": {
+    "t01_t10": true,
+    "no_deletes": true,
+    "preexisting_ips_unchanged": true,
+    "brownfield_unchanged": true,
+    "protected_unchanged": true,
+    "protected_equals_r2_baseline": true,
+    "ip_address_count_unchanged": true
+  },
+  "max_attempts_per_target_action": 1
+}

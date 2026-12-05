@@ -1,0 +1,1933 @@
+{
+  "stage": "18F physical media / DCI",
+  "substage": "F5",
+  "mode": "apply",
+  "change_reference": "CHG-18F-5-OPTICS",
+  "timestamp_utc": "20261205T215756Z",
+  "result": "PASS",
+  "validation_scope": "FULL_SCOPE",
+  "validation": {
+    "full_scope_expected": 12,
+    "full_scope_current": 12,
+    "full_scope_pass": true,
+    "full_scope_pass_required_in_this_mode": true
+  },
+  "result_rule": "Pure function: the ONLY place a Stage 18D run result is decided. Never PASS because HTTP calls succeeded.\n\n      plan         PLANNED  if plan generated and invariants hold (else FAIL)\n      canary       PASS     iff canary target converged + canary postconditions + invariants (full scope NOT required)\n      apply        PASS     iff all intended scope converged (nothing remaining/failed/blocked) + FULL-SCOPE validation + invariants\n      verify       PASS     iff zero corrective writes required + FULL-SCOPE validation + invariants\n      idempotency  PASS     iff planned writes = 0 AND executed writes = 0 AND FULL-SCOPE validation + invariants",
+  "plan": {
+    "operations": [
+      {
+        "kind": "create",
+        "endpoint": "dcim/inventory-items/",
+        "target": "sim-otn-a|OPT-client-1",
+        "payload": {
+          "device": 52,
+          "name": "OPT-client-1",
+          "label": "100G-LR4-CLASS",
+          "role": 3,
+          "status": "active",
+          "component_type": "dcim.interface",
+          "component_id": 986,
+          "asset_tag": "SIM-AT-OPT-SIM-OTN-A-client-1",
+          "discovered": false,
+          "description": "QSFP28 100G long-reach class optic, LC duplex, single-mode (generic class, no vendor SKU) - SIMULATED",
+          "tags": [
+            17
+          ],
+          "custom_fields": {
+            "asset_identity_source": "simulated"
+          }
+        },
+        "reason": "SIMULATED optic 100G-LR4-CLASS",
+        "definitional": false
+      },
+      {
+        "kind": "create",
+        "endpoint": "dcim/inventory-items/",
+        "target": "sim-otn-a|OPT-line-1",
+        "payload": {
+          "device": 52,
+          "name": "OPT-line-1",
+          "label": "400G-COHERENT-DWDM-CLASS",
+          "role": 3,
+          "status": "active",
+          "component_type": "dcim.interface",
+          "component_id": 990,
+          "asset_tag": "SIM-AT-OPT-SIM-OTN-A-line-1",
+          "discovered": false,
+          "description": "400G-class coherent tunable DWDM line optic (OSFP concept), LC duplex, single-mode; synthetic channel only - SIMULATED",
+          "tags": [
+            17
+          ],
+          "custom_fields": {
+            "asset_identity_source": "simulated"
+          }
+        },
+        "reason": "SIMULATED optic 400G-COHERENT-DWDM-CLASS",
+        "definitional": false
+      },
+      {
+        "kind": "create",
+        "endpoint": "dcim/inventory-items/",
+        "target": "sim-remote-otn-a|OPT-line-1",
+        "payload": {
+          "device": 58,
+          "name": "OPT-line-1",
+          "label": "400G-COHERENT-DWDM-CLASS",
+          "role": 3,
+          "status": "active",
+          "component_type": "dcim.interface",
+          "component_id": 1000,
+          "asset_tag": "SIM-AT-OPT-SIM-REMOTE-OTN-A-line-1",
+          "discovered": false,
+          "description": "400G-class coherent tunable DWDM line optic (OSFP concept), LC duplex, single-mode; synthetic channel only - SIMULATED",
+          "tags": [
+            17
+          ],
+          "custom_fields": {
+            "asset_identity_source": "simulated"
+          }
+        },
+        "reason": "SIMULATED optic 400G-COHERENT-DWDM-CLASS",
+        "definitional": false
+      },
+      {
+        "kind": "create",
+        "endpoint": "dcim/inventory-items/",
+        "target": "sim-remote-otn-a|OPT-client-1",
+        "payload": {
+          "device": 58,
+          "name": "OPT-client-1",
+          "label": "100G-LR4-CLASS",
+          "role": 3,
+          "status": "active",
+          "component_type": "dcim.interface",
+          "component_id": 996,
+          "asset_tag": "SIM-AT-OPT-SIM-REMOTE-OTN-A-client-1",
+          "discovered": false,
+          "description": "QSFP28 100G long-reach class optic, LC duplex, single-mode (generic class, no vendor SKU) - SIMULATED",
+          "tags": [
+            17
+          ],
+          "custom_fields": {
+            "asset_identity_source": "simulated"
+          }
+        },
+        "reason": "SIMULATED optic 100G-LR4-CLASS",
+        "definitional": false
+      },
+      {
+        "kind": "create",
+        "endpoint": "dcim/inventory-items/",
+        "target": "sim-remote-dci-rtr-a|OPT-qsfp28-0/0/0",
+        "payload": {
+          "device": 60,
+          "name": "OPT-qsfp28-0/0/0",
+          "label": "100G-LR4-CLASS",
+          "role": 3,
+          "status": "active",
+          "component_type": "dcim.interface",
+          "component_id": 1006,
+          "asset_tag": "SIM-AT-OPT-SIM-REMOTE-DCI-RTR-A-qsfp28-0/0/0",
+          "discovered": false,
+          "description": "QSFP28 100G long-reach class optic, LC duplex, single-mode (generic class, no vendor SKU) - SIMULATED",
+          "tags": [
+            17
+          ],
+          "custom_fields": {
+            "asset_identity_source": "simulated"
+          }
+        },
+        "reason": "SIMULATED optic 100G-LR4-CLASS",
+        "definitional": false
+      },
+      {
+        "kind": "create",
+        "endpoint": "dcim/inventory-items/",
+        "target": "sim-dci-rtr-b|OPT-qsfp28-0/0/0",
+        "payload": {
+          "device": 49,
+          "name": "OPT-qsfp28-0/0/0",
+          "label": "100G-LR4-CLASS",
+          "role": 3,
+          "status": "active",
+          "component_type": "dcim.interface",
+          "component_id": 984,
+          "asset_tag": "SIM-AT-OPT-SIM-DCI-RTR-B-qsfp28-0/0/0",
+          "discovered": false,
+          "description": "QSFP28 100G long-reach class optic, LC duplex, single-mode (generic class, no vendor SKU) - SIMULATED",
+          "tags": [
+            17
+          ],
+          "custom_fields": {
+            "asset_identity_source": "simulated"
+          }
+        },
+        "reason": "SIMULATED optic 100G-LR4-CLASS",
+        "definitional": false
+      },
+      {
+        "kind": "create",
+        "endpoint": "dcim/inventory-items/",
+        "target": "sim-otn-b|OPT-client-1",
+        "payload": {
+          "device": 53,
+          "name": "OPT-client-1",
+          "label": "100G-LR4-CLASS",
+          "role": 3,
+          "status": "active",
+          "component_type": "dcim.interface",
+          "component_id": 991,
+          "asset_tag": "SIM-AT-OPT-SIM-OTN-B-client-1",
+          "discovered": false,
+          "description": "QSFP28 100G long-reach class optic, LC duplex, single-mode (generic class, no vendor SKU) - SIMULATED",
+          "tags": [
+            17
+          ],
+          "custom_fields": {
+            "asset_identity_source": "simulated"
+          }
+        },
+        "reason": "SIMULATED optic 100G-LR4-CLASS",
+        "definitional": false
+      },
+      {
+        "kind": "create",
+        "endpoint": "dcim/inventory-items/",
+        "target": "sim-otn-b|OPT-line-1",
+        "payload": {
+          "device": 53,
+          "name": "OPT-line-1",
+          "label": "400G-COHERENT-DWDM-CLASS",
+          "role": 3,
+          "status": "active",
+          "component_type": "dcim.interface",
+          "component_id": 995,
+          "asset_tag": "SIM-AT-OPT-SIM-OTN-B-line-1",
+          "discovered": false,
+          "description": "400G-class coherent tunable DWDM line optic (OSFP concept), LC duplex, single-mode; synthetic channel only - SIMULATED",
+          "tags": [
+            17
+          ],
+          "custom_fields": {
+            "asset_identity_source": "simulated"
+          }
+        },
+        "reason": "SIMULATED optic 400G-COHERENT-DWDM-CLASS",
+        "definitional": false
+      },
+      {
+        "kind": "create",
+        "endpoint": "dcim/inventory-items/",
+        "target": "sim-remote-otn-b|OPT-line-1",
+        "payload": {
+          "device": 59,
+          "name": "OPT-line-1",
+          "label": "400G-COHERENT-DWDM-CLASS",
+          "role": 3,
+          "status": "active",
+          "component_type": "dcim.interface",
+          "component_id": 1005,
+          "asset_tag": "SIM-AT-OPT-SIM-REMOTE-OTN-B-line-1",
+          "discovered": false,
+          "description": "400G-class coherent tunable DWDM line optic (OSFP concept), LC duplex, single-mode; synthetic channel only - SIMULATED",
+          "tags": [
+            17
+          ],
+          "custom_fields": {
+            "asset_identity_source": "simulated"
+          }
+        },
+        "reason": "SIMULATED optic 400G-COHERENT-DWDM-CLASS",
+        "definitional": false
+      },
+      {
+        "kind": "create",
+        "endpoint": "dcim/inventory-items/",
+        "target": "sim-remote-otn-b|OPT-client-1",
+        "payload": {
+          "device": 59,
+          "name": "OPT-client-1",
+          "label": "100G-LR4-CLASS",
+          "role": 3,
+          "status": "active",
+          "component_type": "dcim.interface",
+          "component_id": 1001,
+          "asset_tag": "SIM-AT-OPT-SIM-REMOTE-OTN-B-client-1",
+          "discovered": false,
+          "description": "QSFP28 100G long-reach class optic, LC duplex, single-mode (generic class, no vendor SKU) - SIMULATED",
+          "tags": [
+            17
+          ],
+          "custom_fields": {
+            "asset_identity_source": "simulated"
+          }
+        },
+        "reason": "SIMULATED optic 100G-LR4-CLASS",
+        "definitional": false
+      },
+      {
+        "kind": "create",
+        "endpoint": "dcim/inventory-items/",
+        "target": "sim-remote-dci-rtr-b|OPT-qsfp28-0/0/0",
+        "payload": {
+          "device": 61,
+          "name": "OPT-qsfp28-0/0/0",
+          "label": "100G-LR4-CLASS",
+          "role": 3,
+          "status": "active",
+          "component_type": "dcim.interface",
+          "component_id": 1008,
+          "asset_tag": "SIM-AT-OPT-SIM-REMOTE-DCI-RTR-B-qsfp28-0/0/0",
+          "discovered": false,
+          "description": "QSFP28 100G long-reach class optic, LC duplex, single-mode (generic class, no vendor SKU) - SIMULATED",
+          "tags": [
+            17
+          ],
+          "custom_fields": {
+            "asset_identity_source": "simulated"
+          }
+        },
+        "reason": "SIMULATED optic 100G-LR4-CLASS",
+        "definitional": false
+      }
+    ],
+    "blocked": []
+  },
+  "executed": [
+    {
+      "kind": "create",
+      "endpoint": "dcim/inventory-items/",
+      "target": "sim-otn-a|OPT-client-1",
+      "payload": {
+        "device": 52,
+        "name": "OPT-client-1",
+        "label": "100G-LR4-CLASS",
+        "role": 3,
+        "status": "active",
+        "component_type": "dcim.interface",
+        "component_id": 986,
+        "asset_tag": "SIM-AT-OPT-SIM-OTN-A-client-1",
+        "discovered": false,
+        "description": "QSFP28 100G long-reach class optic, LC duplex, single-mode (generic class, no vendor SKU) - SIMULATED",
+        "tags": [
+          17
+        ],
+        "custom_fields": {
+          "asset_identity_source": "simulated"
+        }
+      },
+      "previous": null,
+      "reason": "SIMULATED optic 100G-LR4-CLASS",
+      "http_status": 201,
+      "object_id": 12,
+      "http_response": {
+        "id": 12,
+        "url": "http://localhost:8000/api/dcim/inventory-items/12/",
+        "device": {
+          "id": 52,
+          "url": "http://localhost:8000/api/dcim/devices/52/",
+          "display": "sim-otn-a (SIM-AT-DCI-0005)",
+          "name": "sim-otn-a",
+          "description": "SIMULATED Stage 18F DCI path A object - not real hardware"
+        },
+        "name": "OPT-client-1",
+        "label": "100G-LR4-CLASS",
+        "status": {
+          "value": "active",
+          "label": "Active"
+        },
+        "role": {
+          "id": 3,
+          "url": "http://localhost:8000/api/dcim/inventory-item-roles/3/",
+          "display": "Optical Transceiver",
+          "name": "Optical Transceiver",
+          "slug": "optical-transceiver",
+          "description": "Stage 18F pluggable optic (generic class, SIMULATED)"
+        },
+        "asset_tag": "SIM-AT-OPT-SIM-OTN-A-client-1",
+        "discovered": false,
+        "description": "QSFP28 100G long-reach class optic, LC duplex, single-mode (generic class, no vendor SKU) - SIMULATED",
+        "component_type": "dcim.interface",
+        "component_id": 986,
+        "tags": [
+          {
+            "id": 17,
+            "url": "http://localhost:8000/api/extras/tags/17/",
+            "display_url": "http://localhost:8000/extras/tags/17/",
+            "display": "SIM DCI",
+            "name": "SIM DCI",
+            "slug": "sim-dci",
+            "color": "673ab7"
+          }
+        ],
+        "custom_fields": {
+          "asset_identity_source": {
+            "value": "simulated",
+            "label": "Simulated (synthetic lab identifier)"
+          }
+        },
+        "last_updated": "2026-12-05T21:59:45.101045Z"
+      },
+      "read_back_http_status": 200,
+      "read_back": {
+        "id": 12,
+        "url": "http://localhost:8000/api/dcim/inventory-items/12/",
+        "device": {
+          "id": 52,
+          "url": "http://localhost:8000/api/dcim/devices/52/",
+          "display": "sim-otn-a (SIM-AT-DCI-0005)",
+          "name": "sim-otn-a",
+          "description": "SIMULATED Stage 18F DCI path A object - not real hardware"
+        },
+        "name": "OPT-client-1",
+        "label": "100G-LR4-CLASS",
+        "status": {
+          "value": "active",
+          "label": "Active"
+        },
+        "role": {
+          "id": 3,
+          "url": "http://localhost:8000/api/dcim/inventory-item-roles/3/",
+          "display": "Optical Transceiver",
+          "name": "Optical Transceiver",
+          "slug": "optical-transceiver",
+          "description": "Stage 18F pluggable optic (generic class, SIMULATED)"
+        },
+        "asset_tag": "SIM-AT-OPT-SIM-OTN-A-client-1",
+        "discovered": false,
+        "description": "QSFP28 100G long-reach class optic, LC duplex, single-mode (generic class, no vendor SKU) - SIMULATED",
+        "component_type": "dcim.interface",
+        "component_id": 986,
+        "tags": [
+          {
+            "id": 17,
+            "url": "http://localhost:8000/api/extras/tags/17/",
+            "display_url": "http://localhost:8000/extras/tags/17/",
+            "display": "SIM DCI",
+            "name": "SIM DCI",
+            "slug": "sim-dci",
+            "color": "673ab7"
+          }
+        ],
+        "custom_fields": {
+          "asset_identity_source": {
+            "value": "simulated",
+            "label": "Simulated (synthetic lab identifier)"
+          }
+        },
+        "last_updated": "2026-12-05T21:59:45.101045Z"
+      },
+      "outcome": "HTTP_SUCCESS_AND_CONVERGED",
+      "object_type": "dcim.inventoryitem",
+      "journal_entry": 1322
+    },
+    {
+      "kind": "create",
+      "endpoint": "dcim/inventory-items/",
+      "target": "sim-otn-a|OPT-line-1",
+      "payload": {
+        "device": 52,
+        "name": "OPT-line-1",
+        "label": "400G-COHERENT-DWDM-CLASS",
+        "role": 3,
+        "status": "active",
+        "component_type": "dcim.interface",
+        "component_id": 990,
+        "asset_tag": "SIM-AT-OPT-SIM-OTN-A-line-1",
+        "discovered": false,
+        "description": "400G-class coherent tunable DWDM line optic (OSFP concept), LC duplex, single-mode; synthetic channel only - SIMULATED",
+        "tags": [
+          17
+        ],
+        "custom_fields": {
+          "asset_identity_source": "simulated"
+        }
+      },
+      "previous": null,
+      "reason": "SIMULATED optic 400G-COHERENT-DWDM-CLASS",
+      "http_status": 201,
+      "object_id": 13,
+      "http_response": {
+        "id": 13,
+        "url": "http://localhost:8000/api/dcim/inventory-items/13/",
+        "device": {
+          "id": 52,
+          "url": "http://localhost:8000/api/dcim/devices/52/",
+          "display": "sim-otn-a (SIM-AT-DCI-0005)",
+          "name": "sim-otn-a",
+          "description": "SIMULATED Stage 18F DCI path A object - not real hardware"
+        },
+        "name": "OPT-line-1",
+        "label": "400G-COHERENT-DWDM-CLASS",
+        "status": {
+          "value": "active",
+          "label": "Active"
+        },
+        "role": {
+          "id": 3,
+          "url": "http://localhost:8000/api/dcim/inventory-item-roles/3/",
+          "display": "Optical Transceiver",
+          "name": "Optical Transceiver",
+          "slug": "optical-transceiver",
+          "description": "Stage 18F pluggable optic (generic class, SIMULATED)"
+        },
+        "asset_tag": "SIM-AT-OPT-SIM-OTN-A-line-1",
+        "discovered": false,
+        "description": "400G-class coherent tunable DWDM line optic (OSFP concept), LC duplex, single-mode; synthetic channel only - SIMULATED",
+        "component_type": "dcim.interface",
+        "component_id": 990,
+        "tags": [
+          {
+            "id": 17,
+            "url": "http://localhost:8000/api/extras/tags/17/",
+            "display_url": "http://localhost:8000/extras/tags/17/",
+            "display": "SIM DCI",
+            "name": "SIM DCI",
+            "slug": "sim-dci",
+            "color": "673ab7"
+          }
+        ],
+        "custom_fields": {
+          "asset_identity_source": {
+            "value": "simulated",
+            "label": "Simulated (synthetic lab identifier)"
+          }
+        },
+        "last_updated": "2026-12-05T21:59:46.529323Z"
+      },
+      "read_back_http_status": 200,
+      "read_back": {
+        "id": 13,
+        "url": "http://localhost:8000/api/dcim/inventory-items/13/",
+        "device": {
+          "id": 52,
+          "url": "http://localhost:8000/api/dcim/devices/52/",
+          "display": "sim-otn-a (SIM-AT-DCI-0005)",
+          "name": "sim-otn-a",
+          "description": "SIMULATED Stage 18F DCI path A object - not real hardware"
+        },
+        "name": "OPT-line-1",
+        "label": "400G-COHERENT-DWDM-CLASS",
+        "status": {
+          "value": "active",
+          "label": "Active"
+        },
+        "role": {
+          "id": 3,
+          "url": "http://localhost:8000/api/dcim/inventory-item-roles/3/",
+          "display": "Optical Transceiver",
+          "name": "Optical Transceiver",
+          "slug": "optical-transceiver",
+          "description": "Stage 18F pluggable optic (generic class, SIMULATED)"
+        },
+        "asset_tag": "SIM-AT-OPT-SIM-OTN-A-line-1",
+        "discovered": false,
+        "description": "400G-class coherent tunable DWDM line optic (OSFP concept), LC duplex, single-mode; synthetic channel only - SIMULATED",
+        "component_type": "dcim.interface",
+        "component_id": 990,
+        "tags": [
+          {
+            "id": 17,
+            "url": "http://localhost:8000/api/extras/tags/17/",
+            "display_url": "http://localhost:8000/extras/tags/17/",
+            "display": "SIM DCI",
+            "name": "SIM DCI",
+            "slug": "sim-dci",
+            "color": "673ab7"
+          }
+        ],
+        "custom_fields": {
+          "asset_identity_source": {
+            "value": "simulated",
+            "label": "Simulated (synthetic lab identifier)"
+          }
+        },
+        "last_updated": "2026-12-05T21:59:46.529323Z"
+      },
+      "outcome": "HTTP_SUCCESS_AND_CONVERGED",
+      "object_type": "dcim.inventoryitem",
+      "journal_entry": 1323
+    },
+    {
+      "kind": "create",
+      "endpoint": "dcim/inventory-items/",
+      "target": "sim-remote-otn-a|OPT-line-1",
+      "payload": {
+        "device": 58,
+        "name": "OPT-line-1",
+        "label": "400G-COHERENT-DWDM-CLASS",
+        "role": 3,
+        "status": "active",
+        "component_type": "dcim.interface",
+        "component_id": 1000,
+        "asset_tag": "SIM-AT-OPT-SIM-REMOTE-OTN-A-line-1",
+        "discovered": false,
+        "description": "400G-class coherent tunable DWDM line optic (OSFP concept), LC duplex, single-mode; synthetic channel only - SIMULATED",
+        "tags": [
+          17
+        ],
+        "custom_fields": {
+          "asset_identity_source": "simulated"
+        }
+      },
+      "previous": null,
+      "reason": "SIMULATED optic 400G-COHERENT-DWDM-CLASS",
+      "http_status": 201,
+      "object_id": 14,
+      "http_response": {
+        "id": 14,
+        "url": "http://localhost:8000/api/dcim/inventory-items/14/",
+        "device": {
+          "id": 58,
+          "url": "http://localhost:8000/api/dcim/devices/58/",
+          "display": "sim-remote-otn-a (SIM-AT-DCI-0011)",
+          "name": "sim-remote-otn-a",
+          "description": "SIMULATED Stage 18F DCI path A object - not real hardware"
+        },
+        "name": "OPT-line-1",
+        "label": "400G-COHERENT-DWDM-CLASS",
+        "status": {
+          "value": "active",
+          "label": "Active"
+        },
+        "role": {
+          "id": 3,
+          "url": "http://localhost:8000/api/dcim/inventory-item-roles/3/",
+          "display": "Optical Transceiver",
+          "name": "Optical Transceiver",
+          "slug": "optical-transceiver",
+          "description": "Stage 18F pluggable optic (generic class, SIMULATED)"
+        },
+        "asset_tag": "SIM-AT-OPT-SIM-REMOTE-OTN-A-line-1",
+        "discovered": false,
+        "description": "400G-class coherent tunable DWDM line optic (OSFP concept), LC duplex, single-mode; synthetic channel only - SIMULATED",
+        "component_type": "dcim.interface",
+        "component_id": 1000,
+        "tags": [
+          {
+            "id": 17,
+            "url": "http://localhost:8000/api/extras/tags/17/",
+            "display_url": "http://localhost:8000/extras/tags/17/",
+            "display": "SIM DCI",
+            "name": "SIM DCI",
+            "slug": "sim-dci",
+            "color": "673ab7"
+          }
+        ],
+        "custom_fields": {
+          "asset_identity_source": {
+            "value": "simulated",
+            "label": "Simulated (synthetic lab identifier)"
+          }
+        },
+        "last_updated": "2026-12-05T21:59:47.239650Z"
+      },
+      "read_back_http_status": 200,
+      "read_back": {
+        "id": 14,
+        "url": "http://localhost:8000/api/dcim/inventory-items/14/",
+        "device": {
+          "id": 58,
+          "url": "http://localhost:8000/api/dcim/devices/58/",
+          "display": "sim-remote-otn-a (SIM-AT-DCI-0011)",
+          "name": "sim-remote-otn-a",
+          "description": "SIMULATED Stage 18F DCI path A object - not real hardware"
+        },
+        "name": "OPT-line-1",
+        "label": "400G-COHERENT-DWDM-CLASS",
+        "status": {
+          "value": "active",
+          "label": "Active"
+        },
+        "role": {
+          "id": 3,
+          "url": "http://localhost:8000/api/dcim/inventory-item-roles/3/",
+          "display": "Optical Transceiver",
+          "name": "Optical Transceiver",
+          "slug": "optical-transceiver",
+          "description": "Stage 18F pluggable optic (generic class, SIMULATED)"
+        },
+        "asset_tag": "SIM-AT-OPT-SIM-REMOTE-OTN-A-line-1",
+        "discovered": false,
+        "description": "400G-class coherent tunable DWDM line optic (OSFP concept), LC duplex, single-mode; synthetic channel only - SIMULATED",
+        "component_type": "dcim.interface",
+        "component_id": 1000,
+        "tags": [
+          {
+            "id": 17,
+            "url": "http://localhost:8000/api/extras/tags/17/",
+            "display_url": "http://localhost:8000/extras/tags/17/",
+            "display": "SIM DCI",
+            "name": "SIM DCI",
+            "slug": "sim-dci",
+            "color": "673ab7"
+          }
+        ],
+        "custom_fields": {
+          "asset_identity_source": {
+            "value": "simulated",
+            "label": "Simulated (synthetic lab identifier)"
+          }
+        },
+        "last_updated": "2026-12-05T21:59:47.239650Z"
+      },
+      "outcome": "HTTP_SUCCESS_AND_CONVERGED",
+      "object_type": "dcim.inventoryitem",
+      "journal_entry": 1324
+    },
+    {
+      "kind": "create",
+      "endpoint": "dcim/inventory-items/",
+      "target": "sim-remote-otn-a|OPT-client-1",
+      "payload": {
+        "device": 58,
+        "name": "OPT-client-1",
+        "label": "100G-LR4-CLASS",
+        "role": 3,
+        "status": "active",
+        "component_type": "dcim.interface",
+        "component_id": 996,
+        "asset_tag": "SIM-AT-OPT-SIM-REMOTE-OTN-A-client-1",
+        "discovered": false,
+        "description": "QSFP28 100G long-reach class optic, LC duplex, single-mode (generic class, no vendor SKU) - SIMULATED",
+        "tags": [
+          17
+        ],
+        "custom_fields": {
+          "asset_identity_source": "simulated"
+        }
+      },
+      "previous": null,
+      "reason": "SIMULATED optic 100G-LR4-CLASS",
+      "http_status": 201,
+      "object_id": 15,
+      "http_response": {
+        "id": 15,
+        "url": "http://localhost:8000/api/dcim/inventory-items/15/",
+        "device": {
+          "id": 58,
+          "url": "http://localhost:8000/api/dcim/devices/58/",
+          "display": "sim-remote-otn-a (SIM-AT-DCI-0011)",
+          "name": "sim-remote-otn-a",
+          "description": "SIMULATED Stage 18F DCI path A object - not real hardware"
+        },
+        "name": "OPT-client-1",
+        "label": "100G-LR4-CLASS",
+        "status": {
+          "value": "active",
+          "label": "Active"
+        },
+        "role": {
+          "id": 3,
+          "url": "http://localhost:8000/api/dcim/inventory-item-roles/3/",
+          "display": "Optical Transceiver",
+          "name": "Optical Transceiver",
+          "slug": "optical-transceiver",
+          "description": "Stage 18F pluggable optic (generic class, SIMULATED)"
+        },
+        "asset_tag": "SIM-AT-OPT-SIM-REMOTE-OTN-A-client-1",
+        "discovered": false,
+        "description": "QSFP28 100G long-reach class optic, LC duplex, single-mode (generic class, no vendor SKU) - SIMULATED",
+        "component_type": "dcim.interface",
+        "component_id": 996,
+        "tags": [
+          {
+            "id": 17,
+            "url": "http://localhost:8000/api/extras/tags/17/",
+            "display_url": "http://localhost:8000/extras/tags/17/",
+            "display": "SIM DCI",
+            "name": "SIM DCI",
+            "slug": "sim-dci",
+            "color": "673ab7"
+          }
+        ],
+        "custom_fields": {
+          "asset_identity_source": {
+            "value": "simulated",
+            "label": "Simulated (synthetic lab identifier)"
+          }
+        },
+        "last_updated": "2026-12-05T21:59:48.030697Z"
+      },
+      "read_back_http_status": 200,
+      "read_back": {
+        "id": 15,
+        "url": "http://localhost:8000/api/dcim/inventory-items/15/",
+        "device": {
+          "id": 58,
+          "url": "http://localhost:8000/api/dcim/devices/58/",
+          "display": "sim-remote-otn-a (SIM-AT-DCI-0011)",
+          "name": "sim-remote-otn-a",
+          "description": "SIMULATED Stage 18F DCI path A object - not real hardware"
+        },
+        "name": "OPT-client-1",
+        "label": "100G-LR4-CLASS",
+        "status": {
+          "value": "active",
+          "label": "Active"
+        },
+        "role": {
+          "id": 3,
+          "url": "http://localhost:8000/api/dcim/inventory-item-roles/3/",
+          "display": "Optical Transceiver",
+          "name": "Optical Transceiver",
+          "slug": "optical-transceiver",
+          "description": "Stage 18F pluggable optic (generic class, SIMULATED)"
+        },
+        "asset_tag": "SIM-AT-OPT-SIM-REMOTE-OTN-A-client-1",
+        "discovered": false,
+        "description": "QSFP28 100G long-reach class optic, LC duplex, single-mode (generic class, no vendor SKU) - SIMULATED",
+        "component_type": "dcim.interface",
+        "component_id": 996,
+        "tags": [
+          {
+            "id": 17,
+            "url": "http://localhost:8000/api/extras/tags/17/",
+            "display_url": "http://localhost:8000/extras/tags/17/",
+            "display": "SIM DCI",
+            "name": "SIM DCI",
+            "slug": "sim-dci",
+            "color": "673ab7"
+          }
+        ],
+        "custom_fields": {
+          "asset_identity_source": {
+            "value": "simulated",
+            "label": "Simulated (synthetic lab identifier)"
+          }
+        },
+        "last_updated": "2026-12-05T21:59:48.030697Z"
+      },
+      "outcome": "HTTP_SUCCESS_AND_CONVERGED",
+      "object_type": "dcim.inventoryitem",
+      "journal_entry": 1325
+    },
+    {
+      "kind": "create",
+      "endpoint": "dcim/inventory-items/",
+      "target": "sim-remote-dci-rtr-a|OPT-qsfp28-0/0/0",
+      "payload": {
+        "device": 60,
+        "name": "OPT-qsfp28-0/0/0",
+        "label": "100G-LR4-CLASS",
+        "role": 3,
+        "status": "active",
+        "component_type": "dcim.interface",
+        "component_id": 1006,
+        "asset_tag": "SIM-AT-OPT-SIM-REMOTE-DCI-RTR-A-qsfp28-0/0/0",
+        "discovered": false,
+        "description": "QSFP28 100G long-reach class optic, LC duplex, single-mode (generic class, no vendor SKU) - SIMULATED",
+        "tags": [
+          17
+        ],
+        "custom_fields": {
+          "asset_identity_source": "simulated"
+        }
+      },
+      "previous": null,
+      "reason": "SIMULATED optic 100G-LR4-CLASS",
+      "http_status": 201,
+      "object_id": 16,
+      "http_response": {
+        "id": 16,
+        "url": "http://localhost:8000/api/dcim/inventory-items/16/",
+        "device": {
+          "id": 60,
+          "url": "http://localhost:8000/api/dcim/devices/60/",
+          "display": "sim-remote-dci-rtr-a (SIM-AT-DCI-0013)",
+          "name": "sim-remote-dci-rtr-a",
+          "description": "SIMULATED Stage 18F DCI path A object - not real hardware"
+        },
+        "name": "OPT-qsfp28-0/0/0",
+        "label": "100G-LR4-CLASS",
+        "status": {
+          "value": "active",
+          "label": "Active"
+        },
+        "role": {
+          "id": 3,
+          "url": "http://localhost:8000/api/dcim/inventory-item-roles/3/",
+          "display": "Optical Transceiver",
+          "name": "Optical Transceiver",
+          "slug": "optical-transceiver",
+          "description": "Stage 18F pluggable optic (generic class, SIMULATED)"
+        },
+        "asset_tag": "SIM-AT-OPT-SIM-REMOTE-DCI-RTR-A-qsfp28-0/0/0",
+        "discovered": false,
+        "description": "QSFP28 100G long-reach class optic, LC duplex, single-mode (generic class, no vendor SKU) - SIMULATED",
+        "component_type": "dcim.interface",
+        "component_id": 1006,
+        "tags": [
+          {
+            "id": 17,
+            "url": "http://localhost:8000/api/extras/tags/17/",
+            "display_url": "http://localhost:8000/extras/tags/17/",
+            "display": "SIM DCI",
+            "name": "SIM DCI",
+            "slug": "sim-dci",
+            "color": "673ab7"
+          }
+        ],
+        "custom_fields": {
+          "asset_identity_source": {
+            "value": "simulated",
+            "label": "Simulated (synthetic lab identifier)"
+          }
+        },
+        "last_updated": "2026-12-05T21:59:48.825214Z"
+      },
+      "read_back_http_status": 200,
+      "read_back": {
+        "id": 16,
+        "url": "http://localhost:8000/api/dcim/inventory-items/16/",
+        "device": {
+          "id": 60,
+          "url": "http://localhost:8000/api/dcim/devices/60/",
+          "display": "sim-remote-dci-rtr-a (SIM-AT-DCI-0013)",
+          "name": "sim-remote-dci-rtr-a",
+          "description": "SIMULATED Stage 18F DCI path A object - not real hardware"
+        },
+        "name": "OPT-qsfp28-0/0/0",
+        "label": "100G-LR4-CLASS",
+        "status": {
+          "value": "active",
+          "label": "Active"
+        },
+        "role": {
+          "id": 3,
+          "url": "http://localhost:8000/api/dcim/inventory-item-roles/3/",
+          "display": "Optical Transceiver",
+          "name": "Optical Transceiver",
+          "slug": "optical-transceiver",
+          "description": "Stage 18F pluggable optic (generic class, SIMULATED)"
+        },
+        "asset_tag": "SIM-AT-OPT-SIM-REMOTE-DCI-RTR-A-qsfp28-0/0/0",
+        "discovered": false,
+        "description": "QSFP28 100G long-reach class optic, LC duplex, single-mode (generic class, no vendor SKU) - SIMULATED",
+        "component_type": "dcim.interface",
+        "component_id": 1006,
+        "tags": [
+          {
+            "id": 17,
+            "url": "http://localhost:8000/api/extras/tags/17/",
+            "display_url": "http://localhost:8000/extras/tags/17/",
+            "display": "SIM DCI",
+            "name": "SIM DCI",
+            "slug": "sim-dci",
+            "color": "673ab7"
+          }
+        ],
+        "custom_fields": {
+          "asset_identity_source": {
+            "value": "simulated",
+            "label": "Simulated (synthetic lab identifier)"
+          }
+        },
+        "last_updated": "2026-12-05T21:59:48.825214Z"
+      },
+      "outcome": "HTTP_SUCCESS_AND_CONVERGED",
+      "object_type": "dcim.inventoryitem",
+      "journal_entry": 1326
+    },
+    {
+      "kind": "create",
+      "endpoint": "dcim/inventory-items/",
+      "target": "sim-dci-rtr-b|OPT-qsfp28-0/0/0",
+      "payload": {
+        "device": 49,
+        "name": "OPT-qsfp28-0/0/0",
+        "label": "100G-LR4-CLASS",
+        "role": 3,
+        "status": "active",
+        "component_type": "dcim.interface",
+        "component_id": 984,
+        "asset_tag": "SIM-AT-OPT-SIM-DCI-RTR-B-qsfp28-0/0/0",
+        "discovered": false,
+        "description": "QSFP28 100G long-reach class optic, LC duplex, single-mode (generic class, no vendor SKU) - SIMULATED",
+        "tags": [
+          17
+        ],
+        "custom_fields": {
+          "asset_identity_source": "simulated"
+        }
+      },
+      "previous": null,
+      "reason": "SIMULATED optic 100G-LR4-CLASS",
+      "http_status": 201,
+      "object_id": 17,
+      "http_response": {
+        "id": 17,
+        "url": "http://localhost:8000/api/dcim/inventory-items/17/",
+        "device": {
+          "id": 49,
+          "url": "http://localhost:8000/api/dcim/devices/49/",
+          "display": "sim-dci-rtr-b (SIM-AT-DCI-0002)",
+          "name": "sim-dci-rtr-b",
+          "description": "SIMULATED Stage 18F DCI path B object - not real hardware"
+        },
+        "name": "OPT-qsfp28-0/0/0",
+        "label": "100G-LR4-CLASS",
+        "status": {
+          "value": "active",
+          "label": "Active"
+        },
+        "role": {
+          "id": 3,
+          "url": "http://localhost:8000/api/dcim/inventory-item-roles/3/",
+          "display": "Optical Transceiver",
+          "name": "Optical Transceiver",
+          "slug": "optical-transceiver",
+          "description": "Stage 18F pluggable optic (generic class, SIMULATED)"
+        },
+        "asset_tag": "SIM-AT-OPT-SIM-DCI-RTR-B-qsfp28-0/0/0",
+        "discovered": false,
+        "description": "QSFP28 100G long-reach class optic, LC duplex, single-mode (generic class, no vendor SKU) - SIMULATED",
+        "component_type": "dcim.interface",
+        "component_id": 984,
+        "tags": [
+          {
+            "id": 17,
+            "url": "http://localhost:8000/api/extras/tags/17/",
+            "display_url": "http://localhost:8000/extras/tags/17/",
+            "display": "SIM DCI",
+            "name": "SIM DCI",
+            "slug": "sim-dci",
+            "color": "673ab7"
+          }
+        ],
+        "custom_fields": {
+          "asset_identity_source": {
+            "value": "simulated",
+            "label": "Simulated (synthetic lab identifier)"
+          }
+        },
+        "last_updated": "2026-12-05T21:59:49.562338Z"
+      },
+      "read_back_http_status": 200,
+      "read_back": {
+        "id": 17,
+        "url": "http://localhost:8000/api/dcim/inventory-items/17/",
+        "device": {
+          "id": 49,
+          "url": "http://localhost:8000/api/dcim/devices/49/",
+          "display": "sim-dci-rtr-b (SIM-AT-DCI-0002)",
+          "name": "sim-dci-rtr-b",
+          "description": "SIMULATED Stage 18F DCI path B object - not real hardware"
+        },
+        "name": "OPT-qsfp28-0/0/0",
+        "label": "100G-LR4-CLASS",
+        "status": {
+          "value": "active",
+          "label": "Active"
+        },
+        "role": {
+          "id": 3,
+          "url": "http://localhost:8000/api/dcim/inventory-item-roles/3/",
+          "display": "Optical Transceiver",
+          "name": "Optical Transceiver",
+          "slug": "optical-transceiver",
+          "description": "Stage 18F pluggable optic (generic class, SIMULATED)"
+        },
+        "asset_tag": "SIM-AT-OPT-SIM-DCI-RTR-B-qsfp28-0/0/0",
+        "discovered": false,
+        "description": "QSFP28 100G long-reach class optic, LC duplex, single-mode (generic class, no vendor SKU) - SIMULATED",
+        "component_type": "dcim.interface",
+        "component_id": 984,
+        "tags": [
+          {
+            "id": 17,
+            "url": "http://localhost:8000/api/extras/tags/17/",
+            "display_url": "http://localhost:8000/extras/tags/17/",
+            "display": "SIM DCI",
+            "name": "SIM DCI",
+            "slug": "sim-dci",
+            "color": "673ab7"
+          }
+        ],
+        "custom_fields": {
+          "asset_identity_source": {
+            "value": "simulated",
+            "label": "Simulated (synthetic lab identifier)"
+          }
+        },
+        "last_updated": "2026-12-05T21:59:49.562338Z"
+      },
+      "outcome": "HTTP_SUCCESS_AND_CONVERGED",
+      "object_type": "dcim.inventoryitem",
+      "journal_entry": 1327
+    },
+    {
+      "kind": "create",
+      "endpoint": "dcim/inventory-items/",
+      "target": "sim-otn-b|OPT-client-1",
+      "payload": {
+        "device": 53,
+        "name": "OPT-client-1",
+        "label": "100G-LR4-CLASS",
+        "role": 3,
+        "status": "active",
+        "component_type": "dcim.interface",
+        "component_id": 991,
+        "asset_tag": "SIM-AT-OPT-SIM-OTN-B-client-1",
+        "discovered": false,
+        "description": "QSFP28 100G long-reach class optic, LC duplex, single-mode (generic class, no vendor SKU) - SIMULATED",
+        "tags": [
+          17
+        ],
+        "custom_fields": {
+          "asset_identity_source": "simulated"
+        }
+      },
+      "previous": null,
+      "reason": "SIMULATED optic 100G-LR4-CLASS",
+      "http_status": 201,
+      "object_id": 18,
+      "http_response": {
+        "id": 18,
+        "url": "http://localhost:8000/api/dcim/inventory-items/18/",
+        "device": {
+          "id": 53,
+          "url": "http://localhost:8000/api/dcim/devices/53/",
+          "display": "sim-otn-b (SIM-AT-DCI-0006)",
+          "name": "sim-otn-b",
+          "description": "SIMULATED Stage 18F DCI path B object - not real hardware"
+        },
+        "name": "OPT-client-1",
+        "label": "100G-LR4-CLASS",
+        "status": {
+          "value": "active",
+          "label": "Active"
+        },
+        "role": {
+          "id": 3,
+          "url": "http://localhost:8000/api/dcim/inventory-item-roles/3/",
+          "display": "Optical Transceiver",
+          "name": "Optical Transceiver",
+          "slug": "optical-transceiver",
+          "description": "Stage 18F pluggable optic (generic class, SIMULATED)"
+        },
+        "asset_tag": "SIM-AT-OPT-SIM-OTN-B-client-1",
+        "discovered": false,
+        "description": "QSFP28 100G long-reach class optic, LC duplex, single-mode (generic class, no vendor SKU) - SIMULATED",
+        "component_type": "dcim.interface",
+        "component_id": 991,
+        "tags": [
+          {
+            "id": 17,
+            "url": "http://localhost:8000/api/extras/tags/17/",
+            "display_url": "http://localhost:8000/extras/tags/17/",
+            "display": "SIM DCI",
+            "name": "SIM DCI",
+            "slug": "sim-dci",
+            "color": "673ab7"
+          }
+        ],
+        "custom_fields": {
+          "asset_identity_source": {
+            "value": "simulated",
+            "label": "Simulated (synthetic lab identifier)"
+          }
+        },
+        "last_updated": "2026-12-05T21:59:50.206477Z"
+      },
+      "read_back_http_status": 200,
+      "read_back": {
+        "id": 18,
+        "url": "http://localhost:8000/api/dcim/inventory-items/18/",
+        "device": {
+          "id": 53,
+          "url": "http://localhost:8000/api/dcim/devices/53/",
+          "display": "sim-otn-b (SIM-AT-DCI-0006)",
+          "name": "sim-otn-b",
+          "description": "SIMULATED Stage 18F DCI path B object - not real hardware"
+        },
+        "name": "OPT-client-1",
+        "label": "100G-LR4-CLASS",
+        "status": {
+          "value": "active",
+          "label": "Active"
+        },
+        "role": {
+          "id": 3,
+          "url": "http://localhost:8000/api/dcim/inventory-item-roles/3/",
+          "display": "Optical Transceiver",
+          "name": "Optical Transceiver",
+          "slug": "optical-transceiver",
+          "description": "Stage 18F pluggable optic (generic class, SIMULATED)"
+        },
+        "asset_tag": "SIM-AT-OPT-SIM-OTN-B-client-1",
+        "discovered": false,
+        "description": "QSFP28 100G long-reach class optic, LC duplex, single-mode (generic class, no vendor SKU) - SIMULATED",
+        "component_type": "dcim.interface",
+        "component_id": 991,
+        "tags": [
+          {
+            "id": 17,
+            "url": "http://localhost:8000/api/extras/tags/17/",
+            "display_url": "http://localhost:8000/extras/tags/17/",
+            "display": "SIM DCI",
+            "name": "SIM DCI",
+            "slug": "sim-dci",
+            "color": "673ab7"
+          }
+        ],
+        "custom_fields": {
+          "asset_identity_source": {
+            "value": "simulated",
+            "label": "Simulated (synthetic lab identifier)"
+          }
+        },
+        "last_updated": "2026-12-05T21:59:50.206477Z"
+      },
+      "outcome": "HTTP_SUCCESS_AND_CONVERGED",
+      "object_type": "dcim.inventoryitem",
+      "journal_entry": 1328
+    },
+    {
+      "kind": "create",
+      "endpoint": "dcim/inventory-items/",
+      "target": "sim-otn-b|OPT-line-1",
+      "payload": {
+        "device": 53,
+        "name": "OPT-line-1",
+        "label": "400G-COHERENT-DWDM-CLASS",
+        "role": 3,
+        "status": "active",
+        "component_type": "dcim.interface",
+        "component_id": 995,
+        "asset_tag": "SIM-AT-OPT-SIM-OTN-B-line-1",
+        "discovered": false,
+        "description": "400G-class coherent tunable DWDM line optic (OSFP concept), LC duplex, single-mode; synthetic channel only - SIMULATED",
+        "tags": [
+          17
+        ],
+        "custom_fields": {
+          "asset_identity_source": "simulated"
+        }
+      },
+      "previous": null,
+      "reason": "SIMULATED optic 400G-COHERENT-DWDM-CLASS",
+      "http_status": 201,
+      "object_id": 19,
+      "http_response": {
+        "id": 19,
+        "url": "http://localhost:8000/api/dcim/inventory-items/19/",
+        "device": {
+          "id": 53,
+          "url": "http://localhost:8000/api/dcim/devices/53/",
+          "display": "sim-otn-b (SIM-AT-DCI-0006)",
+          "name": "sim-otn-b",
+          "description": "SIMULATED Stage 18F DCI path B object - not real hardware"
+        },
+        "name": "OPT-line-1",
+        "label": "400G-COHERENT-DWDM-CLASS",
+        "status": {
+          "value": "active",
+          "label": "Active"
+        },
+        "role": {
+          "id": 3,
+          "url": "http://localhost:8000/api/dcim/inventory-item-roles/3/",
+          "display": "Optical Transceiver",
+          "name": "Optical Transceiver",
+          "slug": "optical-transceiver",
+          "description": "Stage 18F pluggable optic (generic class, SIMULATED)"
+        },
+        "asset_tag": "SIM-AT-OPT-SIM-OTN-B-line-1",
+        "discovered": false,
+        "description": "400G-class coherent tunable DWDM line optic (OSFP concept), LC duplex, single-mode; synthetic channel only - SIMULATED",
+        "component_type": "dcim.interface",
+        "component_id": 995,
+        "tags": [
+          {
+            "id": 17,
+            "url": "http://localhost:8000/api/extras/tags/17/",
+            "display_url": "http://localhost:8000/extras/tags/17/",
+            "display": "SIM DCI",
+            "name": "SIM DCI",
+            "slug": "sim-dci",
+            "color": "673ab7"
+          }
+        ],
+        "custom_fields": {
+          "asset_identity_source": {
+            "value": "simulated",
+            "label": "Simulated (synthetic lab identifier)"
+          }
+        },
+        "last_updated": "2026-12-05T21:59:51.437249Z"
+      },
+      "read_back_http_status": 200,
+      "read_back": {
+        "id": 19,
+        "url": "http://localhost:8000/api/dcim/inventory-items/19/",
+        "device": {
+          "id": 53,
+          "url": "http://localhost:8000/api/dcim/devices/53/",
+          "display": "sim-otn-b (SIM-AT-DCI-0006)",
+          "name": "sim-otn-b",
+          "description": "SIMULATED Stage 18F DCI path B object - not real hardware"
+        },
+        "name": "OPT-line-1",
+        "label": "400G-COHERENT-DWDM-CLASS",
+        "status": {
+          "value": "active",
+          "label": "Active"
+        },
+        "role": {
+          "id": 3,
+          "url": "http://localhost:8000/api/dcim/inventory-item-roles/3/",
+          "display": "Optical Transceiver",
+          "name": "Optical Transceiver",
+          "slug": "optical-transceiver",
+          "description": "Stage 18F pluggable optic (generic class, SIMULATED)"
+        },
+        "asset_tag": "SIM-AT-OPT-SIM-OTN-B-line-1",
+        "discovered": false,
+        "description": "400G-class coherent tunable DWDM line optic (OSFP concept), LC duplex, single-mode; synthetic channel only - SIMULATED",
+        "component_type": "dcim.interface",
+        "component_id": 995,
+        "tags": [
+          {
+            "id": 17,
+            "url": "http://localhost:8000/api/extras/tags/17/",
+            "display_url": "http://localhost:8000/extras/tags/17/",
+            "display": "SIM DCI",
+            "name": "SIM DCI",
+            "slug": "sim-dci",
+            "color": "673ab7"
+          }
+        ],
+        "custom_fields": {
+          "asset_identity_source": {
+            "value": "simulated",
+            "label": "Simulated (synthetic lab identifier)"
+          }
+        },
+        "last_updated": "2026-12-05T21:59:51.437249Z"
+      },
+      "outcome": "HTTP_SUCCESS_AND_CONVERGED",
+      "object_type": "dcim.inventoryitem",
+      "journal_entry": 1329
+    },
+    {
+      "kind": "create",
+      "endpoint": "dcim/inventory-items/",
+      "target": "sim-remote-otn-b|OPT-line-1",
+      "payload": {
+        "device": 59,
+        "name": "OPT-line-1",
+        "label": "400G-COHERENT-DWDM-CLASS",
+        "role": 3,
+        "status": "active",
+        "component_type": "dcim.interface",
+        "component_id": 1005,
+        "asset_tag": "SIM-AT-OPT-SIM-REMOTE-OTN-B-line-1",
+        "discovered": false,
+        "description": "400G-class coherent tunable DWDM line optic (OSFP concept), LC duplex, single-mode; synthetic channel only - SIMULATED",
+        "tags": [
+          17
+        ],
+        "custom_fields": {
+          "asset_identity_source": "simulated"
+        }
+      },
+      "previous": null,
+      "reason": "SIMULATED optic 400G-COHERENT-DWDM-CLASS",
+      "http_status": 201,
+      "object_id": 20,
+      "http_response": {
+        "id": 20,
+        "url": "http://localhost:8000/api/dcim/inventory-items/20/",
+        "device": {
+          "id": 59,
+          "url": "http://localhost:8000/api/dcim/devices/59/",
+          "display": "sim-remote-otn-b (SIM-AT-DCI-0012)",
+          "name": "sim-remote-otn-b",
+          "description": "SIMULATED Stage 18F DCI path B object - not real hardware"
+        },
+        "name": "OPT-line-1",
+        "label": "400G-COHERENT-DWDM-CLASS",
+        "status": {
+          "value": "active",
+          "label": "Active"
+        },
+        "role": {
+          "id": 3,
+          "url": "http://localhost:8000/api/dcim/inventory-item-roles/3/",
+          "display": "Optical Transceiver",
+          "name": "Optical Transceiver",
+          "slug": "optical-transceiver",
+          "description": "Stage 18F pluggable optic (generic class, SIMULATED)"
+        },
+        "asset_tag": "SIM-AT-OPT-SIM-REMOTE-OTN-B-line-1",
+        "discovered": false,
+        "description": "400G-class coherent tunable DWDM line optic (OSFP concept), LC duplex, single-mode; synthetic channel only - SIMULATED",
+        "component_type": "dcim.interface",
+        "component_id": 1005,
+        "tags": [
+          {
+            "id": 17,
+            "url": "http://localhost:8000/api/extras/tags/17/",
+            "display_url": "http://localhost:8000/extras/tags/17/",
+            "display": "SIM DCI",
+            "name": "SIM DCI",
+            "slug": "sim-dci",
+            "color": "673ab7"
+          }
+        ],
+        "custom_fields": {
+          "asset_identity_source": {
+            "value": "simulated",
+            "label": "Simulated (synthetic lab identifier)"
+          }
+        },
+        "last_updated": "2026-12-05T21:59:52.294288Z"
+      },
+      "read_back_http_status": 200,
+      "read_back": {
+        "id": 20,
+        "url": "http://localhost:8000/api/dcim/inventory-items/20/",
+        "device": {
+          "id": 59,
+          "url": "http://localhost:8000/api/dcim/devices/59/",
+          "display": "sim-remote-otn-b (SIM-AT-DCI-0012)",
+          "name": "sim-remote-otn-b",
+          "description": "SIMULATED Stage 18F DCI path B object - not real hardware"
+        },
+        "name": "OPT-line-1",
+        "label": "400G-COHERENT-DWDM-CLASS",
+        "status": {
+          "value": "active",
+          "label": "Active"
+        },
+        "role": {
+          "id": 3,
+          "url": "http://localhost:8000/api/dcim/inventory-item-roles/3/",
+          "display": "Optical Transceiver",
+          "name": "Optical Transceiver",
+          "slug": "optical-transceiver",
+          "description": "Stage 18F pluggable optic (generic class, SIMULATED)"
+        },
+        "asset_tag": "SIM-AT-OPT-SIM-REMOTE-OTN-B-line-1",
+        "discovered": false,
+        "description": "400G-class coherent tunable DWDM line optic (OSFP concept), LC duplex, single-mode; synthetic channel only - SIMULATED",
+        "component_type": "dcim.interface",
+        "component_id": 1005,
+        "tags": [
+          {
+            "id": 17,
+            "url": "http://localhost:8000/api/extras/tags/17/",
+            "display_url": "http://localhost:8000/extras/tags/17/",
+            "display": "SIM DCI",
+            "name": "SIM DCI",
+            "slug": "sim-dci",
+            "color": "673ab7"
+          }
+        ],
+        "custom_fields": {
+          "asset_identity_source": {
+            "value": "simulated",
+            "label": "Simulated (synthetic lab identifier)"
+          }
+        },
+        "last_updated": "2026-12-05T21:59:52.294288Z"
+      },
+      "outcome": "HTTP_SUCCESS_AND_CONVERGED",
+      "object_type": "dcim.inventoryitem",
+      "journal_entry": 1330
+    },
+    {
+      "kind": "create",
+      "endpoint": "dcim/inventory-items/",
+      "target": "sim-remote-otn-b|OPT-client-1",
+      "payload": {
+        "device": 59,
+        "name": "OPT-client-1",
+        "label": "100G-LR4-CLASS",
+        "role": 3,
+        "status": "active",
+        "component_type": "dcim.interface",
+        "component_id": 1001,
+        "asset_tag": "SIM-AT-OPT-SIM-REMOTE-OTN-B-client-1",
+        "discovered": false,
+        "description": "QSFP28 100G long-reach class optic, LC duplex, single-mode (generic class, no vendor SKU) - SIMULATED",
+        "tags": [
+          17
+        ],
+        "custom_fields": {
+          "asset_identity_source": "simulated"
+        }
+      },
+      "previous": null,
+      "reason": "SIMULATED optic 100G-LR4-CLASS",
+      "http_status": 201,
+      "object_id": 21,
+      "http_response": {
+        "id": 21,
+        "url": "http://localhost:8000/api/dcim/inventory-items/21/",
+        "device": {
+          "id": 59,
+          "url": "http://localhost:8000/api/dcim/devices/59/",
+          "display": "sim-remote-otn-b (SIM-AT-DCI-0012)",
+          "name": "sim-remote-otn-b",
+          "description": "SIMULATED Stage 18F DCI path B object - not real hardware"
+        },
+        "name": "OPT-client-1",
+        "label": "100G-LR4-CLASS",
+        "status": {
+          "value": "active",
+          "label": "Active"
+        },
+        "role": {
+          "id": 3,
+          "url": "http://localhost:8000/api/dcim/inventory-item-roles/3/",
+          "display": "Optical Transceiver",
+          "name": "Optical Transceiver",
+          "slug": "optical-transceiver",
+          "description": "Stage 18F pluggable optic (generic class, SIMULATED)"
+        },
+        "asset_tag": "SIM-AT-OPT-SIM-REMOTE-OTN-B-client-1",
+        "discovered": false,
+        "description": "QSFP28 100G long-reach class optic, LC duplex, single-mode (generic class, no vendor SKU) - SIMULATED",
+        "component_type": "dcim.interface",
+        "component_id": 1001,
+        "tags": [
+          {
+            "id": 17,
+            "url": "http://localhost:8000/api/extras/tags/17/",
+            "display_url": "http://localhost:8000/extras/tags/17/",
+            "display": "SIM DCI",
+            "name": "SIM DCI",
+            "slug": "sim-dci",
+            "color": "673ab7"
+          }
+        ],
+        "custom_fields": {
+          "asset_identity_source": {
+            "value": "simulated",
+            "label": "Simulated (synthetic lab identifier)"
+          }
+        },
+        "last_updated": "2026-12-05T21:59:52.954085Z"
+      },
+      "read_back_http_status": 200,
+      "read_back": {
+        "id": 21,
+        "url": "http://localhost:8000/api/dcim/inventory-items/21/",
+        "device": {
+          "id": 59,
+          "url": "http://localhost:8000/api/dcim/devices/59/",
+          "display": "sim-remote-otn-b (SIM-AT-DCI-0012)",
+          "name": "sim-remote-otn-b",
+          "description": "SIMULATED Stage 18F DCI path B object - not real hardware"
+        },
+        "name": "OPT-client-1",
+        "label": "100G-LR4-CLASS",
+        "status": {
+          "value": "active",
+          "label": "Active"
+        },
+        "role": {
+          "id": 3,
+          "url": "http://localhost:8000/api/dcim/inventory-item-roles/3/",
+          "display": "Optical Transceiver",
+          "name": "Optical Transceiver",
+          "slug": "optical-transceiver",
+          "description": "Stage 18F pluggable optic (generic class, SIMULATED)"
+        },
+        "asset_tag": "SIM-AT-OPT-SIM-REMOTE-OTN-B-client-1",
+        "discovered": false,
+        "description": "QSFP28 100G long-reach class optic, LC duplex, single-mode (generic class, no vendor SKU) - SIMULATED",
+        "component_type": "dcim.interface",
+        "component_id": 1001,
+        "tags": [
+          {
+            "id": 17,
+            "url": "http://localhost:8000/api/extras/tags/17/",
+            "display_url": "http://localhost:8000/extras/tags/17/",
+            "display": "SIM DCI",
+            "name": "SIM DCI",
+            "slug": "sim-dci",
+            "color": "673ab7"
+          }
+        ],
+        "custom_fields": {
+          "asset_identity_source": {
+            "value": "simulated",
+            "label": "Simulated (synthetic lab identifier)"
+          }
+        },
+        "last_updated": "2026-12-05T21:59:52.954085Z"
+      },
+      "outcome": "HTTP_SUCCESS_AND_CONVERGED",
+      "object_type": "dcim.inventoryitem",
+      "journal_entry": 1331
+    },
+    {
+      "kind": "create",
+      "endpoint": "dcim/inventory-items/",
+      "target": "sim-remote-dci-rtr-b|OPT-qsfp28-0/0/0",
+      "payload": {
+        "device": 61,
+        "name": "OPT-qsfp28-0/0/0",
+        "label": "100G-LR4-CLASS",
+        "role": 3,
+        "status": "active",
+        "component_type": "dcim.interface",
+        "component_id": 1008,
+        "asset_tag": "SIM-AT-OPT-SIM-REMOTE-DCI-RTR-B-qsfp28-0/0/0",
+        "discovered": false,
+        "description": "QSFP28 100G long-reach class optic, LC duplex, single-mode (generic class, no vendor SKU) - SIMULATED",
+        "tags": [
+          17
+        ],
+        "custom_fields": {
+          "asset_identity_source": "simulated"
+        }
+      },
+      "previous": null,
+      "reason": "SIMULATED optic 100G-LR4-CLASS",
+      "http_status": 201,
+      "object_id": 22,
+      "http_response": {
+        "id": 22,
+        "url": "http://localhost:8000/api/dcim/inventory-items/22/",
+        "device": {
+          "id": 61,
+          "url": "http://localhost:8000/api/dcim/devices/61/",
+          "display": "sim-remote-dci-rtr-b (SIM-AT-DCI-0014)",
+          "name": "sim-remote-dci-rtr-b",
+          "description": "SIMULATED Stage 18F DCI path B object - not real hardware"
+        },
+        "name": "OPT-qsfp28-0/0/0",
+        "label": "100G-LR4-CLASS",
+        "status": {
+          "value": "active",
+          "label": "Active"
+        },
+        "role": {
+          "id": 3,
+          "url": "http://localhost:8000/api/dcim/inventory-item-roles/3/",
+          "display": "Optical Transceiver",
+          "name": "Optical Transceiver",
+          "slug": "optical-transceiver",
+          "description": "Stage 18F pluggable optic (generic class, SIMULATED)"
+        },
+        "asset_tag": "SIM-AT-OPT-SIM-REMOTE-DCI-RTR-B-qsfp28-0/0/0",
+        "discovered": false,
+        "description": "QSFP28 100G long-reach class optic, LC duplex, single-mode (generic class, no vendor SKU) - SIMULATED",
+        "component_type": "dcim.interface",
+        "component_id": 1008,
+        "tags": [
+          {
+            "id": 17,
+            "url": "http://localhost:8000/api/extras/tags/17/",
+            "display_url": "http://localhost:8000/extras/tags/17/",
+            "display": "SIM DCI",
+            "name": "SIM DCI",
+            "slug": "sim-dci",
+            "color": "673ab7"
+          }
+        ],
+        "custom_fields": {
+          "asset_identity_source": {
+            "value": "simulated",
+            "label": "Simulated (synthetic lab identifier)"
+          }
+        },
+        "last_updated": "2026-12-05T21:59:53.635302Z"
+      },
+      "read_back_http_status": 200,
+      "read_back": {
+        "id": 22,
+        "url": "http://localhost:8000/api/dcim/inventory-items/22/",
+        "device": {
+          "id": 61,
+          "url": "http://localhost:8000/api/dcim/devices/61/",
+          "display": "sim-remote-dci-rtr-b (SIM-AT-DCI-0014)",
+          "name": "sim-remote-dci-rtr-b",
+          "description": "SIMULATED Stage 18F DCI path B object - not real hardware"
+        },
+        "name": "OPT-qsfp28-0/0/0",
+        "label": "100G-LR4-CLASS",
+        "status": {
+          "value": "active",
+          "label": "Active"
+        },
+        "role": {
+          "id": 3,
+          "url": "http://localhost:8000/api/dcim/inventory-item-roles/3/",
+          "display": "Optical Transceiver",
+          "name": "Optical Transceiver",
+          "slug": "optical-transceiver",
+          "description": "Stage 18F pluggable optic (generic class, SIMULATED)"
+        },
+        "asset_tag": "SIM-AT-OPT-SIM-REMOTE-DCI-RTR-B-qsfp28-0/0/0",
+        "discovered": false,
+        "description": "QSFP28 100G long-reach class optic, LC duplex, single-mode (generic class, no vendor SKU) - SIMULATED",
+        "component_type": "dcim.interface",
+        "component_id": 1008,
+        "tags": [
+          {
+            "id": 17,
+            "url": "http://localhost:8000/api/extras/tags/17/",
+            "display_url": "http://localhost:8000/extras/tags/17/",
+            "display": "SIM DCI",
+            "name": "SIM DCI",
+            "slug": "sim-dci",
+            "color": "673ab7"
+          }
+        ],
+        "custom_fields": {
+          "asset_identity_source": {
+            "value": "simulated",
+            "label": "Simulated (synthetic lab identifier)"
+          }
+        },
+        "last_updated": "2026-12-05T21:59:53.635302Z"
+      },
+      "outcome": "HTTP_SUCCESS_AND_CONVERGED",
+      "object_type": "dcim.inventoryitem",
+      "journal_entry": 1332
+    }
+  ],
+  "remaining_operations": [],
+  "blocked": [],
+  "outcomes": {
+    "HTTP_SUCCESS_AND_CONVERGED": 11,
+    "BLOCKED_BY_POLICY": 0
+  },
+  "constraints": [],
+  "retry_suppressed": [],
+  "max_attempts_per_target_action": 1,
+  "invariants_before": {
+    "canonical_address_set_sha256": "c01f9570e4ad805d681322294f5d35b0c0a4df6afbcf3b37b584559db9c1a286",
+    "canonical_matches_baseline": true,
+    "canonical_count": 120,
+    "canonical_csv_sha256_ok": true,
+    "prefix14_utilisation": 47.2441,
+    "ip_address_count": 221,
+    "cable_count": 140,
+    "changelog_total": 6386,
+    "changelog_deletes": 291,
+    "brownfield_sha256": "4f7ac1e4f19c2a7ddb1a4eb1b347a5b7a4a668f84d78d172d7435ba074a8ac55",
+    "protected_sha256": "8d8ba2474aa23ca79db66769b2fcbf71ca0ac690dfa10f875ca314ce2e139fd5",
+    "protected_component_sha256": {
+      "fabric_cables": "333e7957810fe197",
+      "brk_non_mgmt_interfaces": "9b3469a25a55c02c",
+      "brk_devices_identity": "21aff6c9c1793f8a",
+      "underlay_and_loopback_ips": "6928b3033c6b3fba",
+      "asns": "e86b1fd6bcfde136",
+      "config_contexts": "8689e70c6a463020",
+      "prefixes_semantic": "5486a647e2e03bb6",
+      "vlans": "d06f1b25d0a938b9",
+      "ip_ranges": "7072950bc3af617e",
+      "cisco_dell_device_types": "322a6b75d9b0fb00",
+      "cisco_dell_templates": "a6cc464f33ce97d6",
+      "oob_console_cables": "100d3f4e09282e9b",
+      "oob_ips": "8033e5893aac15c8",
+      "primary_ip4": "7ae6a815b95bcd8a",
+      "power_topology": "c8238f1564825305",
+      "cooling_topology": "6173647fc531a618"
+    },
+    "brownfield_counts": {
+      "devices": 7,
+      "interfaces": 7,
+      "console_ports": 0,
+      "power_ports": 0,
+      "ips": 7
+    },
+    "protected_counts": {
+      "fabric_cables": 28,
+      "brk_non_mgmt_interfaces": 904,
+      "brk_devices_identity": 16,
+      "underlay_and_loopback_ips": 72,
+      "asns": 16,
+      "config_contexts": 1,
+      "prefixes_semantic": 53,
+      "vlans": 10,
+      "ip_ranges": 10,
+      "cisco_dell_device_types": 4,
+      "cisco_dell_templates": 128,
+      "oob_console_cables": 34,
+      "oob_ips": 22,
+      "primary_ip4": 20,
+      "power_topology": 118,
+      "cooling_topology": 40
+    },
+    "preexisting_ips_sha256": "00c889e31ab767d76b6318a8523df7ed98a01c494408c58e850213297ff02397",
+    "preexisting_ip_count": 219,
+    "simulated_asset_ips": [
+      "10.10.10.40/24",
+      "10.10.10.41/24"
+    ],
+    "legacy_18c_protected_sha256": "6a21baf3c0b4b76038ce478e1682c7a013b704ee474f7927226c9b0aa08bfdac",
+    "legacy_18c_protected_component_sha256": {
+      "fabric_cables": "5fe9f66a2e2d38cc",
+      "brk_non_mgmt_interfaces": "9b3469a25a55c02c",
+      "brk_devices_identity": "be72376d823d0a8d",
+      "underlay_and_loopback_ips": "6928b3033c6b3fba",
+      "asns": "e86b1fd6bcfde136",
+      "config_contexts": "8689e70c6a463020",
+      "prefixes": "a14ac67ab2ca63a9",
+      "vlans": "d06f1b25d0a938b9",
+      "ip_ranges": "7072950bc3af617e",
+      "cisco_dell_device_types": "322a6b75d9b0fb00",
+      "cisco_dell_templates": "a6cc464f33ce97d6",
+      "oob_console_cables": "f8351299d3228c24",
+      "oob_ips": "875d551519bf8cdf",
+      "primary_ip4": "7ae6a815b95bcd8a"
+    },
+    "legacy_18c_protected_component_sha256_display_reverted": {
+      "fabric_cables": "d8b8f100ae573626",
+      "brk_non_mgmt_interfaces": "9b3469a25a55c02c",
+      "brk_devices_identity": "be72376d823d0a8d",
+      "underlay_and_loopback_ips": "6928b3033c6b3fba",
+      "asns": "e86b1fd6bcfde136",
+      "config_contexts": "8689e70c6a463020",
+      "prefixes": "a14ac67ab2ca63a9",
+      "vlans": "d06f1b25d0a938b9",
+      "ip_ranges": "7072950bc3af617e",
+      "cisco_dell_device_types": "322a6b75d9b0fb00",
+      "cisco_dell_templates": "a6cc464f33ce97d6",
+      "oob_console_cables": "540d6867f616b6f2",
+      "oob_ips": "875d551519bf8cdf",
+      "primary_ip4": "7ae6a815b95bcd8a"
+    },
+    "protected_definition": "18D-r2 (see stage18d_engine.py docstring)"
+  },
+  "invariants_after": {
+    "canonical_address_set_sha256": "c01f9570e4ad805d681322294f5d35b0c0a4df6afbcf3b37b584559db9c1a286",
+    "canonical_matches_baseline": true,
+    "canonical_count": 120,
+    "canonical_csv_sha256_ok": true,
+    "prefix14_utilisation": 47.2441,
+    "ip_address_count": 221,
+    "cable_count": 140,
+    "changelog_total": 6408,
+    "changelog_deletes": 291,
+    "brownfield_sha256": "4f7ac1e4f19c2a7ddb1a4eb1b347a5b7a4a668f84d78d172d7435ba074a8ac55",
+    "protected_sha256": "8d8ba2474aa23ca79db66769b2fcbf71ca0ac690dfa10f875ca314ce2e139fd5",
+    "protected_component_sha256": {
+      "fabric_cables": "333e7957810fe197",
+      "brk_non_mgmt_interfaces": "9b3469a25a55c02c",
+      "brk_devices_identity": "21aff6c9c1793f8a",
+      "underlay_and_loopback_ips": "6928b3033c6b3fba",
+      "asns": "e86b1fd6bcfde136",
+      "config_contexts": "8689e70c6a463020",
+      "prefixes_semantic": "5486a647e2e03bb6",
+      "vlans": "d06f1b25d0a938b9",
+      "ip_ranges": "7072950bc3af617e",
+      "cisco_dell_device_types": "322a6b75d9b0fb00",
+      "cisco_dell_templates": "a6cc464f33ce97d6",
+      "oob_console_cables": "100d3f4e09282e9b",
+      "oob_ips": "8033e5893aac15c8",
+      "primary_ip4": "7ae6a815b95bcd8a",
+      "power_topology": "c8238f1564825305",
+      "cooling_topology": "6173647fc531a618"
+    },
+    "brownfield_counts": {
+      "devices": 7,
+      "interfaces": 7,
+      "console_ports": 0,
+      "power_ports": 0,
+      "ips": 7
+    },
+    "protected_counts": {
+      "fabric_cables": 28,
+      "brk_non_mgmt_interfaces": 904,
+      "brk_devices_identity": 16,
+      "underlay_and_loopback_ips": 72,
+      "asns": 16,
+      "config_contexts": 1,
+      "prefixes_semantic": 53,
+      "vlans": 10,
+      "ip_ranges": 10,
+      "cisco_dell_device_types": 4,
+      "cisco_dell_templates": 128,
+      "oob_console_cables": 34,
+      "oob_ips": 22,
+      "primary_ip4": 20,
+      "power_topology": 118,
+      "cooling_topology": 40
+    },
+    "preexisting_ips_sha256": "00c889e31ab767d76b6318a8523df7ed98a01c494408c58e850213297ff02397",
+    "preexisting_ip_count": 219,
+    "simulated_asset_ips": [
+      "10.10.10.40/24",
+      "10.10.10.41/24"
+    ],
+    "legacy_18c_protected_sha256": "6a21baf3c0b4b76038ce478e1682c7a013b704ee474f7927226c9b0aa08bfdac",
+    "legacy_18c_protected_component_sha256": {
+      "fabric_cables": "5fe9f66a2e2d38cc",
+      "brk_non_mgmt_interfaces": "9b3469a25a55c02c",
+      "brk_devices_identity": "be72376d823d0a8d",
+      "underlay_and_loopback_ips": "6928b3033c6b3fba",
+      "asns": "e86b1fd6bcfde136",
+      "config_contexts": "8689e70c6a463020",
+      "prefixes": "a14ac67ab2ca63a9",
+      "vlans": "d06f1b25d0a938b9",
+      "ip_ranges": "7072950bc3af617e",
+      "cisco_dell_device_types": "322a6b75d9b0fb00",
+      "cisco_dell_templates": "a6cc464f33ce97d6",
+      "oob_console_cables": "f8351299d3228c24",
+      "oob_ips": "875d551519bf8cdf",
+      "primary_ip4": "7ae6a815b95bcd8a"
+    },
+    "legacy_18c_protected_component_sha256_display_reverted": {
+      "fabric_cables": "d8b8f100ae573626",
+      "brk_non_mgmt_interfaces": "9b3469a25a55c02c",
+      "brk_devices_identity": "be72376d823d0a8d",
+      "underlay_and_loopback_ips": "6928b3033c6b3fba",
+      "asns": "e86b1fd6bcfde136",
+      "config_contexts": "8689e70c6a463020",
+      "prefixes": "a14ac67ab2ca63a9",
+      "vlans": "d06f1b25d0a938b9",
+      "ip_ranges": "7072950bc3af617e",
+      "cisco_dell_device_types": "322a6b75d9b0fb00",
+      "cisco_dell_templates": "a6cc464f33ce97d6",
+      "oob_console_cables": "540d6867f616b6f2",
+      "oob_ips": "875d551519bf8cdf",
+      "primary_ip4": "7ae6a815b95bcd8a"
+    },
+    "protected_definition": "18D-r2 (see stage18d_engine.py docstring)"
+  },
+  "invariant_checks": {
+    "t01_t10": true,
+    "no_deletes": true,
+    "preexisting_ips_unchanged": true,
+    "brownfield_unchanged": true,
+    "protected_unchanged": true,
+    "protected_equals_r2_baseline": true,
+    "ip_address_count_unchanged": true
+  },
+  "validation_detail": {
+    "items": {
+      "sim-dci-rtr-a:qsfp28-0/0/0": true,
+      "sim-otn-a:client-1": true,
+      "sim-otn-a:line-1": true,
+      "sim-remote-otn-a:line-1": true,
+      "sim-remote-otn-a:client-1": true,
+      "sim-remote-dci-rtr-a:qsfp28-0/0/0": true,
+      "sim-dci-rtr-b:qsfp28-0/0/0": true,
+      "sim-otn-b:client-1": true,
+      "sim-otn-b:line-1": true,
+      "sim-remote-otn-b:line-1": true,
+      "sim-remote-otn-b:client-1": true,
+      "sim-remote-dci-rtr-b:qsfp28-0/0/0": true
+    },
+    "scope": {
+      "unit": "path interfaces with exactly one active generic-class optic",
+      "expected": 12,
+      "current": 12
+    },
+    "pass": true
+  },
+  "canary_targets": [
+    "sim-dci-rtr-a"
+  ],
+  "protected_baseline": {
+    "artifact": null
+  }
+}

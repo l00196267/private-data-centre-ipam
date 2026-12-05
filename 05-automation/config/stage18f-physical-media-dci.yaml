@@ -1,0 +1,211 @@
+# Stage 18F - physical media, optics, patching, DCI / cross-connect and conceptual optical transport (DWDM).
+# Declarative desired state consumed by 66-stage18f-physical-media-dci.py, 67-stage18f-optic-failure-workflow.py,
+# 68-stage18f-final-validation.py and stage18f_paths.py.
+#
+# EVERYTHING HERE IS SIMULATED / CONCEPTUAL: a bounded academic Source-of-Truth model, not a production carrier or hyperscale
+# optical design. No vendor SKU, serial number, real carrier, real circuit id, real wavelength or real site is represented.
+# Scoping rules that keep the 18D-r2 protected set untouched (see stage18f_paths.py docstring):
+#   * every 18F device carries brick_id SIM-DCI-01 (never brownfield, never BRK-B01 fabric/operational scope);
+#   * 18F interfaces are never named Ethernet* (the protected fabric-cable rule), no IP address is created;
+#   * 18F devices are not connected to power, OOB or console (Power A/B and OOB/console topologies stay immutable);
+#   * Cisco / Dell device types are never used or modified (manufacturer Simulated Infrastructure only).
+
+brick: SIM-DCI-01
+tag: sim-dci
+change_references:
+  F1: CHG-18F-1-MEDIA-MODEL
+  F2: CHG-18F-2-DCI-DEVICES
+  F3: CHG-18F-3-PATCHING-CANARY
+  F4: CHG-18F-4-DCI-CIRCUITS
+  F5: CHG-18F-5-OPTICS
+  G: CHG-18F-6-PATH-READINESS
+  W: CHG-18F-8-OPTIC-FAILURE
+
+# ------------------------------------------------------------------ 18F-1 physical media model
+# Media classes are mapped to NetBox NATIVE enumerations (interface type, cable type, front/rear port type). Only the
+# classes used by a live object are instantiated; the others are reference rules used by the media audit (no NetBox objects).
+media_classes:
+  rj45_copper:      {domain: oob_management, interface_types: [1000base-t], cable_types: [cat5e, cat6, cat6a], connector: 8p8c}
+  serial_console:   {domain: console, console_port_types: [rj-45], cable_types: [cat5e, cat6, cat6a], connector: 8p8c,
+                     note: "RJ45 serial console (rollover pin-out not modelled by NetBox)"}
+  dac_twinax:       {domain: production_fabric, interface_types: [10gbase-x-sfpp, 25gbase-x-sfp28, 40gbase-x-qsfpp, 100gbase-x-qsfp28],
+                     cable_types: [dac-passive, dac-active], connector: integrated, note: "short reach, reference rule only"}
+  aoc:              {domain: production_fabric, interface_types: [10gbase-x-sfpp, 25gbase-x-sfp28, 40gbase-x-qsfpp, 100gbase-x-qsfp28],
+                     cable_types: [aoc], connector: integrated, note: "reference rule only"}
+  sfp_plus:         {domain: production_fabric, interface_types: [10gbase-x-sfpp]}
+  sfp28:            {domain: production_fabric, interface_types: [25gbase-x-sfp28]}
+  qsfp_plus:        {domain: production_fabric, interface_types: [40gbase-x-qsfpp]}
+  qsfp28:           {domain: production_fabric_and_dci, interface_types: [100gbase-x-qsfp28]}
+  osfp_400g_class:  {domain: optical_transport, interface_types: [400gbase-x-osfp], note: "400G-class coherent line concept (muxponder line side)"}
+  lc_connector:     {connector_types: [lc, lc-upc, lc-apc]}
+  mpo_connector:    {connector_types: [mpo]}
+  single_mode_fibre: {cable_types: [smf, smf-os1, smf-os2]}
+  multimode_fibre:   {cable_types: [mmf, mmf-om3, mmf-om4, mmf-om5]}
+
+# Media coherence rules used by the media audit (existing BRK-B01 objects and the new 18F objects).
+media_rules:
+  copper_interfaces: [1000base-t]
+  pluggable_interfaces: [10gbase-x-sfpp, 25gbase-x-sfp28, 40gbase-x-qsfpp, 100gbase-x-qsfp28, 400gbase-x-osfp]
+  copper_cables: [cat5e, cat6, cat6a]
+  fibre_cables: [smf, smf-os1, smf-os2, mmf, mmf-om3, mmf-om4, mmf-om5]
+  integrated_cables: [dac-passive, dac-active, aoc]
+
+# Optic classes (generic; no vendor SKU, no part number, no serial). Instantiated as inventory items (role Optical Transceiver)
+# linked natively to the interface they sit in (component_type dcim.interface).
+optic_classes:
+  100G-LR4-CLASS:
+    form_factor: QSFP28
+    interface_type: 100gbase-x-qsfp28
+    connector: LC duplex
+    media: single-mode fibre (smf-os2)
+    description: "QSFP28 100G long-reach class optic, LC duplex, single-mode (generic class, no vendor SKU) - SIMULATED"
+  400G-COHERENT-DWDM-CLASS:
+    form_factor: OSFP (400G-class concept)
+    interface_type: 400gbase-x-osfp
+    connector: LC duplex
+    media: single-mode fibre (smf-os2)
+    description: "400G-class coherent tunable DWDM line optic (OSFP concept), LC duplex, single-mode; synthetic channel only - SIMULATED"
+
+# ------------------------------------------------------------------ reusable model objects (F1)
+tag_def: {name: SIM DCI, color: "673ab7", description: "Stage 18F SIMULATED physical-media / DCI / optical-transport object (academic model)"}
+device_roles:
+  dci-router: {name: DCI Router, color: "3f51b5", description: "SIMULATED data-centre-interconnect router (Stage 18F)"}
+  patch-panel: {name: Patch Panel, color: "9e9e9e", description: "Passive fibre patch panel (front/rear ports)"}
+  optical-transport: {name: Optical Transport, color: "009688", description: "SIMULATED muxponder / DWDM mux-demux (conceptual)"}
+inventory_role: {slug: optical-transceiver, name: Optical Transceiver, color: "ff9800"}
+device_types:
+  sim-dci-router-1u:
+    model: Simulated DCI Router 1U
+    u_height: 1
+    comments: "SIMULATED DCI router type (Stage 18F). Generic; no vendor model or SKU."
+    interfaces:
+      - {name: qsfp28-0/0/0, type: 100gbase-x-qsfp28, description: "DCI uplink (client side of the optical path)"}
+      - {name: qsfp28-0/0/1, type: 100gbase-x-qsfp28, description: "spare"}
+  sim-muxponder-1u:
+    model: Simulated Muxponder 4x100G-400G 1U
+    u_height: 1
+    comments: "SIMULATED muxponder concept (4x100G client, one 400G-class coherent line). Generic; no vendor model or SKU."
+    interfaces:
+      - {name: client-1, type: 100gbase-x-qsfp28, description: "100G client"}
+      - {name: client-2, type: 100gbase-x-qsfp28, description: "100G client (unused)"}
+      - {name: client-3, type: 100gbase-x-qsfp28, description: "100G client (unused)"}
+      - {name: client-4, type: 100gbase-x-qsfp28, description: "100G client (unused)"}
+      - {name: line-1, type: 400gbase-x-osfp, description: "400G-class coherent DWDM line (concept)"}
+  sim-dwdm-mux-4ch-1u:
+    model: Simulated DWDM Mux-Demux 4ch 1U
+    u_height: 1
+    comments: "SIMULATED passive DWDM mux/demux: 4 synthetic channels (front ports) multiplexed onto one line (rear port positions)."
+    rear_ports:
+      - {name: LINE, type: lc, positions: 4, description: "common line (to the cross-connect / dark-fibre span)"}
+    front_ports:
+      - {name: SIM-CH-01, type: lc, rear_port: LINE, position: 1, description: "synthetic channel SIM-CH-01 (not a real ITU frequency)"}
+      - {name: SIM-CH-02, type: lc, rear_port: LINE, position: 2, description: "synthetic channel SIM-CH-02 (not a real ITU frequency)"}
+      - {name: SIM-CH-03, type: lc, rear_port: LINE, position: 3, description: "synthetic channel SIM-CH-03 (unused)"}
+      - {name: SIM-CH-04, type: lc, rear_port: LINE, position: 4, description: "synthetic channel SIM-CH-04 (unused)"}
+  sim-fibre-panel-12lc-1u:
+    model: Simulated Fibre Patch Panel 12xLC MPO-12 1U
+    u_height: 1
+    comments: "SIMULATED passive fibre patch panel: 12 LC front ports mapped to one MPO-12 rear port (backbone trunk)."
+    rear_ports:
+      - {name: MPO-1, type: mpo, positions: 12, description: "MPO-12 backbone trunk"}
+    front_ports: [{name: "LC-{n:02d}", type: lc, rear_port: MPO-1, position_range: [1, 12]}]
+provider: {slug: sim-carrier-a, name: SIM-CARRIER-A, description: "SIMULATED fictitious carrier - no real carrier or customer data"}
+circuit_type: {slug: sim-dark-fibre, name: Dark Fibre (simulated), description: "SIMULATED leased dark-fibre span carrying DWDM channels"}
+remote_site: {slug: sim-remote-dc, name: SIM Remote Data Centre, description: "SIMULATED remote DCI endpoint site (conceptual; not a real facility)"}
+local_site: Dublin Private Data Centre
+
+# ------------------------------------------------------------------ F2 devices
+# placement: local devices in two existing empty Network racks of Data Hall A; remote devices at site level only (conceptual)
+devices:
+  sim-dci-rtr-a:          {type: sim-dci-router-1u, role: dci-router, site: local, rack: DUB-A01-R02, position: 40, path: A, owner: Network Engineering, criticality: high}
+  sim-dci-rtr-b:          {type: sim-dci-router-1u, role: dci-router, site: local, rack: DUB-A01-R02, position: 38, path: B, owner: Network Engineering, criticality: high}
+  SIM-PP-A:               {type: sim-fibre-panel-12lc-1u, role: patch-panel, site: local, rack: DUB-A01-R02, position: 42, path: A, owner: DCO Operations, criticality: medium}
+  SIM-PP-B:               {type: sim-fibre-panel-12lc-1u, role: patch-panel, site: local, rack: DUB-A02-R01, position: 42, path: A, owner: DCO Operations, criticality: medium}
+  sim-otn-a:              {type: sim-muxponder-1u, role: optical-transport, site: local, rack: DUB-A02-R01, position: 40, path: A, owner: Network Engineering, criticality: high}
+  sim-otn-b:              {type: sim-muxponder-1u, role: optical-transport, site: local, rack: DUB-A02-R01, position: 38, path: B, owner: Network Engineering, criticality: high}
+  sim-dwdm-a:             {type: sim-dwdm-mux-4ch-1u, role: optical-transport, site: local, rack: DUB-A02-R01, position: 36, path: A, owner: Network Engineering, criticality: high}
+  sim-dwdm-b:             {type: sim-dwdm-mux-4ch-1u, role: optical-transport, site: local, rack: DUB-A02-R01, position: 34, path: B, owner: Network Engineering, criticality: high}
+  sim-remote-dwdm-a:      {type: sim-dwdm-mux-4ch-1u, role: optical-transport, site: remote, path: A, owner: Network Engineering, criticality: high}
+  sim-remote-dwdm-b:      {type: sim-dwdm-mux-4ch-1u, role: optical-transport, site: remote, path: B, owner: Network Engineering, criticality: high}
+  sim-remote-otn-a:       {type: sim-muxponder-1u, role: optical-transport, site: remote, path: A, owner: Network Engineering, criticality: high}
+  sim-remote-otn-b:       {type: sim-muxponder-1u, role: optical-transport, site: remote, path: B, owner: Network Engineering, criticality: high}
+  sim-remote-dci-rtr-a:   {type: sim-dci-router-1u, role: dci-router, site: remote, path: A, owner: Network Engineering, criticality: high}
+  sim-remote-dci-rtr-b:   {type: sim-dci-router-1u, role: dci-router, site: remote, path: B, owner: Network Engineering, criticality: high}
+asset_tag_format: "SIM-AT-DCI-{n:04d}"
+
+# ------------------------------------------------------------------ F3 patching canary (path A only) + F4 DCI
+# endpoint = [device, component kind, component name]; kind: interface | frontport | rearport | circuit:<cid>:<A|Z>
+cables:
+  # --- F3 patching canary: device interface -> patch lead -> front port -> rear port -> backbone -> rear port -> front port -> interface
+  SIM-DCI-A-PL-01: {sub: F3, a: [sim-dci-rtr-a, interface, qsfp28-0/0/0], b: [SIM-PP-A, frontport, LC-01], type: smf-os2, length: 3, descr: "LC duplex single-mode patch lead"}
+  SIM-DCI-A-BB-01: {sub: F3, a: [SIM-PP-A, rearport, MPO-1], b: [SIM-PP-B, rearport, MPO-1], type: smf-os2, length: 40, descr: "MPO-12 single-mode backbone trunk (row-to-row)"}
+  SIM-DCI-A-PL-02: {sub: F3, a: [SIM-PP-B, frontport, LC-01], b: [sim-otn-a, interface, client-1], type: smf-os2, length: 3, descr: "LC duplex single-mode patch lead"}
+  # --- F4 DCI path A (primary)
+  SIM-DCI-A-OPT-01: {sub: F4, a: [sim-otn-a, interface, line-1], b: [sim-dwdm-a, frontport, SIM-CH-01], type: smf-os2, length: 2, descr: "coherent line to DWDM channel SIM-CH-01"}
+  SIM-DCI-A-XC-01:  {sub: F4, a: [sim-dwdm-a, rearport, LINE], b: [circuit, "SIM-DCI-PRIMARY", A], type: smf-os2, descr: "cross-connect DWDM line -> demarcation A (meet-me room, conceptual)"}
+  SIM-DCI-A-XC-Z1:  {sub: F4, a: [circuit, "SIM-DCI-PRIMARY", Z], b: [sim-remote-dwdm-a, rearport, LINE], type: smf-os2, descr: "remote cross-connect demarcation Z -> remote DWDM line"}
+  SIM-DCI-A-OPT-Z1: {sub: F4, a: [sim-remote-dwdm-a, frontport, SIM-CH-01], b: [sim-remote-otn-a, interface, line-1], type: smf-os2, length: 2, descr: "remote DWDM channel SIM-CH-01 to coherent line"}
+  SIM-DCI-A-PL-Z1:  {sub: F4, a: [sim-remote-otn-a, interface, client-1], b: [sim-remote-dci-rtr-a, interface, qsfp28-0/0/0], type: smf-os2, length: 3, descr: "remote client patch lead"}
+  # --- F4 DCI path B (secondary) - no structured patching (the canary is on path A only)
+  SIM-DCI-B-PL-01:  {sub: F4, a: [sim-dci-rtr-b, interface, qsfp28-0/0/0], b: [sim-otn-b, interface, client-1], type: smf-os2, length: 15, descr: "direct inter-rack patch lead (no structured patching on path B)"}
+  SIM-DCI-B-OPT-01: {sub: F4, a: [sim-otn-b, interface, line-1], b: [sim-dwdm-b, frontport, SIM-CH-02], type: smf-os2, length: 2, descr: "coherent line to DWDM channel SIM-CH-02"}
+  SIM-DCI-B-XC-01:  {sub: F4, a: [sim-dwdm-b, rearport, LINE], b: [circuit, "SIM-DCI-SECONDARY", A], type: smf-os2, descr: "cross-connect DWDM line -> demarcation B (meet-me room, conceptual)"}
+  SIM-DCI-B-XC-Z1:  {sub: F4, a: [circuit, "SIM-DCI-SECONDARY", Z], b: [sim-remote-dwdm-b, rearport, LINE], type: smf-os2, descr: "remote cross-connect demarcation Z -> remote DWDM line"}
+  SIM-DCI-B-OPT-Z1: {sub: F4, a: [sim-remote-dwdm-b, frontport, SIM-CH-02], b: [sim-remote-otn-b, interface, line-1], type: smf-os2, length: 2, descr: "remote DWDM channel SIM-CH-02 to coherent line"}
+  SIM-DCI-B-PL-Z1:  {sub: F4, a: [sim-remote-otn-b, interface, client-1], b: [sim-remote-dci-rtr-b, interface, qsfp28-0/0/0], type: smf-os2, length: 3, descr: "remote client patch lead"}
+
+circuits:
+  SIM-DCI-PRIMARY:
+    path: A
+    channel: SIM-CH-01
+    description: "SIMULATED DCI path A: dark-fibre span carrying synthetic DWDM channel SIM-CH-01 (conceptual; not a real carrier circuit)"
+    terminations:
+      A: {site: local, xconnect_id: SIM-XC-A-0001, pp_info: "SIM-DEMARC-A port 1 (meet-me room, conceptual)"}
+      Z: {site: remote, xconnect_id: SIM-XC-Z-0001, pp_info: "SIM-REMOTE-DEMARC-A port 1 (conceptual)"}
+  SIM-DCI-SECONDARY:
+    path: B
+    channel: SIM-CH-02
+    description: "SIMULATED DCI path B: separate dark-fibre span carrying synthetic DWDM channel SIM-CH-02 (diversity is a simulated assumption)"
+    terminations:
+      A: {site: local, xconnect_id: SIM-XC-A-0002, pp_info: "SIM-DEMARC-B port 1 (meet-me room, conceptual)"}
+      Z: {site: remote, xconnect_id: SIM-XC-Z-0002, pp_info: "SIM-REMOTE-DEMARC-B port 1 (conceptual)"}
+
+# ------------------------------------------------------------------ F5 optics (inventory items linked to interfaces)
+optics:
+  - {device: sim-dci-rtr-a, interface: qsfp28-0/0/0, class: 100G-LR4-CLASS}
+  - {device: sim-otn-a, interface: client-1, class: 100G-LR4-CLASS}
+  - {device: sim-otn-a, interface: line-1, class: 400G-COHERENT-DWDM-CLASS}
+  - {device: sim-remote-otn-a, interface: line-1, class: 400G-COHERENT-DWDM-CLASS}
+  - {device: sim-remote-otn-a, interface: client-1, class: 100G-LR4-CLASS}
+  - {device: sim-remote-dci-rtr-a, interface: qsfp28-0/0/0, class: 100G-LR4-CLASS}
+  - {device: sim-dci-rtr-b, interface: qsfp28-0/0/0, class: 100G-LR4-CLASS}
+  - {device: sim-otn-b, interface: client-1, class: 100G-LR4-CLASS}
+  - {device: sim-otn-b, interface: line-1, class: 400G-COHERENT-DWDM-CLASS}
+  - {device: sim-remote-otn-b, interface: line-1, class: 400G-COHERENT-DWDM-CLASS}
+  - {device: sim-remote-otn-b, interface: client-1, class: 100G-LR4-CLASS}
+  - {device: sim-remote-dci-rtr-b, interface: qsfp28-0/0/0, class: 100G-LR4-CLASS}
+
+# ------------------------------------------------------------------ path definitions (validator + readiness gate)
+# Each DCI path is the ordered list of traced segments. NetBox cable tracing stops at an active device (muxponder), so the
+# path is three native traces stitched through the muxponder client <-> line association (conceptual, documented).
+paths:
+  A:
+    circuit: SIM-DCI-PRIMARY
+    channel: SIM-CH-01
+    local_router: [sim-dci-rtr-a, qsfp28-0/0/0]
+    remote_router: [sim-remote-dci-rtr-a, qsfp28-0/0/0]
+    segments:
+      - {name: local-client (patching canary), from: [sim-dci-rtr-a, qsfp28-0/0/0], to: [sim-otn-a, client-1]}
+      - {name: optical-transport, from: [sim-otn-a, line-1], to: [sim-remote-otn-a, line-1]}
+      - {name: remote-client, from: [sim-remote-otn-a, client-1], to: [sim-remote-dci-rtr-a, qsfp28-0/0/0]}
+    muxponder_mapping: {sim-otn-a: [client-1, line-1], sim-remote-otn-a: [line-1, client-1]}
+  B:
+    circuit: SIM-DCI-SECONDARY
+    channel: SIM-CH-02
+    local_router: [sim-dci-rtr-b, qsfp28-0/0/0]
+    remote_router: [sim-remote-dci-rtr-b, qsfp28-0/0/0]
+    segments:
+      - {name: local-client, from: [sim-dci-rtr-b, qsfp28-0/0/0], to: [sim-otn-b, client-1]}
+      - {name: optical-transport, from: [sim-otn-b, line-1], to: [sim-remote-otn-b, line-1]}
+      - {name: remote-client, from: [sim-remote-otn-b, client-1], to: [sim-remote-dci-rtr-b, qsfp28-0/0/0]}
+    muxponder_mapping: {sim-otn-b: [client-1, line-1], sim-remote-otn-b: [line-1, client-1]}

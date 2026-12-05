@@ -1,0 +1,72 @@
+{
+  "stage": "18F",
+  "substage": "F4",
+  "kind": "READ-ONLY recovery read-back of an interrupted canary",
+  "interrupted_run": {
+    "classification": "INTERRUPTED_AFTER_CONVERGED_WRITE / WRITE_STATE_REQUIRES_READBACK",
+    "raw_evidence_written": false,
+    "cause": "POST extras/journal-entries/ -> HTTP 400 'Journaling is not supported for this object type (Circuits | circuit termination)': circuits.circuittermination had been added to the journal types in stage18f_paths.py (fixed: removed)."
+  },
+  "timestamp_utc": "20261205T212830Z",
+  "change_log_window": {
+    "filters": {
+      "time_after": "2026-12-05T21:24:00Z"
+    },
+    "detailed_change_records_inspected": 3,
+    "records_in_scope_total_count": 3,
+    "change_log_serializer_exclusions_for_detail_only": {
+      "dcim.portmapping": 49,
+      "dcim.porttemplatemapping": 69
+    },
+    "excluded_from_detail_count": 0
+  },
+  "change_records": [
+    {
+      "time": "2026-12-05T21:25:52.309137Z",
+      "type": "circuits.circuit",
+      "action": "create",
+      "object": "SIM-DCI-PRIMARY"
+    },
+    {
+      "time": "2026-12-05T21:25:53.619808Z",
+      "type": "extras.journalentry",
+      "action": "create",
+      "object": "2026-12-05 21:25 (Info)"
+    },
+    {
+      "time": "2026-12-05T21:26:52.814379Z",
+      "type": "circuits.circuittermination",
+      "action": "create",
+      "object": "SIM-DCI-PRIMARY: Termination A"
+    }
+  ],
+  "live_state": {
+    "circuits": [
+      "SIM-DCI-PRIMARY"
+    ],
+    "terminations": [
+      [
+        "SIM-DCI-PRIMARY",
+        "A",
+        "SIM-XC-A-0001",
+        false
+      ]
+    ],
+    "f4_cables": []
+  },
+  "invariants_vs_F4_plan": {
+    "t01_t10": true,
+    "no_deletes": true,
+    "preexisting_ips_unchanged": true,
+    "brownfield_unchanged": true,
+    "protected_unchanged": true,
+    "protected_equals_r2_baseline": true,
+    "ip_address_count_unchanged": true
+  },
+  "object_changes_total_count": 6302,
+  "object_changes_delete_count": 291,
+  "outcome": "B_PARTIAL_MINIMAL_PLAN_REQUIRED",
+  "http_methods_used": [
+    "GET"
+  ]
+}

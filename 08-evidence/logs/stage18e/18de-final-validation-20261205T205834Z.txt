@@ -1,0 +1,114 @@
+====================================================================================================
+Stage 18E final validation (READ-ONLY) | 20261205T205834Z
+====================================================================================================
+  PASS  t01_t10_canonical_120_unchanged
+  PASS  brownfield_unchanged
+  PASS  protected_equals_r2_baseline
+  PASS  preexisting_ips_unchanged
+  PASS  delete_count_unchanged_291
+  PASS  18c_fabric_cables_unchanged
+  PASS  18c_underlay_and_loopback_ips_unchanged
+  PASS  18c_asns_unchanged
+  PASS  18c_config_contexts_unchanged
+  PASS  18c_cisco_dell_device_types_unchanged
+  PASS  18c_cisco_dell_templates_unchanged
+  PASS  18c_oob_console_cables_unchanged
+  PASS  18c_primary_ip4_unchanged
+  PASS  18c_brk_non_mgmt_interfaces_unchanged
+  PASS  18c_vlans_unchanged
+  PASS  18c_ip_ranges_unchanged
+  PASS  prefixes_semantic_unchanged_since_18d0_precheck
+  PASS  cooling_topology_unchanged_since_18d0_precheck
+  PASS  power_topology_equals_r2_baseline
+  PASS  18c4_physical_validation_pass_20_20
+  PASS  no_device_config_push_code
+  PASS  p0_open_zero
+  PASS  18d0_D0_apply_verify_idempotency_pass
+  PASS  18d_D1_apply_verify_idempotency_pass
+  PASS  18d_D2_apply_verify_idempotency_pass
+  PASS  18d_D3_apply_verify_idempotency_pass
+  PASS  18d_D4_apply_verify_idempotency_pass
+  PASS  18d5_G_apply_verify_idempotency_pass
+  PASS  devices_evaluated_22
+  PASS  asset_identity_22_synthetic_serial_empty
+  PASS  readiness_22_ready_and_state_consistent
+  PASS  health_22_healthy
+  PASS  no_unresolved_tt
+  PASS  replacement_not_pending
+  PASS  scenario_dimm_verify_pass
+  PASS  scenario_dimm_idempotency_pass
+  PASS  scenario_dimm_transitions_complete
+  PASS  scenario_dimm_unauthorised_replacement_blocked
+  PASS  scenario_dimm_original_component_retained
+  PASS  scenario_media_verify_pass
+  PASS  scenario_media_idempotency_pass
+  PASS  scenario_media_transitions_complete
+  PASS  scenario_media_unauthorised_replacement_blocked
+  PASS  scenario_media_original_component_retained
+  PASS  scenario_network_verify_pass
+  PASS  scenario_network_idempotency_pass
+  PASS  scenario_network_transitions_complete
+  PASS  scenario_psu_verify_pass
+  PASS  scenario_psu_idempotency_pass
+  PASS  scenario_psu_transitions_complete
+  PASS  scenario_dimm_duplicate_event_deduplicated
+  PASS  scenario_psu_serviceable_via_psu_b
+  PASS  read_only_changelog_unchanged
+Readiness not-applicable checks: {"dub-b01-r01-oob-sw-a": ["management_path", "console_path", "network_metadata_intact"], "dub-b01-r01-cs-a": ["console_path", "network_metadata_intact"], "dub-b01-r02-oob-sw-b": ["management_path", "console_path", "network_metadata_intact"], "dub-b01-r02-cs-b": ["console_path", "network_metadata_intact"], "dub-b01-r03-sim-cmp-01": ["console_path", "network_metadata_intact"], "dub-b01-r04-sim-sto-01": ["console_path", "network_metadata_intact"]}
+--- dimm: dub-b01-r03-sim-cmp-01 TT-18E-0001 transitions=14 verify=PASS idempotency=PASS
+    WHAT failed?                         memory_ecc_uncorrectable on DIMM-A1 (SIMULATED: uncorrectable ECC error threshold exceeded on DIMM-A1; source SIMULATED_MONITORING)
+    WHERE is it?                         Dublin Private Data Centre / DUB-B01-R03 U20.0 / device dub-b01-r03-sim-cmp-01 (Hypervisor, Simulated Compute Server 1U)
+    WHO owns it?                         DCO Operations (operational_owner=dco, criticality=medium, tier=tier_2)
+    WHAT service/fabric is affected?     brick BRK-B01, Hypervisor service tier tier_2 (fabric not_applicable); component DIMM-A1 role Memory Module
+    WHAT is its management IP?           10.10.10.40/24 on bmc0 via ('dub-b01-r01-oob-sw-a', 'GigabitEthernet1/0/20')
+    HOW do I reach console?              N/A (console_required is not true)
+    HOW is it powered?                   PSU1->dub-b01-r03-pdu-a/DUB-B01-R03-FEED-A (a); PSU2->dub-b01-r03-pdu-b/DUB-B01-R03-FEED-B (b) (class dual_a_b)
+    WHAT ticket exists?                  TT-18E-0001 priority p2 state closed (simulated J5-style TT; 14 journal transitions)
+    WHAT is its current health?          healthy
+    IS replacement authorized?           yes - RPL-18E-0001 authorized=True (state return_to_service; authorisation step recorded: True)
+    HAS remediation occurred?            yes - SIMULATED_REMEDIATION (no physical hardware action)
+    HAS validation passed?               yes - health checks step 12; clear event EVT-18E-0003
+    CAN it return to service?            yes - readiness gate ready=True reasons=[]; readiness_state=ready
+--- media: dub-b01-r04-sim-sto-01 TT-18E-0002 transitions=14 verify=PASS idempotency=PASS
+    WHAT failed?                         media_error_predictive_failure on DISK-02 (SIMULATED: SMART predictive failure and media errors on DISK-02; source SIMULATED_MONITORING)
+    WHERE is it?                         Dublin Private Data Centre / DUB-B01-R04 U20.0 / device dub-b01-r04-sim-sto-01 (Storage, Simulated Storage Server 2U)
+    WHO owns it?                         DCO Operations (operational_owner=dco, criticality=medium, tier=tier_2)
+    WHAT service/fabric is affected?     brick BRK-B01, Storage service tier tier_2 (fabric not_applicable); component DISK-02 role Storage Media
+    WHAT is its management IP?           10.10.10.41/24 on bmc0 via ('dub-b01-r02-oob-sw-b', 'GigabitEthernet1/0/20')
+    HOW do I reach console?              N/A (console_required is not true)
+    HOW is it powered?                   PSU1->dub-b01-r04-pdu-a/DUB-B01-R04-FEED-A (a); PSU2->dub-b01-r04-pdu-b/DUB-B01-R04-FEED-B (b) (class dual_a_b)
+    WHAT ticket exists?                  TT-18E-0002 priority p2 state closed (simulated J5-style TT; 14 journal transitions)
+    WHAT is its current health?          healthy
+    IS replacement authorized?           yes - RPL-18E-0002 authorized=True (state return_to_service; authorisation step recorded: True)
+    HAS remediation occurred?            yes - SIMULATED_REMEDIATION (no physical hardware action)
+    HAS validation passed?               yes - health checks step 12; clear event EVT-18E-0012
+    CAN it return to service?            yes - readiness gate ready=True reasons=[]; readiness_state=ready
+--- network: dub-b01-r03-tor-a TT-18E-0003 transitions=12 verify=PASS idempotency=PASS
+    WHAT failed?                         interface_oper_down on Ethernet1/49 (SIMULATED: uplink Ethernet1/49 operationally down, CRC errors before loss of signal; source SIMULATED_MONITORING)
+    WHERE is it?                         Dublin Private Data Centre / DUB-B01-R03 U42.0 / device dub-b01-r03-tor-a (ToR Switch, Nexus 93180YC-FX3)
+    WHO owns it?                         Network Engineering (operational_owner=network, criticality=high, tier=tier_1)
+    WHAT service/fabric is affected?     brick BRK-B01, fabric fabric_a, ASN 65111, loopback 10.60.254.11/32; link BRK-B01-A-01 -> peer ('dub-b01-spine-a', 'Ethernet1/1') (ASN 65001), /31 10.60.1.64/31 local ['10.60.1.65/31']
+    WHAT is its management IP?           10.10.10.14/24 on mgmt0 via ('dub-b01-r01-oob-sw-a', 'GigabitEthernet1/0/2')
+    HOW do I reach console?              Console -> dub-b01-r01-cs-a:Port 2
+    HOW is it powered?                   PSU1->dub-b01-r03-pdu-a/DUB-B01-R03-FEED-A (a); PSU2->dub-b01-r03-pdu-b/DUB-B01-R03-FEED-B (b) (class dual_a_b)
+    WHAT ticket exists?                  TT-18E-0003 priority p1 state closed (simulated J5-style TT; 12 journal transitions)
+    WHAT is its current health?          healthy
+    IS replacement authorized?           not required (no replacement in this scenario; replacement_state none)
+    HAS remediation occurred?            yes - SIMULATED_REMEDIATION (no physical hardware action)
+    HAS validation passed?               yes - health checks step 12; clear event EVT-18E-0022
+    CAN it return to service?            yes - readiness gate ready=True reasons=[]; readiness_state=ready
+--- psu: dub-b01-r02-cs-b TT-18E-0004 transitions=12 verify=PASS idempotency=PASS
+    WHAT failed?                         psu_input_lost on PSU1 (SIMULATED: PSU1 (A-side) input power lost; device running on PSU2 (B-side) - redundancy lost; source SIMULATED_MONITORING)
+    WHERE is it?                         Dublin Private Data Centre / DUB-B01-R02 U39.0 / device dub-b01-r02-cs-b (Console Server, Simulated Console Server 16P)
+    WHO owns it?                         Network Engineering (operational_owner=network, criticality=None, tier=None)
+    WHAT service/fabric is affected?     brick BRK-B01, Console Server (OOB/console service for the B-side devices); failure domain A power path {'outlet': ('dub-b01-r02-pdu-a', 'Outlet 3'), 'pdu': 'dub-b01-r02-pdu-a', 'feed': 'DUB-B01-R02-FEED-A', 'panel': 'DUB-DHB-PP-A', 'failure_domain': 'a'}; serviceable via {'outl
+    WHAT is its management IP?           10.10.10.31/24 on mgmt0 via ('dub-b01-r02-oob-sw-b', 'GigabitEthernet1/0/9')
+    HOW do I reach console?              N/A (console_required is not true)
+    HOW is it powered?                   PSU1->dub-b01-r02-pdu-a/DUB-B01-R02-FEED-A (a); PSU2->dub-b01-r02-pdu-b/DUB-B01-R02-FEED-B (b) (class dual_a_b)
+    WHAT ticket exists?                  TT-18E-0004 priority p2 state closed (simulated J5-style TT; 12 journal transitions)
+    WHAT is its current health?          healthy
+    IS replacement authorized?           not required (no replacement in this scenario; replacement_state none)
+    HAS remediation occurred?            yes - SIMULATED_REMEDIATION (no physical hardware action)
+    HAS validation passed?               yes - health checks step 12; clear event EVT-18E-0032
+    CAN it return to service?            yes - readiness gate ready=True reasons=[]; readiness_state=ready
+RESULT: PASS  (53/53)

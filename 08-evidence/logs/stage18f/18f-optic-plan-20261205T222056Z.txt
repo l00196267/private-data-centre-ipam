@@ -1,0 +1,42 @@
+====================================================================================================
+Stage 18F-8 | optic failure canary | mode=plan | 20261205T222056Z | TT TT-18F-0001 | change reference CHG-18F-8-OPTIC-FAILURE
+====================================================================================================
+  step 01 EVENT_INGESTED_HEALTH_DEGRADED             PENDING
+  step 02 DUPLICATE_EVENT_DEDUPLICATED               PENDING
+  step 03 TT_OPEN                                    PENDING
+  step 04 TT_TRIAGED                                 PENDING
+  step 05 TT_ASSIGNED                                PENDING
+  step 06 BREAK_FIX_OPENED_IN_PROGRESS               PENDING
+  step 07 REPLACEMENT_REQUESTED                      PENDING
+  step 08 UNAUTHORISED_REPLACEMENT_ATTEMPT_BLOCKED   PENDING
+  step 09 REPLACEMENT_AUTHORIZED                     PENDING
+  step 10 REPAIR_OR_REPLACEMENT                      PENDING
+  step 11 VALIDATING                                 PENDING
+  step 12 HEALTH_CHECKS_PASS_HEALTHY                 PENDING
+  step 13 READINESS_GATE_PASS_READY                  PENDING
+  step 14 RETURN_TO_SERVICE                          PENDING
+  step 15 TT_RESOLVED                                PENDING
+  step 16 TT_CLOSED                                  PENDING
+Steps total=16 already_done=0 executed_writes=0 remaining=[1, 3, 4, 5, 6, 7, 9, 10, 11, 12, 13, 14, 15, 16] stop=None
+Final state      : {"health_state": "healthy", "readiness_state": "ready", "tt_state": null, "incident_ticket": null, "replacement_state": "none", "replacement_authorized": false, "lifecycle_state": "active", "commissioning_state": "complete"}
+Optics           : {"OPT-qsfp28-0/0/0": "active"}
+Path A ready=True [] (fixture 'baseline') | Path B ready=True []
+Invariant checks : {"t01_t10": true, "no_deletes": true, "preexisting_ips_unchanged": true, "brownfield_unchanged": true, "protected_unchanged": true, "protected_equals_r2_baseline": true, "ip_address_count_unchanged": true}
+  Q WHAT failed?                   optic_tx_rx_power_low on OPT-qsfp28-0/0/0 (SIMULATED: local optic TX and far-end RX below expected range; LLDP neighbour lost on DCI path A; source SIMULATED_MONITORING)
+  Q WHERE is it?                   Dublin Private Data Centre / DUB-A01-R02 U40.0 / sim-dci-rtr-a
+  Q WHO owns it?                   Network Engineering (operational_owner=network, criticality=high)
+  Q WHAT interface?                sim-dci-rtr-a:qsfp28-0/0/0 (100gbase-x-qsfp28)
+  Q WHAT optic/media?              OPT-qsfp28-0/0/0 [100G-LR4-CLASS] status=active | cable media ['smf-os2', 'smf-os2', 'smf-os2']
+  Q WHAT connector?                LC duplex (patch leads / front ports), MPO-12 (backbone rear ports), LC (DWDM line)
+  Q WHAT patch path?               sim-dci-rtr-a:qsfp28-0/0/0 -> SIM-PP-A:LC-01 -> SIM-PP-A:MPO-1 -> SIM-PP-B:MPO-1 -> SIM-PP-B:LC-01 -> sim-otn-a:client-1
+  Q WHAT physical path?            cables ['SIM-DCI-A-PL-01', 'SIM-DCI-A-BB-01', 'SIM-DCI-A-PL-02', 'SIM-DCI-A-OPT-01', 'SIM-DCI-A-XC-01', 'SIM-DCI-A-XC-Z1', 'SIM-DCI-A-OPT-Z1']
+  Q WHAT circuit?                  SIM-DCI-PRIMARY status=active A xconnect SIM-XC-A-0001 (SIM-DEMARC-A port 1 (meet-me room, conceptual)) / Z xconnect SIM-XC-Z-0001; channel SIM-CH-01 (synthetic)
+  Q WHAT provider?                 SIM-CARRIER-A (SIMULATED, fictitious)
+  Q WHAT remote endpoint?          sim-remote-dci-rtr-a:qsfp28-0/0/0 at SIM Remote Data Centre (via ('sim-remote-otn-a', 'interface', 'line-1'))
+  Q WHAT expected neighbour?       sim-remote-dci-rtr-a:qsfp28-0/0/0 (derived from the SoT path; LLDP observed ['sim-remote-dci-rtr-a', 'qsfp28-0/0/0'] - SIMULATED fixture 'baseline')
+  Q WHAT simulated TX/RX result?   SIMULATED fixture 'baseline': TX 0 dBm, RX -3 dBm, range TX [-3, 3] RX [-8, 2] -> IN RANGE
+  Q WHAT incident?                 None state=None priority=None (simulated priority TT in the SoT)
+  Q WHAT health?                   device healthy; path A ready; path B ready
+  Q WHAT readiness?                readiness_state=ready; active optic ['OPT-qsfp28-0/0/0']
+RESULT: PLANNED
+Evidence: 07-testing/raw/stage18f/18f-optic-plan-20261205T222056Z.json

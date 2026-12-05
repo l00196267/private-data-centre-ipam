@@ -1,0 +1,2781 @@
+{
+  "stage": "18F physical media / DCI",
+  "substage": "G",
+  "mode": "apply",
+  "change_reference": "CHG-18F-6-PATH-READINESS",
+  "timestamp_utc": "20261205T221314Z",
+  "result": "PASS",
+  "validation_scope": "FULL_SCOPE",
+  "validation": {
+    "full_scope_expected": 14,
+    "full_scope_current": 14,
+    "full_scope_pass": true,
+    "full_scope_pass_required_in_this_mode": true
+  },
+  "result_rule": "Pure function: the ONLY place a Stage 18D run result is decided. Never PASS because HTTP calls succeeded.\n\n      plan         PLANNED  if plan generated and invariants hold (else FAIL)\n      canary       PASS     iff canary target converged + canary postconditions + invariants (full scope NOT required)\n      apply        PASS     iff all intended scope converged (nothing remaining/failed/blocked) + FULL-SCOPE validation + invariants\n      verify       PASS     iff zero corrective writes required + FULL-SCOPE validation + invariants\n      idempotency  PASS     iff planned writes = 0 AND executed writes = 0 AND FULL-SCOPE validation + invariants",
+  "plan": {
+    "operations": [
+      {
+        "kind": "update",
+        "endpoint": "dcim/devices/",
+        "object_id": 49,
+        "target": "sim-dci-rtr-b|readiness",
+        "payload": {
+          "custom_fields": {
+            "readiness_state": "ready"
+          }
+        },
+        "current": {
+          "cf.readiness_state": null
+        },
+        "reason": "DCI path B readiness: ready",
+        "definitional": false
+      },
+      {
+        "kind": "update",
+        "endpoint": "dcim/devices/",
+        "object_id": 50,
+        "target": "SIM-PP-A|readiness",
+        "payload": {
+          "custom_fields": {
+            "readiness_state": "ready"
+          }
+        },
+        "current": {
+          "cf.readiness_state": null
+        },
+        "reason": "DCI path A readiness: ready",
+        "definitional": false
+      },
+      {
+        "kind": "update",
+        "endpoint": "dcim/devices/",
+        "object_id": 51,
+        "target": "SIM-PP-B|readiness",
+        "payload": {
+          "custom_fields": {
+            "readiness_state": "ready"
+          }
+        },
+        "current": {
+          "cf.readiness_state": null
+        },
+        "reason": "DCI path A readiness: ready",
+        "definitional": false
+      },
+      {
+        "kind": "update",
+        "endpoint": "dcim/devices/",
+        "object_id": 52,
+        "target": "sim-otn-a|readiness",
+        "payload": {
+          "custom_fields": {
+            "readiness_state": "ready"
+          }
+        },
+        "current": {
+          "cf.readiness_state": null
+        },
+        "reason": "DCI path A readiness: ready",
+        "definitional": false
+      },
+      {
+        "kind": "update",
+        "endpoint": "dcim/devices/",
+        "object_id": 53,
+        "target": "sim-otn-b|readiness",
+        "payload": {
+          "custom_fields": {
+            "readiness_state": "ready"
+          }
+        },
+        "current": {
+          "cf.readiness_state": null
+        },
+        "reason": "DCI path B readiness: ready",
+        "definitional": false
+      },
+      {
+        "kind": "update",
+        "endpoint": "dcim/devices/",
+        "object_id": 54,
+        "target": "sim-dwdm-a|readiness",
+        "payload": {
+          "custom_fields": {
+            "readiness_state": "ready"
+          }
+        },
+        "current": {
+          "cf.readiness_state": null
+        },
+        "reason": "DCI path A readiness: ready",
+        "definitional": false
+      },
+      {
+        "kind": "update",
+        "endpoint": "dcim/devices/",
+        "object_id": 55,
+        "target": "sim-dwdm-b|readiness",
+        "payload": {
+          "custom_fields": {
+            "readiness_state": "ready"
+          }
+        },
+        "current": {
+          "cf.readiness_state": null
+        },
+        "reason": "DCI path B readiness: ready",
+        "definitional": false
+      },
+      {
+        "kind": "update",
+        "endpoint": "dcim/devices/",
+        "object_id": 56,
+        "target": "sim-remote-dwdm-a|readiness",
+        "payload": {
+          "custom_fields": {
+            "readiness_state": "ready"
+          }
+        },
+        "current": {
+          "cf.readiness_state": null
+        },
+        "reason": "DCI path A readiness: ready",
+        "definitional": false
+      },
+      {
+        "kind": "update",
+        "endpoint": "dcim/devices/",
+        "object_id": 57,
+        "target": "sim-remote-dwdm-b|readiness",
+        "payload": {
+          "custom_fields": {
+            "readiness_state": "ready"
+          }
+        },
+        "current": {
+          "cf.readiness_state": null
+        },
+        "reason": "DCI path B readiness: ready",
+        "definitional": false
+      },
+      {
+        "kind": "update",
+        "endpoint": "dcim/devices/",
+        "object_id": 58,
+        "target": "sim-remote-otn-a|readiness",
+        "payload": {
+          "custom_fields": {
+            "readiness_state": "ready"
+          }
+        },
+        "current": {
+          "cf.readiness_state": null
+        },
+        "reason": "DCI path A readiness: ready",
+        "definitional": false
+      },
+      {
+        "kind": "update",
+        "endpoint": "dcim/devices/",
+        "object_id": 59,
+        "target": "sim-remote-otn-b|readiness",
+        "payload": {
+          "custom_fields": {
+            "readiness_state": "ready"
+          }
+        },
+        "current": {
+          "cf.readiness_state": null
+        },
+        "reason": "DCI path B readiness: ready",
+        "definitional": false
+      },
+      {
+        "kind": "update",
+        "endpoint": "dcim/devices/",
+        "object_id": 60,
+        "target": "sim-remote-dci-rtr-a|readiness",
+        "payload": {
+          "custom_fields": {
+            "readiness_state": "ready"
+          }
+        },
+        "current": {
+          "cf.readiness_state": null
+        },
+        "reason": "DCI path A readiness: ready",
+        "definitional": false
+      },
+      {
+        "kind": "update",
+        "endpoint": "dcim/devices/",
+        "object_id": 61,
+        "target": "sim-remote-dci-rtr-b|readiness",
+        "payload": {
+          "custom_fields": {
+            "readiness_state": "ready"
+          }
+        },
+        "current": {
+          "cf.readiness_state": null
+        },
+        "reason": "DCI path B readiness: ready",
+        "definitional": false
+      }
+    ],
+    "blocked": []
+  },
+  "executed": [
+    {
+      "kind": "update",
+      "endpoint": "dcim/devices/",
+      "target": "sim-dci-rtr-b|readiness",
+      "payload": {
+        "custom_fields": {
+          "readiness_state": "ready"
+        }
+      },
+      "previous": {
+        "cf.readiness_state": null
+      },
+      "reason": "DCI path B readiness: ready",
+      "http_status": 200,
+      "object_id": 49,
+      "http_response": {
+        "id": 49,
+        "url": "http://localhost:8000/api/dcim/devices/49/",
+        "custom_fields": {
+          "bgp_asn": null,
+          "ansible_managed": null,
+          "automation_owner": {
+            "value": "python",
+            "label": "Python"
+          },
+          "desired_state": {
+            "value": "present",
+            "label": "Present"
+          },
+          "terraform_managed": null,
+          "change_ticket": "CHG-18F-2-DCI-DEVICES",
+          "incident_ticket": null,
+          "replacement_authorized": false,
+          "replacement_ticket": null,
+          "brick_id": "SIM-DCI-01",
+          "fabric_domain": {
+            "value": "not_applicable",
+            "label": "Not Applicable"
+          },
+          "failure_domain": {
+            "value": "b",
+            "label": "B"
+          },
+          "alerting_enabled": true,
+          "monitoring_profile": {
+            "value": "network",
+            "label": "Network"
+          },
+          "telemetry_enabled": null,
+          "asset_identity_source": {
+            "value": "simulated",
+            "label": "Simulated (synthetic lab identifier)"
+          },
+          "commissioning_state": {
+            "value": "complete",
+            "label": "Complete"
+          },
+          "health_state": {
+            "value": "healthy",
+            "label": "Healthy"
+          },
+          "last_health_event": null,
+          "lifecycle_state": {
+            "value": "active",
+            "label": "Active"
+          },
+          "operational_owner": {
+            "value": "network",
+            "label": "Network"
+          },
+          "readiness_state": {
+            "value": "ready",
+            "label": "Ready"
+          },
+          "replacement_state": {
+            "value": "none",
+            "label": "None"
+          },
+          "tt_priority": null,
+          "tt_state": null,
+          "power_redundancy_class": null,
+          "bmc_required": null,
+          "console_required": false,
+          "management_method": null,
+          "criticality": {
+            "value": "high",
+            "label": "High"
+          },
+          "service_tier": null
+        },
+        "last_updated": "2026-12-05T22:14:29.464043Z"
+      },
+      "read_back_http_status": 200,
+      "read_back": {
+        "id": 49,
+        "url": "http://localhost:8000/api/dcim/devices/49/",
+        "custom_fields": {
+          "bgp_asn": null,
+          "ansible_managed": null,
+          "automation_owner": {
+            "value": "python",
+            "label": "Python"
+          },
+          "desired_state": {
+            "value": "present",
+            "label": "Present"
+          },
+          "terraform_managed": null,
+          "change_ticket": "CHG-18F-2-DCI-DEVICES",
+          "incident_ticket": null,
+          "replacement_authorized": false,
+          "replacement_ticket": null,
+          "brick_id": "SIM-DCI-01",
+          "fabric_domain": {
+            "value": "not_applicable",
+            "label": "Not Applicable"
+          },
+          "failure_domain": {
+            "value": "b",
+            "label": "B"
+          },
+          "alerting_enabled": true,
+          "monitoring_profile": {
+            "value": "network",
+            "label": "Network"
+          },
+          "telemetry_enabled": null,
+          "asset_identity_source": {
+            "value": "simulated",
+            "label": "Simulated (synthetic lab identifier)"
+          },
+          "commissioning_state": {
+            "value": "complete",
+            "label": "Complete"
+          },
+          "health_state": {
+            "value": "healthy",
+            "label": "Healthy"
+          },
+          "last_health_event": null,
+          "lifecycle_state": {
+            "value": "active",
+            "label": "Active"
+          },
+          "operational_owner": {
+            "value": "network",
+            "label": "Network"
+          },
+          "readiness_state": {
+            "value": "ready",
+            "label": "Ready"
+          },
+          "replacement_state": {
+            "value": "none",
+            "label": "None"
+          },
+          "tt_priority": null,
+          "tt_state": null,
+          "power_redundancy_class": null,
+          "bmc_required": null,
+          "console_required": false,
+          "management_method": null,
+          "criticality": {
+            "value": "high",
+            "label": "High"
+          },
+          "service_tier": null
+        },
+        "last_updated": "2026-12-05T22:14:29.464043Z"
+      },
+      "outcome": "HTTP_SUCCESS_AND_CONVERGED",
+      "object_type": "dcim.device",
+      "journal_entry": 1334
+    },
+    {
+      "kind": "update",
+      "endpoint": "dcim/devices/",
+      "target": "SIM-PP-A|readiness",
+      "payload": {
+        "custom_fields": {
+          "readiness_state": "ready"
+        }
+      },
+      "previous": {
+        "cf.readiness_state": null
+      },
+      "reason": "DCI path A readiness: ready",
+      "http_status": 200,
+      "object_id": 50,
+      "http_response": {
+        "id": 50,
+        "url": "http://localhost:8000/api/dcim/devices/50/",
+        "custom_fields": {
+          "bgp_asn": null,
+          "ansible_managed": null,
+          "automation_owner": {
+            "value": "python",
+            "label": "Python"
+          },
+          "desired_state": {
+            "value": "present",
+            "label": "Present"
+          },
+          "terraform_managed": null,
+          "change_ticket": "CHG-18F-2-DCI-DEVICES",
+          "incident_ticket": null,
+          "replacement_authorized": false,
+          "replacement_ticket": null,
+          "brick_id": "SIM-DCI-01",
+          "fabric_domain": {
+            "value": "not_applicable",
+            "label": "Not Applicable"
+          },
+          "failure_domain": {
+            "value": "a",
+            "label": "A"
+          },
+          "alerting_enabled": true,
+          "monitoring_profile": {
+            "value": "network",
+            "label": "Network"
+          },
+          "telemetry_enabled": null,
+          "asset_identity_source": {
+            "value": "simulated",
+            "label": "Simulated (synthetic lab identifier)"
+          },
+          "commissioning_state": {
+            "value": "complete",
+            "label": "Complete"
+          },
+          "health_state": {
+            "value": "healthy",
+            "label": "Healthy"
+          },
+          "last_health_event": null,
+          "lifecycle_state": {
+            "value": "active",
+            "label": "Active"
+          },
+          "operational_owner": {
+            "value": "dco",
+            "label": "DCO"
+          },
+          "readiness_state": {
+            "value": "ready",
+            "label": "Ready"
+          },
+          "replacement_state": {
+            "value": "none",
+            "label": "None"
+          },
+          "tt_priority": null,
+          "tt_state": null,
+          "power_redundancy_class": null,
+          "bmc_required": null,
+          "console_required": false,
+          "management_method": null,
+          "criticality": {
+            "value": "medium",
+            "label": "Medium"
+          },
+          "service_tier": null
+        },
+        "last_updated": "2026-12-05T22:14:31.138116Z"
+      },
+      "read_back_http_status": 200,
+      "read_back": {
+        "id": 50,
+        "url": "http://localhost:8000/api/dcim/devices/50/",
+        "custom_fields": {
+          "bgp_asn": null,
+          "ansible_managed": null,
+          "automation_owner": {
+            "value": "python",
+            "label": "Python"
+          },
+          "desired_state": {
+            "value": "present",
+            "label": "Present"
+          },
+          "terraform_managed": null,
+          "change_ticket": "CHG-18F-2-DCI-DEVICES",
+          "incident_ticket": null,
+          "replacement_authorized": false,
+          "replacement_ticket": null,
+          "brick_id": "SIM-DCI-01",
+          "fabric_domain": {
+            "value": "not_applicable",
+            "label": "Not Applicable"
+          },
+          "failure_domain": {
+            "value": "a",
+            "label": "A"
+          },
+          "alerting_enabled": true,
+          "monitoring_profile": {
+            "value": "network",
+            "label": "Network"
+          },
+          "telemetry_enabled": null,
+          "asset_identity_source": {
+            "value": "simulated",
+            "label": "Simulated (synthetic lab identifier)"
+          },
+          "commissioning_state": {
+            "value": "complete",
+            "label": "Complete"
+          },
+          "health_state": {
+            "value": "healthy",
+            "label": "Healthy"
+          },
+          "last_health_event": null,
+          "lifecycle_state": {
+            "value": "active",
+            "label": "Active"
+          },
+          "operational_owner": {
+            "value": "dco",
+            "label": "DCO"
+          },
+          "readiness_state": {
+            "value": "ready",
+            "label": "Ready"
+          },
+          "replacement_state": {
+            "value": "none",
+            "label": "None"
+          },
+          "tt_priority": null,
+          "tt_state": null,
+          "power_redundancy_class": null,
+          "bmc_required": null,
+          "console_required": false,
+          "management_method": null,
+          "criticality": {
+            "value": "medium",
+            "label": "Medium"
+          },
+          "service_tier": null
+        },
+        "last_updated": "2026-12-05T22:14:31.138116Z"
+      },
+      "outcome": "HTTP_SUCCESS_AND_CONVERGED",
+      "object_type": "dcim.device",
+      "journal_entry": 1335
+    },
+    {
+      "kind": "update",
+      "endpoint": "dcim/devices/",
+      "target": "SIM-PP-B|readiness",
+      "payload": {
+        "custom_fields": {
+          "readiness_state": "ready"
+        }
+      },
+      "previous": {
+        "cf.readiness_state": null
+      },
+      "reason": "DCI path A readiness: ready",
+      "http_status": 200,
+      "object_id": 51,
+      "http_response": {
+        "id": 51,
+        "url": "http://localhost:8000/api/dcim/devices/51/",
+        "custom_fields": {
+          "bgp_asn": null,
+          "ansible_managed": null,
+          "automation_owner": {
+            "value": "python",
+            "label": "Python"
+          },
+          "desired_state": {
+            "value": "present",
+            "label": "Present"
+          },
+          "terraform_managed": null,
+          "change_ticket": "CHG-18F-2-DCI-DEVICES",
+          "incident_ticket": null,
+          "replacement_authorized": false,
+          "replacement_ticket": null,
+          "brick_id": "SIM-DCI-01",
+          "fabric_domain": {
+            "value": "not_applicable",
+            "label": "Not Applicable"
+          },
+          "failure_domain": {
+            "value": "a",
+            "label": "A"
+          },
+          "alerting_enabled": true,
+          "monitoring_profile": {
+            "value": "network",
+            "label": "Network"
+          },
+          "telemetry_enabled": null,
+          "asset_identity_source": {
+            "value": "simulated",
+            "label": "Simulated (synthetic lab identifier)"
+          },
+          "commissioning_state": {
+            "value": "complete",
+            "label": "Complete"
+          },
+          "health_state": {
+            "value": "healthy",
+            "label": "Healthy"
+          },
+          "last_health_event": null,
+          "lifecycle_state": {
+            "value": "active",
+            "label": "Active"
+          },
+          "operational_owner": {
+            "value": "dco",
+            "label": "DCO"
+          },
+          "readiness_state": {
+            "value": "ready",
+            "label": "Ready"
+          },
+          "replacement_state": {
+            "value": "none",
+            "label": "None"
+          },
+          "tt_priority": null,
+          "tt_state": null,
+          "power_redundancy_class": null,
+          "bmc_required": null,
+          "console_required": false,
+          "management_method": null,
+          "criticality": {
+            "value": "medium",
+            "label": "Medium"
+          },
+          "service_tier": null
+        },
+        "last_updated": "2026-12-05T22:14:32.755730Z"
+      },
+      "read_back_http_status": 200,
+      "read_back": {
+        "id": 51,
+        "url": "http://localhost:8000/api/dcim/devices/51/",
+        "custom_fields": {
+          "bgp_asn": null,
+          "ansible_managed": null,
+          "automation_owner": {
+            "value": "python",
+            "label": "Python"
+          },
+          "desired_state": {
+            "value": "present",
+            "label": "Present"
+          },
+          "terraform_managed": null,
+          "change_ticket": "CHG-18F-2-DCI-DEVICES",
+          "incident_ticket": null,
+          "replacement_authorized": false,
+          "replacement_ticket": null,
+          "brick_id": "SIM-DCI-01",
+          "fabric_domain": {
+            "value": "not_applicable",
+            "label": "Not Applicable"
+          },
+          "failure_domain": {
+            "value": "a",
+            "label": "A"
+          },
+          "alerting_enabled": true,
+          "monitoring_profile": {
+            "value": "network",
+            "label": "Network"
+          },
+          "telemetry_enabled": null,
+          "asset_identity_source": {
+            "value": "simulated",
+            "label": "Simulated (synthetic lab identifier)"
+          },
+          "commissioning_state": {
+            "value": "complete",
+            "label": "Complete"
+          },
+          "health_state": {
+            "value": "healthy",
+            "label": "Healthy"
+          },
+          "last_health_event": null,
+          "lifecycle_state": {
+            "value": "active",
+            "label": "Active"
+          },
+          "operational_owner": {
+            "value": "dco",
+            "label": "DCO"
+          },
+          "readiness_state": {
+            "value": "ready",
+            "label": "Ready"
+          },
+          "replacement_state": {
+            "value": "none",
+            "label": "None"
+          },
+          "tt_priority": null,
+          "tt_state": null,
+          "power_redundancy_class": null,
+          "bmc_required": null,
+          "console_required": false,
+          "management_method": null,
+          "criticality": {
+            "value": "medium",
+            "label": "Medium"
+          },
+          "service_tier": null
+        },
+        "last_updated": "2026-12-05T22:14:32.755730Z"
+      },
+      "outcome": "HTTP_SUCCESS_AND_CONVERGED",
+      "object_type": "dcim.device",
+      "journal_entry": 1336
+    },
+    {
+      "kind": "update",
+      "endpoint": "dcim/devices/",
+      "target": "sim-otn-a|readiness",
+      "payload": {
+        "custom_fields": {
+          "readiness_state": "ready"
+        }
+      },
+      "previous": {
+        "cf.readiness_state": null
+      },
+      "reason": "DCI path A readiness: ready",
+      "http_status": 200,
+      "object_id": 52,
+      "http_response": {
+        "id": 52,
+        "url": "http://localhost:8000/api/dcim/devices/52/",
+        "custom_fields": {
+          "bgp_asn": null,
+          "ansible_managed": null,
+          "automation_owner": {
+            "value": "python",
+            "label": "Python"
+          },
+          "desired_state": {
+            "value": "present",
+            "label": "Present"
+          },
+          "terraform_managed": null,
+          "change_ticket": "CHG-18F-2-DCI-DEVICES",
+          "incident_ticket": null,
+          "replacement_authorized": false,
+          "replacement_ticket": null,
+          "brick_id": "SIM-DCI-01",
+          "fabric_domain": {
+            "value": "not_applicable",
+            "label": "Not Applicable"
+          },
+          "failure_domain": {
+            "value": "a",
+            "label": "A"
+          },
+          "alerting_enabled": true,
+          "monitoring_profile": {
+            "value": "network",
+            "label": "Network"
+          },
+          "telemetry_enabled": null,
+          "asset_identity_source": {
+            "value": "simulated",
+            "label": "Simulated (synthetic lab identifier)"
+          },
+          "commissioning_state": {
+            "value": "complete",
+            "label": "Complete"
+          },
+          "health_state": {
+            "value": "healthy",
+            "label": "Healthy"
+          },
+          "last_health_event": null,
+          "lifecycle_state": {
+            "value": "active",
+            "label": "Active"
+          },
+          "operational_owner": {
+            "value": "network",
+            "label": "Network"
+          },
+          "readiness_state": {
+            "value": "ready",
+            "label": "Ready"
+          },
+          "replacement_state": {
+            "value": "none",
+            "label": "None"
+          },
+          "tt_priority": null,
+          "tt_state": null,
+          "power_redundancy_class": null,
+          "bmc_required": null,
+          "console_required": false,
+          "management_method": null,
+          "criticality": {
+            "value": "high",
+            "label": "High"
+          },
+          "service_tier": null
+        },
+        "last_updated": "2026-12-05T22:14:34.385473Z"
+      },
+      "read_back_http_status": 200,
+      "read_back": {
+        "id": 52,
+        "url": "http://localhost:8000/api/dcim/devices/52/",
+        "custom_fields": {
+          "bgp_asn": null,
+          "ansible_managed": null,
+          "automation_owner": {
+            "value": "python",
+            "label": "Python"
+          },
+          "desired_state": {
+            "value": "present",
+            "label": "Present"
+          },
+          "terraform_managed": null,
+          "change_ticket": "CHG-18F-2-DCI-DEVICES",
+          "incident_ticket": null,
+          "replacement_authorized": false,
+          "replacement_ticket": null,
+          "brick_id": "SIM-DCI-01",
+          "fabric_domain": {
+            "value": "not_applicable",
+            "label": "Not Applicable"
+          },
+          "failure_domain": {
+            "value": "a",
+            "label": "A"
+          },
+          "alerting_enabled": true,
+          "monitoring_profile": {
+            "value": "network",
+            "label": "Network"
+          },
+          "telemetry_enabled": null,
+          "asset_identity_source": {
+            "value": "simulated",
+            "label": "Simulated (synthetic lab identifier)"
+          },
+          "commissioning_state": {
+            "value": "complete",
+            "label": "Complete"
+          },
+          "health_state": {
+            "value": "healthy",
+            "label": "Healthy"
+          },
+          "last_health_event": null,
+          "lifecycle_state": {
+            "value": "active",
+            "label": "Active"
+          },
+          "operational_owner": {
+            "value": "network",
+            "label": "Network"
+          },
+          "readiness_state": {
+            "value": "ready",
+            "label": "Ready"
+          },
+          "replacement_state": {
+            "value": "none",
+            "label": "None"
+          },
+          "tt_priority": null,
+          "tt_state": null,
+          "power_redundancy_class": null,
+          "bmc_required": null,
+          "console_required": false,
+          "management_method": null,
+          "criticality": {
+            "value": "high",
+            "label": "High"
+          },
+          "service_tier": null
+        },
+        "last_updated": "2026-12-05T22:14:34.385473Z"
+      },
+      "outcome": "HTTP_SUCCESS_AND_CONVERGED",
+      "object_type": "dcim.device",
+      "journal_entry": 1337
+    },
+    {
+      "kind": "update",
+      "endpoint": "dcim/devices/",
+      "target": "sim-otn-b|readiness",
+      "payload": {
+        "custom_fields": {
+          "readiness_state": "ready"
+        }
+      },
+      "previous": {
+        "cf.readiness_state": null
+      },
+      "reason": "DCI path B readiness: ready",
+      "http_status": 200,
+      "object_id": 53,
+      "http_response": {
+        "id": 53,
+        "url": "http://localhost:8000/api/dcim/devices/53/",
+        "custom_fields": {
+          "bgp_asn": null,
+          "ansible_managed": null,
+          "automation_owner": {
+            "value": "python",
+            "label": "Python"
+          },
+          "desired_state": {
+            "value": "present",
+            "label": "Present"
+          },
+          "terraform_managed": null,
+          "change_ticket": "CHG-18F-2-DCI-DEVICES",
+          "incident_ticket": null,
+          "replacement_authorized": false,
+          "replacement_ticket": null,
+          "brick_id": "SIM-DCI-01",
+          "fabric_domain": {
+            "value": "not_applicable",
+            "label": "Not Applicable"
+          },
+          "failure_domain": {
+            "value": "b",
+            "label": "B"
+          },
+          "alerting_enabled": true,
+          "monitoring_profile": {
+            "value": "network",
+            "label": "Network"
+          },
+          "telemetry_enabled": null,
+          "asset_identity_source": {
+            "value": "simulated",
+            "label": "Simulated (synthetic lab identifier)"
+          },
+          "commissioning_state": {
+            "value": "complete",
+            "label": "Complete"
+          },
+          "health_state": {
+            "value": "healthy",
+            "label": "Healthy"
+          },
+          "last_health_event": null,
+          "lifecycle_state": {
+            "value": "active",
+            "label": "Active"
+          },
+          "operational_owner": {
+            "value": "network",
+            "label": "Network"
+          },
+          "readiness_state": {
+            "value": "ready",
+            "label": "Ready"
+          },
+          "replacement_state": {
+            "value": "none",
+            "label": "None"
+          },
+          "tt_priority": null,
+          "tt_state": null,
+          "power_redundancy_class": null,
+          "bmc_required": null,
+          "console_required": false,
+          "management_method": null,
+          "criticality": {
+            "value": "high",
+            "label": "High"
+          },
+          "service_tier": null
+        },
+        "last_updated": "2026-12-05T22:14:36.275571Z"
+      },
+      "read_back_http_status": 200,
+      "read_back": {
+        "id": 53,
+        "url": "http://localhost:8000/api/dcim/devices/53/",
+        "custom_fields": {
+          "bgp_asn": null,
+          "ansible_managed": null,
+          "automation_owner": {
+            "value": "python",
+            "label": "Python"
+          },
+          "desired_state": {
+            "value": "present",
+            "label": "Present"
+          },
+          "terraform_managed": null,
+          "change_ticket": "CHG-18F-2-DCI-DEVICES",
+          "incident_ticket": null,
+          "replacement_authorized": false,
+          "replacement_ticket": null,
+          "brick_id": "SIM-DCI-01",
+          "fabric_domain": {
+            "value": "not_applicable",
+            "label": "Not Applicable"
+          },
+          "failure_domain": {
+            "value": "b",
+            "label": "B"
+          },
+          "alerting_enabled": true,
+          "monitoring_profile": {
+            "value": "network",
+            "label": "Network"
+          },
+          "telemetry_enabled": null,
+          "asset_identity_source": {
+            "value": "simulated",
+            "label": "Simulated (synthetic lab identifier)"
+          },
+          "commissioning_state": {
+            "value": "complete",
+            "label": "Complete"
+          },
+          "health_state": {
+            "value": "healthy",
+            "label": "Healthy"
+          },
+          "last_health_event": null,
+          "lifecycle_state": {
+            "value": "active",
+            "label": "Active"
+          },
+          "operational_owner": {
+            "value": "network",
+            "label": "Network"
+          },
+          "readiness_state": {
+            "value": "ready",
+            "label": "Ready"
+          },
+          "replacement_state": {
+            "value": "none",
+            "label": "None"
+          },
+          "tt_priority": null,
+          "tt_state": null,
+          "power_redundancy_class": null,
+          "bmc_required": null,
+          "console_required": false,
+          "management_method": null,
+          "criticality": {
+            "value": "high",
+            "label": "High"
+          },
+          "service_tier": null
+        },
+        "last_updated": "2026-12-05T22:14:36.275571Z"
+      },
+      "outcome": "HTTP_SUCCESS_AND_CONVERGED",
+      "object_type": "dcim.device",
+      "journal_entry": 1338
+    },
+    {
+      "kind": "update",
+      "endpoint": "dcim/devices/",
+      "target": "sim-dwdm-a|readiness",
+      "payload": {
+        "custom_fields": {
+          "readiness_state": "ready"
+        }
+      },
+      "previous": {
+        "cf.readiness_state": null
+      },
+      "reason": "DCI path A readiness: ready",
+      "http_status": 200,
+      "object_id": 54,
+      "http_response": {
+        "id": 54,
+        "url": "http://localhost:8000/api/dcim/devices/54/",
+        "custom_fields": {
+          "bgp_asn": null,
+          "ansible_managed": null,
+          "automation_owner": {
+            "value": "python",
+            "label": "Python"
+          },
+          "desired_state": {
+            "value": "present",
+            "label": "Present"
+          },
+          "terraform_managed": null,
+          "change_ticket": "CHG-18F-2-DCI-DEVICES",
+          "incident_ticket": null,
+          "replacement_authorized": false,
+          "replacement_ticket": null,
+          "brick_id": "SIM-DCI-01",
+          "fabric_domain": {
+            "value": "not_applicable",
+            "label": "Not Applicable"
+          },
+          "failure_domain": {
+            "value": "a",
+            "label": "A"
+          },
+          "alerting_enabled": true,
+          "monitoring_profile": {
+            "value": "network",
+            "label": "Network"
+          },
+          "telemetry_enabled": null,
+          "asset_identity_source": {
+            "value": "simulated",
+            "label": "Simulated (synthetic lab identifier)"
+          },
+          "commissioning_state": {
+            "value": "complete",
+            "label": "Complete"
+          },
+          "health_state": {
+            "value": "healthy",
+            "label": "Healthy"
+          },
+          "last_health_event": null,
+          "lifecycle_state": {
+            "value": "active",
+            "label": "Active"
+          },
+          "operational_owner": {
+            "value": "network",
+            "label": "Network"
+          },
+          "readiness_state": {
+            "value": "ready",
+            "label": "Ready"
+          },
+          "replacement_state": {
+            "value": "none",
+            "label": "None"
+          },
+          "tt_priority": null,
+          "tt_state": null,
+          "power_redundancy_class": null,
+          "bmc_required": null,
+          "console_required": false,
+          "management_method": null,
+          "criticality": {
+            "value": "high",
+            "label": "High"
+          },
+          "service_tier": null
+        },
+        "last_updated": "2026-12-05T22:14:39.886740Z"
+      },
+      "read_back_http_status": 200,
+      "read_back": {
+        "id": 54,
+        "url": "http://localhost:8000/api/dcim/devices/54/",
+        "custom_fields": {
+          "bgp_asn": null,
+          "ansible_managed": null,
+          "automation_owner": {
+            "value": "python",
+            "label": "Python"
+          },
+          "desired_state": {
+            "value": "present",
+            "label": "Present"
+          },
+          "terraform_managed": null,
+          "change_ticket": "CHG-18F-2-DCI-DEVICES",
+          "incident_ticket": null,
+          "replacement_authorized": false,
+          "replacement_ticket": null,
+          "brick_id": "SIM-DCI-01",
+          "fabric_domain": {
+            "value": "not_applicable",
+            "label": "Not Applicable"
+          },
+          "failure_domain": {
+            "value": "a",
+            "label": "A"
+          },
+          "alerting_enabled": true,
+          "monitoring_profile": {
+            "value": "network",
+            "label": "Network"
+          },
+          "telemetry_enabled": null,
+          "asset_identity_source": {
+            "value": "simulated",
+            "label": "Simulated (synthetic lab identifier)"
+          },
+          "commissioning_state": {
+            "value": "complete",
+            "label": "Complete"
+          },
+          "health_state": {
+            "value": "healthy",
+            "label": "Healthy"
+          },
+          "last_health_event": null,
+          "lifecycle_state": {
+            "value": "active",
+            "label": "Active"
+          },
+          "operational_owner": {
+            "value": "network",
+            "label": "Network"
+          },
+          "readiness_state": {
+            "value": "ready",
+            "label": "Ready"
+          },
+          "replacement_state": {
+            "value": "none",
+            "label": "None"
+          },
+          "tt_priority": null,
+          "tt_state": null,
+          "power_redundancy_class": null,
+          "bmc_required": null,
+          "console_required": false,
+          "management_method": null,
+          "criticality": {
+            "value": "high",
+            "label": "High"
+          },
+          "service_tier": null
+        },
+        "last_updated": "2026-12-05T22:14:39.886740Z"
+      },
+      "outcome": "HTTP_SUCCESS_AND_CONVERGED",
+      "object_type": "dcim.device",
+      "journal_entry": 1339
+    },
+    {
+      "kind": "update",
+      "endpoint": "dcim/devices/",
+      "target": "sim-dwdm-b|readiness",
+      "payload": {
+        "custom_fields": {
+          "readiness_state": "ready"
+        }
+      },
+      "previous": {
+        "cf.readiness_state": null
+      },
+      "reason": "DCI path B readiness: ready",
+      "http_status": 200,
+      "object_id": 55,
+      "http_response": {
+        "id": 55,
+        "url": "http://localhost:8000/api/dcim/devices/55/",
+        "custom_fields": {
+          "bgp_asn": null,
+          "ansible_managed": null,
+          "automation_owner": {
+            "value": "python",
+            "label": "Python"
+          },
+          "desired_state": {
+            "value": "present",
+            "label": "Present"
+          },
+          "terraform_managed": null,
+          "change_ticket": "CHG-18F-2-DCI-DEVICES",
+          "incident_ticket": null,
+          "replacement_authorized": false,
+          "replacement_ticket": null,
+          "brick_id": "SIM-DCI-01",
+          "fabric_domain": {
+            "value": "not_applicable",
+            "label": "Not Applicable"
+          },
+          "failure_domain": {
+            "value": "b",
+            "label": "B"
+          },
+          "alerting_enabled": true,
+          "monitoring_profile": {
+            "value": "network",
+            "label": "Network"
+          },
+          "telemetry_enabled": null,
+          "asset_identity_source": {
+            "value": "simulated",
+            "label": "Simulated (synthetic lab identifier)"
+          },
+          "commissioning_state": {
+            "value": "complete",
+            "label": "Complete"
+          },
+          "health_state": {
+            "value": "healthy",
+            "label": "Healthy"
+          },
+          "last_health_event": null,
+          "lifecycle_state": {
+            "value": "active",
+            "label": "Active"
+          },
+          "operational_owner": {
+            "value": "network",
+            "label": "Network"
+          },
+          "readiness_state": {
+            "value": "ready",
+            "label": "Ready"
+          },
+          "replacement_state": {
+            "value": "none",
+            "label": "None"
+          },
+          "tt_priority": null,
+          "tt_state": null,
+          "power_redundancy_class": null,
+          "bmc_required": null,
+          "console_required": false,
+          "management_method": null,
+          "criticality": {
+            "value": "high",
+            "label": "High"
+          },
+          "service_tier": null
+        },
+        "last_updated": "2026-12-05T22:14:42.211689Z"
+      },
+      "read_back_http_status": 200,
+      "read_back": {
+        "id": 55,
+        "url": "http://localhost:8000/api/dcim/devices/55/",
+        "custom_fields": {
+          "bgp_asn": null,
+          "ansible_managed": null,
+          "automation_owner": {
+            "value": "python",
+            "label": "Python"
+          },
+          "desired_state": {
+            "value": "present",
+            "label": "Present"
+          },
+          "terraform_managed": null,
+          "change_ticket": "CHG-18F-2-DCI-DEVICES",
+          "incident_ticket": null,
+          "replacement_authorized": false,
+          "replacement_ticket": null,
+          "brick_id": "SIM-DCI-01",
+          "fabric_domain": {
+            "value": "not_applicable",
+            "label": "Not Applicable"
+          },
+          "failure_domain": {
+            "value": "b",
+            "label": "B"
+          },
+          "alerting_enabled": true,
+          "monitoring_profile": {
+            "value": "network",
+            "label": "Network"
+          },
+          "telemetry_enabled": null,
+          "asset_identity_source": {
+            "value": "simulated",
+            "label": "Simulated (synthetic lab identifier)"
+          },
+          "commissioning_state": {
+            "value": "complete",
+            "label": "Complete"
+          },
+          "health_state": {
+            "value": "healthy",
+            "label": "Healthy"
+          },
+          "last_health_event": null,
+          "lifecycle_state": {
+            "value": "active",
+            "label": "Active"
+          },
+          "operational_owner": {
+            "value": "network",
+            "label": "Network"
+          },
+          "readiness_state": {
+            "value": "ready",
+            "label": "Ready"
+          },
+          "replacement_state": {
+            "value": "none",
+            "label": "None"
+          },
+          "tt_priority": null,
+          "tt_state": null,
+          "power_redundancy_class": null,
+          "bmc_required": null,
+          "console_required": false,
+          "management_method": null,
+          "criticality": {
+            "value": "high",
+            "label": "High"
+          },
+          "service_tier": null
+        },
+        "last_updated": "2026-12-05T22:14:42.211689Z"
+      },
+      "outcome": "HTTP_SUCCESS_AND_CONVERGED",
+      "object_type": "dcim.device",
+      "journal_entry": 1340
+    },
+    {
+      "kind": "update",
+      "endpoint": "dcim/devices/",
+      "target": "sim-remote-dwdm-a|readiness",
+      "payload": {
+        "custom_fields": {
+          "readiness_state": "ready"
+        }
+      },
+      "previous": {
+        "cf.readiness_state": null
+      },
+      "reason": "DCI path A readiness: ready",
+      "http_status": 200,
+      "object_id": 56,
+      "http_response": {
+        "id": 56,
+        "url": "http://localhost:8000/api/dcim/devices/56/",
+        "custom_fields": {
+          "bgp_asn": null,
+          "ansible_managed": null,
+          "automation_owner": {
+            "value": "python",
+            "label": "Python"
+          },
+          "desired_state": {
+            "value": "present",
+            "label": "Present"
+          },
+          "terraform_managed": null,
+          "change_ticket": "CHG-18F-2-DCI-DEVICES",
+          "incident_ticket": null,
+          "replacement_authorized": false,
+          "replacement_ticket": null,
+          "brick_id": "SIM-DCI-01",
+          "fabric_domain": {
+            "value": "not_applicable",
+            "label": "Not Applicable"
+          },
+          "failure_domain": {
+            "value": "a",
+            "label": "A"
+          },
+          "alerting_enabled": true,
+          "monitoring_profile": {
+            "value": "network",
+            "label": "Network"
+          },
+          "telemetry_enabled": null,
+          "asset_identity_source": {
+            "value": "simulated",
+            "label": "Simulated (synthetic lab identifier)"
+          },
+          "commissioning_state": {
+            "value": "complete",
+            "label": "Complete"
+          },
+          "health_state": {
+            "value": "healthy",
+            "label": "Healthy"
+          },
+          "last_health_event": null,
+          "lifecycle_state": {
+            "value": "active",
+            "label": "Active"
+          },
+          "operational_owner": {
+            "value": "network",
+            "label": "Network"
+          },
+          "readiness_state": {
+            "value": "ready",
+            "label": "Ready"
+          },
+          "replacement_state": {
+            "value": "none",
+            "label": "None"
+          },
+          "tt_priority": null,
+          "tt_state": null,
+          "power_redundancy_class": null,
+          "bmc_required": null,
+          "console_required": false,
+          "management_method": null,
+          "criticality": {
+            "value": "high",
+            "label": "High"
+          },
+          "service_tier": null
+        },
+        "last_updated": "2026-12-05T22:14:44.400937Z"
+      },
+      "read_back_http_status": 200,
+      "read_back": {
+        "id": 56,
+        "url": "http://localhost:8000/api/dcim/devices/56/",
+        "custom_fields": {
+          "bgp_asn": null,
+          "ansible_managed": null,
+          "automation_owner": {
+            "value": "python",
+            "label": "Python"
+          },
+          "desired_state": {
+            "value": "present",
+            "label": "Present"
+          },
+          "terraform_managed": null,
+          "change_ticket": "CHG-18F-2-DCI-DEVICES",
+          "incident_ticket": null,
+          "replacement_authorized": false,
+          "replacement_ticket": null,
+          "brick_id": "SIM-DCI-01",
+          "fabric_domain": {
+            "value": "not_applicable",
+            "label": "Not Applicable"
+          },
+          "failure_domain": {
+            "value": "a",
+            "label": "A"
+          },
+          "alerting_enabled": true,
+          "monitoring_profile": {
+            "value": "network",
+            "label": "Network"
+          },
+          "telemetry_enabled": null,
+          "asset_identity_source": {
+            "value": "simulated",
+            "label": "Simulated (synthetic lab identifier)"
+          },
+          "commissioning_state": {
+            "value": "complete",
+            "label": "Complete"
+          },
+          "health_state": {
+            "value": "healthy",
+            "label": "Healthy"
+          },
+          "last_health_event": null,
+          "lifecycle_state": {
+            "value": "active",
+            "label": "Active"
+          },
+          "operational_owner": {
+            "value": "network",
+            "label": "Network"
+          },
+          "readiness_state": {
+            "value": "ready",
+            "label": "Ready"
+          },
+          "replacement_state": {
+            "value": "none",
+            "label": "None"
+          },
+          "tt_priority": null,
+          "tt_state": null,
+          "power_redundancy_class": null,
+          "bmc_required": null,
+          "console_required": false,
+          "management_method": null,
+          "criticality": {
+            "value": "high",
+            "label": "High"
+          },
+          "service_tier": null
+        },
+        "last_updated": "2026-12-05T22:14:44.400937Z"
+      },
+      "outcome": "HTTP_SUCCESS_AND_CONVERGED",
+      "object_type": "dcim.device",
+      "journal_entry": 1341
+    },
+    {
+      "kind": "update",
+      "endpoint": "dcim/devices/",
+      "target": "sim-remote-dwdm-b|readiness",
+      "payload": {
+        "custom_fields": {
+          "readiness_state": "ready"
+        }
+      },
+      "previous": {
+        "cf.readiness_state": null
+      },
+      "reason": "DCI path B readiness: ready",
+      "http_status": 200,
+      "object_id": 57,
+      "http_response": {
+        "id": 57,
+        "url": "http://localhost:8000/api/dcim/devices/57/",
+        "custom_fields": {
+          "bgp_asn": null,
+          "ansible_managed": null,
+          "automation_owner": {
+            "value": "python",
+            "label": "Python"
+          },
+          "desired_state": {
+            "value": "present",
+            "label": "Present"
+          },
+          "terraform_managed": null,
+          "change_ticket": "CHG-18F-2-DCI-DEVICES",
+          "incident_ticket": null,
+          "replacement_authorized": false,
+          "replacement_ticket": null,
+          "brick_id": "SIM-DCI-01",
+          "fabric_domain": {
+            "value": "not_applicable",
+            "label": "Not Applicable"
+          },
+          "failure_domain": {
+            "value": "b",
+            "label": "B"
+          },
+          "alerting_enabled": true,
+          "monitoring_profile": {
+            "value": "network",
+            "label": "Network"
+          },
+          "telemetry_enabled": null,
+          "asset_identity_source": {
+            "value": "simulated",
+            "label": "Simulated (synthetic lab identifier)"
+          },
+          "commissioning_state": {
+            "value": "complete",
+            "label": "Complete"
+          },
+          "health_state": {
+            "value": "healthy",
+            "label": "Healthy"
+          },
+          "last_health_event": null,
+          "lifecycle_state": {
+            "value": "active",
+            "label": "Active"
+          },
+          "operational_owner": {
+            "value": "network",
+            "label": "Network"
+          },
+          "readiness_state": {
+            "value": "ready",
+            "label": "Ready"
+          },
+          "replacement_state": {
+            "value": "none",
+            "label": "None"
+          },
+          "tt_priority": null,
+          "tt_state": null,
+          "power_redundancy_class": null,
+          "bmc_required": null,
+          "console_required": false,
+          "management_method": null,
+          "criticality": {
+            "value": "high",
+            "label": "High"
+          },
+          "service_tier": null
+        },
+        "last_updated": "2026-12-05T22:14:46.840796Z"
+      },
+      "read_back_http_status": 200,
+      "read_back": {
+        "id": 57,
+        "url": "http://localhost:8000/api/dcim/devices/57/",
+        "custom_fields": {
+          "bgp_asn": null,
+          "ansible_managed": null,
+          "automation_owner": {
+            "value": "python",
+            "label": "Python"
+          },
+          "desired_state": {
+            "value": "present",
+            "label": "Present"
+          },
+          "terraform_managed": null,
+          "change_ticket": "CHG-18F-2-DCI-DEVICES",
+          "incident_ticket": null,
+          "replacement_authorized": false,
+          "replacement_ticket": null,
+          "brick_id": "SIM-DCI-01",
+          "fabric_domain": {
+            "value": "not_applicable",
+            "label": "Not Applicable"
+          },
+          "failure_domain": {
+            "value": "b",
+            "label": "B"
+          },
+          "alerting_enabled": true,
+          "monitoring_profile": {
+            "value": "network",
+            "label": "Network"
+          },
+          "telemetry_enabled": null,
+          "asset_identity_source": {
+            "value": "simulated",
+            "label": "Simulated (synthetic lab identifier)"
+          },
+          "commissioning_state": {
+            "value": "complete",
+            "label": "Complete"
+          },
+          "health_state": {
+            "value": "healthy",
+            "label": "Healthy"
+          },
+          "last_health_event": null,
+          "lifecycle_state": {
+            "value": "active",
+            "label": "Active"
+          },
+          "operational_owner": {
+            "value": "network",
+            "label": "Network"
+          },
+          "readiness_state": {
+            "value": "ready",
+            "label": "Ready"
+          },
+          "replacement_state": {
+            "value": "none",
+            "label": "None"
+          },
+          "tt_priority": null,
+          "tt_state": null,
+          "power_redundancy_class": null,
+          "bmc_required": null,
+          "console_required": false,
+          "management_method": null,
+          "criticality": {
+            "value": "high",
+            "label": "High"
+          },
+          "service_tier": null
+        },
+        "last_updated": "2026-12-05T22:14:46.840796Z"
+      },
+      "outcome": "HTTP_SUCCESS_AND_CONVERGED",
+      "object_type": "dcim.device",
+      "journal_entry": 1342
+    },
+    {
+      "kind": "update",
+      "endpoint": "dcim/devices/",
+      "target": "sim-remote-otn-a|readiness",
+      "payload": {
+        "custom_fields": {
+          "readiness_state": "ready"
+        }
+      },
+      "previous": {
+        "cf.readiness_state": null
+      },
+      "reason": "DCI path A readiness: ready",
+      "http_status": 200,
+      "object_id": 58,
+      "http_response": {
+        "id": 58,
+        "url": "http://localhost:8000/api/dcim/devices/58/",
+        "custom_fields": {
+          "bgp_asn": null,
+          "ansible_managed": null,
+          "automation_owner": {
+            "value": "python",
+            "label": "Python"
+          },
+          "desired_state": {
+            "value": "present",
+            "label": "Present"
+          },
+          "terraform_managed": null,
+          "change_ticket": "CHG-18F-2-DCI-DEVICES",
+          "incident_ticket": null,
+          "replacement_authorized": false,
+          "replacement_ticket": null,
+          "brick_id": "SIM-DCI-01",
+          "fabric_domain": {
+            "value": "not_applicable",
+            "label": "Not Applicable"
+          },
+          "failure_domain": {
+            "value": "a",
+            "label": "A"
+          },
+          "alerting_enabled": true,
+          "monitoring_profile": {
+            "value": "network",
+            "label": "Network"
+          },
+          "telemetry_enabled": null,
+          "asset_identity_source": {
+            "value": "simulated",
+            "label": "Simulated (synthetic lab identifier)"
+          },
+          "commissioning_state": {
+            "value": "complete",
+            "label": "Complete"
+          },
+          "health_state": {
+            "value": "healthy",
+            "label": "Healthy"
+          },
+          "last_health_event": null,
+          "lifecycle_state": {
+            "value": "active",
+            "label": "Active"
+          },
+          "operational_owner": {
+            "value": "network",
+            "label": "Network"
+          },
+          "readiness_state": {
+            "value": "ready",
+            "label": "Ready"
+          },
+          "replacement_state": {
+            "value": "none",
+            "label": "None"
+          },
+          "tt_priority": null,
+          "tt_state": null,
+          "power_redundancy_class": null,
+          "bmc_required": null,
+          "console_required": false,
+          "management_method": null,
+          "criticality": {
+            "value": "high",
+            "label": "High"
+          },
+          "service_tier": null
+        },
+        "last_updated": "2026-12-05T22:14:50.040736Z"
+      },
+      "read_back_http_status": 200,
+      "read_back": {
+        "id": 58,
+        "url": "http://localhost:8000/api/dcim/devices/58/",
+        "custom_fields": {
+          "bgp_asn": null,
+          "ansible_managed": null,
+          "automation_owner": {
+            "value": "python",
+            "label": "Python"
+          },
+          "desired_state": {
+            "value": "present",
+            "label": "Present"
+          },
+          "terraform_managed": null,
+          "change_ticket": "CHG-18F-2-DCI-DEVICES",
+          "incident_ticket": null,
+          "replacement_authorized": false,
+          "replacement_ticket": null,
+          "brick_id": "SIM-DCI-01",
+          "fabric_domain": {
+            "value": "not_applicable",
+            "label": "Not Applicable"
+          },
+          "failure_domain": {
+            "value": "a",
+            "label": "A"
+          },
+          "alerting_enabled": true,
+          "monitoring_profile": {
+            "value": "network",
+            "label": "Network"
+          },
+          "telemetry_enabled": null,
+          "asset_identity_source": {
+            "value": "simulated",
+            "label": "Simulated (synthetic lab identifier)"
+          },
+          "commissioning_state": {
+            "value": "complete",
+            "label": "Complete"
+          },
+          "health_state": {
+            "value": "healthy",
+            "label": "Healthy"
+          },
+          "last_health_event": null,
+          "lifecycle_state": {
+            "value": "active",
+            "label": "Active"
+          },
+          "operational_owner": {
+            "value": "network",
+            "label": "Network"
+          },
+          "readiness_state": {
+            "value": "ready",
+            "label": "Ready"
+          },
+          "replacement_state": {
+            "value": "none",
+            "label": "None"
+          },
+          "tt_priority": null,
+          "tt_state": null,
+          "power_redundancy_class": null,
+          "bmc_required": null,
+          "console_required": false,
+          "management_method": null,
+          "criticality": {
+            "value": "high",
+            "label": "High"
+          },
+          "service_tier": null
+        },
+        "last_updated": "2026-12-05T22:14:50.040736Z"
+      },
+      "outcome": "HTTP_SUCCESS_AND_CONVERGED",
+      "object_type": "dcim.device",
+      "journal_entry": 1343
+    },
+    {
+      "kind": "update",
+      "endpoint": "dcim/devices/",
+      "target": "sim-remote-otn-b|readiness",
+      "payload": {
+        "custom_fields": {
+          "readiness_state": "ready"
+        }
+      },
+      "previous": {
+        "cf.readiness_state": null
+      },
+      "reason": "DCI path B readiness: ready",
+      "http_status": 200,
+      "object_id": 59,
+      "http_response": {
+        "id": 59,
+        "url": "http://localhost:8000/api/dcim/devices/59/",
+        "custom_fields": {
+          "bgp_asn": null,
+          "ansible_managed": null,
+          "automation_owner": {
+            "value": "python",
+            "label": "Python"
+          },
+          "desired_state": {
+            "value": "present",
+            "label": "Present"
+          },
+          "terraform_managed": null,
+          "change_ticket": "CHG-18F-2-DCI-DEVICES",
+          "incident_ticket": null,
+          "replacement_authorized": false,
+          "replacement_ticket": null,
+          "brick_id": "SIM-DCI-01",
+          "fabric_domain": {
+            "value": "not_applicable",
+            "label": "Not Applicable"
+          },
+          "failure_domain": {
+            "value": "b",
+            "label": "B"
+          },
+          "alerting_enabled": true,
+          "monitoring_profile": {
+            "value": "network",
+            "label": "Network"
+          },
+          "telemetry_enabled": null,
+          "asset_identity_source": {
+            "value": "simulated",
+            "label": "Simulated (synthetic lab identifier)"
+          },
+          "commissioning_state": {
+            "value": "complete",
+            "label": "Complete"
+          },
+          "health_state": {
+            "value": "healthy",
+            "label": "Healthy"
+          },
+          "last_health_event": null,
+          "lifecycle_state": {
+            "value": "active",
+            "label": "Active"
+          },
+          "operational_owner": {
+            "value": "network",
+            "label": "Network"
+          },
+          "readiness_state": {
+            "value": "ready",
+            "label": "Ready"
+          },
+          "replacement_state": {
+            "value": "none",
+            "label": "None"
+          },
+          "tt_priority": null,
+          "tt_state": null,
+          "power_redundancy_class": null,
+          "bmc_required": null,
+          "console_required": false,
+          "management_method": null,
+          "criticality": {
+            "value": "high",
+            "label": "High"
+          },
+          "service_tier": null
+        },
+        "last_updated": "2026-12-05T22:14:52.323032Z"
+      },
+      "read_back_http_status": 200,
+      "read_back": {
+        "id": 59,
+        "url": "http://localhost:8000/api/dcim/devices/59/",
+        "custom_fields": {
+          "bgp_asn": null,
+          "ansible_managed": null,
+          "automation_owner": {
+            "value": "python",
+            "label": "Python"
+          },
+          "desired_state": {
+            "value": "present",
+            "label": "Present"
+          },
+          "terraform_managed": null,
+          "change_ticket": "CHG-18F-2-DCI-DEVICES",
+          "incident_ticket": null,
+          "replacement_authorized": false,
+          "replacement_ticket": null,
+          "brick_id": "SIM-DCI-01",
+          "fabric_domain": {
+            "value": "not_applicable",
+            "label": "Not Applicable"
+          },
+          "failure_domain": {
+            "value": "b",
+            "label": "B"
+          },
+          "alerting_enabled": true,
+          "monitoring_profile": {
+            "value": "network",
+            "label": "Network"
+          },
+          "telemetry_enabled": null,
+          "asset_identity_source": {
+            "value": "simulated",
+            "label": "Simulated (synthetic lab identifier)"
+          },
+          "commissioning_state": {
+            "value": "complete",
+            "label": "Complete"
+          },
+          "health_state": {
+            "value": "healthy",
+            "label": "Healthy"
+          },
+          "last_health_event": null,
+          "lifecycle_state": {
+            "value": "active",
+            "label": "Active"
+          },
+          "operational_owner": {
+            "value": "network",
+            "label": "Network"
+          },
+          "readiness_state": {
+            "value": "ready",
+            "label": "Ready"
+          },
+          "replacement_state": {
+            "value": "none",
+            "label": "None"
+          },
+          "tt_priority": null,
+          "tt_state": null,
+          "power_redundancy_class": null,
+          "bmc_required": null,
+          "console_required": false,
+          "management_method": null,
+          "criticality": {
+            "value": "high",
+            "label": "High"
+          },
+          "service_tier": null
+        },
+        "last_updated": "2026-12-05T22:14:52.323032Z"
+      },
+      "outcome": "HTTP_SUCCESS_AND_CONVERGED",
+      "object_type": "dcim.device",
+      "journal_entry": 1344
+    },
+    {
+      "kind": "update",
+      "endpoint": "dcim/devices/",
+      "target": "sim-remote-dci-rtr-a|readiness",
+      "payload": {
+        "custom_fields": {
+          "readiness_state": "ready"
+        }
+      },
+      "previous": {
+        "cf.readiness_state": null
+      },
+      "reason": "DCI path A readiness: ready",
+      "http_status": 200,
+      "object_id": 60,
+      "http_response": {
+        "id": 60,
+        "url": "http://localhost:8000/api/dcim/devices/60/",
+        "custom_fields": {
+          "bgp_asn": null,
+          "ansible_managed": null,
+          "automation_owner": {
+            "value": "python",
+            "label": "Python"
+          },
+          "desired_state": {
+            "value": "present",
+            "label": "Present"
+          },
+          "terraform_managed": null,
+          "change_ticket": "CHG-18F-2-DCI-DEVICES",
+          "incident_ticket": null,
+          "replacement_authorized": false,
+          "replacement_ticket": null,
+          "brick_id": "SIM-DCI-01",
+          "fabric_domain": {
+            "value": "not_applicable",
+            "label": "Not Applicable"
+          },
+          "failure_domain": {
+            "value": "a",
+            "label": "A"
+          },
+          "alerting_enabled": true,
+          "monitoring_profile": {
+            "value": "network",
+            "label": "Network"
+          },
+          "telemetry_enabled": null,
+          "asset_identity_source": {
+            "value": "simulated",
+            "label": "Simulated (synthetic lab identifier)"
+          },
+          "commissioning_state": {
+            "value": "complete",
+            "label": "Complete"
+          },
+          "health_state": {
+            "value": "healthy",
+            "label": "Healthy"
+          },
+          "last_health_event": null,
+          "lifecycle_state": {
+            "value": "active",
+            "label": "Active"
+          },
+          "operational_owner": {
+            "value": "network",
+            "label": "Network"
+          },
+          "readiness_state": {
+            "value": "ready",
+            "label": "Ready"
+          },
+          "replacement_state": {
+            "value": "none",
+            "label": "None"
+          },
+          "tt_priority": null,
+          "tt_state": null,
+          "power_redundancy_class": null,
+          "bmc_required": null,
+          "console_required": false,
+          "management_method": null,
+          "criticality": {
+            "value": "high",
+            "label": "High"
+          },
+          "service_tier": null
+        },
+        "last_updated": "2026-12-05T22:14:54.413575Z"
+      },
+      "read_back_http_status": 200,
+      "read_back": {
+        "id": 60,
+        "url": "http://localhost:8000/api/dcim/devices/60/",
+        "custom_fields": {
+          "bgp_asn": null,
+          "ansible_managed": null,
+          "automation_owner": {
+            "value": "python",
+            "label": "Python"
+          },
+          "desired_state": {
+            "value": "present",
+            "label": "Present"
+          },
+          "terraform_managed": null,
+          "change_ticket": "CHG-18F-2-DCI-DEVICES",
+          "incident_ticket": null,
+          "replacement_authorized": false,
+          "replacement_ticket": null,
+          "brick_id": "SIM-DCI-01",
+          "fabric_domain": {
+            "value": "not_applicable",
+            "label": "Not Applicable"
+          },
+          "failure_domain": {
+            "value": "a",
+            "label": "A"
+          },
+          "alerting_enabled": true,
+          "monitoring_profile": {
+            "value": "network",
+            "label": "Network"
+          },
+          "telemetry_enabled": null,
+          "asset_identity_source": {
+            "value": "simulated",
+            "label": "Simulated (synthetic lab identifier)"
+          },
+          "commissioning_state": {
+            "value": "complete",
+            "label": "Complete"
+          },
+          "health_state": {
+            "value": "healthy",
+            "label": "Healthy"
+          },
+          "last_health_event": null,
+          "lifecycle_state": {
+            "value": "active",
+            "label": "Active"
+          },
+          "operational_owner": {
+            "value": "network",
+            "label": "Network"
+          },
+          "readiness_state": {
+            "value": "ready",
+            "label": "Ready"
+          },
+          "replacement_state": {
+            "value": "none",
+            "label": "None"
+          },
+          "tt_priority": null,
+          "tt_state": null,
+          "power_redundancy_class": null,
+          "bmc_required": null,
+          "console_required": false,
+          "management_method": null,
+          "criticality": {
+            "value": "high",
+            "label": "High"
+          },
+          "service_tier": null
+        },
+        "last_updated": "2026-12-05T22:14:54.413575Z"
+      },
+      "outcome": "HTTP_SUCCESS_AND_CONVERGED",
+      "object_type": "dcim.device",
+      "journal_entry": 1345
+    },
+    {
+      "kind": "update",
+      "endpoint": "dcim/devices/",
+      "target": "sim-remote-dci-rtr-b|readiness",
+      "payload": {
+        "custom_fields": {
+          "readiness_state": "ready"
+        }
+      },
+      "previous": {
+        "cf.readiness_state": null
+      },
+      "reason": "DCI path B readiness: ready",
+      "http_status": 200,
+      "object_id": 61,
+      "http_response": {
+        "id": 61,
+        "url": "http://localhost:8000/api/dcim/devices/61/",
+        "custom_fields": {
+          "bgp_asn": null,
+          "ansible_managed": null,
+          "automation_owner": {
+            "value": "python",
+            "label": "Python"
+          },
+          "desired_state": {
+            "value": "present",
+            "label": "Present"
+          },
+          "terraform_managed": null,
+          "change_ticket": "CHG-18F-2-DCI-DEVICES",
+          "incident_ticket": null,
+          "replacement_authorized": false,
+          "replacement_ticket": null,
+          "brick_id": "SIM-DCI-01",
+          "fabric_domain": {
+            "value": "not_applicable",
+            "label": "Not Applicable"
+          },
+          "failure_domain": {
+            "value": "b",
+            "label": "B"
+          },
+          "alerting_enabled": true,
+          "monitoring_profile": {
+            "value": "network",
+            "label": "Network"
+          },
+          "telemetry_enabled": null,
+          "asset_identity_source": {
+            "value": "simulated",
+            "label": "Simulated (synthetic lab identifier)"
+          },
+          "commissioning_state": {
+            "value": "complete",
+            "label": "Complete"
+          },
+          "health_state": {
+            "value": "healthy",
+            "label": "Healthy"
+          },
+          "last_health_event": null,
+          "lifecycle_state": {
+            "value": "active",
+            "label": "Active"
+          },
+          "operational_owner": {
+            "value": "network",
+            "label": "Network"
+          },
+          "readiness_state": {
+            "value": "ready",
+            "label": "Ready"
+          },
+          "replacement_state": {
+            "value": "none",
+            "label": "None"
+          },
+          "tt_priority": null,
+          "tt_state": null,
+          "power_redundancy_class": null,
+          "bmc_required": null,
+          "console_required": false,
+          "management_method": null,
+          "criticality": {
+            "value": "high",
+            "label": "High"
+          },
+          "service_tier": null
+        },
+        "last_updated": "2026-12-05T22:14:56.205391Z"
+      },
+      "read_back_http_status": 200,
+      "read_back": {
+        "id": 61,
+        "url": "http://localhost:8000/api/dcim/devices/61/",
+        "custom_fields": {
+          "bgp_asn": null,
+          "ansible_managed": null,
+          "automation_owner": {
+            "value": "python",
+            "label": "Python"
+          },
+          "desired_state": {
+            "value": "present",
+            "label": "Present"
+          },
+          "terraform_managed": null,
+          "change_ticket": "CHG-18F-2-DCI-DEVICES",
+          "incident_ticket": null,
+          "replacement_authorized": false,
+          "replacement_ticket": null,
+          "brick_id": "SIM-DCI-01",
+          "fabric_domain": {
+            "value": "not_applicable",
+            "label": "Not Applicable"
+          },
+          "failure_domain": {
+            "value": "b",
+            "label": "B"
+          },
+          "alerting_enabled": true,
+          "monitoring_profile": {
+            "value": "network",
+            "label": "Network"
+          },
+          "telemetry_enabled": null,
+          "asset_identity_source": {
+            "value": "simulated",
+            "label": "Simulated (synthetic lab identifier)"
+          },
+          "commissioning_state": {
+            "value": "complete",
+            "label": "Complete"
+          },
+          "health_state": {
+            "value": "healthy",
+            "label": "Healthy"
+          },
+          "last_health_event": null,
+          "lifecycle_state": {
+            "value": "active",
+            "label": "Active"
+          },
+          "operational_owner": {
+            "value": "network",
+            "label": "Network"
+          },
+          "readiness_state": {
+            "value": "ready",
+            "label": "Ready"
+          },
+          "replacement_state": {
+            "value": "none",
+            "label": "None"
+          },
+          "tt_priority": null,
+          "tt_state": null,
+          "power_redundancy_class": null,
+          "bmc_required": null,
+          "console_required": false,
+          "management_method": null,
+          "criticality": {
+            "value": "high",
+            "label": "High"
+          },
+          "service_tier": null
+        },
+        "last_updated": "2026-12-05T22:14:56.205391Z"
+      },
+      "outcome": "HTTP_SUCCESS_AND_CONVERGED",
+      "object_type": "dcim.device",
+      "journal_entry": 1346
+    }
+  ],
+  "remaining_operations": [],
+  "blocked": [],
+  "outcomes": {
+    "HTTP_SUCCESS_AND_CONVERGED": 13,
+    "BLOCKED_BY_POLICY": 0
+  },
+  "constraints": [],
+  "retry_suppressed": [],
+  "max_attempts_per_target_action": 1,
+  "invariants_before": {
+    "canonical_address_set_sha256": "c01f9570e4ad805d681322294f5d35b0c0a4df6afbcf3b37b584559db9c1a286",
+    "canonical_matches_baseline": true,
+    "canonical_count": 120,
+    "canonical_csv_sha256_ok": true,
+    "prefix14_utilisation": 47.2441,
+    "ip_address_count": 221,
+    "cable_count": 140,
+    "changelog_total": 6410,
+    "changelog_deletes": 291,
+    "brownfield_sha256": "4f7ac1e4f19c2a7ddb1a4eb1b347a5b7a4a668f84d78d172d7435ba074a8ac55",
+    "protected_sha256": "8d8ba2474aa23ca79db66769b2fcbf71ca0ac690dfa10f875ca314ce2e139fd5",
+    "protected_component_sha256": {
+      "fabric_cables": "333e7957810fe197",
+      "brk_non_mgmt_interfaces": "9b3469a25a55c02c",
+      "brk_devices_identity": "21aff6c9c1793f8a",
+      "underlay_and_loopback_ips": "6928b3033c6b3fba",
+      "asns": "e86b1fd6bcfde136",
+      "config_contexts": "8689e70c6a463020",
+      "prefixes_semantic": "5486a647e2e03bb6",
+      "vlans": "d06f1b25d0a938b9",
+      "ip_ranges": "7072950bc3af617e",
+      "cisco_dell_device_types": "322a6b75d9b0fb00",
+      "cisco_dell_templates": "a6cc464f33ce97d6",
+      "oob_console_cables": "100d3f4e09282e9b",
+      "oob_ips": "8033e5893aac15c8",
+      "primary_ip4": "7ae6a815b95bcd8a",
+      "power_topology": "c8238f1564825305",
+      "cooling_topology": "6173647fc531a618"
+    },
+    "brownfield_counts": {
+      "devices": 7,
+      "interfaces": 7,
+      "console_ports": 0,
+      "power_ports": 0,
+      "ips": 7
+    },
+    "protected_counts": {
+      "fabric_cables": 28,
+      "brk_non_mgmt_interfaces": 904,
+      "brk_devices_identity": 16,
+      "underlay_and_loopback_ips": 72,
+      "asns": 16,
+      "config_contexts": 1,
+      "prefixes_semantic": 53,
+      "vlans": 10,
+      "ip_ranges": 10,
+      "cisco_dell_device_types": 4,
+      "cisco_dell_templates": 128,
+      "oob_console_cables": 34,
+      "oob_ips": 22,
+      "primary_ip4": 20,
+      "power_topology": 118,
+      "cooling_topology": 40
+    },
+    "preexisting_ips_sha256": "00c889e31ab767d76b6318a8523df7ed98a01c494408c58e850213297ff02397",
+    "preexisting_ip_count": 219,
+    "simulated_asset_ips": [
+      "10.10.10.40/24",
+      "10.10.10.41/24"
+    ],
+    "legacy_18c_protected_sha256": "6a21baf3c0b4b76038ce478e1682c7a013b704ee474f7927226c9b0aa08bfdac",
+    "legacy_18c_protected_component_sha256": {
+      "fabric_cables": "5fe9f66a2e2d38cc",
+      "brk_non_mgmt_interfaces": "9b3469a25a55c02c",
+      "brk_devices_identity": "be72376d823d0a8d",
+      "underlay_and_loopback_ips": "6928b3033c6b3fba",
+      "asns": "e86b1fd6bcfde136",
+      "config_contexts": "8689e70c6a463020",
+      "prefixes": "a14ac67ab2ca63a9",
+      "vlans": "d06f1b25d0a938b9",
+      "ip_ranges": "7072950bc3af617e",
+      "cisco_dell_device_types": "322a6b75d9b0fb00",
+      "cisco_dell_templates": "a6cc464f33ce97d6",
+      "oob_console_cables": "f8351299d3228c24",
+      "oob_ips": "875d551519bf8cdf",
+      "primary_ip4": "7ae6a815b95bcd8a"
+    },
+    "legacy_18c_protected_component_sha256_display_reverted": {
+      "fabric_cables": "d8b8f100ae573626",
+      "brk_non_mgmt_interfaces": "9b3469a25a55c02c",
+      "brk_devices_identity": "be72376d823d0a8d",
+      "underlay_and_loopback_ips": "6928b3033c6b3fba",
+      "asns": "e86b1fd6bcfde136",
+      "config_contexts": "8689e70c6a463020",
+      "prefixes": "a14ac67ab2ca63a9",
+      "vlans": "d06f1b25d0a938b9",
+      "ip_ranges": "7072950bc3af617e",
+      "cisco_dell_device_types": "322a6b75d9b0fb00",
+      "cisco_dell_templates": "a6cc464f33ce97d6",
+      "oob_console_cables": "540d6867f616b6f2",
+      "oob_ips": "875d551519bf8cdf",
+      "primary_ip4": "7ae6a815b95bcd8a"
+    },
+    "protected_definition": "18D-r2 (see stage18d_engine.py docstring)"
+  },
+  "invariants_after": {
+    "canonical_address_set_sha256": "c01f9570e4ad805d681322294f5d35b0c0a4df6afbcf3b37b584559db9c1a286",
+    "canonical_matches_baseline": true,
+    "canonical_count": 120,
+    "canonical_csv_sha256_ok": true,
+    "prefix14_utilisation": 47.2441,
+    "ip_address_count": 221,
+    "cable_count": 140,
+    "changelog_total": 6436,
+    "changelog_deletes": 291,
+    "brownfield_sha256": "4f7ac1e4f19c2a7ddb1a4eb1b347a5b7a4a668f84d78d172d7435ba074a8ac55",
+    "protected_sha256": "8d8ba2474aa23ca79db66769b2fcbf71ca0ac690dfa10f875ca314ce2e139fd5",
+    "protected_component_sha256": {
+      "fabric_cables": "333e7957810fe197",
+      "brk_non_mgmt_interfaces": "9b3469a25a55c02c",
+      "brk_devices_identity": "21aff6c9c1793f8a",
+      "underlay_and_loopback_ips": "6928b3033c6b3fba",
+      "asns": "e86b1fd6bcfde136",
+      "config_contexts": "8689e70c6a463020",
+      "prefixes_semantic": "5486a647e2e03bb6",
+      "vlans": "d06f1b25d0a938b9",
+      "ip_ranges": "7072950bc3af617e",
+      "cisco_dell_device_types": "322a6b75d9b0fb00",
+      "cisco_dell_templates": "a6cc464f33ce97d6",
+      "oob_console_cables": "100d3f4e09282e9b",
+      "oob_ips": "8033e5893aac15c8",
+      "primary_ip4": "7ae6a815b95bcd8a",
+      "power_topology": "c8238f1564825305",
+      "cooling_topology": "6173647fc531a618"
+    },
+    "brownfield_counts": {
+      "devices": 7,
+      "interfaces": 7,
+      "console_ports": 0,
+      "power_ports": 0,
+      "ips": 7
+    },
+    "protected_counts": {
+      "fabric_cables": 28,
+      "brk_non_mgmt_interfaces": 904,
+      "brk_devices_identity": 16,
+      "underlay_and_loopback_ips": 72,
+      "asns": 16,
+      "config_contexts": 1,
+      "prefixes_semantic": 53,
+      "vlans": 10,
+      "ip_ranges": 10,
+      "cisco_dell_device_types": 4,
+      "cisco_dell_templates": 128,
+      "oob_console_cables": 34,
+      "oob_ips": 22,
+      "primary_ip4": 20,
+      "power_topology": 118,
+      "cooling_topology": 40
+    },
+    "preexisting_ips_sha256": "00c889e31ab767d76b6318a8523df7ed98a01c494408c58e850213297ff02397",
+    "preexisting_ip_count": 219,
+    "simulated_asset_ips": [
+      "10.10.10.40/24",
+      "10.10.10.41/24"
+    ],
+    "legacy_18c_protected_sha256": "6a21baf3c0b4b76038ce478e1682c7a013b704ee474f7927226c9b0aa08bfdac",
+    "legacy_18c_protected_component_sha256": {
+      "fabric_cables": "5fe9f66a2e2d38cc",
+      "brk_non_mgmt_interfaces": "9b3469a25a55c02c",
+      "brk_devices_identity": "be72376d823d0a8d",
+      "underlay_and_loopback_ips": "6928b3033c6b3fba",
+      "asns": "e86b1fd6bcfde136",
+      "config_contexts": "8689e70c6a463020",
+      "prefixes": "a14ac67ab2ca63a9",
+      "vlans": "d06f1b25d0a938b9",
+      "ip_ranges": "7072950bc3af617e",
+      "cisco_dell_device_types": "322a6b75d9b0fb00",
+      "cisco_dell_templates": "a6cc464f33ce97d6",
+      "oob_console_cables": "f8351299d3228c24",
+      "oob_ips": "875d551519bf8cdf",
+      "primary_ip4": "7ae6a815b95bcd8a"
+    },
+    "legacy_18c_protected_component_sha256_display_reverted": {
+      "fabric_cables": "d8b8f100ae573626",
+      "brk_non_mgmt_interfaces": "9b3469a25a55c02c",
+      "brk_devices_identity": "be72376d823d0a8d",
+      "underlay_and_loopback_ips": "6928b3033c6b3fba",
+      "asns": "e86b1fd6bcfde136",
+      "config_contexts": "8689e70c6a463020",
+      "prefixes": "a14ac67ab2ca63a9",
+      "vlans": "d06f1b25d0a938b9",
+      "ip_ranges": "7072950bc3af617e",
+      "cisco_dell_device_types": "322a6b75d9b0fb00",
+      "cisco_dell_templates": "a6cc464f33ce97d6",
+      "oob_console_cables": "540d6867f616b6f2",
+      "oob_ips": "875d551519bf8cdf",
+      "primary_ip4": "7ae6a815b95bcd8a"
+    },
+    "protected_definition": "18D-r2 (see stage18d_engine.py docstring)"
+  },
+  "invariant_checks": {
+    "t01_t10": true,
+    "no_deletes": true,
+    "preexisting_ips_unchanged": true,
+    "brownfield_unchanged": true,
+    "protected_unchanged": true,
+    "protected_equals_r2_baseline": true,
+    "ip_address_count_unchanged": true
+  },
+  "validation_detail": {
+    "paths": {
+      "A": {
+        "ready": true,
+        "reasons": [],
+        "checks": {
+          "segment_local-client_traced": true,
+          "segment_optical-transport_traced": true,
+          "segment_remote-client_traced": true,
+          "circuit_active": true,
+          "circuit_provider_sim": true,
+          "circuit_terminations_a_z_cabled": true,
+          "demarcation_xconnect_recorded": true,
+          "transport_passes_channel_and_circuit": true,
+          "optics_present_on_every_path_interface": true,
+          "devices_present": true,
+          "devices_lifecycle_active": true,
+          "devices_healthy": true,
+          "no_open_tt": true,
+          "owner_known": true,
+          "optical_tx_rx_in_simulated_range": true,
+          "lldp_expected_neighbour_observed": true
+        },
+        "measurement_set": "baseline"
+      },
+      "B": {
+        "ready": true,
+        "reasons": [],
+        "checks": {
+          "segment_local-client_traced": true,
+          "segment_optical-transport_traced": true,
+          "segment_remote-client_traced": true,
+          "circuit_active": true,
+          "circuit_provider_sim": true,
+          "circuit_terminations_a_z_cabled": true,
+          "demarcation_xconnect_recorded": true,
+          "transport_passes_channel_and_circuit": true,
+          "optics_present_on_every_path_interface": true,
+          "devices_present": true,
+          "devices_lifecycle_active": true,
+          "devices_healthy": true,
+          "no_open_tt": true,
+          "owner_known": true,
+          "optical_tx_rx_in_simulated_range": "N/A",
+          "lldp_expected_neighbour_observed": "N/A"
+        },
+        "measurement_set": null
+      }
+    },
+    "devices_consistent": {
+      "sim-dci-rtr-a": true,
+      "sim-dci-rtr-b": true,
+      "SIM-PP-A": true,
+      "SIM-PP-B": true,
+      "sim-otn-a": true,
+      "sim-otn-b": true,
+      "sim-dwdm-a": true,
+      "sim-dwdm-b": true,
+      "sim-remote-dwdm-a": true,
+      "sim-remote-dwdm-b": true,
+      "sim-remote-otn-a": true,
+      "sim-remote-otn-b": true,
+      "sim-remote-dci-rtr-a": true,
+      "sim-remote-dci-rtr-b": true
+    },
+    "scope": {
+      "unit": "18F devices whose readiness_state equals the path gate",
+      "expected": 14,
+      "current": 14
+    },
+    "pass": true
+  },
+  "canary_targets": [
+    "sim-dci-rtr-a"
+  ],
+  "protected_baseline": {
+    "artifact": null
+  }
+}

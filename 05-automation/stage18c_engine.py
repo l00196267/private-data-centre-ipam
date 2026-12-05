@@ -86,7 +86,67 @@ def get_all(path, **params):
 
 
 def count(path, **params):
+    if path.rstrip("/") == OBJECT_CHANGES.rstrip("/"):
+        return object_change_count(**params)
     return int(get(path, limit=1, **params)["count"])
+
+
+# ===================================================================== change-log adapter (Stage 18F)
+# Observed NetBox 4.7.1 API serialization limitation (observed SerializerNotFound condition, 2026-12-05, Stage 18F F1 canary):
+# GET core/object-changes/ returns HTTP 500 "Could not determine serializer for dcim.PortTemplateMapping" whenever the
+# returned PAGE contains a change record of the internal port-mapping models (dcim.porttemplatemapping, dcim.portmapping)
+# created with front/rear ports. The count itself is computed server-side and is unaffected.
+# Therefore:
+#   A. COUNTS (total, deletes) use a count-only request ordered by id (limit=1: the single serialized row is the oldest
+#      record). Every record - including the port-mapping records - is still counted. Failure raises (fail-closed, never 0).
+#   B. DETAILED inspection must be bounded (time window / request id / object type) and may exclude the internal mapping
+#      types from SERIALIZATION ONLY; their ContentType ids are resolved dynamically, never hard-coded.
+OBJECT_CHANGES = "core/object-changes/"
+DETAIL_SERIALIZER_EXCLUSIONS = (("dcim", "portmapping"), ("dcim", "porttemplatemapping"))
+
+
+def object_change_count(**filters):
+    """Server-side count of change records matching filters, without serializing the result set. Raises on any HTTP error."""
+    r = req("GET", OBJECT_CHANGES, params={**filters, "limit": 1, "ordering": "id"})
+    r.raise_for_status()
+    return int(r.json()["count"])
+
+
+def object_type_ids(pairs):
+    """{app_label.model: ContentType id} resolved live from core/object-types (missing models are simply absent)."""
+    res = {}
+    for app, model in pairs:
+        r = req("GET", "core/object-types/", params={"app_label": app, "model": model, "limit": 5})
+        r.raise_for_status()
+        for o in r.json()["results"]:
+            if o.get("app_label") == app and o.get("model") == model:
+                res[f"{app}.{model}"] = o["id"]
+    return res
+
+
+def bounded_object_changes(*, time_after=None, request_id=None, changed_object_type=None, changed_object_id=None,
+                           exclude_unserializable=True):
+    """Detailed change records for a BOUNDED query. Returns (records, scope). Refuses an unbounded query."""
+    params = {k: v for k, v in (("time_after", time_after), ("request_id", request_id), ("changed_object_type", changed_object_type),
+                                ("changed_object_id", changed_object_id)) if v is not None}
+    if not params:
+        raise ValueError("bounded_object_changes: refuse to enumerate the whole change log (give a time window, request id or object)")
+    excl = object_type_ids(DETAIL_SERIALIZER_EXCLUSIONS) if exclude_unserializable else {}
+    q = dict(params, limit=500, ordering="id")
+    if excl:
+        q["changed_object_type_id__n"] = sorted(excl.values())
+    recs, url = [], OBJECT_CHANGES
+    while url:
+        r = req("GET", url, params=q) if url == OBJECT_CHANGES else nb.session.get(url, timeout=180)
+        r.raise_for_status()
+        j = r.json()
+        recs += j["results"]
+        url = j.get("next")
+    total_in_scope = object_change_count(**params)
+    scope = {"filters": params, "detailed_change_records_inspected": len(recs), "records_in_scope_total_count": total_in_scope,
+             "change_log_serializer_exclusions_for_detail_only": excl,
+             "excluded_from_detail_count": total_in_scope - len(recs)}
+    return recs, scope
 
 
 def options(path):
@@ -503,8 +563,8 @@ def invariants(L):
         "prefix14_utilisation": prefix14_util(),
         "ip_address_count": count("ipam/ip-addresses/"),
         "cable_count": count("dcim/cables/"),
-        "changelog_total": count("core/object-changes/"),
-        "changelog_deletes": count("core/object-changes/", action="delete"),
+        "changelog_total": object_change_count(),                 # count-only adapter (see change-log adapter note)
+        "changelog_deletes": object_change_count(action="delete"),
         **snapshots(L),
     }
 
