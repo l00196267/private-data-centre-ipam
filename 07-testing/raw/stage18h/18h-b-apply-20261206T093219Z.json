@@ -1,0 +1,37 @@
+{
+  "applied_plan": "18h-b-preapply.tfplan",
+  "command": "terraform apply -input=false 18h-b-preapply.tfplan (exact saved plan that passed 73 policy analysis; no -auto-approve on an unsaved plan)",
+  "created": [
+    {
+      "address": "aws_vpc_ipam.hybrid",
+      "duration": "6s"
+    },
+    {
+      "address": "aws_vpc_ipam_pool.top_level",
+      "duration": "6s"
+    },
+    {
+      "address": "aws_vpc_ipam_pool_cidr.top_level",
+      "duration": "12s"
+    },
+    {
+      "address": "aws_vpc_ipam_pool.regional",
+      "duration": "9s"
+    },
+    {
+      "address": "aws_vpc_ipam_pool_cidr.regional",
+      "duration": "12s"
+    }
+  ],
+  "destroy_or_modify_lines": 0,
+  "exit_code": 0,
+  "redaction": "AWS resource IDs, account ID and ARNs omitted (see 75 read-back for sha256 fingerprints)",
+  "result": "PASS",
+  "stage": "18H-B2",
+  "summary": {
+    "added": 5,
+    "changed": 0,
+    "destroyed": 0
+  },
+  "timestamp_utc": "20261206T093219Z"
+}

@@ -106,9 +106,10 @@ def validate_and_select(policy, prefixes, ranges, ips, aggregates):
     checks["parent_inside_governed_aggregate"] = bool(pnet) and par.get("aggregate") in agg and pnet.subnet_of(_net(par["aggregate"]))
 
     # ---- approved NetBox child reservation (Stage 18H-A), identified by governed role + change reference
-    res_ref = policy.get("change_reference")
+    # lineage: the reservation keeps its identity across approved lifecycle changes (18H-A reserve -> 18H-B provisioned)
+    res_refs = policy.get("reservation_change_references") or [policy.get("change_reference")]
     reserved = [p for p in hyb if pnet and p is not parent and _net(p["prefix"]).subnet_of(pnet)
-                and _cfv(p, "change_ticket") == res_ref]
+                and _cfv(p, "change_ticket") in res_refs]
     det["netbox_reservations"] = [p["prefix"] for p in reserved]
     checks["netbox_reservation_unique_or_absent"] = len(reserved) <= 1
     rchild = reserved[0] if len(reserved) == 1 else None

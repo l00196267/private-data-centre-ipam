@@ -1,0 +1,116 @@
+{
+  "checks": {
+    "generic_academic_tags_present": true,
+    "hybrid_parent_not_delegated": true,
+    "ipam_exists_single_project_ipam": true,
+    "ipam_home_and_operating_region": true,
+    "ipam_state_create_complete": true,
+    "ipam_tier_advanced": true,
+    "netbox_aws_bounded_match": true,
+    "pools_state_create_complete": true,
+    "private_scope_exists": true,
+    "regional_cidr_inside_child": true,
+    "regional_pool_locale": true,
+    "regional_pool_sourced_from_top": true,
+    "terraform_state_exactly_the_approved_resources": true,
+    "top_level_pool_cidr_is_child": true,
+    "top_level_pool_in_private_scope": true,
+    "zero_vpcs_created": true
+  },
+  "comparison": {
+    "aws_ipam_space_equals_netbox_child": true,
+    "aws_region_equals_intent": true,
+    "netbox_child_id_equals_intent": true,
+    "netbox_child_unique_reserved": true,
+    "netbox_parent_reserved": true
+  },
+  "live": {
+    "ipam": {
+      "fingerprint": "8af78015f150",
+      "home_region": "eu-west-1",
+      "operating_regions": [
+        "eu-west-1"
+      ],
+      "state": "create-complete",
+      "tags": {
+        "Environment": "simulated-lab",
+        "ManagedBy": "Terraform",
+        "Project": "Private-Data-Centre-IPAM",
+        "Purpose": "hybrid-ipam-research",
+        "SourceOfTruth": "NetBox",
+        "Stage": "18H"
+      },
+      "tier": "advanced"
+    },
+    "private_scope": {
+      "fingerprint": "442354be8837",
+      "is_default": true,
+      "state": "create-complete",
+      "type": "private"
+    },
+    "project_ipams": 1,
+    "project_vpcs": 0,
+    "regional_pool": {
+      "address_family": "ipv4",
+      "allocation_default_netmask": 24,
+      "fingerprint": "495e955caecd",
+      "locale": "eu-west-1",
+      "provisioned_cidrs": [
+        "10.100.0.0/20"
+      ],
+      "source_pool": "3847e37fb079",
+      "state": "create-complete",
+      "tags": {
+        "Environment": "simulated-lab",
+        "ManagedBy": "Terraform",
+        "Name": "ipam-regional-eu-west-1",
+        "Project": "Private-Data-Centre-IPAM",
+        "Purpose": "hybrid-ipam-research",
+        "SourceOfTruth": "NetBox",
+        "Stage": "18H"
+      }
+    },
+    "top_level_pool": {
+      "address_family": "ipv4",
+      "fingerprint": "3847e37fb079",
+      "locale": "None",
+      "provisioned_cidrs": [
+        "10.100.0.0/20"
+      ],
+      "scope": "442354be8837",
+      "source_pool": null,
+      "state": "create-complete",
+      "tags": {
+        "Environment": "simulated-lab",
+        "ManagedBy": "Terraform",
+        "Name": "ipam-top-hybrid-cloud",
+        "Project": "Private-Data-Centre-IPAM",
+        "Purpose": "hybrid-ipam-research",
+        "SourceOfTruth": "NetBox",
+        "Stage": "18H"
+      }
+    }
+  },
+  "netbox": {
+    "aws_sync_state": "pending",
+    "child": "10.100.0.0/20",
+    "child_id": 90,
+    "child_status": "reserved",
+    "parent": "10.100.0.0/16",
+    "parent_status": "reserved",
+    "terraform_managed": false
+  },
+  "netbox_aws": "MATCH",
+  "redaction": "no account ID, ARN, owner ID or raw AWS resource ID recorded (sha256 fingerprints only)",
+  "result": "PASS",
+  "stage": "18H-B3/B4",
+  "terraform_state_resources": [
+    "aws_vpc_ipam.hybrid",
+    "aws_vpc_ipam_pool.regional",
+    "aws_vpc_ipam_pool.top_level",
+    "aws_vpc_ipam_pool_cidr.regional",
+    "aws_vpc_ipam_pool_cidr.top_level",
+    "data.aws_region.current"
+  ],
+  "timestamp_utc": "20261206T093300Z"
+}

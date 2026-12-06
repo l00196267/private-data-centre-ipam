@@ -6,7 +6,7 @@
 # Credentials: your existing AWS CLI login. Nothing secret is written to the logs.
 # Stage 18G: credential-free checks are fmt / validate / `terraform test` (mocked provider). -Stage plan/apply contact AWS
 # and belong to Stage 18H; apply is NOT authorised before the 18H review. The CIDR comes from ../intent/hybrid-ipam-intent.json.
-# Stage 18H-A: a real saved plan exists (18h-a.tfplan, git-ignored); -Stage apply is Stage 18H-B and is NOT authorised yet.
+# Stage 18H-A: real saved plan validated. Stage 18H-B: applied from the saved plan 18h-b-preapply.tfplan (git-ignored).
 # Credentials (18H-A): local credential_process profile outside the repository (see README); no access keys.
 param([ValidateSet("plan","apply","evidence","destroy")][string]$Stage = "plan",
       [string]$AwsProfile = "ipam-terraform-process")

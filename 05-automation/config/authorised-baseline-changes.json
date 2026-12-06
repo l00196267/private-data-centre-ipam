@@ -19,6 +19,24 @@
         "tenant": null
       },
       "parent": "10.100.0.0/16"
+    },
+    {
+      "change_reference": "CHG-18H-B-AWS-IPAM-PROVISIONED",
+      "stage": "18H-B",
+      "approved": "Stage 18H-B instruction (project owner), 2026-12-06: lifecycle metadata of the existing reservation after verified AWS provisioning",
+      "kind": "metadata_update",
+      "target": {
+        "prefix": "10.100.0.0/20",
+        "vrf": null
+      },
+      "fields": [
+        "custom_fields.aws_sync_state: pending -> synced",
+        "custom_fields.terraform_managed: false -> true",
+        "custom_fields.change_ticket: CHG-18H-A-AWS-IPAM-RESERVATION -> CHG-18H-B-AWS-IPAM-PROVISIONED",
+        "description",
+        "comments"
+      ],
+      "note": "no semantic field (CIDR, VRF, status, role, scope, is_pool, mark_utilized, tenant) changes; the prefix_addition entry above still matches exactly"
     }
   ]
 }

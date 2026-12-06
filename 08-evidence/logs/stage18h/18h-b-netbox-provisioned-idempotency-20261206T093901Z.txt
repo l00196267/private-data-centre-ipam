@@ -1,0 +1,21 @@
+================================================================================================
+Stage 18H-B | NetBox lifecycle metadata of 10.100.0.0/20 | CHG-18H-B-AWS-IPAM-PROVISIONED | mode=idempotency | 20261206T093901Z
+================================================================================================
+  PASS  child_exists_exactly_once
+  PASS  child_is_approved_reservation_90
+  PASS  aws_readback_pass_and_match
+  PASS  terraform_post_apply_plan_noop
+  PASS  protected_state_equals_r2_baseline_minus_authorised
+  PASS  t01_t10_canonical_ok
+expected writes: 0
+already in desired state -> 0 writes
+  PASS  read_back_matches_desired
+  PASS  address_identity_unchanged
+  PASS  t01_t10_canonical_unchanged
+  PASS  delete_count_unchanged
+  PASS  preexisting_ips_unchanged
+  PASS  brownfield_unchanged
+  PASS  protected_unchanged_vs_r2_baseline_minus_authorised
+  PASS  authorised_addition_still_exact
+  PASS  changelog_delta_equals_writes
+writes=0  RESULT: PASS

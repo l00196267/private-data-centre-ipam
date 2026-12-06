@@ -20,8 +20,23 @@ def reservation(i=90, prefix="10.100.0.0/20", status="reserved", chg=None, env="
     return p
 
 
-def test_policy_change_reference_is_18h_a():
-    assert CHG == "CHG-18H-A-AWS-IPAM-RESERVATION"
+def test_policy_reservation_lineage():
+    assert POLICY["reservation_change_references"] == ["CHG-18H-A-AWS-IPAM-RESERVATION", "CHG-18H-B-AWS-IPAM-PROVISIONED"]
+    assert CHG == "CHG-18H-B-AWS-IPAM-PROVISIONED"
+
+
+def test_reservation_found_by_18h_a_change_reference():
+    P, R, I, A = world()
+    c, d, intent = run(P=P + [reservation(chg="CHG-18H-A-AWS-IPAM-RESERVATION")])
+    assert intent and d["mode"] == "netbox_reservation" and intent["aws_allocation"]["aws_state"] == "not_provisioned"
+
+
+def test_provisioned_reservation_exports_aws_state_provisioned():
+    P, R, I, A = world()
+    c, d, intent = run(P=P + [reservation(aws="synced")])
+    assert intent and not failed(c), failed(c)
+    al = intent["aws_allocation"]
+    assert (al["netbox_state"], al["aws_state"], al["netbox_id"]) == ("reserved", "provisioned", 90)
 
 
 def test_candidate_mode_before_reservation():
@@ -116,4 +131,4 @@ if __name__ == "__main__":
         if name.startswith("test_"):
             fn()
             print("PASS", name)
-    print("ALL STAGE 18H-A TESTS PASS")
+    print("ALL STAGE 18H TESTS PASS")

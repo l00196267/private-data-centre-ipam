@@ -1,0 +1,318 @@
+{
+  "checks": {
+    "apply_exact_saved_plan_5_added": true,
+    "attribution_scan_clean": true,
+    "aws-vpc-ipam_validate_and_tests_pass": true,
+    "aws_provider_unchanged_5_100_0": true,
+    "aws_readback_fresh_pass": true,
+    "bfc_current_classification_partial": true,
+    "confidentiality_scan_clean": true,
+    "hybrid-ipam-intent_validate_and_tests_pass": true,
+    "intent_deterministic": true,
+    "intent_reserved_and_provisioned": true,
+    "live_ipam_advanced_eu_west_1": true,
+    "live_top_pool_is_child_regional_eu_west_1": true,
+    "live_zero_vpc": true,
+    "matrix_aws_ipam_implemented_reconciliation_planned": true,
+    "netbox_aws_bounded_match": true,
+    "netbox_child_unique_reserved_id_90": true,
+    "netbox_delete_count_unchanged_291": true,
+    "netbox_equals_post_provisioning_baseline": true,
+    "netbox_lifecycle_provisioned": true,
+    "netbox_metadata_first_apply_one_write": true,
+    "netbox_metadata_second_apply_zero_writes": true,
+    "netbox_unchanged_after_regressions": true,
+    "no_extra_aws_vpc": true,
+    "offline_test_stage18d_semantics_pass": true,
+    "offline_test_stage18g_pass": true,
+    "offline_test_stage18h_pass": true,
+    "post_apply_plan_no_changes": true,
+    "post_apply_preflight_pass": true,
+    "preapply_plan_pass_matches_approved": true,
+    "regression_18d_pass": true,
+    "regression_18e_pass": true,
+    "regression_18f_pass": true,
+    "secret_scan_clean": true,
+    "stage18h_a_closed_commit_and_pass": true,
+    "stage18h_doc_b_section": true,
+    "state_plans_cache_ignored_and_untracked": true,
+    "terraform_fmt_check": true
+  },
+  "checks_passed": "37/37",
+  "details": {
+    "apply": {
+      "evidence": "18h-b-apply-20261206T093219Z.json",
+      "preapply_plan": "18h-b-preapply-plan-analysis-20261206T093045Z.json",
+      "preapply_plan_summary": {
+        "adds": 5,
+        "changes": 0,
+        "data_reads": 0,
+        "destroys": 0,
+        "replaces": 0
+      },
+      "summary": {
+        "added": 5,
+        "changed": 0,
+        "destroyed": 0
+      }
+    },
+    "aws_readback": {
+      "evidence": "18h-b-aws-readback-20261206T094302Z.json",
+      "live": {
+        "ipam": {
+          "fingerprint": "8af78015f150",
+          "home_region": "eu-west-1",
+          "operating_regions": [
+            "eu-west-1"
+          ],
+          "state": "create-complete",
+          "tags": {
+            "Environment": "simulated-lab",
+            "ManagedBy": "Terraform",
+            "Project": "Private-Data-Centre-IPAM",
+            "Purpose": "hybrid-ipam-research",
+            "SourceOfTruth": "NetBox",
+            "Stage": "18H"
+          },
+          "tier": "advanced"
+        },
+        "private_scope": {
+          "fingerprint": "442354be8837",
+          "is_default": true,
+          "state": "create-complete",
+          "type": "private"
+        },
+        "project_ipams": 1,
+        "project_vpcs": 0,
+        "regional_pool": {
+          "address_family": "ipv4",
+          "allocation_default_netmask": 24,
+          "fingerprint": "495e955caecd",
+          "locale": "eu-west-1",
+          "provisioned_cidrs": [
+            "10.100.0.0/20"
+          ],
+          "source_pool": "3847e37fb079",
+          "state": "create-complete",
+          "tags": {
+            "Environment": "simulated-lab",
+            "ManagedBy": "Terraform",
+            "Name": "ipam-regional-eu-west-1",
+            "Project": "Private-Data-Centre-IPAM",
+            "Purpose": "hybrid-ipam-research",
+            "SourceOfTruth": "NetBox",
+            "Stage": "18H"
+          }
+        },
+        "top_level_pool": {
+          "address_family": "ipv4",
+          "fingerprint": "3847e37fb079",
+          "locale": "None",
+          "provisioned_cidrs": [
+            "10.100.0.0/20"
+          ],
+          "scope": "442354be8837",
+          "source_pool": null,
+          "state": "create-complete",
+          "tags": {
+            "Environment": "simulated-lab",
+            "ManagedBy": "Terraform",
+            "Name": "ipam-top-hybrid-cloud",
+            "Project": "Private-Data-Centre-IPAM",
+            "Purpose": "hybrid-ipam-research",
+            "SourceOfTruth": "NetBox",
+            "Stage": "18H"
+          }
+        }
+      },
+      "netbox_aws": "MATCH"
+    },
+    "commit_files": [
+      "03-architecture/atu-learning-outcomes-alignment.md",
+      "03-architecture/professional-ipam-gap-analysis.md",
+      "03-architecture/stage18h-aws-vpc-ipam.md",
+      "05-automation/52-professional-sot-audit.py",
+      "05-automation/69-stage18g-hybrid-intent-export.py",
+      "05-automation/71-stage18h-aws-preflight.py",
+      "05-automation/73-stage18h-plan-analysis.py",
+      "05-automation/75-stage18h-b-aws-readback.py",
+      "05-automation/76-stage18h-b-netbox-provisioned.py",
+      "05-automation/77-stage18h-b-final-validation.py",
+      "05-automation/config/authorised-baseline-changes.json",
+      "05-automation/config/stage18g-hybrid-intent.yaml",
+      "05-automation/test_stage18h.py",
+      "07-testing/processed/professional-ipam-audit.json",
+      "07-testing/processed/stage18d-operational-validation.json",
+      "07-testing/processed/stage18e-failure-validation.json",
+      "07-testing/processed/stage18f-physical-media-dci-validation.json",
+      "07-testing/raw/stage18d/18d-final-validation-20261206T094423Z.json",
+      "07-testing/raw/stage18e/18de-final-validation-20261206T094508Z.json",
+      "07-testing/raw/stage18f/18f-final-validation-20261206T094559Z.json",
+      "07-testing/raw/stage18h/18h-aws-preflight-20261206T092909Z.json",
+      "07-testing/raw/stage18h/18h-aws-preflight-20261206T093400Z.json",
+      "07-testing/raw/stage18h/18h-aws-preflight-20261206T094332Z.json",
+      "07-testing/raw/stage18h/18h-b-apply-20261206T093219Z.json",
+      "07-testing/raw/stage18h/18h-b-aws-readback-20261206T093300Z.json",
+      "07-testing/raw/stage18h/18h-b-aws-readback-20261206T094302Z.json",
+      "07-testing/raw/stage18h/18h-b-netbox-provisioned-apply-20261206T093647Z.json",
+      "07-testing/raw/stage18h/18h-b-netbox-provisioned-dry-run-20261206T093609Z.json",
+      "07-testing/raw/stage18h/18h-b-netbox-provisioned-idempotency-20261206T093901Z.json",
+      "07-testing/raw/stage18h/18h-b-netbox-provisioned-plan-20261206T093501Z.json",
+      "07-testing/raw/stage18h/18h-b-netbox-provisioned-precheck-20261206T093535Z.json",
+      "07-testing/raw/stage18h/18h-b-netbox-provisioned-verify-20261206T093752Z.json",
+      "07-testing/raw/stage18h/18h-b-post-provisioning-baseline-20261206T093752Z.json",
+      "07-testing/raw/stage18h/18h-b-postapply-plan-analysis-20261206T093322Z.json",
+      "07-testing/raw/stage18h/18h-b-postapply-plan-analysis-20261206T093353Z.json",
+      "07-testing/raw/stage18h/18h-b-postapply-plan-analysis-20261206T094317Z.json",
+      "07-testing/raw/stage18h/18h-b-preapply-plan-analysis-20261206T093045Z.json",
+      "07-testing/raw/stage18h/18h-export-check-20261206T093002Z.json",
+      "07-testing/raw/stage18h/18h-export-check-20261206T094032Z.json",
+      "07-testing/raw/stage18h/18h-export-check-20261206T094035Z.json",
+      "07-testing/raw/stage18h/18h-export-check-20261206T094318Z.json",
+      "07-testing/raw/stage18h/18h-export-check-20261206T094320Z.json",
+      "07-testing/raw/stage18h/18h-export-write-20261206T094030Z.json",
+      "08-evidence/logs/stage18d/18d-final-validation-20261206T094423Z.txt",
+      "08-evidence/logs/stage18e/18de-final-validation-20261206T094508Z.txt",
+      "08-evidence/logs/stage18f/18f-final-validation-20261206T094559Z.txt",
+      "08-evidence/logs/stage18h/18h-b-netbox-provisioned-apply-20261206T093647Z.txt",
+      "08-evidence/logs/stage18h/18h-b-netbox-provisioned-dry-run-20261206T093609Z.txt",
+      "08-evidence/logs/stage18h/18h-b-netbox-provisioned-idempotency-20261206T093901Z.txt",
+      "08-evidence/logs/stage18h/18h-b-netbox-provisioned-plan-20261206T093501Z.txt",
+      "08-evidence/logs/stage18h/18h-b-netbox-provisioned-precheck-20261206T093535Z.txt",
+      "08-evidence/logs/stage18h/18h-b-netbox-provisioned-verify-20261206T093752Z.txt",
+      "08-evidence/logs/stage18h/18h-export-check-20261206T093002Z.txt",
+      "08-evidence/logs/stage18h/18h-export-check-20261206T094032Z.txt",
+      "08-evidence/logs/stage18h/18h-export-check-20261206T094035Z.txt",
+      "08-evidence/logs/stage18h/18h-export-check-20261206T094318Z.txt",
+      "08-evidence/logs/stage18h/18h-export-check-20261206T094320Z.txt",
+      "08-evidence/logs/stage18h/18h-export-write-20261206T094030Z.txt",
+      "09-paper/academic-traceability-matrix.md",
+      "terraform/README.md",
+      "terraform/aws-vpc-ipam/README.md",
+      "terraform/aws-vpc-ipam/RUN-TERRAFORM.ps1",
+      "terraform/aws-vpc-ipam/main.tf",
+      "terraform/intent/hybrid-ipam-intent.json"
+    ],
+    "cost": {
+      "discovery": {
+        "active_private_ipv4_count": 1,
+        "non_project_ipam_count": 0,
+        "project_ipam_count": 1,
+        "project_ipam_pool_cidrs": [
+          "10.100.0.0/20"
+        ],
+        "vpc_count": 2
+      },
+      "evidence": "18h-aws-preflight-20261206T094332Z.json",
+      "post_apply": {
+        "basis_note": "active = IP address or prefix on an ENI attached to a resource (IPAM monitors all VPCs in its operating region, not only pool allocations); unattached ENIs and empty pools/VPCs are not billed; the 4096 addresses of the /20 are NOT the basis",
+        "billable_active_ip_basis": 1,
+        "estimated_30_day_usd": 0.1944,
+        "estimated_daily_usd": 0.0065,
+        "estimated_hourly_usd": 0.00027,
+        "label": "ESTIMATE",
+        "materiality_threshold_30_day_usd": 10.0,
+        "planned_design_adds_active_ips": 0,
+        "pricing_description": "$0.00027 per hours for IPAddressManager-IP-Hours:IPAM-Active-IP in EU (Ireland)",
+        "pricing_source": "AWS Price List API, service AmazonVPC, operation IPAM-Active-IP, location EU (Ireland); cross-checked with https://aws.amazon.com/vpc/pricing/ (IPAM tab)",
+        "tier": "IPAM Advanced Tier (required for private IPv4 management)",
+        "usd_per_active_ip_hour": 0.00027
+      },
+      "pre_apply_basis": 1
+    },
+    "intent": {
+      "aws_state": "provisioned",
+      "child": "10.100.0.0/20",
+      "netbox_state": "reserved",
+      "parent": "10.100.0.0/16",
+      "previous_18h_a_sha256": "a3a55ebd9a93fad2ec85f11fc31ddca73f2aaad9e6638febe24d6af738e53541",
+      "runs": [
+        "1f421fd9bd8c782f328a5f4e22754573ba488ff50866f6d5d44cfd88960fa630",
+        "1f421fd9bd8c782f328a5f4e22754573ba488ff50866f6d5d44cfd88960fa630"
+      ],
+      "sha256": "1f421fd9bd8c782f328a5f4e22754573ba488ff50866f6d5d44cfd88960fa630"
+    },
+    "netbox": {
+      "aws_sync_state": "synced",
+      "baseline": "18h-b-post-provisioning-baseline-20261206T093752Z.json",
+      "change_ticket": "CHG-18H-B-AWS-IPAM-PROVISIONED",
+      "child_id": 90,
+      "deletes": 291,
+      "idempotency": "18h-b-netbox-provisioned-idempotency-20261206T093901Z.json",
+      "idempotency_writes": 0,
+      "metadata_apply": "18h-b-netbox-provisioned-apply-20261206T093647Z.json",
+      "metadata_apply_writes": 1,
+      "object_changes_baseline": 6469,
+      "object_changes_now": 6469,
+      "status": "reserved",
+      "terraform_managed": true
+    },
+    "post_apply_plan": {
+      "detailed_exitcode": 0,
+      "evidence": "18h-b-postapply-plan-analysis-20261206T094317Z.json",
+      "no_changes_text": true,
+      "summary": {
+        "adds": 0,
+        "changes": 0,
+        "data_reads": 0,
+        "destroys": 0,
+        "replaces": 0
+      }
+    },
+    "regression": {
+      "18d": {
+        "exit": 0,
+        "result": "RESULT: PASS  (35/35)"
+      },
+      "18e": {
+        "exit": 0,
+        "result": "RESULT: PASS  (53/53)"
+      },
+      "18f": {
+        "exit": 0,
+        "result": "RESULT: PASS  (57/57)"
+      }
+    },
+    "scans": {
+      "attribution": [],
+      "confidentiality": [],
+      "content_scan_excluded_scan_reports": [],
+      "files_scanned": 64,
+      "netbox_token_value_hits": 0,
+      "secrets": []
+    },
+    "stage18h_a": {
+      "commit": "a98b57ceedea6fe62f37b3c8ca9b01ec579252fd",
+      "final_validation": "18h-a-final-validation-20261206T091518Z.json",
+      "result": "34/34"
+    },
+    "terraform": {
+      "aws-vpc-ipam": {
+        "test": {
+          "exit": 0,
+          "failed": 0,
+          "passed": 5,
+          "summary": "Success! 5 passed, 0 failed"
+        },
+        "validate": "Success! The configuration is valid."
+      },
+      "hybrid-ipam-intent": {
+        "test": {
+          "exit": 0,
+          "failed": 0,
+          "passed": 19,
+          "summary": "Success! 19 passed, 0 failed"
+        },
+        "validate": "Success! The configuration is valid."
+      }
+    },
+    "toolchain": {
+      "aws_provider_resolved": "5.100.0",
+      "python": "3.10.11",
+      "terraform": "1.17.2"
+    }
+  },
+  "result": "PASS",
+  "stage": "18H-B",
+  "timestamp_utc": "20261206T094212Z"
+}

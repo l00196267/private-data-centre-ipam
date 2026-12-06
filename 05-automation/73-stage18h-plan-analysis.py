@@ -7,9 +7,14 @@ Stage 18H-A13 - analysis of the REAL saved Terraform plan (terraform/aws-vpc-ipa
   top-level pool CIDR == NetBox-reserved child from the intent, never the hybrid parent,
   only the generic academic tags, IPAM tier advanced, no drift on existing objects.
 
+Modes (18H-B): --plan <file> analyses another saved plan; --expect create (default, ADD-only policy above, optionally
+--match-approved compares the resource set with the 18H-A approved plan analysis) or --expect noop (post-apply idempotency:
+every managed resource no-op, 0 add / change / destroy).
+
 Evidence is redacted: only resource addresses, types, actions and project values (CIDRs, tags) are recorded; no
 account ID, ARN or provider configuration is written. The plan binary itself is never committed.
 """
+import argparse
 import json
 import subprocess
 import sys
@@ -28,10 +33,17 @@ EXPECTED_TAGS = {"Project": "Private-Data-Centre-IPAM", "Environment": "simulate
 
 
 def main():
-    if not PLAN.exists():
-        print("STOP: no saved plan (run terraform plan -out=18h-a.tfplan first)")
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--plan", default=PLAN.name, help="saved plan file in terraform/aws-vpc-ipam/")
+    ap.add_argument("--expect", choices=["create", "noop"], default="create")
+    ap.add_argument("--match-approved", action="store_true", help="resource set must equal the 18H-A approved plan analysis")
+    ap.add_argument("--label", default="18h-a-plan-analysis")
+    a = ap.parse_args()
+    plan_path = ROOT / a.plan
+    if not plan_path.exists():
+        print(f"STOP: no saved plan {a.plan}")
         return 2
-    r = subprocess.run(["terraform", "show", "-json", PLAN.name], cwd=ROOT, capture_output=True, text=True, encoding="utf-8")
+    r = subprocess.run(["terraform", "show", "-json", plan_path.name], cwd=ROOT, capture_output=True, text=True, encoding="utf-8")
     if r.returncode != 0:
         print("STOP: terraform show failed")
         return 2
@@ -54,6 +66,29 @@ def main():
     top = next((x for x in rows if x["address"] == "aws_vpc_ipam_pool_cidr.top_level"), {})
     ipam = next((x for x in rows if x["type"] == "aws_vpc_ipam"), {})
     tag_rows = [x for x in rows if x["tags_all"] is not None]
+    # Drift classification: the provider may normalise an unset map to an empty one on read (null -> {}), e.g. `tags` or
+    # `allocation_resource_tags` right after create. That is not a change of any value and plans no action; it is recorded
+    # as normalisation-only. Any other attribute difference is MATERIAL drift and fails the check.
+    empty = (None, {}, [], "")
+    drift = []
+    for d in plan.get("resource_drift", []):
+        b, af = d["change"].get("before") or {}, d["change"].get("after") or {}
+        diff = sorted(k for k in set(b) | set(af) if b.get(k) != af.get(k))
+        mat = [k for k in diff if not (b.get(k) in empty and af.get(k) in empty)]
+        drift.append({"address": d["address"], "attributes": diff, "material_attributes": mat})
+    material = [x for x in drift if x["material_attributes"]]
+    if a.expect == "noop":
+        checks = {
+            "managed_resources_present": bool(managed),
+            "all_managed_no_op": all(rc["change"]["actions"] == ["no-op"] for rc in managed),
+            "adds_zero": counts["create"] == 0, "changes_zero": counts["update"] == 0,
+            "destroys_zero": counts["delete"] == 0, "replaces_zero": counts["replace"] == 0,
+            "unexpected_resource_types_zero": not unexpected,
+            "vpc_count_zero": sum(1 for x in rows if x["type"] == "aws_vpc") == 0,
+            "top_level_pool_is_netbox_reserved_child": top.get("cidr") == intent["aws_allocation"]["cidr"],
+            "no_material_drift_on_managed_objects": not material,
+        }
+        return finish(a, plan, counts, types, unexpected, rows, checks, drift)
     checks = {
         "plan_has_changes": bool(managed),
         "destroy_zero": counts["delete"] == 0,
@@ -70,18 +105,30 @@ def main():
             {k: v for k, v in x["tags_all"].items() if k != "Name"} == EXPECTED_TAGS for x in tag_rows),
         "no_drift_on_existing_objects": not plan.get("resource_drift"),
     }
+    if a.match_approved:
+        appr = sorted(RAW.glob("18h-a-plan-analysis-*.json"))
+        aj = json.loads(appr[0].read_text(encoding="utf-8")) if appr else {}
+        checks["matches_approved_18h_a_plan"] = bool(aj) and aj.get("result") == "PASS" and             sorted((x["address"], tuple(x["actions"]), x["cidr"]) for x in aj["resources"]) ==             sorted((x["address"], tuple(x["actions"]), x["cidr"]) for x in rows)
+    return finish(a, plan, counts, types, unexpected, rows, checks, drift)
+
+
+def finish(a, plan, counts, types, unexpected, rows, checks, drift=()):
     ok = all(checks.values())
     ts = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
-    ev = {"stage": "18H-A13", "timestamp_utc": ts, "result": "PASS" if ok else "STOP",
-          "plan_file": "terraform/aws-vpc-ipam/18h-a.tfplan (local only, git-ignored)",
+    ev = {"stage": "18H-A13" if a.label.startswith("18h-a") else "18H-B", "timestamp_utc": ts, "result": "PASS" if ok else "STOP",
+          "expect": a.expect,
+          "plan_file": f"terraform/aws-vpc-ipam/{a.plan} (local only, git-ignored)",
           "terraform_version": plan.get("terraform_version"), "summary": {
               "adds": counts["create"], "changes": counts["update"], "destroys": counts["delete"],
               "replaces": counts["replace"], "data_reads": counts["read"]},
           "resource_types": types, "unexpected_resource_types": unexpected,
           "planned_vpc_count": sum(1 for x in rows if x["type"] == "aws_vpc"), "resources": rows, "checks": checks,
-          "redaction": "no account ID, ARN or provider configuration recorded", "aws_writes": 0, "terraform_apply": False}
+          "drift": {"entries": list(drift), "normalisation_only": [x["address"] for x in drift if not x["material_attributes"]],
+                    "material": [x["address"] for x in drift if x["material_attributes"]]},
+          "redaction": "no account ID, ARN or provider configuration recorded",
+          "note": "analysis of a saved plan; the analysis itself makes no AWS call"}
     RAW.mkdir(parents=True, exist_ok=True)
-    p = RAW / f"18h-a-plan-analysis-{ts}.json"
+    p = RAW / f"{a.label}-{ts}.json"
     p.write_text(json.dumps(ev, indent=2, sort_keys=True) + "\n", encoding="utf-8")
     for k, v in checks.items():
         print(f"  {'PASS' if v else 'FAIL'}  {k}")

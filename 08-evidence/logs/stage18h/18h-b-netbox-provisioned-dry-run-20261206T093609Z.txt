@@ -1,0 +1,20 @@
+================================================================================================
+Stage 18H-B | NetBox lifecycle metadata of 10.100.0.0/20 | CHG-18H-B-AWS-IPAM-PROVISIONED | mode=dry-run | 20261206T093609Z
+================================================================================================
+  PASS  child_exists_exactly_once
+  PASS  child_is_approved_reservation_90
+  PASS  aws_readback_pass_and_match
+  PASS  terraform_post_apply_plan_noop
+  PASS  protected_state_equals_r2_baseline_minus_authorised
+  PASS  t01_t10_canonical_ok
+expected writes: 1
+{
+  "comments": "Source of truth: NetBox. Purpose: AWS hybrid IPAM allocation. Environment: simulated_lab. AWS provisioning: provisioned as the top-level pool CIDR of the project AWS VPC IPAM (Advanced tier, private scope, regional pool eu-west-1; 0 VPCs) by Terraform from the validated NetBox intent (Stage 18H-B). Reserved under CHG-18H-A-AWS-IPAM-RESERVATION; lifecycle updated under CHG-18H-B-AWS-IPAM-PROVISIONED.",
+  "custom_fields": {
+    "aws_sync_state": "synced",
+    "change_ticket": "CHG-18H-B-AWS-IPAM-PROVISIONED",
+    "terraform_managed": true
+  },
+  "description": "AWS hybrid IPAM allocation (eu-west-1) - reserved in NetBox; provisioned in AWS VPC IPAM"
+}
+writes=0  RESULT: PASS

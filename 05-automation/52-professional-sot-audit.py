@@ -1204,6 +1204,35 @@ for s in SCORE:
         s[3] = ("Not 2: no AWS object exists (plan validated, not applied); NetBox <-> AWS synchronisation and reconciliation "
                 "not exercised.")
         s[4] = "Stage 18H-B apply after review, then 18I read-only reconciliation."
+# Stage 18H-B (evidence-gated): a real AWS object now exists. Level 2 ("structured") is reached only when the deployment
+# validation proves all of: AWS VPC IPAM objects created from the NetBox-reserved child, live read-back, bounded NetBox <-> AWS
+# MATCH, Terraform post-apply plan with no changes, and NetBox lifecycle state populated (aws_sync_state=synced). These are
+# exactly the conditions the 18G / 18H-A "Not 2" text named (no AWS object, no apply, sync state unpopulated).
+HB_EVID = PROJECT / "07-testing/processed/stage18h-b-deployment-validation.json"
+v18hb = json.loads(HB_EVID.read_text(encoding="utf-8")) if HB_EVID.exists() else {}
+hb_ck = v18hb.get("checks") or {}
+hb_ok = v18hb.get("result") == "PASS" and all(hb_ck.get(k) for k in (
+    "apply_exact_saved_plan_5_added", "aws_readback_fresh_pass", "netbox_aws_bounded_match", "post_apply_plan_no_changes",
+    "netbox_lifecycle_provisioned", "live_ipam_advanced_eu_west_1", "live_top_pool_is_child_regional_eu_west_1"))
+facts["stage18h_b"] = {"validation": {"result": v18hb.get("result"), "timestamp_utc": v18hb.get("timestamp_utc")},
+                       "checks_passed": v18hb.get("checks_passed"), "level_2_conditions_met": hb_ok}
+for s in SCORE:
+    if s[0] == "Cloud Integration" and hb_ok:
+        s[1:] = [2, ("Structured: AWS VPC IPAM (Advanced tier, eu-west-1, private scope, top-level pool = NetBox-reserved child "
+                     "10.100.0.0/20, regional pool eu-west-1; 0 VPCs) created by Terraform from the validated NetBox intent "
+                     "(18H-B), read back live from AWS, bounded NetBox <-> AWS MATCH, post-apply plan with no changes, NetBox "
+                     "lifecycle state populated (aws_sync_state=synced, terraform_managed)."),
+                 ("Not 3: no continuous NetBox <-> AWS reconciliation or drift detection (18I), lifecycle state set by a gated "
+                  "on-demand script, single region / single pool hierarchy, no VPC allocations consumed from the pool."),
+                 "Stage 18I read-only NetBox <-> AWS reconciliation with drift classification."]
+if hb_ok:
+    row = next(g for g in gaps if g["component"] == "Cloud sync fields")
+    row["status"] = "PARTIAL"
+    row["current"] = (f"aws_sync_state {I_['prefix_custom_field_fill'].get('aws_sync_state')} (AWS child 10.100.0.0/20 = synced, "
+                      f"terraform_managed true after verified 18H-B provisioning); terraform_managed on devices "
+                      f"{D['custom_field_fill_rate'].get('terraform_managed')}")
+    row["evidence"] = "07-testing/processed/stage18h-b-deployment-validation.json"
+    row["action"] = "Stage 18I reconciliation keeps aws_sync_state truthful (drift / error) instead of a one-off update"
 SCORE.append(["Physical Media", 2 if (media_ok and patch_ok and fchk("F5_live_validation_pass")) else 1,
               ("Structured: media classes mapped to native interface/cable/connector types and audited coherent across BRK-B01 and 18F "
                "(no RJ45 on production links, no speed/media mismatch); generic-class optics recorded per DCI interface; one structured "

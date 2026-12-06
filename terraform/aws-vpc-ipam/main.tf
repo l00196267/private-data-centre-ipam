@@ -1,4 +1,4 @@
-# Bounded AWS VPC IPAM design - Stage 18H-A: real plan only, NOT applied (apply = Stage 18H-B, after review).
+# Bounded AWS VPC IPAM - Stage 18H-A: real plan validated; Stage 18H-B: applied from the exact saved plan and verified.
 #
 #   NetBox (private DC source of truth)
 #     10.100.0.0/16  status=reserved role=hybrid          (stays in NetBox; never delegated as a whole)

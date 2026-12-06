@@ -6,8 +6,9 @@ contract (`../intent/hybrid-ipam-intent.json`, see `../README.md`): NetBox keeps
 reservation `10.100.0.0/16`; only a validated, overlap-free **child** (`10.100.0.0/20`, **reserved in NetBox
 in Stage 18H-A** under `CHG-18H-A-AWS-IPAM-RESERVATION`, NetBox id 90, then exported) is handed to AWS VPC IPAM, which then hands out VPC CIDRs by API
 (the cloud-side equivalent of NetBox next-available allocation, T01/T02). It is an *extension* of the
-artifact, not part of the T01-T10 controlled experiment. **Stage 18H-A produced a real saved plan only;
-nothing has been applied. Apply is Stage 18H-B and requires review.** No application workloads or virtual
+artifact, not part of the T01-T10 controlled experiment. **Stage 18H-A produced and validated a real saved
+plan; Stage 18H-B applied exactly that resource set (5 resources, 0 VPCs) from a fresh saved plan, read it back
+live from AWS and confirmed a post-apply plan with no changes** (`03-architecture/stage18h-aws-vpc-ipam.md` §14). No application workloads or virtual
 machines are part of this artifact.
 
 ```
@@ -61,7 +62,7 @@ python ..\..-automation;-stage18h-plan-analysis.py     # offline, fail-closed p
 
 `*.tfplan`, state and `.terraform/` are git-ignored; no access keys are created or used.
 
-## Run against AWS (Stage 18H-B only, after review)
+## Run against AWS (applied in Stage 18H-B; destroy only on an explicit decision)
 
 ```powershell
 cd "C:\Users\willy\OneDrive\Área de Trabalho\Private-Data-Centre-IPAM\terraform\aws-vpc-ipam"

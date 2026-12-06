@@ -1,0 +1,63 @@
+{
+  "change_reference": "CHG-18H-B-AWS-IPAM-PROVISIONED",
+  "child": "10.100.0.0/20",
+  "child_id": 90,
+  "diff_before": {
+    "comments": {
+      "desired": "Source of truth: NetBox. Purpose: AWS hybrid IPAM allocation. Environment: simulated_lab. AWS provisioning: provisioned as the top-level pool CIDR of the project AWS VPC IPAM (Advanced tier, private scope, regional pool eu-west-1; 0 VPCs) by Terraform from the validated NetBox intent (Stage 18H-B). Reserved under CHG-18H-A-AWS-IPAM-RESERVATION; lifecycle updated under CHG-18H-B-AWS-IPAM-PROVISIONED.",
+      "read_back": "Source of truth: NetBox. Purpose: AWS hybrid IPAM allocation. Environment: simulated_lab. AWS provisioning: not yet provisioned (Stage 18H-A preflight and plan only; no AWS apply). Approved change CHG-18H-A-AWS-IPAM-RESERVATION."
+    },
+    "custom_fields": {
+      "aws_sync_state": {
+        "desired": "synced",
+        "read_back": {
+          "label": "Pending",
+          "value": "pending"
+        }
+      },
+      "change_ticket": {
+        "desired": "CHG-18H-B-AWS-IPAM-PROVISIONED",
+        "read_back": "CHG-18H-A-AWS-IPAM-RESERVATION"
+      },
+      "terraform_managed": {
+        "desired": true,
+        "read_back": false
+      }
+    },
+    "description": {
+      "desired": "AWS hybrid IPAM allocation (eu-west-1) - reserved in NetBox; provisioned in AWS VPC IPAM",
+      "read_back": "AWS hybrid IPAM allocation (eu-west-1) - reserved in NetBox; AWS not yet provisioned"
+    }
+  },
+  "evidence_used": {
+    "aws_readback": "18h-b-aws-readback-20261206T093300Z.json",
+    "post_apply_plan": "18h-b-postapply-plan-analysis-20261206T093353Z.json"
+  },
+  "expected_writes": 1,
+  "gate": {
+    "aws_readback_pass_and_match": true,
+    "child_exists_exactly_once": true,
+    "child_is_approved_reservation_90": true,
+    "protected_state_equals_r2_baseline_minus_authorised": true,
+    "t01_t10_canonical_ok": true,
+    "terraform_post_apply_plan_noop": true
+  },
+  "identity_before": {
+    "is_pool": false,
+    "mark_utilized": false,
+    "owner": 1,
+    "prefix": "10.100.0.0/20",
+    "role": 9,
+    "scope_id": 1,
+    "scope_type": "dcim.site",
+    "status": "reserved",
+    "tenant": null,
+    "vrf": null
+  },
+  "mode": "precheck",
+  "operations": [],
+  "result": "PASS",
+  "stage": "18H-B7",
+  "timestamp_utc": "20261206T093535Z",
+  "writes": 0
+}

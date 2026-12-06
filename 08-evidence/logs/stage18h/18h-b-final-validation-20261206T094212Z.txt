@@ -1,0 +1,51 @@
+====================================================================================================
+Stage 18H-B | AWS VPC IPAM deployment and validation | final validation | 20261206T094212Z
+====================================================================================================
+  PASS  stage18h_a_closed_commit_and_pass
+  PASS  aws_provider_unchanged_5_100_0
+  PASS  state_plans_cache_ignored_and_untracked
+  PASS  preapply_plan_pass_matches_approved
+  PASS  apply_exact_saved_plan_5_added
+  PASS  aws_readback_fresh_pass
+  PASS  netbox_aws_bounded_match
+  PASS  live_ipam_advanced_eu_west_1
+  PASS  live_top_pool_is_child_regional_eu_west_1
+  PASS  live_zero_vpc
+  PASS  post_apply_plan_no_changes
+  PASS  netbox_child_unique_reserved_id_90
+  PASS  netbox_lifecycle_provisioned
+  PASS  netbox_metadata_first_apply_one_write
+  PASS  netbox_metadata_second_apply_zero_writes
+  PASS  netbox_equals_post_provisioning_baseline
+  PASS  netbox_delete_count_unchanged_291
+  PASS  intent_deterministic
+  PASS  intent_reserved_and_provisioned
+  PASS  terraform_fmt_check
+  PASS  hybrid-ipam-intent_validate_and_tests_pass
+  PASS  aws-vpc-ipam_validate_and_tests_pass
+  PASS  post_apply_preflight_pass
+  PASS  no_extra_aws_vpc
+  PASS  regression_18d_pass
+  PASS  regression_18e_pass
+  PASS  regression_18f_pass
+  PASS  offline_test_stage18g_pass
+  PASS  offline_test_stage18h_pass
+  PASS  offline_test_stage18d_semantics_pass
+  PASS  netbox_unchanged_after_regressions
+  PASS  bfc_current_classification_partial
+  PASS  stage18h_doc_b_section
+  PASS  matrix_aws_ipam_implemented_reconciliation_planned
+  PASS  secret_scan_clean
+  PASS  confidentiality_scan_clean
+  PASS  attribution_scan_clean
+stage18h_a: {"commit": "a98b57ceedea6fe62f37b3c8ca9b01ec579252fd", "final_validation": "18h-a-final-validation-20261206T091518Z.json", "result": "34/34"}
+apply: {"evidence": "18h-b-apply-20261206T093219Z.json", "summary": {"added": 5, "changed": 0, "destroyed": 0}, "preapply_plan": "18h-b-preapply-plan-analysis-20261206T093045Z.json", "preapply_plan_summary": {"adds": 5, "changes": 0, "data_reads": 0, "destroys": 0, "replaces": 0}}
+post_apply_plan: {"detailed_exitcode": 0, "no_changes_text": true, "evidence": "18h-b-postapply-plan-analysis-20261206T094317Z.json", "summary": {"adds": 0, "changes": 0, "data_reads": 0, "destroys": 0, "replaces": 0}}
+netbox: {"child_id": 90, "status": "reserved", "aws_sync_state": "synced", "terraform_managed": true, "change_ticket": "CHG-18H-B-AWS-IPAM-PROVISIONED", "metadata_apply": "18h-b-netbox-provisioned-apply-20261206T093647Z.json", "metadata_apply_writes": 1, "idempotency": "18h-b-netbox-provisioned-idempotency-20261206T093901Z.json", "idempotency_writes": 0, "baseline": "18h-b-post-provisioning-baseline-20261206T093752Z.json", "object_changes_now": 6469, "object_changes_baseline": 6469, "deletes": 291}
+intent: {"sha256": "1f421fd9bd8c782f328a5f4e22754573ba488ff50866f6d5d44cfd88960fa630", "runs": ["1f421fd9bd8c782f328a5f4e22754573ba488ff50866f6d5d44cfd88960fa630", "1f421fd9bd8c782f328a5f4e22754573ba488ff50866f6d5d44cfd88960fa630"], "aws_state": "provisioned", "netbox_state": "reserved", "child": "10.100.0.0/20", "parent": "10.100.0.0/16", "previous_18h_a_sha256": "a3a55ebd9a93fad2ec85f11fc31ddca73f2aaad9e6638febe24d6af738e53541"}
+cost: {"pre_apply_basis": 1, "post_apply": {"basis_note": "active = IP address or prefix on an ENI attached to a resource (IPAM monitors all VPCs in its operating region, not only pool allocations); unattached ENIs and empty pools/VPCs are not billed; the 4096 addresses of the /20 are NOT the basis", "billable_active_ip_basis": 1, "estimated_30_day_usd": 0.1944, "estimated_daily_usd": 0.0065, "estimated_hourly_usd": 0.00027, "label": "ESTIMATE", "materiality_threshold_30_day_usd": 10.0, "planned_design_adds_active_ips": 0, "pricing_description": "$0.00027 per hours for IPAddressManager-IP-Hours:IPAM-Active-IP in EU (Ireland)", "pricing_source": "AWS Price List API, service AmazonVPC, operation IPAM-Active-IP, location EU (Ireland); cross-checked with https://aws.amazon.com/vpc/pricing/ (IPAM tab)", "tier": "IPAM Advanced Tier (required for private IPv4 management)", "usd_per_active_ip_hour": 0.00027}, "evidence": "18h-aws-preflight-20261206T094332Z.json", "discovery": {"vpc_count": 2, "project_ipam_count": 1, "non_project_ipam_count": 0, "project_ipam_pool_cidrs": ["10.100.0.0/20"], "active_private_ipv4_count": 1}}
+regression 18d: RESULT: PASS  (35/35)
+regression 18e: RESULT: PASS  (53/53)
+regression 18f: RESULT: PASS  (57/57)
+scans: files=64 secrets=0 token_value_hits=0 confidentiality=0 attribution=0
+RESULT: PASS  (37/37)

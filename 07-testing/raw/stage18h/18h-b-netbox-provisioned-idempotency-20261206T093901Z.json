@@ -1,0 +1,86 @@
+{
+  "change_reference": "CHG-18H-B-AWS-IPAM-PROVISIONED",
+  "child": "10.100.0.0/20",
+  "child_id": 90,
+  "diff_before": {},
+  "evidence_used": {
+    "aws_readback": "18h-b-aws-readback-20261206T093300Z.json",
+    "post_apply_plan": "18h-b-postapply-plan-analysis-20261206T093353Z.json"
+  },
+  "expected_writes": 0,
+  "gate": {
+    "aws_readback_pass_and_match": true,
+    "child_exists_exactly_once": true,
+    "child_is_approved_reservation_90": true,
+    "protected_state_equals_r2_baseline_minus_authorised": true,
+    "second_apply_zero_writes": true,
+    "t01_t10_canonical_ok": true,
+    "terraform_post_apply_plan_noop": true
+  },
+  "identity_before": {
+    "is_pool": false,
+    "mark_utilized": false,
+    "owner": 1,
+    "prefix": "10.100.0.0/20",
+    "role": 9,
+    "scope_id": 1,
+    "scope_type": "dcim.site",
+    "status": "reserved",
+    "tenant": null,
+    "vrf": null
+  },
+  "mode": "idempotency",
+  "operations": [],
+  "post_checks": {
+    "address_identity_unchanged": true,
+    "authorised_addition_still_exact": true,
+    "brownfield_unchanged": true,
+    "changelog_delta_equals_writes": true,
+    "delete_count_unchanged": true,
+    "preexisting_ips_unchanged": true,
+    "protected_unchanged_vs_r2_baseline_minus_authorised": true,
+    "read_back_matches_desired": true,
+    "t01_t10_canonical_unchanged": true
+  },
+  "read_back": {
+    "custom_fields": {
+      "automation_owner": {
+        "label": "Python",
+        "value": "python"
+      },
+      "aws_sync_state": {
+        "label": "Synced",
+        "value": "synced"
+      },
+      "brick_id": null,
+      "change_ticket": "CHG-18H-B-AWS-IPAM-PROVISIONED",
+      "environment": {
+        "label": "Simulated lab (research prototype)",
+        "value": "simulated_lab"
+      },
+      "fabric_domain": null,
+      "research_dataset": null,
+      "terraform_managed": true
+    },
+    "description": "AWS hybrid IPAM allocation (eu-west-1) - reserved in NetBox; provisioned in AWS VPC IPAM",
+    "id": 90,
+    "prefix": "10.100.0.0/20",
+    "role": {
+      "description": "Reserved for AWS hybrid integration",
+      "display": "Hybrid Cloud",
+      "id": 9,
+      "name": "Hybrid Cloud",
+      "slug": "hybrid",
+      "url": "http://localhost:8000/api/ipam/roles/9/"
+    },
+    "status": {
+      "label": "Reserved",
+      "value": "reserved"
+    },
+    "vrf": null
+  },
+  "result": "PASS",
+  "stage": "18H-B7",
+  "timestamp_utc": "20261206T093901Z",
+  "writes": 0
+}

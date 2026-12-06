@@ -6,8 +6,12 @@ source: netbox
 environment: simulated_lab            # must equal the parent's NetBox custom field `environment`
 purpose: hybrid-cloud-ipam
 owner: Network Engineering (simulated owner role)
-change_reference: CHG-18H-A-AWS-IPAM-RESERVATION   # 18H-A: identifies the approved NetBox child reservation
-                                                     # (custom field change_ticket); 18G used CHG-18G-1-HYBRID-INTENT
+change_reference: CHG-18H-B-AWS-IPAM-PROVISIONED   # latest approved change of the reservation (18H-B lifecycle update)
+# Lineage of the approved NetBox child reservation (custom field change_ticket): 18H-A reserved it, 18H-B recorded the
+# verified AWS provisioning. 18G used CHG-18G-1-HYBRID-INTENT (no reservation yet).
+reservation_change_references:
+  - CHG-18H-A-AWS-IPAM-RESERVATION
+  - CHG-18H-B-AWS-IPAM-PROVISIONED
 
 parent:
   role: hybrid                        # NetBox IPAM role slug; exactly ONE global (no VRF) prefix must carry it

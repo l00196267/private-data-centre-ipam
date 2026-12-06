@@ -23,9 +23,12 @@ PROJECT = Path(__file__).resolve().parents[1]
 RAW = PROJECT / "07-testing/raw/stage18h"
 INTENT = PROJECT / "terraform/intent/hybrid-ipam-intent.json"
 REGION = "eu-west-1"
+PROJECT_TAG = "Private-Data-Centre-IPAM"
 PRICING_LOCATION = "EU (Ireland)"
 READ_ONLY_VERBS = {"get-caller-identity", "describe-vpcs", "describe-subnets", "describe-network-interfaces",
                    "describe-ipams", "describe-ipam-pools", "describe-ipam-scopes", "describe-addresses", "get-products", "get-ipam-pool-cidrs"}
+# 18H-B: resources tagged Project=Private-Data-Centre-IPAM are this project's own IPAM/pools; they are excluded from the
+# overlap basis (their CIDR IS the governed child) and checked separately in the post-apply phase.
 # Materiality threshold for the 30-day estimate (USD). Above it: STOP before any AWS create.
 MATERIAL_30D_USD = 10.0
 
@@ -53,6 +56,8 @@ def main():
     ap.add_argument("--target", default=None, help="CIDR to check (default: intent aws_allocation.cidr)")
     ap.add_argument("--profile", default=None, help="local AWS CLI profile (e.g. the credential_process profile used by Terraform)")
     ap.add_argument("--label", default="", help="evidence label, e.g. pre-plan / post-plan")
+    ap.add_argument("--phase", choices=["pre-apply", "post-apply"], default="pre-apply",
+                    help="18H-B: post-apply expects exactly one project IPAM (tag Project=Private-Data-Centre-IPAM)")
     a = ap.parse_args()
     if a.profile:
         PROFILE[:] = ["--profile", a.profile]
@@ -102,13 +107,15 @@ def main():
     private_ips_all = sum(len(n.get("PrivateIpAddresses", [])) for n in eni_list)
     active_private_ips = sum(len(n.get("PrivateIpAddresses", [])) for n in attached)
     active_prefixes = sum(len(n.get("Ipv4Prefixes", [])) for n in attached)
-    pool_cidrs = []
+    is_project = lambda o: any(t.get("Key") == "Project" and t.get("Value") == PROJECT_TAG for t in o.get("Tags") or [])  # noqa: E731
+    pool_cidrs, project_pool_cidrs = [], []
     for pl in pools.get("IpamPools", []):
         pc, e = aws("ec2", "get-ipam-pool-cidrs", "--ipam-pool-id", pl["IpamPoolId"])
         if e:
             write(ts, {"stage": "18H-A2", "result": "STOP", "reason": "pool CIDR discovery failed"})
             raise SystemExit(2)
-        pool_cidrs += [c["Cidr"] for c in pc.get("IpamPoolCidrs", []) if c.get("Cidr")]
+        (project_pool_cidrs if is_project(pl) else pool_cidrs).extend(
+            c["Cidr"] for c in pc.get("IpamPoolCidrs", []) if c.get("Cidr"))
     disc = {
         "region": REGION,
         "default_vpc_present": any(v.get("IsDefault") for v in vpc_list),
@@ -124,9 +131,18 @@ def main():
     }
     aws_overlap = sorted(set(overlaps(vpc_cidrs, target)) | set(overlaps(subnet_cidrs, target)) |
                          set(overlaps(pool_cidrs, target)))
-    disc["ipam_pool_cidrs"] = sorted(set(pool_cidrs))
+    disc["ipam_pool_cidrs"] = sorted(set(pool_cidrs))                    # non-project pools (overlap basis)
+    disc["project_ipam_count"] = sum(1 for i in ipams.get("Ipams", []) if is_project(i))
+    disc["project_ipam_pool_count"] = sum(1 for p in pools.get("IpamPools", []) if is_project(p))
+    disc["project_ipam_pool_cidrs"] = sorted(set(project_pool_cidrs))
+    disc["non_project_ipam_count"] = disc["ipam_count"] - disc["project_ipam_count"]
     checks["aws_overlap_check"] = "PASS" if not aws_overlap else "FAIL"
-    checks["existing_ipam_none"] = disc["ipam_count"] == 0
+    if a.phase == "pre-apply":
+        checks["existing_ipam_none"] = disc["ipam_count"] == 0
+    else:
+        checks["non_project_ipam_none"] = disc["non_project_ipam_count"] == 0
+        checks["exactly_one_project_ipam"] = disc["project_ipam_count"] == 1
+        checks["project_pool_cidrs_only_governed_child"] = set(disc["project_ipam_pool_cidrs"]) == {target}
 
     # A3 pricing (official Price List API, at execution time)
     pr, e7 = aws("pricing", "get-products", "--service-code", "AmazonVPC", "--filters",
@@ -162,11 +178,12 @@ def main():
     }
     checks["cost_within_threshold"] = cost["estimated_30_day_usd"] <= MATERIAL_30D_USD
     ok = all(v in (True, "PASS") for v in checks.values())
-    out = {"stage": "18H-A1/A2/A3", "timestamp_utc": ts, "result": "PASS" if ok else "STOP", "label": a.label,
+    out = {"stage": "18H-A1/A2/A3" if a.phase == "pre-apply" else "18H-B6", "timestamp_utc": ts,
+           "result": "PASS" if ok else "STOP", "label": a.label, "phase": a.phase,
            "authentication": auth,
            "redaction": "account ID, ARNs, profile details, owner IDs and resource IDs are not recorded",
            "target_cidr": target, "checks": checks, "aws_overlapping_cidrs": aws_overlap,
-           "discovery": disc, "cost": cost, "aws_writes": 0}
+           "discovery": disc, "cost": cost, "this_script_aws_calls": "read-only (get-*/describe-*)"}
     write(ts, out)
     return 0 if ok else 1
 

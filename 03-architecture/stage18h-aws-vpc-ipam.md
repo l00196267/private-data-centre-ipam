@@ -1,7 +1,11 @@
 # Stage 18H — AWS VPC IPAM (hybrid extension)
 
-**Current state: Stage 18H-A — Preflight and Plan.** A real Terraform plan exists and was checked against policy.
-Nothing has been applied. **AWS writes in 18H-A: 0.** Stage 18H-B (apply) is **not yet authorised** and needs review.
+**Current state: Stage 18H-B — Deployment and validation.** The bounded AWS VPC IPAM was applied from the exact saved,
+policy-checked plan. It was then read back live, matched against NetBox, and re-planned with no changes (§14).
+Stage 18I (reconciliation) has not started.
+
+**Stage 18H-A — Preflight and Plan** (§1–§13) closed at commit `a98b57c` with final validation PASS 34/34 and zero AWS writes.
+Its sections are kept as the record of that checkpoint.
 
 No application workloads or virtual machines are part of this artifact.
 
@@ -200,11 +204,83 @@ to write.
 - NetBox ↔ AWS synchronisation (`aws_sync_state` → synced/drift) and reconciliation are 18I work.
 - The plan is valid only for the NetBox state and AWS account state observed in this run.
 
-## 13. Next: Stage 18H-B (not authorised yet)
+## 13. Next step after 18H-A (as planned at the 18H-A checkpoint)
 
 After review: re-run the preflight and the intent `--check`, re-plan, and apply exactly the saved plan (5 resources, 0 VPCs).
 Then capture outputs, update `aws_sync_state` through a separately approved, gated NetBox change, and move to 18I read-only
-reconciliation.
+reconciliation. This was carried out in Stage 18H-B (§14).
+
+## 14. Stage 18H-B — Deployment and validation
+
+| Step | Evidence (`07-testing/raw/stage18h/`) | Result |
+|---|---|---|
+| B0 fresh pre-apply gate | `18h-aws-preflight-20261206T092909Z.json` (`18h-b-pre-apply`); intent `--check` | identity valid (credential_process), eu-west-1, 0 IPAMs, 2 VPCs, 1 active IP, no overlap; intent sha256 `a3a55ebd…` unchanged (id 90, reserved, not_provisioned); fmt / validate PASS; tests 19/19 and 5/5 |
+| B1 fresh saved plan | `18h-b-preapply-plan-analysis-20261206T093045Z.json` | `18h-b-preapply.tfplan`: 5 add, 0 change, 0 destroy, 0 replace, 0 VPC, 0 unexpected; identical resource set to the approved 18H-A plan (13/13 PASS) |
+| B2 apply | `18h-b-apply-20261206T093219Z.json` | `terraform apply -input=false 18h-b-preapply.tfplan` (the exact saved plan): **5 added, 0 changed, 0 destroyed** |
+| B3/B4 live read-back + NetBox ↔ AWS | `18h-b-aws-readback-20261206T093300Z.json` | 21/21 PASS; **MATCH** |
+| B5 Terraform idempotency | `18h-b-postapply-plan-analysis-20261206T093353Z.json` | "No changes. Your infrastructure matches the configuration."; 0 add / 0 change / 0 destroy |
+| B6 cost re-check | `18h-aws-preflight-20261206T093400Z.json` (`18h-b-post-apply`) | 1 project IPAM, 0 other IPAMs, project pool CIDRs = {`10.100.0.0/20`}, VPCs still 2, active IP basis 1 |
+| B7 NetBox lifecycle metadata | `18h-b-netbox-provisioned-{plan,precheck,dry-run,apply,verify,idempotency}-*.json` | first apply 1 PATCH (converged), second apply 0 writes; CIDR, status, role, scope, owner unchanged |
+| B8 intent regeneration | `18h-export-write-*` / `18h-export-check-*` (after 093901Z) | sha256 `1f421fd9bd8c782f328a5f4e22754573ba488ff50866f6d5d44cfd88960fa630`, byte-identical on repeat |
+
+**Live AWS state.** Resource IDs are not published; the evidence stores sha256 fingerprints only.
+
+| Object | Value |
+|---|---|
+| AWS VPC IPAM | tier **advanced**, home region eu-west-1, operating region eu-west-1, state create-complete, generic academic tags |
+| Scope | private default scope (private, create-complete) |
+| Top-level pool | private scope, no locale, provisioned CIDR **`10.100.0.0/20`** (never `10.100.0.0/16`) |
+| Regional pool | locale **eu-west-1**, sourced from the top-level pool, provisioned `10.100.0.0/20`, default allocation /24 |
+| VPCs created by the project | **0**; no workload, EC2, subnet, NAT, gateway, VPN or Elastic IP |
+| Terraform state (local, git-ignored) | exactly the 5 approved resources plus `data.aws_region.current` |
+
+**NetBox ↔ AWS (bounded deployment check, not the 18I engine).** NetBox parent `10.100.0.0/16` is reserved and child
+`10.100.0.0/20` (id 90) is reserved. AWS IPAM child space is `10.100.0.0/20` in eu-west-1. Result: **MATCH**.
+
+**Terraform idempotency and drift.** The first analysis of the post-apply plan
+(`18h-b-postapply-plan-analysis-20261206T093322Z.json`) stopped on `resource_drift`. Terraform planned no action. The
+"drift" was the provider normalising unset maps on read: `tags` on the IPAM and `allocation_resource_tags` on the two pools
+went from `null` to `{}`, and no value changed. The analysis now separates this normalisation-only drift, which it records,
+from material drift, which fails the check. The re-analysis passes with material drift 0. Both evidence files are kept.
+
+**Cost (ESTIMATE).** The pre-apply and post-apply active-IP basis is the same: 1 active IP. That gives USD 0.00027/h,
+USD 0.0065/day and USD 0.19 per 30 days. The pools and the IPAM add no active IPs. This is not billing data; actual
+charges appear only in AWS billing.
+
+**NetBox lifecycle (existing field model, `CHG-18H-B-AWS-IPAM-PROVISIONED`).**
+
+| | 18H-A | 18H-B |
+|---|---|---|
+| `status` | reserved | reserved (unchanged) |
+| `aws_sync_state` → contract `aws_state` | pending → `not_provisioned` | synced → `provisioned` |
+| `terraform_managed` | false | true |
+| `change_ticket` | CHG-18H-A-AWS-IPAM-RESERVATION | CHG-18H-B-AWS-IPAM-PROVISIONED |
+
+The metadata update was gated on real evidence: the AWS read-back PASS with MATCH, and the post-apply plan no-op. The
+reservation keeps its identity through the policy's `reservation_change_references` lineage. The approved change is
+recorded in `05-automation/config/authorised-baseline-changes.json`. The post-provisioning baseline is
+`18h-b-post-provisioning-baseline-20261206T093752Z.json`.
+
+**Intent hash lineage.**
+
+```
+18H-A intent sha256 a3a55ebd...d41 (netbox_state reserved, aws_state not_provisioned)
+  -> authorised AWS apply (18H-B2)
+  -> authorised lifecycle metadata update (CHG-18H-B-AWS-IPAM-PROVISIONED)
+  -> 18H-B intent sha256 1f421fd9...a630 (netbox_state reserved, aws_state provisioned)
+```
+
+The hash changed because the lifecycle state changed. Re-planning with the new intent still gives no changes, because only
+metadata changed and the CIDR, region and tags did not.
+
+**Validation.** `77-stage18h-b-final-validation.py` writes `07-testing/processed/stage18h-b-deployment-validation.json`. It
+checks: 18H-A closed; fresh read-back and MATCH; fresh post-apply plan with no changes; NetBox lifecycle; intent
+determinism; Terraform checks; cost; the 18D/18E/18F regressions; offline tests; and the scans.
+
+**Limitations (18H-B).** No VPC has been allocated from the pool, so pool allocation is designed but not exercised.
+Reconciliation and drift detection are not continuous; that is Stage 18I. One region. The cost is an estimate.
+
+**Next: Stage 18I — NetBox ↔ AWS hybrid reconciliation** (read-only first). Not started.
 
 Evidence: `07-testing/raw/stage18h/`, `08-evidence/logs/stage18h/`, and the final validation in
 `07-testing/processed/stage18h-a-preflight-plan-validation.json` (`74-stage18h-a-final-validation.py`).
