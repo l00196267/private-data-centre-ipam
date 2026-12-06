@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "hybrid-ipam-intent/v1",
-  "title": "Hybrid IPAM intent (NetBox -> Terraform contract, Stage 18G)",
+  "title": "Hybrid IPAM intent (NetBox -> Terraform contract, Stage 18G; optional reservation fields added in 18H-A)",
   "description": "Produced only by 05-automation/69-stage18g-hybrid-intent-export.py from a read-only NetBox export. NetBox owns address intent; Terraform consumes it and never edits it.",
   "type": "object",
   "additionalProperties": false,
@@ -36,7 +36,10 @@
         "prefix_length": {"type": "integer", "minimum": 17, "maximum": 24},
         "region": {"enum": ["eu-west-1"]},
         "selection_policy": {"const": "lowest-aligned-free"},
-        "recorded_in_netbox": {"type": "boolean"}
+        "recorded_in_netbox": {"type": "boolean"},
+        "netbox_id": {"type": ["integer", "null"], "description": "NetBox id of the approved child reservation (Stage 18H-A); null for a candidate"},
+        "netbox_state": {"enum": ["candidate", "reserved"], "description": "added in 18H-A (optional, backward compatible)"},
+        "aws_state": {"enum": ["not_provisioned", "provisioned", "drift", "error", "unknown"], "description": "from NetBox custom field aws_sync_state"}
       }
     },
     "validation": {

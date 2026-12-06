@@ -1,0 +1,14 @@
+================================================================================================
+Stage 18H-A | NetBox child reservation 10.100.0.0/20 under 10.100.0.0/16 | CHG-18H-A-AWS-IPAM-RESERVATION | mode=precheck | 20261206T084106Z
+================================================================================================
+  PASS  parent_exists_unique_reserved_hybrid
+  PASS  safety_checks_all_pass
+  PASS  candidate_mode
+  PASS  policy_selects_exactly_the_approved_child
+  PASS  child_inside_parent_and_aligned
+  PASS  child_free_no_overlap_any_vrf
+  PASS  protected_classes_unaffected
+  PASS  protected_state_equals_r2_baseline
+  PASS  t01_t10_canonical_ok
+mode=candidate selected=10.100.0.0/20 existing=[]
+writes=0  RESULT: PASS

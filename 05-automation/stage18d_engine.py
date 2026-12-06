@@ -26,6 +26,9 @@ What this module changes (documented, deliberate):
      without any cable change. Proof (same run): with only the display suffix reverted the 18C legacy hash returns exactly to
      540d6867f616b6f2, and the change log shows no dcim.cable change except the 6 SIM-B01-* cables created by 18D-2.
      A cable re-termination, re-label or any cable save still fails the invariant (id, label, last_updated, termination ids).
+  5. Stage 18H-A authorised baseline evolution: prefixes that exactly match an approved addition in
+     config/authorised-baseline-changes.json are reported as `authorised_baseline_additions` and excluded from
+     `prefixes_semantic`; the immutable 18D-r2 baseline artifact is not rewritten (see split_authorised_prefixes()).
   4. IP invariant: the set of pre-existing IPs (everything not on a simulated test asset) must be byte-identical
      (id, address, last_updated); new IPs are allowed only on simulated test assets.
 """
@@ -99,6 +102,36 @@ def ip_device_id(ip):
     return ((ip.get("assigned_object") or {}).get("device") or {}).get("id")
 
 
+# ===================================================================== authorised baseline evolution (Stage 18H-A)
+# The immutable 18D-r2 baseline is never rewritten. A change approved after it (e.g. CHG-18H-A-AWS-IPAM-RESERVATION) is
+# declared in config/authorised-baseline-changes.json with its exact semantics. Prefixes that match a declared addition
+# EXACTLY are reported separately and left out of `prefixes_semantic`; anything else (an undeclared prefix, or the declared
+# CIDR with any different semantic field) stays in the protected hash and fails the invariant as before.
+AUTHORISED_CHANGES_FILE = Path(__file__).resolve().parent / "config" / "authorised-baseline-changes.json"
+
+
+def _prefix_semantic_matches(p, sem):
+    return (p["prefix"] == sem["prefix"] and E.oid(p.get("vrf")) == sem["vrf"] and E.val(p.get("status")) == sem["status"]
+            and ((p.get("role") or {}).get("slug")) == sem["role_slug"] and p.get("scope_type") == sem["scope_type"]
+            and ((p.get("scope") or {}).get("slug")) == sem["scope_slug"] and p.get("is_pool") == sem["is_pool"]
+            and p.get("mark_utilized") == sem["mark_utilized"] and E.oid(p.get("tenant")) == sem["tenant"])
+
+
+def split_authorised_prefixes(prefixes):
+    """-> (prefixes compared with the baseline, [authorised additions found]). Each declared addition may match at most one prefix."""
+    reg = json.loads(AUTHORISED_CHANGES_FILE.read_text(encoding="utf-8")) if AUTHORISED_CHANGES_FILE.exists() else {"changes": []}
+    keep, found, used = [], [], set()
+    for p in prefixes:
+        hit = next((c for c in reg["changes"] if c["kind"] == "prefix_addition" and c["change_reference"] not in used
+                    and _prefix_semantic_matches(p, c["semantic"])), None)
+        if hit:
+            used.add(hit["change_reference"])
+            found.append({"change_reference": hit["change_reference"], "id": p["id"], "prefix": p["prefix"]})
+        else:
+            keep.append(p)
+    return keep, sorted(found, key=lambda x: x["prefix"])
+
+
 def snapshots(L):
     legacy = _legacy_snapshots(L)
     legacy_display_reverted = _legacy_snapshots({**L, "cables": strip_asset_display(L["cables"])})
@@ -122,6 +155,7 @@ def snapshots(L):
     fabric_cables = [c for c in L["cables"] if all(t["object_type"] == "dcim.interface" and str((t.get("object") or {}).get("name", "")).startswith("Ethernet")
                                                    for t in (c.get("a_terminations") or []) + (c.get("b_terminations") or []))]
     cf_hash = lambda d: sha({k: v for k, v in (d.get("custom_fields") or {}).items() if k not in OPERATIONAL_CF})  # noqa: E731
+    baseline_prefixes, authorised = split_authorised_prefixes(L["prefixes"])
     protected = {
         "fabric_cables": sorted((c["id"], c.get("label"), c["last_updated"], (c.get("type") or ""), term_id(c["a_terminations"]), term_id(c["b_terminations"])) for c in fabric_cables),
         "brk_non_mgmt_interfaces": sorted((i["id"], i["name"], i["last_updated"], E.oid(i.get("cable"))) for i in L["interfaces"]
@@ -135,7 +169,7 @@ def snapshots(L):
         "config_contexts": sorted((c["id"], c["last_updated"], sha(c["data"])) for c in L["config_contexts"]),
         "prefixes_semantic": sorted((p["id"], p["prefix"], E.oid(p.get("vrf")), E.val(p.get("status")), E.oid(p.get("role")),
                                      p.get("scope_type"), p.get("scope_id"), p.get("is_pool"), p.get("mark_utilized"), E.oid(p.get("tenant")))
-                                    for p in L["prefixes"]),
+                                    for p in baseline_prefixes),
         "vlans": sorted((v["id"], v["last_updated"]) for v in L["vlans"]),
         "ip_ranges": sorted((r["id"], r["last_updated"]) for r in L["ranges"]),
         "cisco_dell_device_types": sorted((t["id"], t["last_updated"]) for t in L["dtypes"] if t["id"] in cisco_dell),
@@ -166,7 +200,11 @@ def snapshots(L):
             "legacy_18c_protected_sha256": legacy["protected_sha256"],
             "legacy_18c_protected_component_sha256": legacy["protected_component_sha256"],
             "legacy_18c_protected_component_sha256_display_reverted": legacy_display_reverted["protected_component_sha256"],
-            "protected_definition": "18D-r2 (see stage18d_engine.py docstring)"}
+            "protected_definition": "18D-r2 (see stage18d_engine.py docstring)",
+            "authorised_baseline_additions": authorised,
+            "prefixes_semantic_raw_sha256": sha(sorted((p["id"], p["prefix"], E.oid(p.get("vrf")), E.val(p.get("status")),
+                                                        E.oid(p.get("role")), p.get("scope_type"), p.get("scope_id"), p.get("is_pool"),
+                                                        p.get("mark_utilized"), E.oid(p.get("tenant"))) for p in L["prefixes"]))[:16]}
 
 
 def inv_ok(b, a):

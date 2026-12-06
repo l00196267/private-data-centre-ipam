@@ -1,0 +1,36 @@
+================================================================================================
+Stage 18H-A | NetBox child reservation 10.100.0.0/20 under 10.100.0.0/16 | CHG-18H-A-AWS-IPAM-RESERVATION | mode=dry-run | 20261206T084150Z
+================================================================================================
+  PASS  parent_exists_unique_reserved_hybrid
+  PASS  safety_checks_all_pass
+  PASS  candidate_mode
+  PASS  policy_selects_exactly_the_approved_child
+  PASS  child_inside_parent_and_aligned
+  PASS  child_free_no_overlap_any_vrf
+  PASS  protected_classes_unaffected
+  PASS  protected_state_equals_r2_baseline
+  PASS  t01_t10_canonical_ok
+mode=candidate selected=10.100.0.0/20 existing=[]
+expected writes: 1
+{
+  "comments": "Source of truth: NetBox. Purpose: AWS hybrid IPAM allocation. Environment: simulated_lab. AWS provisioning: not yet provisioned (Stage 18H-A preflight and plan only; no AWS apply). Approved change CHG-18H-A-AWS-IPAM-RESERVATION.",
+  "custom_fields": {
+    "automation_owner": "python",
+    "aws_sync_state": "pending",
+    "change_ticket": "CHG-18H-A-AWS-IPAM-RESERVATION",
+    "environment": "simulated_lab",
+    "terraform_managed": false
+  },
+  "description": "AWS hybrid IPAM allocation (eu-west-1) - reserved in NetBox; AWS not yet provisioned",
+  "is_pool": false,
+  "mark_utilized": false,
+  "owner": 1,
+  "prefix": "10.100.0.0/20",
+  "role": 9,
+  "scope_id": 1,
+  "scope_type": "dcim.site",
+  "status": "reserved",
+  "tenant": null,
+  "vrf": null
+}
+writes=0  RESULT: PASS

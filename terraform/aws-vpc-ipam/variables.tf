@@ -35,13 +35,15 @@ variable "vpc_netmask" {
   }
 }
 
+# Stage 18H-A4: 0 VPCs by default; at most ONE empty VPC if allocation evidence is later judged necessary.
+# (The former two-VPC design is withdrawn: one IPAM-allocated VPC is enough to prove pool allocation.)
 variable "test_vpc_count" {
-  description = "Number of empty test VPCs to allocate (bounded PoC; no subnets, no NAT, no instances)."
+  description = "Number of empty IPAM-allocated VPCs (0 default, 1 maximum; no subnets, no NAT, no instances, no ENIs)."
   type        = number
-  default     = 2
+  default     = 0
 
   validation {
-    condition     = var.test_vpc_count >= 1 && var.test_vpc_count <= 3
-    error_message = "Keep the PoC bounded: 1-3 test VPCs."
+    condition     = contains([0, 1], var.test_vpc_count)
+    error_message = "Bounded design: 0 VPCs by default, 1 empty VPC maximum."
   }
 }

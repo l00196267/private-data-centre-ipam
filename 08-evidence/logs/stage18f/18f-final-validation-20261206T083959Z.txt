@@ -1,0 +1,77 @@
+====================================================================================================
+Stage 18F final validation (READ-ONLY) | 20261206T083959Z
+====================================================================================================
+  PASS  F1_apply_verify_idempotency_pass
+  PASS  F1_live_validation_pass
+  PASS  F2_apply_verify_idempotency_pass
+  PASS  F2_live_validation_pass
+  PASS  F3_apply_verify_idempotency_pass
+  PASS  F3_live_validation_pass
+  PASS  F4_apply_verify_idempotency_pass
+  PASS  F4_live_validation_pass
+  PASS  F5_apply_verify_idempotency_pass
+  PASS  F5_live_validation_pass
+  PASS  G_apply_verify_idempotency_pass
+  PASS  G_live_validation_pass
+  PASS  media_audit_no_findings_brk_b01_and_18f
+  PASS  media_model_maps_to_native_netbox_enumerations
+  PASS  dci_cables_all_single_mode_fibre
+  PASS  dci_separated_from_oob_console_and_fabric
+  PASS  console_oob_refinement_documented
+  PASS  patch_canary_trace_end_to_end
+  PASS  dci_primary_path_valid
+  PASS  dci_secondary_path_valid
+  PASS  paths_independent_no_shared_device_or_circuit
+  PASS  provider_circuit_demarcation_traceability
+  PASS  dwdm_channels_mapped_to_line_positions
+  PASS  optical_transport_traces_pass_channel_and_circuit
+  PASS  synthetic_measurements_labelled_simulated
+  PASS  expected_neighbour_validation_represented
+  PASS  optic_scenario_verify_pass
+  PASS  optic_scenario_idempotency_pass
+  PASS  optic_scenario_transitions_complete
+  PASS  optic_unauthorised_replacement_blocked_0_http
+  PASS  optic_duplicate_event_deduplicated
+  PASS  optic_dci_serviceable_via_path_b_at_failure
+  PASS  optic_original_retained_replacement_active
+  PASS  optic_scenario_closed
+  PASS  readiness_restored_all_18f_devices
+  PASS  18d_checks_still_pass_34_34
+  PASS  18e_checks_still_pass_18_18
+  PASS  t01_t10_canonical_120_unchanged
+  PASS  brownfield_unchanged
+  PASS  protected_equals_r2_baseline
+  PASS  preexisting_ips_unchanged_since_18f_precheck
+  PASS  ip_address_count_unchanged_since_18f_precheck
+  PASS  delete_count_unchanged_291
+  PASS  protected_fabric_cables_unchanged_since_18f_precheck
+  PASS  protected_asns_unchanged_since_18f_precheck
+  PASS  protected_underlay_and_loopback_ips_unchanged_since_18f_precheck
+  PASS  protected_config_contexts_unchanged_since_18f_precheck
+  PASS  protected_oob_console_cables_unchanged_since_18f_precheck
+  PASS  protected_power_topology_unchanged_since_18f_precheck
+  PASS  protected_cooling_topology_unchanged_since_18f_precheck
+  PASS  protected_brk_non_mgmt_interfaces_unchanged_since_18f_precheck
+  PASS  protected_cisco_dell_device_types_unchanged_since_18f_precheck
+  PASS  protected_cisco_dell_templates_unchanged_since_18f_precheck
+  PASS  protected_prefixes_semantic_unchanged_since_18f_precheck
+  PASS  no_device_config_push_code
+  PASS  sot_questions_answered_16
+  PASS  read_only_changelog_unchanged
+    Q WHAT failed?                   EVT-18F-0001 optic_tx_rx_power_low on OPT-qsfp28-0/0/0 (SIMULATED: local optic TX and far-end RX below expected range; LLDP neighbour lost on DCI path A; source SIMULATED_MONITORING); cleared by EVT-18F-0003 (optic_tx_rx_power_normal)
+    Q WHERE is it?                   Dublin Private Data Centre / DUB-A01-R02 U40.0 / sim-dci-rtr-a
+    Q WHO owns it?                   Network Engineering (operational_owner=network, criticality=high)
+    Q WHAT interface?                sim-dci-rtr-a:qsfp28-0/0/0 (100gbase-x-qsfp28)
+    Q WHAT optic/media?              OPT-qsfp28-0/0/0 [100G-LR4-CLASS] status=decommissioning; OPT-qsfp28-0/0/0-R1 [100G-LR4-CLASS] status=active | cable media ['smf-os2', 'smf-os2', 'smf-os2']
+    Q WHAT connector?                LC duplex (patch leads / front ports), MPO-12 (backbone rear ports), LC (DWDM line)
+    Q WHAT patch path?               sim-dci-rtr-a:qsfp28-0/0/0 -> SIM-PP-A:LC-01 -> SIM-PP-A:MPO-1 -> SIM-PP-B:MPO-1 -> SIM-PP-B:LC-01 -> sim-otn-a:client-1
+    Q WHAT physical path?            cables ['SIM-DCI-A-PL-01', 'SIM-DCI-A-BB-01', 'SIM-DCI-A-PL-02', 'SIM-DCI-A-OPT-01', 'SIM-DCI-A-XC-01', 'SIM-DCI-A-XC-Z1', 'SIM-DCI-A-OPT-Z1']
+    Q WHAT circuit?                  SIM-DCI-PRIMARY status=active A xconnect SIM-XC-A-0001 (SIM-DEMARC-A port 1 (meet-me room, conceptual)) / Z xconnect SIM-XC-Z-0001; channel SIM-CH-01 (synthetic)
+    Q WHAT provider?                 SIM-CARRIER-A (SIMULATED, fictitious)
+    Q WHAT remote endpoint?          sim-remote-dci-rtr-a:qsfp28-0/0/0 at SIM Remote Data Centre (via ('sim-remote-otn-a', 'interface', 'line-1'))
+    Q WHAT expected neighbour?       sim-remote-dci-rtr-a:qsfp28-0/0/0 (derived from the SoT path; LLDP observed ['sim-remote-dci-rtr-a', 'qsfp28-0/0/0'] - SIMULATED fixture 'after_remediation')
+    Q WHAT simulated TX/RX result?   SIMULATED fixture 'after_remediation': TX 0 dBm, RX -3 dBm, range TX [-3, 3] RX [-8, 2] -> IN RANGE
+    Q WHAT incident?                 TT-18F-0001 state=closed priority=p2 (simulated priority TT in the SoT)
+    Q WHAT health?                   device healthy; path A ready; path B ready
+    Q WHAT readiness?                readiness_state=ready; active optic ['OPT-qsfp28-0/0/0-R1']
+RESULT: PASS  (57/57)

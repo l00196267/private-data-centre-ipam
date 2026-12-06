@@ -1,15 +1,15 @@
 {
   "stage": "18A",
   "title": "Professional Source-of-Truth audit (read-only)",
-  "started_utc": "2026-12-06T03:14:06.052553+00:00",
-  "finished_utc": "2026-12-06T03:15:34.400206+00:00",
+  "started_utc": "2026-12-06T09:25:39.879403+00:00",
+  "finished_utc": "2026-12-06T09:27:38.220894+00:00",
   "netbox_version": "4.7.1",
   "plugins": {},
   "read_only_proof": {
     "method_guard": "GET/HEAD/OPTIONS only",
     "api_get_calls": 178,
-    "object_changes_before": 6467,
-    "object_changes_after": 6467,
+    "object_changes_before": 6468,
+    "object_changes_after": 6468,
     "unchanged": true,
     "render_config_reexecuted": false,
     "orm_access": "nbshell Prefix.get_utilization() (read)"
@@ -57,7 +57,7 @@
     "ipam/route-targets": 0,
     "ipam/asn-ranges": 1,
     "ipam/asns": 16,
-    "ipam/prefixes": 53,
+    "ipam/prefixes": 54,
     "ipam/ip-ranges": 10,
     "ipam/ip-addresses": 221,
     "ipam/vlan-groups": 1,
@@ -85,9 +85,9 @@
     "extras/event-rules": 0,
     "extras/webhooks": 0,
     "extras/scripts": 0,
-    "core/object-changes": 6467,
+    "core/object-changes": 6468,
     "core/data-sources": 0,
-    "core/jobs": 4096,
+    "core/jobs": 4098,
     "users/owners": 3,
     "users/owner-groups": 1,
     "dcim/cooling-sources": 2,
@@ -597,45 +597,47 @@
         }
       ],
       "route_targets": 0,
-      "prefixes": 53,
+      "prefixes": 54,
       "prefix_status": {
         "container": 10,
         "active": 39,
-        "reserved": 4
+        "reserved": 5
       },
       "prefix_by_vrf": {
-        "global": 20,
+        "global": 21,
         "DUB-FABRIC-UNDERLAY": 33
       },
       "prefix_by_length": {
         "8": 1,
         "16": 11,
         "24": 10,
+        "20": 1,
         "27": 2,
         "31": 28,
         "23": 1
       },
-      "prefixes_with_role": 52,
+      "prefixes_with_role": 53,
       "prefixes_with_vlan": 10,
       "prefixes_with_tenant": 0,
-      "prefixes_with_scope": 53,
+      "prefixes_with_scope": 54,
       "prefixes_with_tags": 0,
-      "prefixes_with_description": 53,
+      "prefixes_with_description": 54,
       "prefixes_is_pool": 1,
       "prefix_custom_field_fill": {
-        "environment": "53/53",
-        "automation_owner": "53/53",
-        "terraform_managed": "53/53",
-        "change_ticket": "53/53",
-        "brick_id": "30/53",
-        "fabric_domain": "35/53",
-        "aws_sync_state": "0/53",
-        "research_dataset": "0/53"
+        "environment": "54/54",
+        "automation_owner": "54/54",
+        "terraform_managed": "54/54",
+        "change_ticket": "54/54",
+        "brick_id": "30/54",
+        "fabric_domain": "35/54",
+        "aws_sync_state": "1/54",
+        "research_dataset": "0/54"
       },
       "reserved_prefixes": [
         "10.60.0.0/16",
         "10.70.0.0/16",
         "10.100.0.0/16",
+        "10.100.0.0/20",
         "10.110.0.0/16"
       ],
       "containers_marked_active": [],
@@ -772,6 +774,10 @@
             0.0
           ],
           "global|10.100.0.0/16": [
+            "reserved",
+            0.0
+          ],
+          "global|10.100.0.0/20": [
             "reserved",
             0.0
           ],
@@ -1096,8 +1102,8 @@
       "device_push_modules_in_repo": []
     },
     "governance": {
-      "object_changes": 6467,
-      "object_changes_detail_inspected": 6451,
+      "object_changes": 6468,
+      "object_changes_detail_inspected": 6452,
       "change_log_serializer_exclusions_for_detail_only": {
         "types": {
           "dcim.portmapping": 49,
@@ -1106,12 +1112,12 @@
         "records": 16
       },
       "change_actions": {
-        "create": 4604,
+        "create": 4605,
         "update": 1556,
         "delete": 291
       },
       "change_users": 1,
-      "change_requests": 3760,
+      "change_requests": 3761,
       "ipaddress_deletes_logged": 250,
       "journal_entries": 1360,
       "tags": {
@@ -1306,7 +1312,7 @@
       "devices_with_owner": 61,
       "devices_with_contact": 61,
       "racks_with_owner": 200,
-      "prefixes_with_owner": 53,
+      "prefixes_with_owner": 54,
       "vlans_with_owner": 10,
       "asns_with_owner": 16,
       "rfc1918_rir": true,
@@ -1328,13 +1334,13 @@
       "underlay_unaccounted_in_global": [],
       "underlay_prefixes_with_fabric": "33/33",
       "brk_prefixes_with_brick_id": "30/30",
-      "prefixes_with_change_ticket": 53,
-      "prefixes_with_environment": 53,
+      "prefixes_with_change_ticket": 54,
+      "prefixes_with_environment": 54,
       "prefix_environments": {
-        "simulated_lab": 53
+        "simulated_lab": 54
       },
-      "prefixes_with_valid_lifecycle_status": 53,
-      "prefix_owners_in_owner_group": 53,
+      "prefixes_with_valid_lifecycle_status": 54,
+      "prefix_owners_in_owner_group": 54,
       "devices_with_bgp_asn": 16,
       "brownfield_missing_lifecycle_or_owner": [],
       "devices_missing_criticality": [
@@ -1372,14 +1378,19 @@
     },
     "repository_search": {
       "BFC": [
-        "03-architecture/stage18b-before-after.md:27",
+        "03-architecture/stage18b-before-after.md:7",
+        "03-architecture/stage18b-before-after.md:8",
+        "03-architecture/stage18b-before-after.md:31",
+        "05-automation/74-stage18h-a-final-validation.py:8",
+        "05-automation/74-stage18h-a-final-validation.py:31",
+        "05-automation/74-stage18h-a-final-validation.py:276",
         "07-testing/processed/professional-ipam-audit-18a-baseline.json:1187",
         "07-testing/processed/professional-ipam-audit-18a-baseline.json:1917",
         "07-testing/processed/professional-ipam-audit-18a-baseline.json:2073",
         "07-testing/processed/professional-ipam-audit-18a-baseline.json:2111"
       ],
       "J5": [
-        "03-architecture/stage18b-before-after.md:82",
+        "03-architecture/stage18b-before-after.md:86",
         "03-architecture/stage18d-operational-workflows.md:37",
         "05-automation/64-stage18e-failure-workflows.py:2",
         "05-automation/64-stage18e-failure-workflows.py:13",
@@ -1479,6 +1490,22 @@
         "07-testing/raw/stage18e/18de-final-validation-20261206T031141Z.json:1093",
         "07-testing/raw/stage18e/18de-final-validation-20261206T031141Z.json:1190",
         "07-testing/raw/stage18e/18de-final-validation-20261206T031141Z.json:1205",
+        "07-testing/raw/stage18e/18de-final-validation-20261206T084320Z.json:825",
+        "07-testing/raw/stage18e/18de-final-validation-20261206T084320Z.json:840",
+        "07-testing/raw/stage18e/18de-final-validation-20261206T084320Z.json:963",
+        "07-testing/raw/stage18e/18de-final-validation-20261206T084320Z.json:978",
+        "07-testing/raw/stage18e/18de-final-validation-20261206T084320Z.json:1080",
+        "07-testing/raw/stage18e/18de-final-validation-20261206T084320Z.json:1095",
+        "07-testing/raw/stage18e/18de-final-validation-20261206T084320Z.json:1192",
+        "07-testing/raw/stage18e/18de-final-validation-20261206T084320Z.json:1207",
+        "07-testing/raw/stage18e/18de-final-validation-20261206T091816Z.json:831",
+        "07-testing/raw/stage18e/18de-final-validation-20261206T091816Z.json:846",
+        "07-testing/raw/stage18e/18de-final-validation-20261206T091816Z.json:969",
+        "07-testing/raw/stage18e/18de-final-validation-20261206T091816Z.json:984",
+        "07-testing/raw/stage18e/18de-final-validation-20261206T091816Z.json:1086",
+        "07-testing/raw/stage18e/18de-final-validation-20261206T091816Z.json:1101",
+        "07-testing/raw/stage18e/18de-final-validation-20261206T091816Z.json:1198",
+        "07-testing/raw/stage18e/18de-final-validation-20261206T091816Z.json:1213",
         "07-testing/raw/stage18e/18e-dimm-apply-20261205T104751Z.json:61",
         "07-testing/raw/stage18e/18e-dimm-apply-20261205T104751Z.json:3497",
         "07-testing/raw/stage18e/18e-dimm-apply-20261205T104751Z.json:3513",
@@ -1566,6 +1593,14 @@
         "08-evidence/logs/stage18e/18de-final-validation-20261206T031141Z.txt:80",
         "08-evidence/logs/stage18e/18de-final-validation-20261206T031141Z.txt:94",
         "08-evidence/logs/stage18e/18de-final-validation-20261206T031141Z.txt:108",
+        "08-evidence/logs/stage18e/18de-final-validation-20261206T084320Z.txt:66",
+        "08-evidence/logs/stage18e/18de-final-validation-20261206T084320Z.txt:80",
+        "08-evidence/logs/stage18e/18de-final-validation-20261206T084320Z.txt:94",
+        "08-evidence/logs/stage18e/18de-final-validation-20261206T084320Z.txt:108",
+        "08-evidence/logs/stage18e/18de-final-validation-20261206T091816Z.txt:66",
+        "08-evidence/logs/stage18e/18de-final-validation-20261206T091816Z.txt:80",
+        "08-evidence/logs/stage18e/18de-final-validation-20261206T091816Z.txt:94",
+        "08-evidence/logs/stage18e/18de-final-validation-20261206T091816Z.txt:108",
         "08-evidence/logs/stage18e/18e-dimm-apply-20261205T104751Z.txt:31",
         "08-evidence/logs/stage18e/18e-dimm-idempotency-20261205T105040Z.txt:17",
         "08-evidence/logs/stage18e/18e-dimm-plan-20261205T104646Z.txt:31",
@@ -1584,7 +1619,7 @@
         "08-evidence/logs/stage18e/18e-psu-verify-20261205T110419Z.txt:16"
       ],
       "Morpheus": [
-        "03-architecture/stage18b-before-after.md:85",
+        "03-architecture/stage18b-before-after.md:89",
         "03-architecture/stage18d-operational-workflows.md:41",
         "05-automation/63-stage18d-readiness-gate.py:2",
         "05-automation/65-stage18de-final-validation.py:228",
@@ -1597,7 +1632,7 @@
       ],
       "break-fix": [
         "03-architecture/atu-learning-outcomes-alignment.md:30",
-        "03-architecture/stage18b-before-after.md:77",
+        "03-architecture/stage18b-before-after.md:81",
         "03-architecture/stage18c-physical-connectivity.md:357",
         "03-architecture/stage18f-physical-media-optical-dci.md:164",
         "05-automation/64-stage18e-failure-workflows.py:2",
@@ -1626,7 +1661,7 @@
       ],
       "readiness gate": [
         "03-architecture/atu-learning-outcomes-alignment.md:42",
-        "03-architecture/stage18b-before-after.md:85",
+        "03-architecture/stage18b-before-after.md:89",
         "03-architecture/stage18c-physical-connectivity.md:358",
         "03-architecture/stage18d-operational-workflows.md:1",
         "03-architecture/stage18d-operational-workflows.md:7",
@@ -1726,7 +1761,7 @@
         "05-automation/67-stage18f-optic-failure-workflow.py:288",
         "05-automation/68-stage18f-final-validation.py:11",
         "05-automation/68-stage18f-final-validation.py:149",
-        "05-automation/stage18d_engine.py:47",
+        "05-automation/stage18d_engine.py:50",
         "05-automation/stage18d_make_r2_baseline.py:9",
         "05-automation/stage18d_make_r2_baseline.py:64",
         "05-automation/stage18d_make_r2_baseline.py:65",
@@ -2006,6 +2041,12 @@
         "07-testing/raw/stage18d/18d-final-validation-20261206T031052Z.json:35",
         "07-testing/raw/stage18d/18d-final-validation-20261206T031052Z.json:155",
         "07-testing/raw/stage18d/18d-final-validation-20261206T031052Z.json:295",
+        "07-testing/raw/stage18d/18d-final-validation-20261206T084230Z.json:35",
+        "07-testing/raw/stage18d/18d-final-validation-20261206T084230Z.json:155",
+        "07-testing/raw/stage18d/18d-final-validation-20261206T084230Z.json:297",
+        "07-testing/raw/stage18d/18d-final-validation-20261206T091631Z.json:35",
+        "07-testing/raw/stage18d/18d-final-validation-20261206T091631Z.json:155",
+        "07-testing/raw/stage18d/18d-final-validation-20261206T091631Z.json:303",
         "07-testing/raw/stage18d/18d-P-precheck-20261205T093242Z.json:46",
         "07-testing/raw/stage18d/18d-r2-baseline-20261205T101559Z.json:9",
         "07-testing/raw/stage18d/18d-r2-baseline-20261205T101559Z.json:37",
@@ -2700,6 +2741,52 @@
         "07-testing/raw/stage18e/18de-final-validation-20261206T031141Z.json:1195",
         "07-testing/raw/stage18e/18de-final-validation-20261206T031141Z.json:1210",
         "07-testing/raw/stage18e/18de-final-validation-20261206T031141Z.json:1215",
+        "07-testing/raw/stage18e/18de-final-validation-20261206T084320Z.json:35",
+        "07-testing/raw/stage18e/18de-final-validation-20261206T084320Z.json:173",
+        "07-testing/raw/stage18e/18de-final-validation-20261206T084320Z.json:315",
+        "07-testing/raw/stage18e/18de-final-validation-20261206T084320Z.json:742",
+        "07-testing/raw/stage18e/18de-final-validation-20261206T084320Z.json:784",
+        "07-testing/raw/stage18e/18de-final-validation-20261206T084320Z.json:830",
+        "07-testing/raw/stage18e/18de-final-validation-20261206T084320Z.json:845",
+        "07-testing/raw/stage18e/18de-final-validation-20261206T084320Z.json:856",
+        "07-testing/raw/stage18e/18de-final-validation-20261206T084320Z.json:890",
+        "07-testing/raw/stage18e/18de-final-validation-20261206T084320Z.json:922",
+        "07-testing/raw/stage18e/18de-final-validation-20261206T084320Z.json:968",
+        "07-testing/raw/stage18e/18de-final-validation-20261206T084320Z.json:983",
+        "07-testing/raw/stage18e/18de-final-validation-20261206T084320Z.json:994",
+        "07-testing/raw/stage18e/18de-final-validation-20261206T084320Z.json:1026",
+        "07-testing/raw/stage18e/18de-final-validation-20261206T084320Z.json:1039",
+        "07-testing/raw/stage18e/18de-final-validation-20261206T084320Z.json:1085",
+        "07-testing/raw/stage18e/18de-final-validation-20261206T084320Z.json:1100",
+        "07-testing/raw/stage18e/18de-final-validation-20261206T084320Z.json:1105",
+        "07-testing/raw/stage18e/18de-final-validation-20261206T084320Z.json:1137",
+        "07-testing/raw/stage18e/18de-final-validation-20261206T084320Z.json:1151",
+        "07-testing/raw/stage18e/18de-final-validation-20261206T084320Z.json:1197",
+        "07-testing/raw/stage18e/18de-final-validation-20261206T084320Z.json:1212",
+        "07-testing/raw/stage18e/18de-final-validation-20261206T084320Z.json:1217",
+        "07-testing/raw/stage18e/18de-final-validation-20261206T091816Z.json:35",
+        "07-testing/raw/stage18e/18de-final-validation-20261206T091816Z.json:173",
+        "07-testing/raw/stage18e/18de-final-validation-20261206T091816Z.json:321",
+        "07-testing/raw/stage18e/18de-final-validation-20261206T091816Z.json:748",
+        "07-testing/raw/stage18e/18de-final-validation-20261206T091816Z.json:790",
+        "07-testing/raw/stage18e/18de-final-validation-20261206T091816Z.json:836",
+        "07-testing/raw/stage18e/18de-final-validation-20261206T091816Z.json:851",
+        "07-testing/raw/stage18e/18de-final-validation-20261206T091816Z.json:862",
+        "07-testing/raw/stage18e/18de-final-validation-20261206T091816Z.json:896",
+        "07-testing/raw/stage18e/18de-final-validation-20261206T091816Z.json:928",
+        "07-testing/raw/stage18e/18de-final-validation-20261206T091816Z.json:974",
+        "07-testing/raw/stage18e/18de-final-validation-20261206T091816Z.json:989",
+        "07-testing/raw/stage18e/18de-final-validation-20261206T091816Z.json:1000",
+        "07-testing/raw/stage18e/18de-final-validation-20261206T091816Z.json:1032",
+        "07-testing/raw/stage18e/18de-final-validation-20261206T091816Z.json:1045",
+        "07-testing/raw/stage18e/18de-final-validation-20261206T091816Z.json:1091",
+        "07-testing/raw/stage18e/18de-final-validation-20261206T091816Z.json:1106",
+        "07-testing/raw/stage18e/18de-final-validation-20261206T091816Z.json:1111",
+        "07-testing/raw/stage18e/18de-final-validation-20261206T091816Z.json:1143",
+        "07-testing/raw/stage18e/18de-final-validation-20261206T091816Z.json:1157",
+        "07-testing/raw/stage18e/18de-final-validation-20261206T091816Z.json:1203",
+        "07-testing/raw/stage18e/18de-final-validation-20261206T091816Z.json:1218",
+        "07-testing/raw/stage18e/18de-final-validation-20261206T091816Z.json:1223",
         "07-testing/raw/stage18e/18e-dimm-apply-20261205T104751Z.json:138",
         "07-testing/raw/stage18e/18e-dimm-apply-20261205T104751Z.json:222",
         "07-testing/raw/stage18e/18e-dimm-apply-20261205T104751Z.json:296",
@@ -3011,6 +3098,15 @@
         "07-testing/raw/stage18f/18f-final-validation-20261206T031239Z.json:40",
         "07-testing/raw/stage18f/18f-final-validation-20261206T031239Z.json:494",
         "07-testing/raw/stage18f/18f-final-validation-20261206T031239Z.json:515",
+        "07-testing/raw/stage18f/18f-final-validation-20261206T083959Z.json:40",
+        "07-testing/raw/stage18f/18f-final-validation-20261206T083959Z.json:494",
+        "07-testing/raw/stage18f/18f-final-validation-20261206T083959Z.json:515",
+        "07-testing/raw/stage18f/18f-final-validation-20261206T084416Z.json:40",
+        "07-testing/raw/stage18f/18f-final-validation-20261206T084416Z.json:494",
+        "07-testing/raw/stage18f/18f-final-validation-20261206T084416Z.json:515",
+        "07-testing/raw/stage18f/18f-final-validation-20261206T092002Z.json:40",
+        "07-testing/raw/stage18f/18f-final-validation-20261206T092002Z.json:494",
+        "07-testing/raw/stage18f/18f-final-validation-20261206T092002Z.json:515",
         "07-testing/raw/stage18f/18f-G-apply-20261205T221314Z.json:5",
         "07-testing/raw/stage18f/18f-G-apply-20261205T221314Z.json:22",
         "07-testing/raw/stage18f/18f-G-apply-20261205T221314Z.json:25",
@@ -3420,6 +3516,10 @@
         "08-evidence/logs/stage18d/18d-final-validation-20261206T030648Z.txt:39",
         "08-evidence/logs/stage18d/18d-final-validation-20261206T031052Z.txt:34",
         "08-evidence/logs/stage18d/18d-final-validation-20261206T031052Z.txt:39",
+        "08-evidence/logs/stage18d/18d-final-validation-20261206T084230Z.txt:34",
+        "08-evidence/logs/stage18d/18d-final-validation-20261206T084230Z.txt:39",
+        "08-evidence/logs/stage18d/18d-final-validation-20261206T091631Z.txt:34",
+        "08-evidence/logs/stage18d/18d-final-validation-20261206T091631Z.txt:39",
         "08-evidence/logs/stage18d/18d-P-precheck-20261205T093242Z.txt:41",
         "08-evidence/logs/stage18d/18d5-G-apply-20261205T103235Z.txt:2",
         "08-evidence/logs/stage18d/18d5-G-apply-20261205T103235Z.txt:5",
@@ -3523,6 +3623,18 @@
         "08-evidence/logs/stage18e/18de-final-validation-20261206T031141Z.txt:85",
         "08-evidence/logs/stage18e/18de-final-validation-20261206T031141Z.txt:99",
         "08-evidence/logs/stage18e/18de-final-validation-20261206T031141Z.txt:113",
+        "08-evidence/logs/stage18e/18de-final-validation-20261206T084320Z.txt:34",
+        "08-evidence/logs/stage18e/18de-final-validation-20261206T084320Z.txt:57",
+        "08-evidence/logs/stage18e/18de-final-validation-20261206T084320Z.txt:71",
+        "08-evidence/logs/stage18e/18de-final-validation-20261206T084320Z.txt:85",
+        "08-evidence/logs/stage18e/18de-final-validation-20261206T084320Z.txt:99",
+        "08-evidence/logs/stage18e/18de-final-validation-20261206T084320Z.txt:113",
+        "08-evidence/logs/stage18e/18de-final-validation-20261206T091816Z.txt:34",
+        "08-evidence/logs/stage18e/18de-final-validation-20261206T091816Z.txt:57",
+        "08-evidence/logs/stage18e/18de-final-validation-20261206T091816Z.txt:71",
+        "08-evidence/logs/stage18e/18de-final-validation-20261206T091816Z.txt:85",
+        "08-evidence/logs/stage18e/18de-final-validation-20261206T091816Z.txt:99",
+        "08-evidence/logs/stage18e/18de-final-validation-20261206T091816Z.txt:113",
         "08-evidence/logs/stage18e/18e-dimm-apply-20261205T104751Z.txt:4",
         "08-evidence/logs/stage18e/18e-dimm-apply-20261205T104751Z.txt:5",
         "08-evidence/logs/stage18e/18e-dimm-apply-20261205T104751Z.txt:6",
@@ -3621,6 +3733,12 @@
         "08-evidence/logs/stage18f/18f-final-validation-20261206T030840Z.txt:76",
         "08-evidence/logs/stage18f/18f-final-validation-20261206T031239Z.txt:38",
         "08-evidence/logs/stage18f/18f-final-validation-20261206T031239Z.txt:76",
+        "08-evidence/logs/stage18f/18f-final-validation-20261206T083959Z.txt:38",
+        "08-evidence/logs/stage18f/18f-final-validation-20261206T083959Z.txt:76",
+        "08-evidence/logs/stage18f/18f-final-validation-20261206T084416Z.txt:38",
+        "08-evidence/logs/stage18f/18f-final-validation-20261206T084416Z.txt:76",
+        "08-evidence/logs/stage18f/18f-final-validation-20261206T092002Z.txt:38",
+        "08-evidence/logs/stage18f/18f-final-validation-20261206T092002Z.txt:76",
         "08-evidence/logs/stage18f/18f-G-apply-20261205T221314Z.txt:2",
         "08-evidence/logs/stage18f/18f-G-apply-20261205T221314Z.txt:5",
         "08-evidence/logs/stage18f/18f-G-apply-20261205T221314Z.txt:6",
@@ -3681,7 +3799,7 @@
       ],
       "return-to-service": [
         "03-architecture/atu-learning-outcomes-alignment.md:43",
-        "03-architecture/stage18b-before-after.md:90",
+        "03-architecture/stage18b-before-after.md:94",
         "03-architecture/stage18c-physical-connectivity.md:361",
         "03-architecture/stage18d-operational-workflows.md:7",
         "03-architecture/stage18d-operational-workflows.md:31",
@@ -3781,6 +3899,22 @@
         "07-testing/raw/stage18e/18de-final-validation-20261206T031141Z.json:1098",
         "07-testing/raw/stage18e/18de-final-validation-20261206T031141Z.json:1195",
         "07-testing/raw/stage18e/18de-final-validation-20261206T031141Z.json:1210",
+        "07-testing/raw/stage18e/18de-final-validation-20261206T084320Z.json:830",
+        "07-testing/raw/stage18e/18de-final-validation-20261206T084320Z.json:845",
+        "07-testing/raw/stage18e/18de-final-validation-20261206T084320Z.json:968",
+        "07-testing/raw/stage18e/18de-final-validation-20261206T084320Z.json:983",
+        "07-testing/raw/stage18e/18de-final-validation-20261206T084320Z.json:1085",
+        "07-testing/raw/stage18e/18de-final-validation-20261206T084320Z.json:1100",
+        "07-testing/raw/stage18e/18de-final-validation-20261206T084320Z.json:1197",
+        "07-testing/raw/stage18e/18de-final-validation-20261206T084320Z.json:1212",
+        "07-testing/raw/stage18e/18de-final-validation-20261206T091816Z.json:836",
+        "07-testing/raw/stage18e/18de-final-validation-20261206T091816Z.json:851",
+        "07-testing/raw/stage18e/18de-final-validation-20261206T091816Z.json:974",
+        "07-testing/raw/stage18e/18de-final-validation-20261206T091816Z.json:989",
+        "07-testing/raw/stage18e/18de-final-validation-20261206T091816Z.json:1091",
+        "07-testing/raw/stage18e/18de-final-validation-20261206T091816Z.json:1106",
+        "07-testing/raw/stage18e/18de-final-validation-20261206T091816Z.json:1203",
+        "07-testing/raw/stage18e/18de-final-validation-20261206T091816Z.json:1218",
         "07-testing/raw/stage18e/18e-dimm-apply-20261205T104751Z.json:2772",
         "07-testing/raw/stage18e/18e-dimm-apply-20261205T104751Z.json:2862",
         "07-testing/raw/stage18e/18e-dimm-apply-20261205T104751Z.json:2990",
@@ -3855,6 +3989,14 @@
         "08-evidence/logs/stage18e/18de-final-validation-20261206T031141Z.txt:85",
         "08-evidence/logs/stage18e/18de-final-validation-20261206T031141Z.txt:99",
         "08-evidence/logs/stage18e/18de-final-validation-20261206T031141Z.txt:113",
+        "08-evidence/logs/stage18e/18de-final-validation-20261206T084320Z.txt:71",
+        "08-evidence/logs/stage18e/18de-final-validation-20261206T084320Z.txt:85",
+        "08-evidence/logs/stage18e/18de-final-validation-20261206T084320Z.txt:99",
+        "08-evidence/logs/stage18e/18de-final-validation-20261206T084320Z.txt:113",
+        "08-evidence/logs/stage18e/18de-final-validation-20261206T091816Z.txt:71",
+        "08-evidence/logs/stage18e/18de-final-validation-20261206T091816Z.txt:85",
+        "08-evidence/logs/stage18e/18de-final-validation-20261206T091816Z.txt:99",
+        "08-evidence/logs/stage18e/18de-final-validation-20261206T091816Z.txt:113",
         "08-evidence/logs/stage18e/18e-dimm-apply-20261205T104751Z.txt:36",
         "08-evidence/logs/stage18e/18e-dimm-idempotency-20261205T105040Z.txt:22",
         "08-evidence/logs/stage18e/18e-dimm-plan-20261205T104646Z.txt:36",
@@ -3874,7 +4016,7 @@
       ],
       "DIMM": [
         "03-architecture/atu-learning-outcomes-alignment.md:43",
-        "03-architecture/stage18b-before-after.md:81",
+        "03-architecture/stage18b-before-after.md:85",
         "03-architecture/stage18c-physical-connectivity.md:359",
         "03-architecture/stage18d-operational-workflows.md:17",
         "03-architecture/stage18e-failure-remediation.md:30",
@@ -4082,6 +4224,28 @@
         "07-testing/raw/stage18e/18de-final-validation-20261206T031141Z.json:848",
         "07-testing/raw/stage18e/18de-final-validation-20261206T031141Z.json:849",
         "07-testing/raw/stage18e/18de-final-validation-20261206T031141Z.json:850",
+        "07-testing/raw/stage18e/18de-final-validation-20261206T084320Z.json:716",
+        "07-testing/raw/stage18e/18de-final-validation-20261206T084320Z.json:774",
+        "07-testing/raw/stage18e/18de-final-validation-20261206T084320Z.json:818",
+        "07-testing/raw/stage18e/18de-final-validation-20261206T084320Z.json:821",
+        "07-testing/raw/stage18e/18de-final-validation-20261206T084320Z.json:833",
+        "07-testing/raw/stage18e/18de-final-validation-20261206T084320Z.json:836",
+        "07-testing/raw/stage18e/18de-final-validation-20261206T084320Z.json:848",
+        "07-testing/raw/stage18e/18de-final-validation-20261206T084320Z.json:849",
+        "07-testing/raw/stage18e/18de-final-validation-20261206T084320Z.json:850",
+        "07-testing/raw/stage18e/18de-final-validation-20261206T084320Z.json:851",
+        "07-testing/raw/stage18e/18de-final-validation-20261206T084320Z.json:852",
+        "07-testing/raw/stage18e/18de-final-validation-20261206T091816Z.json:722",
+        "07-testing/raw/stage18e/18de-final-validation-20261206T091816Z.json:780",
+        "07-testing/raw/stage18e/18de-final-validation-20261206T091816Z.json:824",
+        "07-testing/raw/stage18e/18de-final-validation-20261206T091816Z.json:827",
+        "07-testing/raw/stage18e/18de-final-validation-20261206T091816Z.json:839",
+        "07-testing/raw/stage18e/18de-final-validation-20261206T091816Z.json:842",
+        "07-testing/raw/stage18e/18de-final-validation-20261206T091816Z.json:854",
+        "07-testing/raw/stage18e/18de-final-validation-20261206T091816Z.json:855",
+        "07-testing/raw/stage18e/18de-final-validation-20261206T091816Z.json:856",
+        "07-testing/raw/stage18e/18de-final-validation-20261206T091816Z.json:857",
+        "07-testing/raw/stage18e/18de-final-validation-20261206T091816Z.json:858",
         "07-testing/raw/stage18e/18e-dimm-apply-20261205T104751Z.json:9",
         "07-testing/raw/stage18e/18e-dimm-apply-20261205T104751Z.json:18",
         "07-testing/raw/stage18e/18e-dimm-apply-20261205T104751Z.json:24",
@@ -4236,6 +4400,10 @@
         "08-evidence/logs/stage18e/18de-final-validation-20261206T030740Z.txt:62",
         "08-evidence/logs/stage18e/18de-final-validation-20261206T031141Z.txt:59",
         "08-evidence/logs/stage18e/18de-final-validation-20261206T031141Z.txt:62",
+        "08-evidence/logs/stage18e/18de-final-validation-20261206T084320Z.txt:59",
+        "08-evidence/logs/stage18e/18de-final-validation-20261206T084320Z.txt:62",
+        "08-evidence/logs/stage18e/18de-final-validation-20261206T091816Z.txt:59",
+        "08-evidence/logs/stage18e/18de-final-validation-20261206T091816Z.txt:62",
         "08-evidence/logs/stage18e/18e-dimm-apply-20261205T104751Z.txt:2",
         "08-evidence/logs/stage18e/18e-dimm-apply-20261205T104751Z.txt:22",
         "08-evidence/logs/stage18e/18e-dimm-apply-20261205T104751Z.txt:24",
@@ -4260,6 +4428,7 @@
       ]
     },
     "bfc_git_history_commits": [
+      "eb5e013 IPAM checkpoint 18G - Terraform source-of-truth integration foundation",
       "b13bbc0 IPAM checkpoint 18F - physical media optical transport and DCI model",
       "76d0e2b IPAM checkpoint 18DE - operational break-fix remediation and readiness workflows",
       "e07d401 IPAM checkpoint 18C - complete physical DCIM power cooling and validation",
@@ -4313,11 +4482,11 @@
       "open_tickets": [],
       "validation_18d": {
         "result": "PASS",
-        "timestamp_utc": "20261206T031141Z"
+        "timestamp_utc": "20261206T091816Z"
       },
       "validation_18e": {
         "result": "PASS",
-        "timestamp_utc": "20261206T031141Z",
+        "timestamp_utc": "20261206T091816Z",
         "scenarios_verified": {
           "dimm": true,
           "media": true,
@@ -4329,7 +4498,7 @@
     "stage18f": {
       "validation": {
         "result": "PASS",
-        "timestamp_utc": "20261206T031239Z"
+        "timestamp_utc": "20261206T092002Z"
       },
       "checks_passed": "57/57"
     },
@@ -4339,13 +4508,28 @@
         "timestamp_utc": "20261206T031021Z"
       },
       "checks_passed": "29/29"
+    },
+    "stage18h_a": {
+      "validation": {
+        "result": "PASS",
+        "timestamp_utc": "20261206T091518Z"
+      },
+      "checks_passed": "34/34",
+      "plan_summary": {
+        "adds": 5,
+        "changes": 0,
+        "data_reads": 0,
+        "destroys": 0,
+        "replaces": 0
+      },
+      "aws_writes": 0
     }
   },
   "sot_questions": [
     {
       "question": "What address space exists?",
       "answerable": "YES",
-      "evidence": "53 prefixes under aggregate(s) ['10.0.0.0/8'] (RIR RFC 1918) + VRF DUB-FABRIC-UNDERLAY"
+      "evidence": "54 prefixes under aggregate(s) ['10.0.0.0/8'] (RIR RFC 1918) + VRF DUB-FABRIC-UNDERLAY"
     },
     {
       "question": "What is allocated?",
@@ -4360,7 +4544,7 @@
     {
       "question": "What is reserved?",
       "answerable": "YES",
-      "evidence": "reserved prefixes ['10.60.0.0/16', '10.70.0.0/16', '10.100.0.0/16', '10.110.0.0/16']; reserved IP ranges 10"
+      "evidence": "reserved prefixes ['10.60.0.0/16', '10.70.0.0/16', '10.100.0.0/16', '10.100.0.0/20', '10.110.0.0/16']; reserved IP ranges 10"
     },
     {
       "question": "What is utilisation?",
@@ -4370,17 +4554,17 @@
     {
       "question": "Who owns it?",
       "answerable": "YES",
-      "evidence": "native owner: devices 61/61, prefixes 53/53, racks 200/200; contacts 3"
+      "evidence": "native owner: devices 61/61, prefixes 54/54, racks 200/200; contacts 3"
     },
     {
       "question": "What service/environment uses it?",
       "answerable": "PARTIAL",
-      "evidence": "prefix/VLAN roles 52/53; prefix environment 53/53 {'simulated_lab': 53}; no service objects / service catalogue"
+      "evidence": "prefix/VLAN roles 53/54; prefix environment 54/54 {'simulated_lab': 54}; no service objects / service catalogue"
     },
     {
       "question": "Which site/location/rack/device?",
       "answerable": "YES",
-      "evidence": "devices placed; prefixes scoped 53/53"
+      "evidence": "devices placed; prefixes scoped 54/54"
     },
     {
       "question": "Which VLAN?",
@@ -4420,7 +4604,7 @@
     {
       "question": "Which automation mechanism?",
       "answerable": "YES",
-      "evidence": "devices 61/61; prefixes 53/53"
+      "evidence": "devices 61/61; prefixes 54/54"
     },
     {
       "question": "Can conflicts be prevented?",
@@ -4430,7 +4614,7 @@
     {
       "question": "Can allocation history be traced?",
       "answerable": "YES (no per-person actor)",
-      "evidence": "6467 changes, 1 user; journal 1360; change refs on 53 prefixes"
+      "evidence": "6468 changes, 1 user; journal 1360; change refs on 54 prefixes"
     },
     {
       "question": "Can release/reallocation be traced?",
@@ -4460,7 +4644,7 @@
       "component": "Prefix hierarchy & status semantics",
       "area": "IPAM",
       "expected": "containers=container, leaves=active, future=reserved, hierarchy consistent per VRF",
-      "current": "status {'container': 10, 'active': 39, 'reserved': 4}; containers marked active: []; pools: 1",
+      "current": "status {'container': 10, 'active': 39, 'reserved': 5}; containers marked active: []; pools: 1",
       "status": "IMPLEMENTED",
       "evidence": "ipam/prefixes status / is_pool / children",
       "risk": "Active /16 and /27 containers count as allocations and distort utilisation/available space",
@@ -4484,7 +4668,7 @@
       "component": "Prefix role / purpose",
       "area": "IPAM",
       "expected": "Every prefix has a role (mgmt, compute, storage, underlay-p2p, loopback, ...)",
-      "current": "roles defined 10; prefixes with role 52/53 (root 10.0.0.0/8 intentionally role-less); VLANs with role 10/10",
+      "current": "roles defined 10; prefixes with role 53/54 (root 10.0.0.0/8 intentionally role-less); VLANs with role 10/10",
       "status": "IMPLEMENTED",
       "evidence": "ipam/roles count=10; prefix.role / vlan.role",
       "risk": "Purpose only in free-text description; not queryable or enforceable",
@@ -4496,7 +4680,7 @@
       "component": "Prefix ownership / tenant / environment",
       "area": "IPAM",
       "expected": "Owner (tenant/contact) and environment per prefix",
-      "current": "owner 53/53; administrative_domain (owner group) 53/53; environment 53/53; lifecycle (native status) 53/53; change reference 53/53; role 52/53 (root intentionally role-less); environments {'simulated_lab': 53}; tenants 0 (tenancy NOT REQUIRED: single administrative domain = native owner group)",
+      "current": "owner 54/54; administrative_domain (owner group) 54/54; environment 54/54; lifecycle (native status) 54/54; change reference 54/54; role 53/54 (root intentionally role-less); environments {'simulated_lab': 54}; tenants 0 (tenancy NOT REQUIRED: single administrative domain = native owner group)",
       "status": "IMPLEMENTED",
       "evidence": "prefix.owner + owner.group; prefix custom field environment; prefix.status; change_ticket; 07-testing/raw/stage18d/18d0-*",
       "risk": "Single environment (simulated_lab): the field is ready for production/non-production when they exist",
@@ -4508,7 +4692,7 @@
       "component": "Prefix scope (site / location)",
       "area": "IPAM",
       "expected": "Prefixes scoped to site/location",
-      "current": "prefixes with scope 53/53",
+      "current": "prefixes with scope 54/54",
       "status": "IMPLEMENTED",
       "evidence": "prefix.scope_type / scope_id",
       "risk": "Site/location association of address space not answerable",
@@ -4580,7 +4764,7 @@
       "component": "Reservation semantics",
       "area": "IPAM",
       "expected": "Reserved prefixes AND reserved IP ranges / IPs (gateways, VIPs, DHCP)",
-      "current": "reserved prefixes ['10.60.0.0/16', '10.70.0.0/16', '10.100.0.0/16', '10.110.0.0/16']; reserved IP ranges 10 (gateway/infra .1-.9, not utilised)",
+      "current": "reserved prefixes ['10.60.0.0/16', '10.70.0.0/16', '10.100.0.0/16', '10.100.0.0/20', '10.110.0.0/16']; reserved IP ranges 10 (gateway/infra .1-.9, not utilised)",
       "status": "IMPLEMENTED",
       "evidence": "ipam/ip-ranges count=10; reserved prefixes",
       "risk": "Gateway/infra addresses can be handed out by next-available",
@@ -4616,7 +4800,7 @@
       "component": "Allocation / release / reuse history",
       "area": "IPAM",
       "expected": "Every allocation and release traceable",
-      "current": "object changes 6467; IP deletes logged 250",
+      "current": "object changes 6468; IP deletes logged 250",
       "status": "IMPLEMENTED",
       "evidence": "core/object-changes; T08/T09 10/10 traced",
       "risk": "Single API user -> no per-person attribution; no change ticket on IPAM objects",
@@ -4904,7 +5088,7 @@
       "component": "Change log",
       "area": "Governance",
       "expected": "Immutable change history with actor",
-      "current": "6467 changes, 1 user(s), 3760 requests",
+      "current": "6468 changes, 1 user(s), 3761 requests",
       "status": "PARTIAL",
       "evidence": "core/object-changes",
       "risk": "One shared API identity: who changed what is not attributable to a person",
@@ -4964,7 +5148,7 @@
       "component": "Cloud sync fields",
       "area": "Cloud",
       "expected": "aws_sync_state / terraform_managed reflect reality",
-      "current": "aws_sync_state 0/53; terraform_managed on devices 16/61",
+      "current": "aws_sync_state 1/54; terraform_managed on devices 16/61",
       "status": "FUTURE",
       "evidence": "terraform/ not validated",
       "risk": "-",
@@ -5055,18 +5239,6 @@
       "action": "-",
       "priority": "P1",
       "stage": "done"
-    },
-    {
-      "component": "BFC",
-      "area": "Operations",
-      "expected": "Executable workflow with evidence of state transitions",
-      "current": "0 occurrences in working tree, _local and git history; no project definition",
-      "status": "UNDEFINED",
-      "evidence": "live API + repository search",
-      "risk": "Cannot implement an undefined term",
-      "action": "Define term with stakeholder before any work",
-      "priority": "P1 (blocked)",
-      "stage": "BLOCKED (undefined)"
     },
     {
       "component": "Morpheus-style readiness gate",
@@ -5165,10 +5337,22 @@
       "stage": "done"
     },
     {
+      "component": "BFC",
+      "area": "Routing",
+      "expected": "Architectural meaning defined and represented in the SoT",
+      "current": "Defined at an abstract level as a brick-based Clos core/fabric architecture; represented by the BRK-B01 spine/ToR brick (loopbacks, /31 links, private ASNs, underlay VRF, traced cabling). Single brick; inter-brick core tier not modelled; proprietary implementation details intentionally excluded; not a reproduction of any provider's internal architecture",
+      "status": "PARTIAL",
+      "evidence": "BRK-B01 fabric objects + 03-architecture documentation",
+      "risk": "Overclaiming risk if presented as a provider standard; public text uses the generic abstraction only",
+      "action": "Keep the generic abstraction; model a second brick / inter-brick core tier only if the research scope requires it",
+      "priority": "P2",
+      "stage": "abstraction (18A term; generic Clos model)"
+    },
+    {
       "component": "Change references on governed objects",
       "area": "Governance",
       "expected": "Each governed change carries a change reference",
-      "current": "prefixes with change_ticket 53/53; change_ticket object types ['dcim.device', 'circuits.circuit', 'ipam.asn', 'ipam.aggregate', 'ipam.prefix', 'ipam.iprange', 'dcim.rack', 'ipam.vlan', 'dcim.cable', 'ipam.ipaddress', 'dcim.powerpanel', 'dcim.powerfeed', 'dcim.coolingsource', 'dcim.coolingfeed']",
+      "current": "prefixes with change_ticket 54/54; change_ticket object types ['dcim.device', 'circuits.circuit', 'ipam.asn', 'ipam.aggregate', 'ipam.prefix', 'ipam.iprange', 'dcim.rack', 'ipam.vlan', 'dcim.cable', 'ipam.ipaddress', 'dcim.powerpanel', 'dcim.powerfeed', 'dcim.coolingsource', 'dcim.coolingfeed']",
       "status": "IMPLEMENTED",
       "evidence": "extras/custom-fields change_ticket; object custom_fields",
       "risk": "Changes cannot be tied to an approved change",
@@ -5312,10 +5496,9 @@
   "status_summary": {
     "IMPLEMENTED": 52,
     "MISSING": 3,
-    "PARTIAL": 12,
+    "PARTIAL": 13,
     "NOT REQUIRED": 1,
-    "FUTURE": 3,
-    "UNDEFINED": 1
+    "FUTURE": 3
   },
   "maturity_scorecard": [
     {
@@ -5357,7 +5540,7 @@
       "domain": "Operations",
       "level": 3,
       "why": "Controlled: executable failure -> J5-style priority TT -> Break-Fix -> authorised replacement -> validation -> readiness gate -> return-to-service workflow, exercised in 4 scenarios (DIMM, storage media, network link, PSU) with compare-and-set transitions, read-back on every write, one journal entry per transition, replacement blocked without explicit authorisation, duplicate-event suppression and verified idempotency (second apply = 0 writes). SIMULATED: synthetic monitoring fixture, simulated J5-style TT in the SoT (no ITSM), SIMULATED_REMEDIATION.",
-      "why_not_higher": "Not 4: events come from a deterministic fixture (no live monitoring), tickets are simulated in the SoT (no ITSM integration), workflows run on demand (not event-driven), single shared API identity, BFC undefined.",
+      "why_not_higher": "Not 4: events come from a deterministic fixture (no live monitoring), tickets are simulated in the SoT (no ITSM integration), workflows run on demand (not event-driven), single shared API identity.",
       "next_level_requires": "Live monitoring source -> event rules/webhooks -> TT; external ITSM; per-operator identity."
     },
     {
@@ -5377,9 +5560,9 @@
     {
       "domain": "Cloud Integration",
       "level": 1,
-      "why": "Basic: Stage 18G validated NetBox -> Terraform intent contract (read-only export, overlap-free AWS child 10.100.0.0/20 of the reserved 10.100.0.0/16, Terraform fmt/validate/test with a mocked provider); aws_sync_state/terraform_managed fields defined.",
-      "why_not_higher": "Not 2: no AWS object exists (no validated plan against AWS, no apply), sync state unpopulated.",
-      "next_level_requires": "Stage 18H AWS VPC IPAM from the validated intent, then 18I reconciliation."
+      "why": "Basic: NetBox -> Terraform intent contract (18G); 18H-A reserved the AWS child 10.100.0.0/20 in NetBox first (aws_sync_state=pending), read-only AWS preflight (no overlap) and a real saved Terraform plan validated against policy (ADD-only IPAM / pools / pool CIDRs, 0 destroy / modify, 0 VPCs); AWS writes 0.",
+      "why_not_higher": "Not 2: no AWS object exists (plan validated, not applied); NetBox <-> AWS synchronisation and reconciliation not exercised.",
+      "next_level_requires": "Stage 18H-B apply after review, then 18I read-only reconciliation."
     },
     {
       "domain": "Monitoring/Observability",
@@ -5404,25 +5587,40 @@
     }
   ],
   "bfc": {
-    "status": "UNDEFINED",
-    "repository_definition": "No authoritative project definition exists.",
+    "status": "PARTIAL",
+    "historical_status": "UNDEFINED (Stage 18A audit; historical evidence unchanged)",
+    "private_research_interpretation": "BFC is associated with a brick-based data-centre core/fabric architecture.",
+    "public_project_abstraction": "brick-based Clos core/fabric architecture inspired by hyperscale data-centre design",
+    "implemented_as": "generic brick-based Clos fabric abstraction: brick BRK-B01 (spine/ToR, /32 loopbacks, /31 links, private ASNs, underlay VRF, traced cabling)",
+    "why_partial": [
+      "meaning defined at an abstract level only",
+      "single brick; no inter-brick core tier modelled",
+      "proprietary implementation details intentionally excluded",
+      "not intended to reproduce any provider's internal architecture"
+    ],
+    "not_claimed": "BFC is not presented as a public AWS product or public AWS standard.",
     "occurrences_working_tree": [
-      "03-architecture/stage18b-before-after.md:27",
+      "03-architecture/stage18b-before-after.md:7",
+      "03-architecture/stage18b-before-after.md:8",
+      "03-architecture/stage18b-before-after.md:31",
+      "05-automation/74-stage18h-a-final-validation.py:8",
+      "05-automation/74-stage18h-a-final-validation.py:31",
+      "05-automation/74-stage18h-a-final-validation.py:276",
       "07-testing/processed/professional-ipam-audit-18a-baseline.json:1187",
       "07-testing/processed/professional-ipam-audit-18a-baseline.json:1917",
       "07-testing/processed/professional-ipam-audit-18a-baseline.json:2073",
       "07-testing/processed/professional-ipam-audit-18a-baseline.json:2111"
     ],
     "occurrences_git_history": [
+      "eb5e013 IPAM checkpoint 18G - Terraform source-of-truth integration foundation",
       "b13bbc0 IPAM checkpoint 18F - physical media optical transport and DCI model",
       "76d0e2b IPAM checkpoint 18DE - operational break-fix remediation and readiness workflows",
       "e07d401 IPAM checkpoint 18C - complete physical DCIM power cooling and validation",
       "6cb07e2 IPAM checkpoint 18B - professional IPAM governance implementation",
       "7788ac2 IPAM checkpoint 17B - complete T01-T10 evidence freeze and professional SoT audit"
     ],
-    "origin_of_term": "Introduced in the project owner's Stage 18A operations checklist; not defined there.",
-    "terminology_review": "Per the project owner's review (2026-12-03), 'BFC' is not treated as an AWS IPAM/DCIM or operational ticketing capability. Known unrelated meanings noted by the project owner: Backpressure Flow Control (data-centre congestion-control research); brownfield connectivity (industrial/OT integration concept). Neither is adopted.",
-    "decision": "Do not implement until the project defines a specific operational meaning."
+    "origin_of_term": "Introduced in the project owner's Stage 18A operations checklist.",
+    "decision": "Public text uses the generic abstraction; the literal acronym is kept only for traceability. Maturity scores are not changed by this classification."
   },
   "wireless_classification": "FUTURE / P2 (optional 18C demonstrator): operational wireless domain, never in the Spine/ToR fabric",
   "stage_plan": [

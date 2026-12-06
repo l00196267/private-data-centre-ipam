@@ -1,0 +1,123 @@
+{
+  "aws_writes": 0,
+  "checks": {
+    "add_only": true,
+    "destroy_zero": true,
+    "hybrid_parent_never_delegated": true,
+    "ipam_tier_advanced": true,
+    "modify_existing_zero": true,
+    "no_drift_on_existing_objects": true,
+    "only_generic_academic_tags": true,
+    "plan_has_changes": true,
+    "replace_zero": true,
+    "top_level_pool_is_netbox_reserved_child": true,
+    "unexpected_resource_types_zero": true,
+    "vpc_count_at_most_one": true
+  },
+  "plan_file": "terraform/aws-vpc-ipam/18h-a.tfplan (local only, git-ignored)",
+  "planned_vpc_count": 0,
+  "redaction": "no account ID, ARN or provider configuration recorded",
+  "resource_types": [
+    "aws_vpc_ipam",
+    "aws_vpc_ipam_pool",
+    "aws_vpc_ipam_pool_cidr"
+  ],
+  "resources": [
+    {
+      "actions": [
+        "create"
+      ],
+      "address": "aws_vpc_ipam.hybrid",
+      "cidr": null,
+      "locale": null,
+      "netmask_length": null,
+      "tags_all": {
+        "Environment": "simulated-lab",
+        "ManagedBy": "Terraform",
+        "Project": "Private-Data-Centre-IPAM",
+        "Purpose": "hybrid-ipam-research",
+        "SourceOfTruth": "NetBox",
+        "Stage": "18H"
+      },
+      "tier": "advanced",
+      "type": "aws_vpc_ipam"
+    },
+    {
+      "actions": [
+        "create"
+      ],
+      "address": "aws_vpc_ipam_pool.regional",
+      "cidr": null,
+      "locale": "eu-west-1",
+      "netmask_length": null,
+      "tags_all": {
+        "Environment": "simulated-lab",
+        "ManagedBy": "Terraform",
+        "Name": "ipam-regional-eu-west-1",
+        "Project": "Private-Data-Centre-IPAM",
+        "Purpose": "hybrid-ipam-research",
+        "SourceOfTruth": "NetBox",
+        "Stage": "18H"
+      },
+      "tier": null,
+      "type": "aws_vpc_ipam_pool"
+    },
+    {
+      "actions": [
+        "create"
+      ],
+      "address": "aws_vpc_ipam_pool.top_level",
+      "cidr": null,
+      "locale": "None",
+      "netmask_length": null,
+      "tags_all": {
+        "Environment": "simulated-lab",
+        "ManagedBy": "Terraform",
+        "Name": "ipam-top-hybrid-cloud",
+        "Project": "Private-Data-Centre-IPAM",
+        "Purpose": "hybrid-ipam-research",
+        "SourceOfTruth": "NetBox",
+        "Stage": "18H"
+      },
+      "tier": null,
+      "type": "aws_vpc_ipam_pool"
+    },
+    {
+      "actions": [
+        "create"
+      ],
+      "address": "aws_vpc_ipam_pool_cidr.regional",
+      "cidr": null,
+      "locale": null,
+      "netmask_length": 20,
+      "tags_all": null,
+      "tier": null,
+      "type": "aws_vpc_ipam_pool_cidr"
+    },
+    {
+      "actions": [
+        "create"
+      ],
+      "address": "aws_vpc_ipam_pool_cidr.top_level",
+      "cidr": "10.100.0.0/20",
+      "locale": null,
+      "netmask_length": null,
+      "tags_all": null,
+      "tier": null,
+      "type": "aws_vpc_ipam_pool_cidr"
+    }
+  ],
+  "result": "PASS",
+  "stage": "18H-A13",
+  "summary": {
+    "adds": 5,
+    "changes": 0,
+    "data_reads": 0,
+    "destroys": 0,
+    "replaces": 0
+  },
+  "terraform_apply": false,
+  "terraform_version": "1.17.2",
+  "timestamp_utc": "20261206T091628Z",
+  "unexpected_resource_types": []
+}

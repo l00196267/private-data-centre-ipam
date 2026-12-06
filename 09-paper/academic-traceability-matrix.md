@@ -6,7 +6,7 @@ area names of the placement project; official ATU learning-outcome texts are not
 `09-paper/00-ALIGNMENT-PLAN.md` §4 (Ch1 Introduction … Ch8 Conclusion); they will be renamed to the exact ATU headings
 once the template is added.*
 
-Statuses: IMPLEMENTED · PARTIAL · PLANNED · FUTURE · NOT APPLICABLE. Objectives O1–O8: `01-planning/aim-objectives.md`.
+Statuses: IMPLEMENTED · PARTIAL · PLANNED · FUTURE · NOT APPLICABLE (· PLAN_VALIDATED / PLANNED: a real Terraform plan was produced and checked against policy, but nothing was applied). Objectives O1–O8: `01-planning/aim-objectives.md`.
 
 | ATU AREA | ACADEMIC CONCEPT | PROJECT OBJECTIVE | ARTIFACT COMPONENT | IMPLEMENTATION EVIDENCE | EXPERIMENT / VALIDATION | RESULT | PAPER SECTION | STATUS |
 |---|---|---|---|---|---|---|---|---|
@@ -24,8 +24,8 @@ Statuses: IMPLEMENTED · PARTIAL · PLANNED · FUTURE · NOT APPLICABLE. Objecti
 | Infrastructure as Code | Declared state / idempotency | O4, O8 | gated Python reconcilers | `05-automation/` 18B–18F | verify / idempotency runs | 0 writes on re-run | Ch5 Implementation | IMPLEMENTED |
 | Infrastructure as Code | Reproducibility | O7 reproducibility | rebuild from SoT | T10 scripts | T10 | 2 cold builds identical; re-apply created 0 | Ch6 | IMPLEMENTED |
 | Infrastructure as Code | Terraform | reproducible hybrid extension | `terraform/` (intent contract, validation module, root) | Stage 18G: `05-automation/69-…export.py`, `terraform/modules/hybrid-ipam-intent/` | 70 final validation: fmt, validate, `terraform test` ×2 (16 + 4 runs), export ×2 byte-identical, 0 NetBox writes | PASS | Ch5 Implementation | IMPLEMENTED (no AWS resources) |
-| Hybrid Cloud | Private DC hybrid reservation → governed AWS child | private / cloud address coordination | NetBox `10.100.0.0/16` reserved, role Hybrid Cloud; child `10.100.0.0/20` (lowest aligned free) | NetBox prefix id 7; `terraform/intent/hybrid-ipam-intent.json` | 18G export validation (15 checks, all VRFs) | PASS, overlap-free; child not yet recorded in NetBox | Ch4 Hybrid extension | IMPLEMENTED (intent only) |
-| Hybrid Cloud | Central cloud IP governance | private / cloud address coordination | AWS VPC IPAM | Stage 18H | pending | - | Hybrid Extension | PLANNED |
+| Hybrid Cloud | Private DC hybrid reservation → governed AWS child | private / cloud address coordination | NetBox `10.100.0.0/16` reserved, role Hybrid Cloud; child `10.100.0.0/20` (lowest aligned free) reserved in NetBox before any AWS use | NetBox prefix id 7 (parent) and id 90 (child, `CHG-18H-A-AWS-IPAM-RESERVATION`); `terraform/intent/hybrid-ipam-intent.json` (netbox_state reserved, aws_state not_provisioned) | 18G export validation; 18H-A reservation gate (first apply 1 write, second apply 0, read-back, invariants) | PASS, overlap-free in NetBox and in AWS eu-west-1 | Ch4 Hybrid extension | IMPLEMENTED (NetBox reservation; AWS not provisioned) |
+| Hybrid Cloud | Central cloud IP governance | private / cloud address coordination | AWS VPC IPAM (Advanced tier: private scope → top-level pool → regional pool eu-west-1; 0 VPCs by default) | `terraform/aws-vpc-ipam/`; `03-architecture/stage18h-aws-vpc-ipam.md` | 18H-A: read-only AWS preflight, cost ESTIMATE, real saved plan analysed (ADD-only, 0 destroy, 0 modify, 0 unexpected); 74 final validation | plan validated; AWS writes 0; apply pending review (18H-B) | Hybrid Extension | PLAN_VALIDATED / PLANNED |
 | Hybrid Cloud | Reconciliation | drift / conflict detection | NetBox ↔ AWS read-only reconcile | Stage 18I (script 45 draft) | pending | - | Hybrid Extension | PLANNED |
 | Placement | Source of Truth | O2 | NetBox 4.7.1 on Docker | `04-lab/`; audit 52 | audit 52 | IPAM 4, DCIM 3, Operations 3; P0 open 0 | Ch4 / Ch5 | IMPLEMENTED |
 | Placement | Python API automation | O4 | `05-automation/` | engine + stage scripts | unit tests (18C–18F) | all PASS | Ch5 | IMPLEMENTED |

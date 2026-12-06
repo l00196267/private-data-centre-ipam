@@ -6,7 +6,7 @@ NetBox owns address intent. Terraform consumes validated intent. Terraform does 
 NetBox (SoT) --GET only--> 05-automation/69-stage18g-hybrid-intent-export.py --fail closed-->
     intent/hybrid-ipam-intent.json (contract hybrid-ipam-intent/v1, schema intent/hybrid-ipam-intent.schema.json)
         --> modules/hybrid-ipam-intent (provider-less re-validation, typed outputs, SoT tags)
-            --> aws-vpc-ipam (AWS VPC IPAM design; NOT applied - Stage 18H)
+            --> aws-vpc-ipam (AWS VPC IPAM design; real plan in 18H-A, NOT applied - apply is 18H-B)
 ```
 
 | Path | Role |

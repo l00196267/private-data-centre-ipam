@@ -1,0 +1,25 @@
+{
+  "approved_change": "CHG-18H-A-AWS-IPAM-RESERVATION",
+  "authorised_additions": [
+    {
+      "change_reference": "CHG-18H-A-AWS-IPAM-RESERVATION",
+      "id": 90,
+      "prefix": "10.100.0.0/20"
+    }
+  ],
+  "brownfield_sha256": "4f7ac1e4f19c2a7ddb1a4eb1b347a5b7a4a668f84d78d172d7435ba074a8ac55",
+  "canonical_address_set_sha256": "c01f9570e4ad805d681322294f5d35b0c0a4df6afbcf3b37b584559db9c1a286",
+  "changelog_deletes": 291,
+  "changelog_total": 6468,
+  "evolves_from": {
+    "artifact": "18d-r2-baseline-20261205T101559Z.json",
+    "note": "immutable; not rewritten",
+    "protected_sha256": "8d8ba2474aa23ca79db66769b2fcbf71ca0ac690dfa10f875ca314ce2e139fd5"
+  },
+  "ip_address_count": 221,
+  "prefix_count": 54,
+  "prefixes_semantic_raw_sha256": "a9c0d632fba186fc",
+  "protected_sha256_minus_authorised": "8d8ba2474aa23ca79db66769b2fcbf71ca0ac690dfa10f875ca314ce2e139fd5",
+  "record": "post-reservation approved NetBox baseline (Stage 18H-A)",
+  "timestamp_utc": "20261206T084749Z"
+}

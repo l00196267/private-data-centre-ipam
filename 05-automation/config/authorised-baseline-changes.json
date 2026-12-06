@@ -1,0 +1,24 @@
+{
+  "purpose": "Register of explicitly approved changes to the protected NetBox address space after the immutable 18D-r2 baseline. The baseline artifact is never rewritten; validators compare the protected state minus these exact, approved additions with it, and report the additions separately. An addition that differs in any semantic field (CIDR, VRF, status, role, scope, is_pool, mark_utilized, tenant) is NOT authorised and fails the invariant.",
+  "baseline_artifact_glob": "07-testing/raw/stage18d/18d-r2-baseline-*.json",
+  "changes": [
+    {
+      "change_reference": "CHG-18H-A-AWS-IPAM-RESERVATION",
+      "stage": "18H-A",
+      "approved": "Stage 18H-A instruction (project owner), 2026-12-06: the only NetBox write permitted in 18H-A",
+      "kind": "prefix_addition",
+      "semantic": {
+        "prefix": "10.100.0.0/20",
+        "vrf": null,
+        "status": "reserved",
+        "role_slug": "hybrid",
+        "scope_type": "dcim.site",
+        "scope_slug": "dub-private-dc",
+        "is_pool": false,
+        "mark_utilized": false,
+        "tenant": null
+      },
+      "parent": "10.100.0.0/16"
+    }
+  ]
+}

@@ -1,20 +1,22 @@
-# Bounded AWS VPC IPAM design - interface prepared in Stage 18G, NOT applied (apply belongs to Stage 18H and needs review).
+# Bounded AWS VPC IPAM design - Stage 18H-A: real plan only, NOT applied (apply = Stage 18H-B, after review).
 #
 #   NetBox (private DC source of truth)
 #     10.100.0.0/16  status=reserved role=hybrid          (stays in NetBox; never delegated as a whole)
-#       -> AWS child selected by the read-only exporter    (validated, overlap-free; module.intent.aws_allocation_cidr)
+#       -> 10.100.0.0/20 reserved IN NETBOX first (18H-A, CHG-18H-A-AWS-IPAM-RESERVATION), then exported
+#          by the read-only exporter (validated, overlap-free; module.intent.aws_allocation_cidr)
 #   AWS VPC IPAM (Advanced tier - private IPv4 pools are not in Free tier)
 #     top-level pool   = AWS child                         (private scope, locale = none)
 #     regional pool    /regional_pool_netmask from it      (locale = intent region)
-#     VPC allocations  /24 each, chosen by IPAM            (no hand-picked CIDRs)
+#     VPC allocation   0 by default, 1 empty /24 maximum   (no hand-picked CIDRs; no workloads)
 #
-# Cost (18H): Advanced tier bills per ACTIVE IP managed per hour. The PoC VPCs are empty (no ENIs = no active IPs), but
-# IPAM discovery also counts active IPs of existing VPCs in the operating region. Destroy after evidence capture.
+# Cost: Advanced tier bills per ACTIVE IP managed per hour (IP on an ENI attached to a resource). Pools and an empty VPC
+# add no active IPs, but IPAM also counts active IPs of existing VPCs in the operating region (see 18H-A preflight).
+# No application workloads or virtual machines are part of this artifact.
 
 data "aws_region" "current" {}
 
 resource "aws_vpc_ipam" "hybrid" {
-  description = "Hybrid IPAM PoC - delegated block from private DC NetBox"
+  description = "Hybrid IPAM research - child reserved in private DC NetBox"
   tier        = "advanced"
 
   operating_regions {

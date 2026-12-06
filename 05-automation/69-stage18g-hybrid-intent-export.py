@@ -8,6 +8,10 @@ Stage 18G - READ-ONLY NetBox -> Terraform hybrid address-intent export (the cont
 * Child selection (18G-4): the AWS child is NOT the whole hybrid parent. It is the lowest-addressed aligned /prefix_length
   inside the parent that overlaps no NetBox prefix, IP range or IP address in ANY VRF (the parent itself and its supernets
   excepted). Deterministic: same NetBox state + same policy -> byte-identical intent file.
+* Stage 18H-A (reservation mode): once NetBox holds the approved child reservation (role hybrid, global table, inside the
+  parent, custom field change_ticket = policy change_reference) the exporter exports THAT reservation instead of a candidate,
+  re-validates it (status reserved, aligned, policy length, environment, overlap-free in every VRF, equal to what the
+  selection policy would choose) and records netbox_state=reserved. Lifecycle: NetBox reservation -> intent -> Terraform -> AWS.
 * Fail closed: if any check fails the intent file is NOT written (and --check exits non-zero).
 * The intent file has no timestamp (determinism); run metadata goes to the evidence file.
 
@@ -33,6 +37,8 @@ INTENT_FILE = PROJECT / "terraform" / "intent" / "hybrid-ipam-intent.json"
 RAW = PROJECT / "07-testing" / "raw" / "stage18g"
 LOGS = PROJECT / "08-evidence" / "logs" / "stage18g"
 CONTRACT = "hybrid-ipam-intent/v1"
+# NetBox custom field aws_sync_state -> contract aws_state (no reservation yet -> not_provisioned)
+AWS_STATE = {None: "not_provisioned", "pending": "not_provisioned", "synced": "provisioned", "drift": "drift", "error": "error"}
 
 
 # ===================================================================== pure logic (offline-testable)
@@ -82,8 +88,9 @@ def validate_and_select(policy, prefixes, ranges, ips, aggregates):
     L, lo, hi = aws.get("prefix_length"), aws.get("min_prefix_length"), aws.get("max_prefix_length")
     checks["policy_prefix_length_in_bounds"] = all(isinstance(x, int) for x in (L, lo, hi)) and lo <= L <= hi <= 32
 
-    # ---- parent
-    cands = [p for p in prefixes if _slug(p.get("role")) == par.get("role") and p.get("vrf") is None]
+    # ---- parent: the top-most global prefix with the governed role (an approved child reservation carries the same role)
+    hyb = [p for p in prefixes if _slug(p.get("role")) == par.get("role") and p.get("vrf") is None and _net(p["prefix"]).version == 4]
+    cands = [p for p in hyb if not any(q is not p and _net(p["prefix"]).subnet_of(_net(q["prefix"])) for q in hyb)]
     det["parent_candidates"] = [p["prefix"] for p in cands]
     checks["parent_exists_and_unique"] = len(cands) == 1
     parent = cands[0] if len(cands) == 1 else None
@@ -98,12 +105,21 @@ def validate_and_select(policy, prefixes, ranges, ips, aggregates):
     agg = [a["prefix"] for a in aggregates]
     checks["parent_inside_governed_aggregate"] = bool(pnet) and par.get("aggregate") in agg and pnet.subnet_of(_net(par["aggregate"]))
 
-    # ---- occupancy (every VRF): everything except the parent itself and its supernets
+    # ---- approved NetBox child reservation (Stage 18H-A), identified by governed role + change reference
+    res_ref = policy.get("change_reference")
+    reserved = [p for p in hyb if pnet and p is not parent and _net(p["prefix"]).subnet_of(pnet)
+                and _cfv(p, "change_ticket") == res_ref]
+    det["netbox_reservations"] = [p["prefix"] for p in reserved]
+    checks["netbox_reservation_unique_or_absent"] = len(reserved) <= 1
+    rchild = reserved[0] if len(reserved) == 1 else None
+    det["mode"] = "netbox_reservation" if rchild else "candidate"
+
+    # ---- occupancy (every VRF): everything except the parent itself, its supernets and the approved reservation
     occupied = []
     if pnet:
         for p in prefixes:
             n = _net(p["prefix"])
-            if p is parent or (n.version == 4 and pnet.subnet_of(n) and n != pnet) or n.version != 4:
+            if p is parent or p is rchild or (n.version == 4 and pnet.subnet_of(n) and n != pnet) or n.version != 4:
                 continue
             occupied.append((n, f"prefix {p['prefix']} vrf={(p.get('vrf') or {}).get('name')} role={_slug(p.get('role'))}"))
         for r in ranges:
@@ -122,6 +138,15 @@ def validate_and_select(policy, prefixes, ranges, ips, aggregates):
             if not any(n.overlaps(c) for n, _ in occupied):
                 child = c
                 break
+    det["policy_selection"] = str(child) if child else None
+    if rchild:
+        rnet = _net(rchild["prefix"])
+        checks["reservation_status_reserved"] = rchild["status"]["value"] == "reserved"
+        checks["reservation_aligned_canonical"] = str(rnet) == rchild["prefix"]
+        checks["reservation_length_equals_policy"] = rnet.prefixlen == L
+        checks["reservation_environment_matches_policy"] = _cfv(rchild, "environment") == policy.get("environment")
+        checks["reservation_equals_policy_selection"] = child is not None and rnet == child
+        child = rnet
     det["selected_child"] = str(child) if child else None
     checks["child_selected_from_free_space"] = child is not None
     checks["child_strictly_inside_parent"] = bool(child) and child.subnet_of(pnet) and child != pnet
@@ -140,7 +165,7 @@ def validate_and_select(policy, prefixes, ranges, ips, aggregates):
     dci_ips = [i for i in ips if str((((i.get("assigned_object") or {}).get("device") or {}).get("name") or "")).startswith("sim-")]
     cls["dci_18f"] = {"ip_addresses": len(dci_ips), "overlap": bool(child) and any(_iface_net(i["address"]).overlaps(child) for i in dci_ips),
                       "note": "Stage 18F DCI objects carry no IP addressing"}
-    other_reserved = [_net(p["prefix"]) for p in prefixes if p["status"]["value"] == "reserved" and p is not parent]
+    other_reserved = [_net(p["prefix"]) for p in prefixes if p["status"]["value"] == "reserved" and p is not parent and p is not rchild]
     cls["reserved_infrastructure_blocks"] = {"prefixes": len(other_reserved),
                                              "overlap": bool(child) and any(n.overlaps(child) for n in other_reserved)}
     det["protected_classes"] = cls
@@ -161,7 +186,10 @@ def validate_and_select(policy, prefixes, ranges, ips, aggregates):
                           "role": _slug(parent.get("role")), "vrf": None},
         "aws_allocation": {"cidr": str(child), "prefix_length": child.prefixlen, "region": region,
                            "selection_policy": aws.get("selection_policy"),
-                           "recorded_in_netbox": False},
+                           "recorded_in_netbox": rchild is not None,
+                           "netbox_id": rchild["id"] if rchild else None,
+                           "netbox_state": "reserved" if rchild else "candidate",
+                           "aws_state": AWS_STATE.get(_cfv(rchild, "aws_sync_state") if rchild else None, "unknown")},
         "validation": {"result": "PASS", "checks_passed": len(checks), "checks_total": len(checks),
                        "overlap_free": True, "validator": "05-automation/69-stage18g-hybrid-intent-export.py"},
         "source_state_fingerprint": det["fingerprint"],
@@ -178,6 +206,7 @@ def render(intent):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--check", action="store_true", help="validate and compare with the committed intent; write no intent")
+    ap.add_argument("--evidence-stage", default="18g", choices=["18g", "18h"], help="evidence folder / name prefix")
     args = ap.parse_args()
 
     sys.path.insert(0, str(HERE))
@@ -216,6 +245,7 @@ def main():
         out(f"  {'PASS' if v else 'FAIL'}  {k}")
     out(f"parent candidates : {det['parent_candidates']}")
     out(f"inside parent     : {det['existing_allocations_inside_parent'] or 'nothing allocated'}")
+    out(f"mode              : {det['mode']}  reservations={det['netbox_reservations']}")
     out(f"selected child    : {det['selected_child']}  overlaps={det['child_overlaps']}")
     out(f"fingerprint       : {det['fingerprint']}")
 
@@ -235,19 +265,21 @@ def main():
     out(f"intent sha256     : {sha}  ({'unchanged' if identical else 'new/changed'} vs file on disk before run)")
     out(f"RESULT: {result}")
 
-    RAW.mkdir(parents=True, exist_ok=True)
-    LOGS.mkdir(parents=True, exist_ok=True)
-    name = f"18g-export-{'check' if args.check else 'write'}-{stamp}"
-    ev = {"stage": "18G", "step": "netbox-read-only-intent-export", "mode": "check" if args.check else "write",
+    raw = RAW.parent / f"stage{args.evidence_stage}"
+    logs = LOGS.parent / f"stage{args.evidence_stage}"
+    raw.mkdir(parents=True, exist_ok=True)
+    logs.mkdir(parents=True, exist_ok=True)
+    name = f"{args.evidence_stage}-export-{'check' if args.check else 'write'}-{stamp}"
+    ev = {"stage": args.evidence_stage.upper(), "step": "netbox-read-only-intent-export", "mode": "check" if args.check else "write",
           "timestamp_utc": stamp, "result": result, "checks": checks, "details": det,
           "intent_file": str(INTENT_FILE.relative_to(PROJECT)).replace("\\", "/"), "intent_sha256": sha,
           "intent_identical_to_previous_file": identical, "intent_written": ok and not args.check,
           "netbox": {"object_changes_before": oc_before, "object_changes_after": oc_after, "deletes": del_before,
                      "prefixes": len(prefixes), "ip_ranges": len(ranges), "ip_addresses": len(ips)},
           "http_methods_allowed": ["GET", "HEAD", "OPTIONS"]}
-    (RAW / f"{name}.json").write_text(json.dumps(ev, indent=2, sort_keys=True) + "\n", encoding="utf-8")
-    (LOGS / f"{name}.txt").write_text("\n".join(log) + "\n", encoding="utf-8")
-    out(f"Evidence: 07-testing/raw/stage18g/{name}.json")
+    (raw / f"{name}.json").write_text(json.dumps(ev, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+    (logs / f"{name}.txt").write_text("\n".join(log) + "\n", encoding="utf-8")
+    out(f"Evidence: 07-testing/raw/stage{args.evidence_stage}/{name}.json")
     sys.exit(0 if ok else 1)
 
 

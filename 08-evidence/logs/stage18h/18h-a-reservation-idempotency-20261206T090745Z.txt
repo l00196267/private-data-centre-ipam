@@ -1,0 +1,22 @@
+================================================================================================
+Stage 18H-A | NetBox child reservation 10.100.0.0/20 under 10.100.0.0/16 | CHG-18H-A-AWS-IPAM-RESERVATION | mode=idempotency | 20261206T090745Z
+================================================================================================
+  PASS  child_exists_with_desired_semantics
+  PASS  safety_checks_pass_in_reservation_mode
+  PASS  protected_state_equals_r2_baseline
+  PASS  t01_t10_canonical_ok
+mode=netbox_reservation selected=10.100.0.0/20 existing=[90]
+child already in desired state -> 0 writes
+  PASS  t01_t10_canonical_unchanged
+  PASS  delete_count_unchanged
+  PASS  ip_count_unchanged
+  PASS  preexisting_ips_unchanged
+  PASS  brownfield_unchanged
+  PASS  protected_unchanged_vs_r2_baseline_minus_authorised
+  PASS  cable_count_unchanged
+  PASS  child_present_exactly_once
+  PASS  read_back_matches_desired
+  PASS  read_back_is_authorised_addition
+  PASS  safety_checks_pass_reservation_mode
+  PASS  changelog_delta_equals_writes
+writes=0  RESULT: PASS

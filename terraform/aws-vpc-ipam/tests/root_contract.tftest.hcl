@@ -1,4 +1,4 @@
-# Stage 18G - root-module tests with a MOCKED AWS provider: no credentials, no API call, no state, nothing created.
+# Stage 18G / 18H-A - root-module tests with a MOCKED AWS provider: no credentials, no API call, no state, nothing created.
 # They prove that the CIDR Terraform would hand to AWS VPC IPAM is the validated NetBox child, never the whole parent.
 
 mock_provider "aws" {
@@ -25,8 +25,34 @@ run "committed_intent_drives_top_level_pool" {
     error_message = "region and allocation sizes must follow the intent and the bounded defaults"
   }
   assert {
-    condition     = length(aws_vpc.test) == 2
-    error_message = "bounded design: two empty test VPCs (18H)"
+    condition     = length(aws_vpc.test) == 0
+    error_message = "bounded design: 0 VPCs by default (18H-A4)"
+  }
+  assert {
+    condition     = module.intent.netbox_reservation.netbox_state == "reserved" && module.intent.netbox_reservation.recorded_in_netbox
+    error_message = "AWS consumes only the approved NetBox reservation"
+  }
+  assert {
+    condition = local.academic_tags == {
+      Project       = "Private-Data-Centre-IPAM", Environment = "simulated-lab", ManagedBy = "Terraform",
+      SourceOfTruth = "NetBox", Purpose = "hybrid-ipam-research", Stage = "18H"
+    }
+    error_message = "only the generic academic tags are applied"
+  }
+  assert {
+    condition     = aws_vpc_ipam.hybrid.tier == "advanced"
+    error_message = "private IPv4 management requires the IPAM Advanced tier"
+  }
+}
+
+run "single_empty_vpc_allowed" {
+  command = plan
+  variables {
+    test_vpc_count = 1
+  }
+  assert {
+    condition     = length(aws_vpc.test) == 1 && aws_vpc.test[0].ipv4_netmask_length == 24
+    error_message = "at most one empty IPAM-allocated /24 VPC"
   }
 }
 
@@ -46,10 +72,10 @@ run "vpc_netmask_not_inside_regional_pool_rejected" {
   expect_failures = [var.vpc_netmask]
 }
 
-run "unbounded_vpc_count_rejected" {
+run "two_vpc_design_rejected" {
   command = plan
   variables {
-    test_vpc_count = 10
+    test_vpc_count = 2
   }
   expect_failures = [var.test_vpc_count]
 }

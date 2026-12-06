@@ -1,0 +1,324 @@
+{
+  "aws_writes": 0,
+  "checks": {
+    "attribution_scan_clean": true,
+    "aws-vpc-ipam_init_validate_ok": true,
+    "aws-vpc-ipam_tests_pass_repeatable": true,
+    "aws_overlap_pass": true,
+    "aws_preflight_fresh_pass_via_process_profile": true,
+    "aws_provider_unchanged_5_100_0": true,
+    "aws_unchanged_pre_plan_vs_post_plan": true,
+    "aws_writes_zero": true,
+    "bfc_current_classification_partial": true,
+    "confidentiality_scan_clean": true,
+    "contract_version_unchanged_v1": true,
+    "exporter_check_pass_twice": true,
+    "first_apply_exactly_one_write": true,
+    "hybrid-ipam-intent_init_validate_ok": true,
+    "hybrid-ipam-intent_tests_pass_repeatable": true,
+    "intent_deterministic_same_sha256": true,
+    "intent_represents_netbox_reservation": true,
+    "matrix_aws_ipam_plan_validated_not_implemented": true,
+    "netbox_child_reserved_hybrid_chg": true,
+    "netbox_delete_count_unchanged_291": true,
+    "netbox_equals_post_reservation_baseline": true,
+    "netbox_unchanged_after_regressions": true,
+    "no_state_file_exists": true,
+    "no_terraform_apply_in_18h_code": true,
+    "plan_state_tfvars_cache_git_ignored": true,
+    "post_reservation_baseline_consistent": true,
+    "real_plan_policy_pass": true,
+    "regression_18d_pass": true,
+    "regression_18e_pass": true,
+    "regression_18f_pass": true,
+    "second_apply_zero_writes": true,
+    "secret_scan_clean": true,
+    "stage18h_doc_present": true,
+    "terraform_fmt_check": true
+  },
+  "checks_passed": "34/34",
+  "details": {
+    "aws": {
+      "authentication": {
+        "credentials_stored_in_repository": false,
+        "mechanism": "AWS CLI short-lived credentials via credential_process (local profile, outside the repository)",
+        "process_profile_valid": true,
+        "profile_kind": "credential_process"
+      },
+      "checks": {
+        "aws_overlap_check": "PASS",
+        "cost_within_threshold": true,
+        "credentials_available": true,
+        "existing_ipam_none": true,
+        "identity_validated": true
+      },
+      "cost": {
+        "basis_note": "active = IP address or prefix on an ENI attached to a resource (IPAM monitors all VPCs in its operating region, not only pool allocations); unattached ENIs and empty pools/VPCs are not billed; the 4096 addresses of the /20 are NOT the basis",
+        "billable_active_ip_basis": 1,
+        "estimated_30_day_usd": 0.1944,
+        "estimated_daily_usd": 0.0065,
+        "estimated_hourly_usd": 0.00027,
+        "label": "ESTIMATE",
+        "materiality_threshold_30_day_usd": 10.0,
+        "planned_design_adds_active_ips": 0,
+        "pricing_description": "$0.00027 per hours for IPAddressManager-IP-Hours:IPAM-Active-IP in EU (Ireland)",
+        "pricing_source": "AWS Price List API, service AmazonVPC, operation IPAM-Active-IP, location EU (Ireland); cross-checked with https://aws.amazon.com/vpc/pricing/ (IPAM tab)",
+        "tier": "IPAM Advanced Tier (required for private IPv4 management)",
+        "usd_per_active_ip_hour": 0.00027
+      },
+      "final": {
+        "elastic_ip_count": 0,
+        "ipam_count": 0,
+        "ipam_pool_count": 0,
+        "subnet_count": 5,
+        "vpc_cidrs": [
+          "10.10.0.0/16",
+          "172.31.0.0/16"
+        ],
+        "vpc_count": 2
+      },
+      "final_preflight": "18h-aws-preflight-20261206T092335Z.json",
+      "first": {
+        "elastic_ip_count": 0,
+        "ipam_count": 0,
+        "ipam_pool_count": 0,
+        "subnet_count": 5,
+        "vpc_cidrs": [
+          "10.10.0.0/16",
+          "172.31.0.0/16"
+        ],
+        "vpc_count": 2
+      },
+      "first_preflight": "18h-aws-preflight-20261206T083328Z.json",
+      "post_plan": "18h-aws-preflight-20261206T091054Z.json",
+      "pre_plan": "18h-aws-preflight-20261206T090615Z.json"
+    },
+    "commit_files": [
+      "03-architecture/atu-learning-outcomes-alignment.md",
+      "03-architecture/professional-ipam-gap-analysis.md",
+      "03-architecture/stage18b-before-after.md",
+      "03-architecture/stage18g-terraform-foundation.md",
+      "03-architecture/stage18h-aws-vpc-ipam.md",
+      "05-automation/52-professional-sot-audit.py",
+      "05-automation/69-stage18g-hybrid-intent-export.py",
+      "05-automation/71-stage18h-aws-preflight.py",
+      "05-automation/72-stage18h-netbox-reservation.py",
+      "05-automation/73-stage18h-plan-analysis.py",
+      "05-automation/74-stage18h-a-final-validation.py",
+      "05-automation/config/authorised-baseline-changes.json",
+      "05-automation/config/stage18g-hybrid-intent.yaml",
+      "05-automation/stage18d_engine.py",
+      "05-automation/test_stage18g.py",
+      "05-automation/test_stage18h.py",
+      "07-testing/processed/professional-ipam-audit.json",
+      "07-testing/processed/stage18d-operational-validation.json",
+      "07-testing/processed/stage18e-failure-validation.json",
+      "07-testing/processed/stage18f-physical-media-dci-validation.json",
+      "07-testing/raw/stage18d/18d-final-validation-20261206T084230Z.json",
+      "07-testing/raw/stage18d/18d-final-validation-20261206T091631Z.json",
+      "07-testing/raw/stage18e/18de-final-validation-20261206T084320Z.json",
+      "07-testing/raw/stage18e/18de-final-validation-20261206T091816Z.json",
+      "07-testing/raw/stage18f/18f-final-validation-20261206T083959Z.json",
+      "07-testing/raw/stage18f/18f-final-validation-20261206T084416Z.json",
+      "07-testing/raw/stage18f/18f-final-validation-20261206T092002Z.json",
+      "07-testing/raw/stage18h/18h-a-plan-analysis-20261206T091053Z.json",
+      "07-testing/raw/stage18h/18h-a-plan-analysis-20261206T091628Z.json",
+      "07-testing/raw/stage18h/18h-a-post-reservation-baseline-20261206T084749Z.json",
+      "07-testing/raw/stage18h/18h-a-reservation-apply-20261206T084527Z.json",
+      "07-testing/raw/stage18h/18h-a-reservation-discover-20261206T083903Z.json",
+      "07-testing/raw/stage18h/18h-a-reservation-dry-run-20261206T084150Z.json",
+      "07-testing/raw/stage18h/18h-a-reservation-idempotency-20261206T084642Z.json",
+      "07-testing/raw/stage18h/18h-a-reservation-idempotency-20261206T090745Z.json",
+      "07-testing/raw/stage18h/18h-a-reservation-plan-20261206T083957Z.json",
+      "07-testing/raw/stage18h/18h-a-reservation-precheck-20261206T084106Z.json",
+      "07-testing/raw/stage18h/18h-a-reservation-verify-20261206T084749Z.json",
+      "07-testing/raw/stage18h/18h-aws-preflight-20261206T083328Z.json",
+      "07-testing/raw/stage18h/18h-aws-preflight-20261206T090615Z.json",
+      "07-testing/raw/stage18h/18h-aws-preflight-20261206T091054Z.json",
+      "07-testing/raw/stage18h/18h-aws-preflight-20261206T092335Z.json",
+      "07-testing/raw/stage18h/18h-export-check-20261206T084902Z.json",
+      "07-testing/raw/stage18h/18h-export-check-20261206T084904Z.json",
+      "07-testing/raw/stage18h/18h-export-check-20261206T090929Z.json",
+      "07-testing/raw/stage18h/18h-export-check-20261206T091521Z.json",
+      "07-testing/raw/stage18h/18h-export-check-20261206T091523Z.json",
+      "07-testing/raw/stage18h/18h-export-write-20261206T084900Z.json",
+      "08-evidence/logs/stage18d/18d-final-validation-20261206T084230Z.txt",
+      "08-evidence/logs/stage18d/18d-final-validation-20261206T091631Z.txt",
+      "08-evidence/logs/stage18e/18de-final-validation-20261206T084320Z.txt",
+      "08-evidence/logs/stage18e/18de-final-validation-20261206T091816Z.txt",
+      "08-evidence/logs/stage18f/18f-final-validation-20261206T083959Z.txt",
+      "08-evidence/logs/stage18f/18f-final-validation-20261206T084416Z.txt",
+      "08-evidence/logs/stage18f/18f-final-validation-20261206T092002Z.txt",
+      "08-evidence/logs/stage18h/18h-a-reservation-apply-20261206T084527Z.txt",
+      "08-evidence/logs/stage18h/18h-a-reservation-discover-20261206T083903Z.txt",
+      "08-evidence/logs/stage18h/18h-a-reservation-dry-run-20261206T084150Z.txt",
+      "08-evidence/logs/stage18h/18h-a-reservation-idempotency-20261206T084642Z.txt",
+      "08-evidence/logs/stage18h/18h-a-reservation-idempotency-20261206T090745Z.txt",
+      "08-evidence/logs/stage18h/18h-a-reservation-plan-20261206T083957Z.txt",
+      "08-evidence/logs/stage18h/18h-a-reservation-precheck-20261206T084106Z.txt",
+      "08-evidence/logs/stage18h/18h-a-reservation-verify-20261206T084749Z.txt",
+      "08-evidence/logs/stage18h/18h-export-check-20261206T084902Z.txt",
+      "08-evidence/logs/stage18h/18h-export-check-20261206T084904Z.txt",
+      "08-evidence/logs/stage18h/18h-export-check-20261206T090929Z.txt",
+      "08-evidence/logs/stage18h/18h-export-check-20261206T091521Z.txt",
+      "08-evidence/logs/stage18h/18h-export-check-20261206T091523Z.txt",
+      "08-evidence/logs/stage18h/18h-export-write-20261206T084900Z.txt",
+      "09-paper/academic-traceability-matrix.md",
+      "terraform/README.md",
+      "terraform/aws-vpc-ipam/README.md",
+      "terraform/aws-vpc-ipam/RUN-TERRAFORM.ps1",
+      "terraform/aws-vpc-ipam/example.tfvars",
+      "terraform/aws-vpc-ipam/intent.tf",
+      "terraform/aws-vpc-ipam/main.tf",
+      "terraform/aws-vpc-ipam/providers.tf",
+      "terraform/aws-vpc-ipam/tests/root_contract.tftest.hcl",
+      "terraform/aws-vpc-ipam/variables.tf",
+      "terraform/intent/hybrid-ipam-intent.json",
+      "terraform/intent/hybrid-ipam-intent.schema.json",
+      "terraform/modules/hybrid-ipam-intent/outputs.tf",
+      "terraform/modules/hybrid-ipam-intent/tests/intent_contract.tftest.hcl",
+      "terraform/modules/hybrid-ipam-intent/variables.tf"
+    ],
+    "intent": {
+      "aws_reserved_child": "10.100.0.0/20",
+      "aws_state": "not_provisioned",
+      "checks": 21,
+      "contract": "hybrid-ipam-intent/v1",
+      "export_runs": [
+        {
+          "exit": 0,
+          "pass": true,
+          "sha256": "a3a55ebd9a93fad2ec85f11fc31ddca73f2aaad9e6638febe24d6af738e53541"
+        },
+        {
+          "exit": 0,
+          "pass": true,
+          "sha256": "a3a55ebd9a93fad2ec85f11fc31ddca73f2aaad9e6638febe24d6af738e53541"
+        }
+      ],
+      "hybrid_parent": "10.100.0.0/16",
+      "netbox_id": 90,
+      "netbox_state": "reserved",
+      "region": "eu-west-1",
+      "sha256": "a3a55ebd9a93fad2ec85f11fc31ddca73f2aaad9e6638febe24d6af738e53541"
+    },
+    "netbox": {
+      "apply_evidence": "18h-a-reservation-apply-20261206T084527Z.json",
+      "apply_writes": 1,
+      "child": {
+        "id": 90,
+        "prefix": "10.100.0.0/20"
+      },
+      "deletes_now": 291,
+      "idempotency_evidence": "18h-a-reservation-idempotency-20261206T090745Z.json",
+      "idempotency_writes": 0,
+      "object_changes_baseline": 6468,
+      "object_changes_now": 6468,
+      "post_reservation_baseline": "18h-a-post-reservation-baseline-20261206T084749Z.json",
+      "prefixes_baseline": 54,
+      "prefixes_now": 54
+    },
+    "plan": {
+      "checks": {
+        "add_only": true,
+        "destroy_zero": true,
+        "hybrid_parent_never_delegated": true,
+        "ipam_tier_advanced": true,
+        "modify_existing_zero": true,
+        "no_drift_on_existing_objects": true,
+        "only_generic_academic_tags": true,
+        "plan_has_changes": true,
+        "replace_zero": true,
+        "top_level_pool_is_netbox_reserved_child": true,
+        "unexpected_resource_types_zero": true,
+        "vpc_count_at_most_one": true
+      },
+      "evidence": "18h-a-plan-analysis-20261206T091628Z.json",
+      "plan_file_written_utc": "20261206T091032Z",
+      "planned_vpc_count": 0,
+      "resource_types": [
+        "aws_vpc_ipam",
+        "aws_vpc_ipam_pool",
+        "aws_vpc_ipam_pool_cidr"
+      ],
+      "summary": {
+        "adds": 5,
+        "changes": 0,
+        "data_reads": 0,
+        "destroys": 0,
+        "replaces": 0
+      },
+      "unexpected_resource_types": []
+    },
+    "regression": {
+      "18d": {
+        "evidence": "07-testing\\raw\\stage18d/18d-final-validation-20261206T091631Z.json",
+        "exit": 0,
+        "result": "RESULT: PASS  (35/35)"
+      },
+      "18e": {
+        "evidence": "07-testing\\raw\\stage18e/18de-final-validation-20261206T091816Z.json",
+        "exit": 0,
+        "result": "RESULT: PASS  (53/53)"
+      },
+      "18f": {
+        "evidence": "07-testing/raw/stage18f/18f-final-validation-20261206T092002Z.json",
+        "exit": 0,
+        "result": "RESULT: PASS  (57/57)"
+      }
+    },
+    "scans": {
+      "attribution": [],
+      "confidentiality": [],
+      "content_scan_excluded_scan_reports": [],
+      "files_scanned": 84,
+      "netbox_token_value_hits": 0,
+      "secrets": []
+    },
+    "terraform": {
+      "aws-vpc-ipam": {
+        "init_exit": 0,
+        "test_run_1": {
+          "exit": 0,
+          "failed": 0,
+          "passed": 5,
+          "summary": "Success! 5 passed, 0 failed"
+        },
+        "test_run_2": {
+          "exit": 0,
+          "failed": 0,
+          "passed": 5,
+          "summary": "Success! 5 passed, 0 failed"
+        },
+        "validate": "Success! The configuration is valid."
+      },
+      "hybrid-ipam-intent": {
+        "init_exit": 0,
+        "test_run_1": {
+          "exit": 0,
+          "failed": 0,
+          "passed": 19,
+          "summary": "Success! 19 passed, 0 failed"
+        },
+        "test_run_2": {
+          "exit": 0,
+          "failed": 0,
+          "passed": 19,
+          "summary": "Success! 19 passed, 0 failed"
+        },
+        "validate": "Success! The configuration is valid."
+      }
+    },
+    "toolchain": {
+      "aws_cli": "aws-cli/2.43.3",
+      "aws_provider_constraint": "~> 5.60",
+      "aws_provider_resolved": "5.100.0",
+      "python": "3.10.11",
+      "terraform": "1.17.2"
+    }
+  },
+  "result": "PASS",
+  "stage": "18H-A",
+  "terraform_apply": false,
+  "timestamp_utc": "20261206T091518Z"
+}

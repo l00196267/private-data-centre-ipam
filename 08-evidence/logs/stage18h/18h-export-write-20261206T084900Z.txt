@@ -1,0 +1,32 @@
+================================================================================================
+Stage 18G | NetBox -> Terraform hybrid intent export (write) | 20261206T084900Z
+================================================================================================
+  PASS  policy_metadata_complete
+  PASS  policy_source_is_netbox
+  PASS  policy_region_allowed
+  PASS  policy_prefix_length_in_bounds
+  PASS  parent_exists_and_unique
+  PASS  parent_valid_cidr
+  PASS  parent_status_appropriate
+  PASS  parent_intended_for_hybrid_cloud
+  PASS  parent_environment_matches_policy
+  PASS  parent_inside_governed_aggregate
+  PASS  netbox_reservation_unique_or_absent
+  PASS  reservation_status_reserved
+  PASS  reservation_aligned_canonical
+  PASS  reservation_length_equals_policy
+  PASS  reservation_environment_matches_policy
+  PASS  reservation_equals_policy_selection
+  PASS  child_selected_from_free_space
+  PASS  child_strictly_inside_parent
+  PASS  child_prefix_length_within_policy
+  PASS  child_overlaps_no_existing_allocation
+  PASS  child_overlaps_no_protected_class
+  PASS  netbox_change_log_unchanged_during_export
+parent candidates : ['10.100.0.0/16']
+inside parent     : nothing allocated
+mode              : netbox_reservation  reservations=['10.100.0.0/20']
+selected child    : 10.100.0.0/20  overlaps=[]
+fingerprint       : 3bc492b442515ac74720df68cb954b2e68346a8c96511d93ffc001af30d0c38c
+intent sha256     : a3a55ebd9a93fad2ec85f11fc31ddca73f2aaad9e6638febe24d6af738e53541  (new/changed vs file on disk before run)
+RESULT: PASS

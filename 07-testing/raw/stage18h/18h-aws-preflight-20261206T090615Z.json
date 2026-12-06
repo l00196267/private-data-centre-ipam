@@ -1,0 +1,64 @@
+{
+  "authentication": {
+    "credentials_stored_in_repository": false,
+    "mechanism": "AWS CLI short-lived credentials via credential_process (local profile, outside the repository)",
+    "process_profile_valid": true,
+    "profile_kind": "credential_process"
+  },
+  "aws_overlapping_cidrs": [],
+  "aws_writes": 0,
+  "checks": {
+    "aws_overlap_check": "PASS",
+    "cost_within_threshold": true,
+    "credentials_available": true,
+    "existing_ipam_none": true,
+    "identity_validated": true
+  },
+  "cost": {
+    "basis_note": "active = IP address or prefix on an ENI attached to a resource (IPAM monitors all VPCs in its operating region, not only pool allocations); unattached ENIs and empty pools/VPCs are not billed; the 4096 addresses of the /20 are NOT the basis",
+    "billable_active_ip_basis": 1,
+    "estimated_30_day_usd": 0.1944,
+    "estimated_daily_usd": 0.0065,
+    "estimated_hourly_usd": 0.00027,
+    "label": "ESTIMATE",
+    "materiality_threshold_30_day_usd": 10.0,
+    "planned_design_adds_active_ips": 0,
+    "pricing_description": "$0.00027 per hours for IPAddressManager-IP-Hours:IPAM-Active-IP in EU (Ireland)",
+    "pricing_source": "AWS Price List API, service AmazonVPC, operation IPAM-Active-IP, location EU (Ireland); cross-checked with https://aws.amazon.com/vpc/pricing/ (IPAM tab)",
+    "tier": "IPAM Advanced Tier (required for private IPv4 management)",
+    "usd_per_active_ip_hour": 0.00027
+  },
+  "discovery": {
+    "active_ipv4_prefix_delegations": 0,
+    "active_private_ipv4_count": 1,
+    "default_vpc_present": true,
+    "elastic_ip_count": 0,
+    "eni_attached_in_use_count": 1,
+    "eni_count": 1,
+    "ipam_count": 0,
+    "ipam_pool_cidrs": [],
+    "ipam_pool_count": 0,
+    "ipam_tiers": [],
+    "private_ipv4_on_all_enis": 1,
+    "region": "eu-west-1",
+    "subnet_cidrs": [
+      "10.10.1.0/24",
+      "10.10.2.0/24",
+      "172.31.0.0/20",
+      "172.31.16.0/20",
+      "172.31.32.0/20"
+    ],
+    "subnet_count": 5,
+    "vpc_cidrs": [
+      "10.10.0.0/16",
+      "172.31.0.0/16"
+    ],
+    "vpc_count": 2
+  },
+  "label": "pre-plan",
+  "redaction": "account ID, ARNs, profile details, owner IDs and resource IDs are not recorded",
+  "result": "PASS",
+  "stage": "18H-A1/A2/A3",
+  "target_cidr": "10.100.0.0/20",
+  "timestamp_utc": "20261206T090615Z"
+}

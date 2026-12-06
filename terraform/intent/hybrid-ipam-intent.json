@@ -1,12 +1,15 @@
 {
   "aws_allocation": {
+    "aws_state": "not_provisioned",
     "cidr": "10.100.0.0/20",
+    "netbox_id": 90,
+    "netbox_state": "reserved",
     "prefix_length": 20,
-    "recorded_in_netbox": false,
+    "recorded_in_netbox": true,
     "region": "eu-west-1",
     "selection_policy": "lowest-aligned-free"
   },
-  "change_reference": "CHG-18G-1-HYBRID-INTENT",
+  "change_reference": "CHG-18H-A-AWS-IPAM-RESERVATION",
   "contract": "hybrid-ipam-intent/v1",
   "environment": "simulated_lab",
   "hybrid_parent": {
@@ -20,10 +23,10 @@
   "purpose": "hybrid-cloud-ipam",
   "schema_version": 1,
   "source": "netbox",
-  "source_state_fingerprint": "ad69369e59946f88b84021b3ecb935f9762607eabbc0041b275ac5fcaf4e5890",
+  "source_state_fingerprint": "3bc492b442515ac74720df68cb954b2e68346a8c96511d93ffc001af30d0c38c",
   "validation": {
-    "checks_passed": 15,
-    "checks_total": 15,
+    "checks_passed": 21,
+    "checks_total": 21,
     "overlap_free": true,
     "result": "PASS",
     "validator": "05-automation/69-stage18g-hybrid-intent-export.py"

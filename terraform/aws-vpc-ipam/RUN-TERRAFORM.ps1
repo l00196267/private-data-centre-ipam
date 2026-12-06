@@ -6,7 +6,10 @@
 # Credentials: your existing AWS CLI login. Nothing secret is written to the logs.
 # Stage 18G: credential-free checks are fmt / validate / `terraform test` (mocked provider). -Stage plan/apply contact AWS
 # and belong to Stage 18H; apply is NOT authorised before the 18H review. The CIDR comes from ../intent/hybrid-ipam-intent.json.
-param([ValidateSet("plan","apply","evidence","destroy")][string]$Stage = "plan")
+# Stage 18H-A: a real saved plan exists (18h-a.tfplan, git-ignored); -Stage apply is Stage 18H-B and is NOT authorised yet.
+# Credentials (18H-A): local credential_process profile outside the repository (see README); no access keys.
+param([ValidateSet("plan","apply","evidence","destroy")][string]$Stage = "plan",
+      [string]$AwsProfile = "ipam-terraform-process")
 
 $ErrorActionPreference = "Stop"
 $Here    = Split-Path -Parent $MyInvocation.MyCommand.Path
@@ -37,14 +40,14 @@ try {
             & terraform fmt -check -recursive | Out-Null
             Run "init"     @("init", "-input=false")
             Run "validate" @("validate")
-            Run "plan"     @("plan", "-input=false", "-out=poc.tfplan")
+            Run "plan"     @("plan", "-input=false", "-var-file=example.tfvars", "-var=aws_profile=$AwsProfile", "-out=18h-a.tfplan")
             Write-Host "`nReview the plan above. Next: .\RUN-TERRAFORM.ps1 -Stage apply"
         }
         "apply" {
-            if (-not (Test-Path "poc.tfplan")) { throw "Run -Stage plan first." }
-            $a = Read-Host "Apply creates: 1 VPC IPAM (Advanced tier), 2 pools, 2 empty VPCs in the intent region. Type YES"
+            if (-not (Test-Path "18h-a.tfplan")) { throw "Run -Stage plan first." }
+            $a = Read-Host "Stage 18H-B only, after review. Apply creates: 1 VPC IPAM (Advanced tier), 2 pools, 2 pool CIDRs, 0 VPCs (default). Type YES"
             if ($a -ne "YES") { Write-Host "Not applied."; return }
-            Run "apply"  @("apply", "-input=false", "poc.tfplan")
+            Run "apply"  @("apply", "-input=false", "18h-a.tfplan")
             Run "output" @("output", "-json")
         }
         "evidence" {

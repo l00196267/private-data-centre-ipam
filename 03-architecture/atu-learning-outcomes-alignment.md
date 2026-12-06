@@ -13,7 +13,7 @@ evidence. [SUPERVISOR CONFIRMATION REQUIRED]
 Virtual Server Administration is deliberately **not** mapped: the artifact uses no virtual machines (NetBox runs in
 Docker containers; AWS work is bounded to IPAM pools and empty VPCs).
 
-Status values: IMPLEMENTED · PARTIAL · PLANNED · FUTURE · NOT APPLICABLE.
+Status values: IMPLEMENTED · PARTIAL · PLANNED · FUTURE · NOT APPLICABLE · PLAN_VALIDATED / PLANNED (real plan checked, not applied).
 Matrix with objectives, experiments and paper sections: `09-paper/academic-traceability-matrix.md`.
 
 ## Networking
@@ -56,8 +56,8 @@ Matrix with objectives, experiments and paper sections: `09-paper/academic-trace
 | Academic concept | Project implementation | Evidence | Status |
 |---|---|---|---|
 | Private DC IP governance | NetBox as authoritative IPAM with write-time conflict prevention | T04; audit 52 IPAM 4 | IMPLEMENTED |
-| Reserved hybrid address space | `10.100.0.0/16` reserved with role Hybrid Cloud | NetBox prefix id 7 | IMPLEMENTED |
-| AWS VPC IPAM | delegation of the validated child (`10.100.0.0/20`, 18G intent) to AWS IPAM pools | Stage 18H (design in `terraform/aws-vpc-ipam/`, not applied) | PLANNED |
+| Reserved hybrid address space | `10.100.0.0/16` reserved with role Hybrid Cloud; AWS child `10.100.0.0/20` reserved in NetBox (18H-A) before any AWS use | NetBox prefix ids 7 and 90 | IMPLEMENTED |
+| AWS VPC IPAM | delegation of the NetBox-reserved child (`10.100.0.0/20`) to AWS IPAM pools | Stage 18H-A real plan validated (`03-architecture/stage18h-aws-vpc-ipam.md`); not applied | PLAN_VALIDATED / PLANNED |
 | Reconciliation | NetBox ↔ AWS read-only reconciliation | Stage 18I (`05-automation/45-hybrid-ipam-reconcile.py` draft, not yet validated) | PLANNED |
 
 ## Placement / Professional Project

@@ -641,7 +641,6 @@ OPS = [
     ("Redundant Power A/B", "MISSING", "32 PSU ports, 0 cabled, 0 feeds/panels"),
     ("Break-Fix TT", "MISSING", "incident_ticket field exists; populated on 0 devices; no workflow code"),
     ("J5-style priority TT", "MISSING", "0 repository occurrences; no code/evidence"),
-    ("BFC", "UNDEFINED", "0 occurrences in working tree, _local and git history; no project definition"),
     ("Morpheus-style readiness gate", "MISSING", "0 repository occurrences; commissioning_state field only"),
     ("DIMM failure workflow", "MISSING", "Only 'PENDING' steps in local tracker"),
     ("Media failure workflow", "MISSING", "No code/evidence"),
@@ -656,6 +655,16 @@ for name, st, why in OPS:
         "Operational claims cannot be demonstrated" if st != "UNDEFINED" else "Cannot implement an undefined term",
         "Define term with stakeholder before any work" if st == "UNDEFINED" else "Implement as Stage 18C+ workflow (after physical model)",
         "P1" if st != "UNDEFINED" else "P1 (blocked)")
+
+# BFC: current project interpretation (the Stage 18A 'UNDEFINED' finding stays in historical evidence).
+# Public abstraction only: a generic brick-based Clos core/fabric model. No provider-internal detail is modelled or claimed.
+gap("BFC", "Routing", "Architectural meaning defined and represented in the SoT",
+    "Defined at an abstract level as a brick-based Clos core/fabric architecture; represented by the BRK-B01 spine/ToR brick "
+    "(loopbacks, /31 links, private ASNs, underlay VRF, traced cabling). Single brick; inter-brick core tier not modelled; "
+    "proprietary implementation details intentionally excluded; not a reproduction of any provider's internal architecture",
+    "PARTIAL", "BRK-B01 fabric objects + 03-architecture documentation",
+    "Overclaiming risk if presented as a provider standard; public text uses the generic abstraction only",
+    "Keep the generic abstraction; model a second brick / inter-brick core tier only if the research scope requires it", "P2")
 
 # ----------------------------------------------------------------- computed re-assessment (rules over live facts)
 O18 = gov18
@@ -1003,7 +1012,7 @@ STAGE_BY_COMPONENT = {
     "Operational health state": "18D", "Monitoring integration": "18D", "J5-style priority TT": "18D",
     "Break-Fix TT": "18D", "Morpheus-style readiness gate": "18E", "DIMM failure workflow": "18E",
     "Media failure workflow": "18E", "Network failure workflow": "18E", "Replacement lifecycle": "18E",
-    "Return-to-service validation": "18E", "Service ownership": "18B", "BFC": "BLOCKED (undefined)",
+    "Return-to-service validation": "18E", "Service ownership": "18B", "BFC": "abstraction (18A term; generic Clos model)",
     "Cloud sync fields": "Cloud (Terraform -> AWS VPC IPAM)", "Config deployment": "-",
 }
 for g in gaps:
@@ -1053,7 +1062,7 @@ SCORE = [
     ("Wireless", 0, "Absent (0 objects). Classified FUTURE / P2: not required for IPAM integrity.",
      "No wireless domain modelled.", "Operational WLAN demonstrator (WLAN group, SSID, VLAN, prefix, AP, location, owner)."),
     ("Operations", 1, "Basic inventory: lifecycle/commissioning/replacement fields and tags on 16 devices.",
-     "Not 2: no executable workflow, 0 tickets, 0 journal entries, no health state, BFC undefined.",
+     "Not 2: no executable workflow, 0 tickets, 0 journal entries, no health state.",
      "Structured failure->ticket->replacement->validation workflow with evidence."),
     ("Automation", 3, "Controlled: idempotent Python precheck/apply/validate scripts, canaries, read-only guards, rendered configs; NetBox as API-driven SoT.",
      "Not 4: no event rules/webhooks/scripts in NetBox, nothing triggered by SoT changes, no CI.",
@@ -1147,10 +1156,10 @@ for s in SCORE:
                     "transitions, read-back on every write, one journal entry per transition, replacement blocked without explicit "
                     "authorisation, duplicate-event suppression and verified idempotency (second apply = 0 writes)." + SIMNOTE,
                  "Not 4: events come from a deterministic fixture (no live monitoring), tickets are simulated in the SoT (no ITSM "
-                 "integration), workflows run on demand (not event-driven), single shared API identity, BFC undefined.",
+                 "integration), workflows run on demand (not event-driven), single shared API identity.",
                  "Live monitoring source -> event rules/webhooks -> TT; external ITSM; per-operator identity."]
     elif s[0] == "Operations":
-        s[3] = (f"Not 2: no executable operational workflow, 0 tickets, no health state, BFC undefined "
+        s[3] = (f"Not 2: no executable operational workflow, 0 tickets, no health state "
                 f"(journal entries {G_['journal_entries']} record governance changes, not operational events).")
     elif s[0] == "Monitoring/Observability" and wf_ok:
         s[1:] = [1, "Basic: health_state per operational asset and a reproducible SIMULATED_MONITORING event model mapped to SoT objects "
@@ -1180,6 +1189,21 @@ for s in SCORE:
                 "aws_sync_state/terraform_managed fields defined.")
         s[3] = "Not 2: no AWS object exists (no validated plan against AWS, no apply), sync state unpopulated."
         s[4] = "Stage 18H AWS VPC IPAM from the validated intent, then 18I reconciliation."
+# Stage 18H-A (evidence-gated, level unchanged): a NetBox reservation and a validated REAL plan are still not an AWS object.
+H_EVID = PROJECT / "07-testing/processed/stage18h-a-preflight-plan-validation.json"
+v18h = json.loads(H_EVID.read_text(encoding="utf-8")) if H_EVID.exists() else {}
+facts["stage18h_a"] = {"validation": {"result": v18h.get("result"), "timestamp_utc": v18h.get("timestamp_utc")},
+                       "checks_passed": v18h.get("checks_passed"),
+                       "plan_summary": ((v18h.get("details") or {}).get("plan") or {}).get("summary"),
+                       "aws_writes": v18h.get("aws_writes")}
+for s in SCORE:
+    if s[0] == "Cloud Integration" and v18h.get("result") == "PASS":
+        s[2] = ("Basic: NetBox -> Terraform intent contract (18G); 18H-A reserved the AWS child 10.100.0.0/20 in NetBox first "
+                "(aws_sync_state=pending), read-only AWS preflight (no overlap) and a real saved Terraform plan validated against policy "
+                "(ADD-only IPAM / pools / pool CIDRs, 0 destroy / modify, 0 VPCs); AWS writes 0.")
+        s[3] = ("Not 2: no AWS object exists (plan validated, not applied); NetBox <-> AWS synchronisation and reconciliation "
+                "not exercised.")
+        s[4] = "Stage 18H-B apply after review, then 18I read-only reconciliation."
 SCORE.append(["Physical Media", 2 if (media_ok and patch_ok and fchk("F5_live_validation_pass")) else 1,
               ("Structured: media classes mapped to native interface/cable/connector types and audited coherent across BRK-B01 and 18F "
                "(no RJ45 on production links, no speed/media mismatch); generic-class optics recorded per DCI interface; one structured "
@@ -1199,15 +1223,20 @@ SCORE.append(["Optical/DCI", 2 if (dci_ok and dwdm_ok and optval_ok and opticwf_
 SCORE = [tuple(s) for s in SCORE]
 
 BFC = {
-    "status": "UNDEFINED",
-    "repository_definition": "No authoritative project definition exists.",
+    "status": "PARTIAL",
+    "historical_status": "UNDEFINED (Stage 18A audit; historical evidence unchanged)",
+    "private_research_interpretation": "BFC is associated with a brick-based data-centre core/fabric architecture.",
+    "public_project_abstraction": "brick-based Clos core/fabric architecture inspired by hyperscale data-centre design",
+    "implemented_as": ("generic brick-based Clos fabric abstraction: brick BRK-B01 (spine/ToR, /32 loopbacks, /31 links, "
+                       "private ASNs, underlay VRF, traced cabling)"),
+    "why_partial": ["meaning defined at an abstract level only", "single brick; no inter-brick core tier modelled",
+                    "proprietary implementation details intentionally excluded",
+                    "not intended to reproduce any provider's internal architecture"],
+    "not_claimed": "BFC is not presented as a public AWS product or public AWS standard.",
     "occurrences_working_tree": repo["BFC"], "occurrences_git_history": bfc_git,
-    "origin_of_term": "Introduced in the project owner's Stage 18A operations checklist; not defined there.",
-    "terminology_review": ("Per the project owner's review (2026-12-03), 'BFC' is not treated as an AWS IPAM/DCIM or "
-                           "operational ticketing capability. Known unrelated meanings noted by the project owner: "
-                           "Backpressure Flow Control (data-centre congestion-control research); brownfield connectivity "
-                           "(industrial/OT integration concept). Neither is adopted."),
-    "decision": "Do not implement until the project defines a specific operational meaning.",
+    "origin_of_term": "Introduced in the project owner's Stage 18A operations checklist.",
+    "decision": ("Public text uses the generic abstraction; the literal acronym is kept only for traceability. "
+                 "Maturity scores are not changed by this classification."),
 }
 STAGE_PLAN = [
     ("18B", "IPAM / ownership governance", "Ownership/contacts, prefix roles, IP/VLAN roles, lifecycle, allocation status, "
@@ -1287,11 +1316,14 @@ L += ["", f"Status totals: {dict(C(g['status'] for g in gaps))}", "",
 for d, l, w, n, x in SCORE:
     L.append(f"| {d} | **{l}** | {esc(w)} | {esc(n)} | {esc(x)} |")
 L += ["", "## 5. BFC", "",
-      "**Status: UNDEFINED**", "",
-      f"- Repository definition: {BFC['repository_definition']} Literal `BFC` occurrences — working tree (incl. `_local/`, "
-      f"UTF-16 logs): {len(repo['BFC'])}; git history commits: {len(bfc_git)}.",
-      f"- Origin: {BFC['origin_of_term']}",
-      f"- AWS/public terminology review: {BFC['terminology_review']}",
+      f"**Status: {BFC['status']}** (historical: {BFC['historical_status']})", "",
+      f"- Private research interpretation: {BFC['private_research_interpretation']}",
+      f"- Public project abstraction: {BFC['public_project_abstraction']}.",
+      f"- Implemented as: {BFC['implemented_as']}.",
+      f"- Why PARTIAL: {'; '.join(BFC['why_partial'])}.",
+      f"- Not claimed: {BFC['not_claimed']}",
+      f"- Origin: {BFC['origin_of_term']} Literal `BFC` occurrences — working tree (incl. `_local/`, UTF-16 logs): "
+      f"{len(repo['BFC'])}; git history commits: {len(bfc_git)}.",
       f"- Decision: **{BFC['decision']}**", "",
       "## 6. Wireless", "",
       f"Live: {W_}. Classification: **FUTURE, P2** (optional demonstrator in 18C). Wireless is never part of the "

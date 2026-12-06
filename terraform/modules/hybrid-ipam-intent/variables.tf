@@ -27,6 +27,9 @@ variable "intent" {
       region             = optional(string)
       selection_policy   = optional(string)
       recorded_in_netbox = optional(bool)
+      netbox_id          = optional(number) # 18H-A: id of the approved NetBox child reservation
+      netbox_state       = optional(string) # 18H-A: candidate | reserved
+      aws_state          = optional(string) # 18H-A: not_provisioned | provisioned | drift | error | unknown
     }), {})
     validation = optional(object({
       result        = optional(string)
@@ -115,6 +118,22 @@ variable "intent" {
     false)
     error_message = "Intent was not validated against NetBox (result PASS, overlap_free and all checks passed are required)."
   }
+
+  validation {
+    condition = !var.require_netbox_reservation || try(
+      var.intent.aws_allocation.recorded_in_netbox == true && var.intent.aws_allocation.netbox_state == "reserved" &&
+      var.intent.aws_allocation.netbox_id > 0,
+    false)
+    error_message = "AWS may only consume a child that NetBox has reserved (recorded_in_netbox, netbox_state=reserved, netbox_id)."
+  }
+}
+
+# Stage 18H-A lifecycle gate: NetBox must hold the child reservation BEFORE AWS may consume it
+# (NetBox parent -> candidate -> validation -> NetBox reservation -> read-back -> intent -> Terraform -> AWS).
+variable "require_netbox_reservation" {
+  description = "When true, the AWS child must be an approved NetBox reservation (recorded_in_netbox, netbox_state=reserved, netbox_id)."
+  type        = bool
+  default     = false
 }
 
 variable "allowed_environments" {

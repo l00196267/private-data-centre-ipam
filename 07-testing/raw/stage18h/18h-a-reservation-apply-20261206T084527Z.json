@@ -1,0 +1,395 @@
+{
+  "change_reference": "CHG-18H-A-AWS-IPAM-RESERVATION",
+  "child": "10.100.0.0/20",
+  "existing_child_ids": [],
+  "expected_writes": 1,
+  "gate": {
+    "candidate_mode": true,
+    "child_free_no_overlap_any_vrf": true,
+    "child_inside_parent_and_aligned": true,
+    "parent_exists_unique_reserved_hybrid": true,
+    "policy_selects_exactly_the_approved_child": true,
+    "protected_classes_unaffected": true,
+    "protected_state_equals_r2_baseline": true,
+    "safety_checks_all_pass": true,
+    "t01_t10_canonical_ok": true
+  },
+  "invariants_after": {
+    "authorised_baseline_additions": [
+      {
+        "change_reference": "CHG-18H-A-AWS-IPAM-RESERVATION",
+        "id": 90,
+        "prefix": "10.100.0.0/20"
+      }
+    ],
+    "brownfield_sha256": "4f7ac1e4f19c2a7ddb1a4eb1b347a5b7a4a668f84d78d172d7435ba074a8ac55",
+    "cable_count": 140,
+    "canonical_address_set_sha256": "c01f9570e4ad805d681322294f5d35b0c0a4df6afbcf3b37b584559db9c1a286",
+    "canonical_count": 120,
+    "canonical_matches_baseline": true,
+    "changelog_deletes": 291,
+    "changelog_total": 6468,
+    "ip_address_count": 221,
+    "preexisting_ips_sha256": "00c889e31ab767d76b6318a8523df7ed98a01c494408c58e850213297ff02397",
+    "prefix14_utilisation": 47.2441,
+    "prefixes_semantic_raw_sha256": "a9c0d632fba186fc",
+    "protected_component_sha256": {
+      "asns": "e86b1fd6bcfde136",
+      "brk_devices_identity": "21aff6c9c1793f8a",
+      "brk_non_mgmt_interfaces": "9b3469a25a55c02c",
+      "cisco_dell_device_types": "322a6b75d9b0fb00",
+      "cisco_dell_templates": "a6cc464f33ce97d6",
+      "config_contexts": "8689e70c6a463020",
+      "cooling_topology": "6173647fc531a618",
+      "fabric_cables": "333e7957810fe197",
+      "ip_ranges": "7072950bc3af617e",
+      "oob_console_cables": "100d3f4e09282e9b",
+      "oob_ips": "8033e5893aac15c8",
+      "power_topology": "c8238f1564825305",
+      "prefixes_semantic": "5486a647e2e03bb6",
+      "primary_ip4": "7ae6a815b95bcd8a",
+      "underlay_and_loopback_ips": "6928b3033c6b3fba",
+      "vlans": "d06f1b25d0a938b9"
+    },
+    "protected_sha256": "8d8ba2474aa23ca79db66769b2fcbf71ca0ac690dfa10f875ca314ce2e139fd5"
+  },
+  "invariants_before": {
+    "authorised_baseline_additions": [],
+    "brownfield_sha256": "4f7ac1e4f19c2a7ddb1a4eb1b347a5b7a4a668f84d78d172d7435ba074a8ac55",
+    "cable_count": 140,
+    "canonical_address_set_sha256": "c01f9570e4ad805d681322294f5d35b0c0a4df6afbcf3b37b584559db9c1a286",
+    "canonical_count": 120,
+    "canonical_matches_baseline": true,
+    "changelog_deletes": 291,
+    "changelog_total": 6467,
+    "ip_address_count": 221,
+    "preexisting_ips_sha256": "00c889e31ab767d76b6318a8523df7ed98a01c494408c58e850213297ff02397",
+    "prefix14_utilisation": 47.2441,
+    "prefixes_semantic_raw_sha256": "5486a647e2e03bb6",
+    "protected_component_sha256": {
+      "asns": "e86b1fd6bcfde136",
+      "brk_devices_identity": "21aff6c9c1793f8a",
+      "brk_non_mgmt_interfaces": "9b3469a25a55c02c",
+      "cisco_dell_device_types": "322a6b75d9b0fb00",
+      "cisco_dell_templates": "a6cc464f33ce97d6",
+      "config_contexts": "8689e70c6a463020",
+      "cooling_topology": "6173647fc531a618",
+      "fabric_cables": "333e7957810fe197",
+      "ip_ranges": "7072950bc3af617e",
+      "oob_console_cables": "100d3f4e09282e9b",
+      "oob_ips": "8033e5893aac15c8",
+      "power_topology": "c8238f1564825305",
+      "prefixes_semantic": "5486a647e2e03bb6",
+      "primary_ip4": "7ae6a815b95bcd8a",
+      "underlay_and_loopback_ips": "6928b3033c6b3fba",
+      "vlans": "d06f1b25d0a938b9"
+    },
+    "protected_sha256": "8d8ba2474aa23ca79db66769b2fcbf71ca0ac690dfa10f875ca314ce2e139fd5"
+  },
+  "mode": "apply",
+  "operations": [
+    {
+      "endpoint": "ipam/prefixes/",
+      "http_response": {
+        "comments": "Source of truth: NetBox. Purpose: AWS hybrid IPAM allocation. Environment: simulated_lab. AWS provisioning: not yet provisioned (Stage 18H-A preflight and plan only; no AWS apply). Approved change CHG-18H-A-AWS-IPAM-RESERVATION.",
+        "custom_fields": {
+          "automation_owner": {
+            "label": "Python",
+            "value": "python"
+          },
+          "aws_sync_state": {
+            "label": "Pending",
+            "value": "pending"
+          },
+          "brick_id": null,
+          "change_ticket": "CHG-18H-A-AWS-IPAM-RESERVATION",
+          "environment": {
+            "label": "Simulated lab (research prototype)",
+            "value": "simulated_lab"
+          },
+          "fabric_domain": null,
+          "research_dataset": null,
+          "terraform_managed": false
+        },
+        "description": "AWS hybrid IPAM allocation (eu-west-1) - reserved in NetBox; AWS not yet provisioned",
+        "id": 90,
+        "is_pool": false,
+        "last_updated": "2026-12-06T08:46:00.410441Z",
+        "mark_utilized": false,
+        "owner": {
+          "description": "Owns address space, VLANs, ASNs and the operation of network devices",
+          "display": "Network Engineering",
+          "id": 1,
+          "name": "Network Engineering",
+          "url": "http://localhost:8000/api/users/owners/1/"
+        },
+        "prefix": "10.100.0.0/20",
+        "role": {
+          "description": "Reserved for AWS hybrid integration",
+          "display": "Hybrid Cloud",
+          "id": 9,
+          "name": "Hybrid Cloud",
+          "slug": "hybrid",
+          "url": "http://localhost:8000/api/ipam/roles/9/"
+        },
+        "scope_id": 1,
+        "scope_type": "dcim.site",
+        "status": {
+          "label": "Reserved",
+          "value": "reserved"
+        },
+        "tenant": null,
+        "url": "http://localhost:8000/api/ipam/prefixes/90/",
+        "vrf": null
+      },
+      "http_status": 201,
+      "kind": "create",
+      "object_id": 90,
+      "outcome": "HTTP_SUCCESS_AND_CONVERGED",
+      "payload": {
+        "comments": "Source of truth: NetBox. Purpose: AWS hybrid IPAM allocation. Environment: simulated_lab. AWS provisioning: not yet provisioned (Stage 18H-A preflight and plan only; no AWS apply). Approved change CHG-18H-A-AWS-IPAM-RESERVATION.",
+        "custom_fields": {
+          "automation_owner": "python",
+          "aws_sync_state": "pending",
+          "change_ticket": "CHG-18H-A-AWS-IPAM-RESERVATION",
+          "environment": "simulated_lab",
+          "terraform_managed": false
+        },
+        "description": "AWS hybrid IPAM allocation (eu-west-1) - reserved in NetBox; AWS not yet provisioned",
+        "is_pool": false,
+        "mark_utilized": false,
+        "owner": 1,
+        "prefix": "10.100.0.0/20",
+        "role": 9,
+        "scope_id": 1,
+        "scope_type": "dcim.site",
+        "status": "reserved",
+        "tenant": null,
+        "vrf": null
+      },
+      "previous": null,
+      "read_back": {
+        "comments": "Source of truth: NetBox. Purpose: AWS hybrid IPAM allocation. Environment: simulated_lab. AWS provisioning: not yet provisioned (Stage 18H-A preflight and plan only; no AWS apply). Approved change CHG-18H-A-AWS-IPAM-RESERVATION.",
+        "custom_fields": {
+          "automation_owner": {
+            "label": "Python",
+            "value": "python"
+          },
+          "aws_sync_state": {
+            "label": "Pending",
+            "value": "pending"
+          },
+          "brick_id": null,
+          "change_ticket": "CHG-18H-A-AWS-IPAM-RESERVATION",
+          "environment": {
+            "label": "Simulated lab (research prototype)",
+            "value": "simulated_lab"
+          },
+          "fabric_domain": null,
+          "research_dataset": null,
+          "terraform_managed": false
+        },
+        "description": "AWS hybrid IPAM allocation (eu-west-1) - reserved in NetBox; AWS not yet provisioned",
+        "id": 90,
+        "is_pool": false,
+        "last_updated": "2026-12-06T08:46:00.410441Z",
+        "mark_utilized": false,
+        "owner": {
+          "description": "Owns address space, VLANs, ASNs and the operation of network devices",
+          "display": "Network Engineering",
+          "id": 1,
+          "name": "Network Engineering",
+          "url": "http://localhost:8000/api/users/owners/1/"
+        },
+        "prefix": "10.100.0.0/20",
+        "role": {
+          "description": "Reserved for AWS hybrid integration",
+          "display": "Hybrid Cloud",
+          "id": 9,
+          "name": "Hybrid Cloud",
+          "slug": "hybrid",
+          "url": "http://localhost:8000/api/ipam/roles/9/"
+        },
+        "scope_id": 1,
+        "scope_type": "dcim.site",
+        "status": {
+          "label": "Reserved",
+          "value": "reserved"
+        },
+        "tenant": null,
+        "url": "http://localhost:8000/api/ipam/prefixes/90/",
+        "vrf": null
+      },
+      "read_back_http_status": 200,
+      "reason": "CHG-18H-A-AWS-IPAM-RESERVATION: authoritative NetBox reservation of the AWS hybrid child before any AWS consumption",
+      "target": "prefix|10.100.0.0/20"
+    }
+  ],
+  "parent": "10.100.0.0/16",
+  "post_checks": {
+    "brownfield_unchanged": true,
+    "cable_count_unchanged": true,
+    "changelog_delta_equals_writes": true,
+    "child_present_exactly_once": true,
+    "delete_count_unchanged": true,
+    "ip_count_unchanged": true,
+    "preexisting_ips_unchanged": true,
+    "protected_unchanged_vs_r2_baseline_minus_authorised": true,
+    "read_back_is_authorised_addition": true,
+    "read_back_matches_desired": true,
+    "safety_checks_pass_reservation_mode": true,
+    "t01_t10_canonical_unchanged": true
+  },
+  "post_safety_checks": {
+    "child_overlaps_no_existing_allocation": true,
+    "child_overlaps_no_protected_class": true,
+    "child_prefix_length_within_policy": true,
+    "child_selected_from_free_space": true,
+    "child_strictly_inside_parent": true,
+    "netbox_reservation_unique_or_absent": true,
+    "parent_environment_matches_policy": true,
+    "parent_exists_and_unique": true,
+    "parent_inside_governed_aggregate": true,
+    "parent_intended_for_hybrid_cloud": true,
+    "parent_status_appropriate": true,
+    "parent_valid_cidr": true,
+    "policy_metadata_complete": true,
+    "policy_prefix_length_in_bounds": true,
+    "policy_region_allowed": true,
+    "policy_source_is_netbox": true,
+    "reservation_aligned_canonical": true,
+    "reservation_environment_matches_policy": true,
+    "reservation_equals_policy_selection": true,
+    "reservation_length_equals_policy": true,
+    "reservation_status_reserved": true
+  },
+  "read_back": {
+    "custom_fields": {
+      "automation_owner": {
+        "label": "Python",
+        "value": "python"
+      },
+      "aws_sync_state": {
+        "label": "Pending",
+        "value": "pending"
+      },
+      "brick_id": null,
+      "change_ticket": "CHG-18H-A-AWS-IPAM-RESERVATION",
+      "environment": {
+        "label": "Simulated lab (research prototype)",
+        "value": "simulated_lab"
+      },
+      "fabric_domain": null,
+      "research_dataset": null,
+      "terraform_managed": false
+    },
+    "description": "AWS hybrid IPAM allocation (eu-west-1) - reserved in NetBox; AWS not yet provisioned",
+    "id": 90,
+    "is_pool": false,
+    "mark_utilized": false,
+    "owner": {
+      "description": "Owns address space, VLANs, ASNs and the operation of network devices",
+      "display": "Network Engineering",
+      "id": 1,
+      "name": "Network Engineering",
+      "url": "http://localhost:8000/api/users/owners/1/"
+    },
+    "prefix": "10.100.0.0/20",
+    "role": {
+      "description": "Reserved for AWS hybrid integration",
+      "display": "Hybrid Cloud",
+      "id": 9,
+      "name": "Hybrid Cloud",
+      "slug": "hybrid",
+      "url": "http://localhost:8000/api/ipam/roles/9/"
+    },
+    "scope_id": 1,
+    "scope_type": "dcim.site",
+    "status": {
+      "label": "Reserved",
+      "value": "reserved"
+    },
+    "vrf": null
+  },
+  "result": "PASS",
+  "safety_checks": {
+    "child_overlaps_no_existing_allocation": true,
+    "child_overlaps_no_protected_class": true,
+    "child_prefix_length_within_policy": true,
+    "child_selected_from_free_space": true,
+    "child_strictly_inside_parent": true,
+    "netbox_reservation_unique_or_absent": true,
+    "parent_environment_matches_policy": true,
+    "parent_exists_and_unique": true,
+    "parent_inside_governed_aggregate": true,
+    "parent_intended_for_hybrid_cloud": true,
+    "parent_status_appropriate": true,
+    "parent_valid_cidr": true,
+    "policy_metadata_complete": true,
+    "policy_prefix_length_in_bounds": true,
+    "policy_region_allowed": true,
+    "policy_source_is_netbox": true
+  },
+  "safety_details": {
+    "child_overlaps": [],
+    "existing_allocations_inside_parent": [],
+    "fingerprint": "ad69369e59946f88b84021b3ecb935f9762607eabbc0041b275ac5fcaf4e5890",
+    "mode": "candidate",
+    "netbox_reservations": [],
+    "parent_candidates": [
+      "10.100.0.0/16"
+    ],
+    "policy_selection": "10.100.0.0/20",
+    "protected_classes": {
+      "backup": {
+        "overlap": false,
+        "prefixes": 2
+      },
+      "compute": {
+        "overlap": false,
+        "prefixes": 4
+      },
+      "dci_18f": {
+        "ip_addresses": 0,
+        "note": "Stage 18F DCI objects carry no IP addressing",
+        "overlap": false
+      },
+      "dmz": {
+        "overlap": false,
+        "prefixes": 2
+      },
+      "loopbacks": {
+        "overlap": false,
+        "prefixes": 1
+      },
+      "management": {
+        "overlap": false,
+        "prefixes": 4
+      },
+      "oob": {
+        "overlap": false,
+        "prefixes": 1
+      },
+      "remote_site_reservation": {
+        "overlap": false,
+        "prefixes": 1
+      },
+      "reserved_infrastructure_blocks": {
+        "overlap": false,
+        "prefixes": 3
+      },
+      "routing_underlay": {
+        "overlap": false,
+        "prefixes": 34
+      },
+      "storage": {
+        "overlap": false,
+        "prefixes": 3
+      }
+    },
+    "selected_child": "10.100.0.0/20"
+  },
+  "stage": "18H-A",
+  "timestamp_utc": "20261206T084527Z",
+  "writes": 1
+}

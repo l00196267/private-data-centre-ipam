@@ -1,0 +1,49 @@
+====================================================================================================
+Stage 18H-A | AWS VPC IPAM preflight + NetBox reservation + real plan | final validation | 20261206T091518Z
+====================================================================================================
+  PASS  aws_provider_unchanged_5_100_0
+  PASS  plan_state_tfvars_cache_git_ignored
+  PASS  no_state_file_exists
+  PASS  exporter_check_pass_twice
+  PASS  intent_deterministic_same_sha256
+  PASS  intent_represents_netbox_reservation
+  PASS  contract_version_unchanged_v1
+  PASS  terraform_fmt_check
+  PASS  hybrid-ipam-intent_init_validate_ok
+  PASS  hybrid-ipam-intent_tests_pass_repeatable
+  PASS  aws-vpc-ipam_init_validate_ok
+  PASS  aws-vpc-ipam_tests_pass_repeatable
+  PASS  real_plan_policy_pass
+  PASS  first_apply_exactly_one_write
+  PASS  second_apply_zero_writes
+  PASS  netbox_child_reserved_hybrid_chg
+  PASS  netbox_equals_post_reservation_baseline
+  PASS  netbox_delete_count_unchanged_291
+  PASS  post_reservation_baseline_consistent
+  PASS  regression_18d_pass
+  PASS  regression_18e_pass
+  PASS  regression_18f_pass
+  PASS  netbox_unchanged_after_regressions
+  PASS  aws_preflight_fresh_pass_via_process_profile
+  PASS  aws_overlap_pass
+  PASS  aws_unchanged_pre_plan_vs_post_plan
+  PASS  aws_writes_zero
+  PASS  stage18h_doc_present
+  PASS  matrix_aws_ipam_plan_validated_not_implemented
+  PASS  bfc_current_classification_partial
+  PASS  no_terraform_apply_in_18h_code
+  PASS  secret_scan_clean
+  PASS  confidentiality_scan_clean
+  PASS  attribution_scan_clean
+toolchain: {"terraform": "1.17.2", "aws_provider_constraint": "~> 5.60", "aws_provider_resolved": "5.100.0", "aws_cli": "aws-cli/2.43.3", "python": "3.10.11"}
+intent: {"sha256": "a3a55ebd9a93fad2ec85f11fc31ddca73f2aaad9e6638febe24d6af738e53541", "export_runs": [{"exit": 0, "sha256": "a3a55ebd9a93fad2ec85f11fc31ddca73f2aaad9e6638febe24d6af738e53541", "pass": true}, {"exit": 0, "sha256": "a3a55ebd9a93fad2ec85f11fc31ddca73f2aaad9e6638febe24d6af738e53541", "pass": true}], "hybrid_parent": "10.100.0.0/16", "aws_reserved_child": "10.100.0.0/20", "netbox_id": 90, "netbox_state": "reserved", "aws_state": "not_provisioned", "region": "eu-west-1", "contract": "hybrid-ipam-intent/v1", "checks": 21}
+plan: {"evidence": "18h-a-plan-analysis-20261206T091628Z.json", "summary": {"adds": 5, "changes": 0, "data_reads": 0, "destroys": 0, "replaces": 0}, "resource_types": ["aws_vpc_ipam", "aws_vpc_ipam_pool", "aws_vpc_ipam_pool_cidr"], "planned_vpc_count": 0, "unexpected_resource_types": [], "checks": {"add_only": true, "destroy_zero": true, "hybrid_parent_never_delegated": true, "ipam_tier_advanced": true, "modify_existing_zero": true, "no_drift_on_existing_objects": true, "only_generic_academic_tags": true, "plan_has_changes": true, "replace_zero": true, "top_level_pool_is_netbox_reserved_child": true, "unexpected_resource_types_zero": true, "vpc_count_at_most_one": true}, "plan_file_written_utc": "20261206T091032Z"}
+netbox: {"post_reservation_baseline": "18h-a-post-reservation-baseline-20261206T084749Z.json", "object_changes_now": 6468, "object_changes_baseline": 6468, "deletes_now": 291, "prefixes_now": 54, "prefixes_baseline": 54, "apply_evidence": "18h-a-reservation-apply-20261206T084527Z.json", "apply_writes": 1, "idempotency_evidence": "18h-a-reservation-idempotency-20261206T090745Z.json", "idempotency_writes": 0, "child": {"id": 90, "prefix": "10.100.0.0/20"}}
+aws: {"first_preflight": "18h-aws-preflight-20261206T083328Z.json", "final_preflight": "18h-aws-preflight-20261206T092335Z.json", "first": {"vpc_count": 2, "subnet_count": 5, "ipam_count": 0, "ipam_pool_count": 0, "vpc_cidrs": ["10.10.0.0/16", "172.31.0.0/16"], "elastic_ip_count": 0}, "final": {"vpc_count": 2, "subnet_count": 5, "ipam_count": 0, "ipam_pool_count": 0, "vpc_cidrs": ["10.10.0.0/16", "172.31.0.0/16"], "elastic_ip_count": 0}, "cost": {"basis_note": "active = IP address or prefix on an ENI attached to a resource (IPAM monitors all VPCs in its operating region, not only pool allocations); unattached ENIs and empty pools/VPCs are not billed; the 4096 addresses of the /20 are NOT the basis", "billable_active_ip_basis": 1, "estimated_30_day_usd": 0.1944, "estimated_daily_usd": 0.0065, "estimated_hourly_usd": 0.00027, "label": "ESTIMATE", "materiality_threshold_30_day_usd": 10.0, "planned_design_adds_active_ips": 0, "pricing_description": "$0.00027 per hours for IPAddressManager-IP-Hours:IPAM-Active-IP in EU (Ireland)", "pricing_source": "AWS Price List API, service AmazonVPC, operation IPAM-Active-IP, location EU (Ireland); cross-checked with https://aws.amazon.com/vpc/pricing/ (IPAM tab)", "tier": "IPAM Advanced Tier (required for private IPv4 management)", "usd_per_active_ip_hour": 0.00027}, "checks": {"aws_overlap_check": "PASS", "cost_within_threshold": true, "credentials_available": true, "existing_ipam_none": true, "identity_validated": true}, "pre_plan": "18h-aws-preflight-20261206T090615Z.json", "post_plan": "18h-aws-preflight-20261206T091054Z.json", "authentication": {"credentials_stored_in_repository": false, "mechanism": "AWS CLI short-lived credentials via credential_process (local profile, outside the repository)", "process_profile_valid": true, "profile_kind": "credential_process"}}
+terraform hybrid-ipam-intent: test Success! 19 passed, 0 failed | repeat Success! 19 passed, 0 failed
+terraform aws-vpc-ipam: test Success! 5 passed, 0 failed | repeat Success! 5 passed, 0 failed
+regression 18d: RESULT: PASS  (35/35)
+regression 18e: RESULT: PASS  (53/53)
+regression 18f: RESULT: PASS  (57/57)
+scans: files=84 secrets=0 token_value_hits=0 confidentiality=0 attribution=0
+RESULT: PASS  (34/34)

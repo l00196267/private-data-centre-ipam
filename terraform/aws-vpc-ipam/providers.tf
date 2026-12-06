@@ -4,11 +4,8 @@ provider "aws" {
   region  = module.intent.region # from the validated NetBox intent
   profile = var.aws_profile != "" ? var.aws_profile : null
 
+  # Stage 18H-A11: generic academic tags only (no proprietary terminology).
   default_tags {
-    tags = merge(module.intent.tags, {
-      Project   = "Private-Data-Centre-IPAM"
-      Purpose   = "ATU placement - hybrid IPAM proof of concept"
-      ManagedBy = "Terraform"
-    })
+    tags = local.academic_tags
   }
 }

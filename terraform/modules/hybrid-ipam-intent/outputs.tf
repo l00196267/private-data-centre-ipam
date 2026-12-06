@@ -17,6 +17,20 @@ output "region" {
 }
 
 output "tags" {
-  description = "Source-of-truth traceability tags for every AWS object created in 18H."
+  description = "NetBox traceability values (informational, for 18I reconciliation; 18H-A applies only the generic academic tags)."
   value       = local.tags
+}
+
+output "netbox_reservation" {
+  description = "Approved NetBox child reservation behind the AWS allocation (Stage 18H-A)."
+  value = {
+    recorded_in_netbox = try(var.intent.aws_allocation.recorded_in_netbox, false)
+    netbox_id          = try(var.intent.aws_allocation.netbox_id, null)
+    netbox_state       = try(var.intent.aws_allocation.netbox_state, "candidate")
+    aws_state          = try(var.intent.aws_allocation.aws_state, "unknown")
+  }
+}
+
+output "environment" {
+  value = var.intent.environment
 }

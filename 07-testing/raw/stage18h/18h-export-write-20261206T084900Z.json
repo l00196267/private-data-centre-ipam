@@ -1,0 +1,109 @@
+{
+  "checks": {
+    "child_overlaps_no_existing_allocation": true,
+    "child_overlaps_no_protected_class": true,
+    "child_prefix_length_within_policy": true,
+    "child_selected_from_free_space": true,
+    "child_strictly_inside_parent": true,
+    "netbox_change_log_unchanged_during_export": true,
+    "netbox_reservation_unique_or_absent": true,
+    "parent_environment_matches_policy": true,
+    "parent_exists_and_unique": true,
+    "parent_inside_governed_aggregate": true,
+    "parent_intended_for_hybrid_cloud": true,
+    "parent_status_appropriate": true,
+    "parent_valid_cidr": true,
+    "policy_metadata_complete": true,
+    "policy_prefix_length_in_bounds": true,
+    "policy_region_allowed": true,
+    "policy_source_is_netbox": true,
+    "reservation_aligned_canonical": true,
+    "reservation_environment_matches_policy": true,
+    "reservation_equals_policy_selection": true,
+    "reservation_length_equals_policy": true,
+    "reservation_status_reserved": true
+  },
+  "details": {
+    "child_overlaps": [],
+    "existing_allocations_inside_parent": [],
+    "fingerprint": "3bc492b442515ac74720df68cb954b2e68346a8c96511d93ffc001af30d0c38c",
+    "mode": "netbox_reservation",
+    "netbox_reservations": [
+      "10.100.0.0/20"
+    ],
+    "parent_candidates": [
+      "10.100.0.0/16"
+    ],
+    "policy_selection": "10.100.0.0/20",
+    "protected_classes": {
+      "backup": {
+        "overlap": false,
+        "prefixes": 2
+      },
+      "compute": {
+        "overlap": false,
+        "prefixes": 4
+      },
+      "dci_18f": {
+        "ip_addresses": 0,
+        "note": "Stage 18F DCI objects carry no IP addressing",
+        "overlap": false
+      },
+      "dmz": {
+        "overlap": false,
+        "prefixes": 2
+      },
+      "loopbacks": {
+        "overlap": false,
+        "prefixes": 1
+      },
+      "management": {
+        "overlap": false,
+        "prefixes": 4
+      },
+      "oob": {
+        "overlap": false,
+        "prefixes": 1
+      },
+      "remote_site_reservation": {
+        "overlap": false,
+        "prefixes": 1
+      },
+      "reserved_infrastructure_blocks": {
+        "overlap": false,
+        "prefixes": 3
+      },
+      "routing_underlay": {
+        "overlap": false,
+        "prefixes": 34
+      },
+      "storage": {
+        "overlap": false,
+        "prefixes": 3
+      }
+    },
+    "selected_child": "10.100.0.0/20"
+  },
+  "http_methods_allowed": [
+    "GET",
+    "HEAD",
+    "OPTIONS"
+  ],
+  "intent_file": "terraform/intent/hybrid-ipam-intent.json",
+  "intent_identical_to_previous_file": false,
+  "intent_sha256": "a3a55ebd9a93fad2ec85f11fc31ddca73f2aaad9e6638febe24d6af738e53541",
+  "intent_written": true,
+  "mode": "write",
+  "netbox": {
+    "deletes": 291,
+    "ip_addresses": 221,
+    "ip_ranges": 10,
+    "object_changes_after": 6468,
+    "object_changes_before": 6468,
+    "prefixes": 54
+  },
+  "result": "PASS",
+  "stage": "18H",
+  "step": "netbox-read-only-intent-export",
+  "timestamp_utc": "20261206T084900Z"
+}

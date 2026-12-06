@@ -133,7 +133,11 @@ def test_committed_intent_matches_schema_constants():
     intent = json.loads((HERE.parent / "terraform" / "intent" / "hybrid-ipam-intent.json").read_text(encoding="utf-8"))
     schema = json.loads((HERE.parent / "terraform" / "intent" / "hybrid-ipam-intent.schema.json").read_text(encoding="utf-8"))
     assert set(intent) == set(schema["required"])
-    assert intent["validation"]["result"] == "PASS" and intent["aws_allocation"]["recorded_in_netbox"] is False
+    assert intent["validation"]["result"] == "PASS"
+    al = intent["aws_allocation"]
+    # 18G: candidate (recorded_in_netbox false); 18H-A: approved NetBox reservation (optional fields present)
+    assert al["recorded_in_netbox"] is (al.get("netbox_state", "candidate") == "reserved")
+    assert set(al) <= set(schema["properties"]["aws_allocation"]["properties"])
 
 
 if __name__ == "__main__":

@@ -74,6 +74,10 @@ Result: `10.100.0.0/20`. Nothing else is allocated inside `10.100.0.0/16` in Net
 NetBox**, because 18G does not write to NetBox. Recording it (or reconciling it after AWS allocation) is an 18H/18I
 decision that needs approval.
 
+> **Update (Stage 18H-A, 06 Dec 2026).** The child was reserved in NetBox (id 90, `CHG-18H-A-AWS-IPAM-RESERVATION`)
+> before any AWS use, and the exporter now exports that reservation (`netbox_state=reserved`). The 18G results below
+> describe the state at commit `eb5e013` and are kept unchanged; see `stage18h-aws-vpc-ipam.md`.
+
 ## 5. Validation: two layers
 
 | Layer | What it proves | Where |
@@ -106,7 +110,7 @@ never values. It also runs the confidentiality and attribution scans.
 `terraform/aws-vpc-ipam/` (written on 03 Dec 2026, never committed, never initialised: no state, no lock file, no
 provider cache) was kept and rewired. Its original `hybrid_cloud_cidr` variable delegated the **whole**
 `10.100.0.0/16` to AWS, and its free `region` variable was independent of NetBox. Both are replaced by the intent contract
-(`intent.tf`, `module.intent`). AWS resources (`aws_vpc_ipam`, pools, pool CIDRs, two empty VPCs) remain as the 18H design
+(`intent.tf`, `module.intent`). AWS resources (`aws_vpc_ipam`, pools, pool CIDRs, two empty VPCs at 18G; reduced in 18H-A to 0 VPCs by default, 1 maximum) remain as the 18H design
 and were **not applied**. `RUN-TERRAFORM.ps1` is kept: its plan and apply stages contact AWS and belong to 18H.
 
 ## 9. Toolchain
@@ -124,7 +128,7 @@ allocations. Every object carries the SoT tags from `module.intent.tags`. No EC2
 
 ## 11. Limitations
 
-- The child is selected by policy but not yet recorded in NetBox (no NetBox writes after the freeze without approval).
+- The child is selected by policy but not yet recorded in NetBox (no NetBox writes after the freeze without approval). *Resolved in 18H-A: reserved in NetBox, id 90.*
 - Single region, single environment (`simulated_lab`), one contract version.
 - Overlap is proven at export time. A NetBox change after export makes the committed intent stale; `--check` and the
   fingerprint detect this, but only when they are run.

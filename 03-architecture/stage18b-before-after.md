@@ -4,6 +4,10 @@ Baseline: `07-testing/processed/professional-ipam-audit-18a-baseline.json` (byte
 After: `07-testing/processed/professional-ipam-audit.json` (audit 2026-12-03T22:47:22.012169+00:00, read-only, change log unchanged during audit).
 Report source: `05-automation/54-sot-before-after.py`.
 
+> Historical Stage 18B snapshot (03 Dec 2026), kept as recorded. "BFC undefined" below was accurate at that checkpoint.
+> Current project interpretation (`professional-ipam-gap-analysis.md`): BFC = **PARTIAL**, public abstraction = brick-based
+> Clos fabric abstraction.
+
 ## Status summary
 
 | Status | 18A | 18B |
