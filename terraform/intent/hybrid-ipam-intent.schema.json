@@ -1,0 +1,56 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "hybrid-ipam-intent/v1",
+  "title": "Hybrid IPAM intent (NetBox -> Terraform contract, Stage 18G)",
+  "description": "Produced only by 05-automation/69-stage18g-hybrid-intent-export.py from a read-only NetBox export. NetBox owns address intent; Terraform consumes it and never edits it.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["contract", "schema_version", "source", "environment", "purpose", "owner", "change_reference",
+               "hybrid_parent", "aws_allocation", "validation", "source_state_fingerprint"],
+  "properties": {
+    "contract": {"const": "hybrid-ipam-intent/v1"},
+    "schema_version": {"const": 1},
+    "source": {"const": "netbox"},
+    "environment": {"enum": ["simulated_lab"]},
+    "purpose": {"const": "hybrid-cloud-ipam"},
+    "owner": {"type": "string", "minLength": 1},
+    "change_reference": {"type": "string", "pattern": "^CHG-"},
+    "hybrid_parent": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["prefix", "netbox_id", "status", "role", "vrf"],
+      "properties": {
+        "prefix": {"type": "string", "description": "IPv4 CIDR of the NetBox hybrid reservation"},
+        "netbox_id": {"type": "integer", "minimum": 1},
+        "status": {"const": "reserved"},
+        "role": {"const": "hybrid"},
+        "vrf": {"type": "null"}
+      }
+    },
+    "aws_allocation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["cidr", "prefix_length", "region", "selection_policy", "recorded_in_netbox"],
+      "properties": {
+        "cidr": {"type": "string", "description": "validated child, strictly inside hybrid_parent.prefix"},
+        "prefix_length": {"type": "integer", "minimum": 17, "maximum": 24},
+        "region": {"enum": ["eu-west-1"]},
+        "selection_policy": {"const": "lowest-aligned-free"},
+        "recorded_in_netbox": {"type": "boolean"}
+      }
+    },
+    "validation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["result", "checks_passed", "checks_total", "overlap_free", "validator"],
+      "properties": {
+        "result": {"const": "PASS"},
+        "checks_passed": {"type": "integer"},
+        "checks_total": {"type": "integer"},
+        "overlap_free": {"const": true},
+        "validator": {"type": "string"}
+      }
+    },
+    "source_state_fingerprint": {"type": "string", "pattern": "^[0-9a-f]{64}$"}
+  }
+}

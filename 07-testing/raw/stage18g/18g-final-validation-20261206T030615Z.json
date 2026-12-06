@@ -1,0 +1,238 @@
+{
+  "aws_calls": 0,
+  "checks": {
+    "academic_traceability_files_present": true,
+    "architecture_doc_states_sot_principle": true,
+    "attribution_scan_clean": false,
+    "aws-vpc-ipam_init_ok": true,
+    "aws-vpc-ipam_tests_pass": true,
+    "aws-vpc-ipam_tests_repeatable": true,
+    "aws-vpc-ipam_validate_ok": true,
+    "aws_child_strictly_inside_parent": true,
+    "aws_provider_pinned_in_committed_lock_file": true,
+    "confidentiality_scan_clean": true,
+    "export_deterministic_same_bytes": true,
+    "exporter_check_pass_twice": true,
+    "hybrid-ipam-intent_init_ok": true,
+    "hybrid-ipam-intent_tests_pass": true,
+    "hybrid-ipam-intent_tests_repeatable": true,
+    "hybrid-ipam-intent_validate_ok": true,
+    "netbox_delete_count_unchanged_291": true,
+    "netbox_freeze_statement_present": true,
+    "netbox_unchanged_after_regressions": true,
+    "netbox_zero_writes_since_18f_checkpoint": true,
+    "no_state_created_by_tests": true,
+    "no_state_plan_tfvars_or_cache_trackable": true,
+    "no_terraform_apply_in_18g_code": true,
+    "regression_18d_pass": true,
+    "regression_18e_pass": true,
+    "regression_18f_pass": true,
+    "secret_scan_clean": true,
+    "terraform_fmt_check": true,
+    "toolchain_recorded": true
+  },
+  "checks_passed": "28/29",
+  "details": {
+    "commit_files": [
+      "03-architecture/atu-learning-outcomes-alignment.md",
+      "03-architecture/netbox-implementation-freeze.md",
+      "03-architecture/professional-ipam-gap-analysis.md",
+      "03-architecture/stage18b-before-after.md",
+      "03-architecture/stage18g-terraform-foundation.md",
+      "05-automation/44-process-t01-t10-results.py",
+      "05-automation/52-professional-sot-audit.py",
+      "05-automation/54-sot-before-after.py",
+      "05-automation/69-stage18g-hybrid-intent-export.py",
+      "05-automation/70-stage18g-final-validation.py",
+      "05-automation/config/stage18g-hybrid-intent.yaml",
+      "05-automation/test_stage18g.py",
+      "07-testing/EVIDENCE-INDEX.md",
+      "07-testing/processed/professional-ipam-audit.json",
+      "07-testing/processed/stage18d-operational-validation.json",
+      "07-testing/processed/stage18e-failure-validation.json",
+      "07-testing/processed/stage18f-physical-media-dci-validation.json",
+      "07-testing/processed/stage18g-terraform-foundation-validation.json",
+      "07-testing/raw/stage18d/18d-final-validation-20261206T030054Z.json",
+      "07-testing/raw/stage18d/18d-final-validation-20261206T030648Z.json",
+      "07-testing/raw/stage18e/18de-final-validation-20261206T030144Z.json",
+      "07-testing/raw/stage18e/18de-final-validation-20261206T030740Z.json",
+      "07-testing/raw/stage18f/18f-final-validation-20261206T030243Z.json",
+      "07-testing/raw/stage18f/18f-final-validation-20261206T030840Z.json",
+      "07-testing/raw/stage18g/18g-export-check-20261206T025326Z.json",
+      "07-testing/raw/stage18g/18g-export-check-20261206T030030Z.json",
+      "07-testing/raw/stage18g/18g-export-check-20261206T030031Z.json",
+      "07-testing/raw/stage18g/18g-export-check-20261206T030617Z.json",
+      "07-testing/raw/stage18g/18g-export-check-20261206T030620Z.json",
+      "07-testing/raw/stage18g/18g-export-write-20261206T025324Z.json",
+      "07-testing/raw/stage18g/18g-final-validation-20261206T030028Z.json",
+      "08-evidence/logs/stage18d/18d-final-validation-20261206T030054Z.txt",
+      "08-evidence/logs/stage18d/18d-final-validation-20261206T030648Z.txt",
+      "08-evidence/logs/stage18e/18de-final-validation-20261206T030144Z.txt",
+      "08-evidence/logs/stage18e/18de-final-validation-20261206T030740Z.txt",
+      "08-evidence/logs/stage18f/18f-final-validation-20261206T030243Z.txt",
+      "08-evidence/logs/stage18f/18f-final-validation-20261206T030840Z.txt",
+      "08-evidence/logs/stage18g/18g-export-check-20261206T025326Z.txt",
+      "08-evidence/logs/stage18g/18g-export-check-20261206T030030Z.txt",
+      "08-evidence/logs/stage18g/18g-export-check-20261206T030031Z.txt",
+      "08-evidence/logs/stage18g/18g-export-check-20261206T030617Z.txt",
+      "08-evidence/logs/stage18g/18g-export-check-20261206T030620Z.txt",
+      "08-evidence/logs/stage18g/18g-export-write-20261206T025324Z.txt",
+      "08-evidence/logs/stage18g/18g-final-validation-20261206T030028Z.txt",
+      "09-paper/00-ALIGNMENT-PLAN.md",
+      "09-paper/academic-traceability-matrix.md",
+      "terraform/.gitignore",
+      "terraform/README.md",
+      "terraform/aws-vpc-ipam/.gitignore",
+      "terraform/aws-vpc-ipam/.terraform.lock.hcl",
+      "terraform/aws-vpc-ipam/README.md",
+      "terraform/aws-vpc-ipam/RUN-TERRAFORM.ps1",
+      "terraform/aws-vpc-ipam/example.tfvars",
+      "terraform/aws-vpc-ipam/intent.tf",
+      "terraform/aws-vpc-ipam/main.tf",
+      "terraform/aws-vpc-ipam/outputs.tf",
+      "terraform/aws-vpc-ipam/providers.tf",
+      "terraform/aws-vpc-ipam/tests/root_contract.tftest.hcl",
+      "terraform/aws-vpc-ipam/variables.tf",
+      "terraform/aws-vpc-ipam/versions.tf",
+      "terraform/intent/hybrid-ipam-intent.json",
+      "terraform/intent/hybrid-ipam-intent.schema.json",
+      "terraform/modules/hybrid-ipam-intent/main.tf",
+      "terraform/modules/hybrid-ipam-intent/outputs.tf",
+      "terraform/modules/hybrid-ipam-intent/tests/intent_contract.tftest.hcl",
+      "terraform/modules/hybrid-ipam-intent/variables.tf",
+      "terraform/modules/hybrid-ipam-intent/versions.tf"
+    ],
+    "committed_intent_sha256": "70755838fb5452ffe36a43b1e197cf1bab7e2811b9afae9599885de99e2c4d11",
+    "export_runs": [
+      {
+        "exit": 0,
+        "pass": true,
+        "sha256": "70755838fb5452ffe36a43b1e197cf1bab7e2811b9afae9599885de99e2c4d11"
+      },
+      {
+        "exit": 0,
+        "pass": true,
+        "sha256": "70755838fb5452ffe36a43b1e197cf1bab7e2811b9afae9599885de99e2c4d11"
+      }
+    ],
+    "fmt": {
+      "exit": 0,
+      "unformatted": []
+    },
+    "intent_summary": {
+      "aws_allocation": "10.100.0.0/20",
+      "hybrid_parent": "10.100.0.0/16",
+      "policy": "lowest-aligned-free",
+      "region": "eu-west-1"
+    },
+    "netbox": {
+      "cables": 140,
+      "deletes_now": 291,
+      "devices": 61,
+      "ip_addresses": 221,
+      "object_changes_after_regressions": 6467,
+      "object_changes_at_18f_checkpoint": 6467,
+      "object_changes_now": 6467,
+      "prefixes": 53
+    },
+    "regression": {
+      "18d": {
+        "evidence": "07-testing\\raw\\stage18d/18d-final-validation-20261206T030648Z.json",
+        "exit": 0,
+        "result": "RESULT: PASS  (35/35)"
+      },
+      "18e": {
+        "evidence": "07-testing\\raw\\stage18e/18de-final-validation-20261206T030740Z.json",
+        "exit": 0,
+        "result": "RESULT: PASS  (53/53)"
+      },
+      "18f": {
+        "evidence": "07-testing/raw/stage18f/18f-final-validation-20261206T030840Z.json",
+        "exit": 0,
+        "result": "RESULT: PASS  (57/57)"
+      }
+    },
+    "scans": {
+      "attribution": [
+        "07-testing/processed/stage18g-terraform-foundation-validation.json:144: \"03-architecture/professional-ipam-gap-analysis.md:5: Generated by `05-automation/52-professional-sot-audit.py` at 2026-",
+        "07-testing/raw/stage18g/18g-final-validation-20261206T030028Z.json:144: \"03-architecture/professional-ipam-gap-analysis.md:5: Generated by `05-automation/52-professional-sot-audit.py` at 2026-",
+        "08-evidence/logs/stage18g/18g-final-validation-20261206T030028Z.txt:42: 03-architecture/professional-ipam-gap-analysis.md:5: Generated by `05-automation/52-professional-sot-audit.py` at 2026-1"
+      ],
+      "confidentiality": [],
+      "files_scanned": 67,
+      "netbox_token_value_hits": 0,
+      "secrets": []
+    },
+    "state_or_secret_files_trackable": [],
+    "terraform": {
+      "aws-vpc-ipam": {
+        "init_exit": 0,
+        "test_run_1": {
+          "exit": 0,
+          "failed": 0,
+          "passed": 4,
+          "summary": "Success! 4 passed, 0 failed"
+        },
+        "test_run_2": {
+          "exit": 0,
+          "failed": 0,
+          "passed": 4,
+          "summary": "Success! 4 passed, 0 failed"
+        },
+        "validate": "Success! The configuration is valid."
+      },
+      "hybrid-ipam-intent": {
+        "init_exit": 0,
+        "test_run_1": {
+          "exit": 0,
+          "failed": 0,
+          "passed": 16,
+          "summary": "Success! 16 passed, 0 failed"
+        },
+        "test_run_2": {
+          "exit": 0,
+          "failed": 0,
+          "passed": 16,
+          "summary": "Success! 16 passed, 0 failed"
+        },
+        "validate": "Success! The configuration is valid."
+      }
+    },
+    "terraform_files": [
+      "terraform/.gitignore",
+      "terraform/README.md",
+      "terraform/aws-vpc-ipam/.gitignore",
+      "terraform/aws-vpc-ipam/.terraform.lock.hcl",
+      "terraform/aws-vpc-ipam/README.md",
+      "terraform/aws-vpc-ipam/RUN-TERRAFORM.ps1",
+      "terraform/aws-vpc-ipam/example.tfvars",
+      "terraform/aws-vpc-ipam/intent.tf",
+      "terraform/aws-vpc-ipam/main.tf",
+      "terraform/aws-vpc-ipam/outputs.tf",
+      "terraform/aws-vpc-ipam/providers.tf",
+      "terraform/aws-vpc-ipam/tests/root_contract.tftest.hcl",
+      "terraform/aws-vpc-ipam/variables.tf",
+      "terraform/aws-vpc-ipam/versions.tf",
+      "terraform/intent/hybrid-ipam-intent.json",
+      "terraform/intent/hybrid-ipam-intent.schema.json",
+      "terraform/modules/hybrid-ipam-intent/main.tf",
+      "terraform/modules/hybrid-ipam-intent/outputs.tf",
+      "terraform/modules/hybrid-ipam-intent/tests/intent_contract.tftest.hcl",
+      "terraform/modules/hybrid-ipam-intent/variables.tf",
+      "terraform/modules/hybrid-ipam-intent/versions.tf"
+    ],
+    "toolchain": {
+      "aws_provider_constraint": "~> 5.60",
+      "aws_provider_resolved": "5.100.0",
+      "git": "git version 2.56.1.windows.1",
+      "os": "Windows-10-10.0.26200-SP0",
+      "platform": "windows_amd64",
+      "python": "3.10.11",
+      "terraform": "1.17.2"
+    }
+  },
+  "result": "FAIL",
+  "stage": "18G",
+  "terraform_apply": false,
+  "timestamp_utc": "20261206T030615Z"
+}

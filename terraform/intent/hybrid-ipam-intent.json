@@ -1,0 +1,31 @@
+{
+  "aws_allocation": {
+    "cidr": "10.100.0.0/20",
+    "prefix_length": 20,
+    "recorded_in_netbox": false,
+    "region": "eu-west-1",
+    "selection_policy": "lowest-aligned-free"
+  },
+  "change_reference": "CHG-18G-1-HYBRID-INTENT",
+  "contract": "hybrid-ipam-intent/v1",
+  "environment": "simulated_lab",
+  "hybrid_parent": {
+    "netbox_id": 7,
+    "prefix": "10.100.0.0/16",
+    "role": "hybrid",
+    "status": "reserved",
+    "vrf": null
+  },
+  "owner": "Network Engineering (simulated owner role)",
+  "purpose": "hybrid-cloud-ipam",
+  "schema_version": 1,
+  "source": "netbox",
+  "source_state_fingerprint": "ad69369e59946f88b84021b3ecb935f9762607eabbc0041b275ac5fcaf4e5890",
+  "validation": {
+    "checks_passed": 15,
+    "checks_total": 15,
+    "overlap_free": true,
+    "result": "PASS",
+    "validator": "05-automation/69-stage18g-hybrid-intent-export.py"
+  }
+}

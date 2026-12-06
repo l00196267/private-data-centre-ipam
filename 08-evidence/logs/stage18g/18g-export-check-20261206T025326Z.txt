@@ -1,0 +1,26 @@
+================================================================================================
+Stage 18G | NetBox -> Terraform hybrid intent export (check) | 20261206T025326Z
+================================================================================================
+  PASS  policy_metadata_complete
+  PASS  policy_source_is_netbox
+  PASS  policy_region_allowed
+  PASS  policy_prefix_length_in_bounds
+  PASS  parent_exists_and_unique
+  PASS  parent_valid_cidr
+  PASS  parent_status_appropriate
+  PASS  parent_intended_for_hybrid_cloud
+  PASS  parent_environment_matches_policy
+  PASS  parent_inside_governed_aggregate
+  PASS  child_selected_from_free_space
+  PASS  child_strictly_inside_parent
+  PASS  child_prefix_length_within_policy
+  PASS  child_overlaps_no_existing_allocation
+  PASS  child_overlaps_no_protected_class
+  PASS  netbox_change_log_unchanged_during_export
+parent candidates : ['10.100.0.0/16']
+inside parent     : nothing allocated
+selected child    : 10.100.0.0/20  overlaps=[]
+fingerprint       : ad69369e59946f88b84021b3ecb935f9762607eabbc0041b275ac5fcaf4e5890
+  PASS  committed_intent_identical_to_fresh_export
+intent sha256     : 70755838fb5452ffe36a43b1e197cf1bab7e2811b9afae9599885de99e2c4d11  (unchanged vs file on disk before run)
+RESULT: PASS

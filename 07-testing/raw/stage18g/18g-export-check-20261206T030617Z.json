@@ -1,0 +1,99 @@
+{
+  "checks": {
+    "child_overlaps_no_existing_allocation": true,
+    "child_overlaps_no_protected_class": true,
+    "child_prefix_length_within_policy": true,
+    "child_selected_from_free_space": true,
+    "child_strictly_inside_parent": true,
+    "committed_intent_identical_to_fresh_export": true,
+    "netbox_change_log_unchanged_during_export": true,
+    "parent_environment_matches_policy": true,
+    "parent_exists_and_unique": true,
+    "parent_inside_governed_aggregate": true,
+    "parent_intended_for_hybrid_cloud": true,
+    "parent_status_appropriate": true,
+    "parent_valid_cidr": true,
+    "policy_metadata_complete": true,
+    "policy_prefix_length_in_bounds": true,
+    "policy_region_allowed": true,
+    "policy_source_is_netbox": true
+  },
+  "details": {
+    "child_overlaps": [],
+    "existing_allocations_inside_parent": [],
+    "fingerprint": "ad69369e59946f88b84021b3ecb935f9762607eabbc0041b275ac5fcaf4e5890",
+    "parent_candidates": [
+      "10.100.0.0/16"
+    ],
+    "protected_classes": {
+      "backup": {
+        "overlap": false,
+        "prefixes": 2
+      },
+      "compute": {
+        "overlap": false,
+        "prefixes": 4
+      },
+      "dci_18f": {
+        "ip_addresses": 0,
+        "note": "Stage 18F DCI objects carry no IP addressing",
+        "overlap": false
+      },
+      "dmz": {
+        "overlap": false,
+        "prefixes": 2
+      },
+      "loopbacks": {
+        "overlap": false,
+        "prefixes": 1
+      },
+      "management": {
+        "overlap": false,
+        "prefixes": 4
+      },
+      "oob": {
+        "overlap": false,
+        "prefixes": 1
+      },
+      "remote_site_reservation": {
+        "overlap": false,
+        "prefixes": 1
+      },
+      "reserved_infrastructure_blocks": {
+        "overlap": false,
+        "prefixes": 3
+      },
+      "routing_underlay": {
+        "overlap": false,
+        "prefixes": 34
+      },
+      "storage": {
+        "overlap": false,
+        "prefixes": 3
+      }
+    },
+    "selected_child": "10.100.0.0/20"
+  },
+  "http_methods_allowed": [
+    "GET",
+    "HEAD",
+    "OPTIONS"
+  ],
+  "intent_file": "terraform/intent/hybrid-ipam-intent.json",
+  "intent_identical_to_previous_file": true,
+  "intent_sha256": "70755838fb5452ffe36a43b1e197cf1bab7e2811b9afae9599885de99e2c4d11",
+  "intent_written": false,
+  "mode": "check",
+  "netbox": {
+    "deletes": 291,
+    "ip_addresses": 221,
+    "ip_ranges": 10,
+    "object_changes_after": 6467,
+    "object_changes_before": 6467,
+    "prefixes": 53
+  },
+  "result": "PASS",
+  "stage": "18G",
+  "step": "netbox-read-only-intent-export",
+  "timestamp_utc": "20261206T030617Z"
+}

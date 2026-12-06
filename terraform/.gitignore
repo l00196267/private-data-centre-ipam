@@ -1,0 +1,15 @@
+# Terraform - never commit local state, plans, provider caches or variable files that may hold secrets
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfplan
+crash.log
+crash.*.log
+*.tfvars
+*.tfvars.json
+!example.tfvars
+override.tf
+override.tf.json
+*_override.tf
+*_override.tf.json
+# .terraform.lock.hcl IS committed (pins the resolved provider version)

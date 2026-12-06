@@ -1,0 +1,38 @@
+# Stage 18G - governed policy for the NetBox -> Terraform hybrid address-intent contract.
+# NetBox owns address intent; this file only states the POLICY used to derive the AWS child allocation from NetBox state.
+# No CIDR is hard-coded here: the parent is found by its governed role and the child is selected from validated free space.
+schema_version: 1
+source: netbox
+environment: simulated_lab            # must equal the parent's NetBox custom field `environment`
+purpose: hybrid-cloud-ipam
+owner: Network Engineering (simulated owner role)
+change_reference: CHG-18G-1-HYBRID-INTENT
+
+parent:
+  role: hybrid                        # NetBox IPAM role slug; exactly ONE global (no VRF) prefix must carry it
+  status: reserved                    # the hybrid block is a reservation, never an active allocation
+  vrf: null                           # global table
+  aggregate: 10.0.0.0/8               # parent must sit inside the RFC 1918 aggregate recorded in NetBox
+
+aws_allocation:
+  region: eu-west-1
+  allowed_regions: [eu-west-1]
+  # One AWS region receives 1/16 of the hybrid reservation (a /20 out of a /16): room for 16 x /24 VPC allocations in 18H,
+  # while 15/16 of the reservation stays with NetBox for other regions, clouds or remote sites. The child must be strictly
+  # smaller than the parent (the whole hybrid reservation is never handed to AWS).
+  prefix_length: 20
+  min_prefix_length: 17
+  max_prefix_length: 24
+  selection_policy: lowest-aligned-free   # first aligned /prefix_length inside the parent, in address order, overlapping nothing
+
+# Address classes reported explicitly in the overlap evidence (matched by NetBox role slug; all prefixes, ranges and IP
+# addresses in EVERY VRF are checked regardless of class).
+protected_classes:
+  management: [management]
+  compute: [compute]
+  storage: [storage]
+  backup: [backup]
+  dmz: [dmz]
+  routing_underlay: [fabric-a, fabric-b]
+  loopbacks: [fabric-loopback]
+  remote_site_reservation: [remote-site]
