@@ -116,7 +116,8 @@ def main():
 def finish(a, plan, counts, types, unexpected, rows, checks, drift=()):
     ok = all(checks.values())
     ts = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
-    stage = "18H-A13" if a.label.startswith("18h-a") else ("18I" if a.label.startswith("18i") else "18H-B")
+    stage = "18H-A13" if a.label.startswith("18h-a") else ("18I" if a.label.startswith("18i") else
+                                                          ("18J" if a.label.startswith("18j") else "18H-B"))
     ev = {"stage": stage, "timestamp_utc": ts, "result": "PASS" if ok else "STOP",
           "expect": a.expect,
           "plan_file": f"terraform/aws-vpc-ipam/{a.plan} (local only, git-ignored)",
@@ -131,7 +132,7 @@ def finish(a, plan, counts, types, unexpected, rows, checks, drift=()):
                     "material": [x["address"] for x in drift if x["classification"] == P.MATERIAL]},
           "redaction": "no account ID, ARN or provider configuration recorded",
           "note": "analysis of a saved plan; the analysis itself makes no AWS call"}
-    raw = RAW.parent / "stage18i" if a.label.startswith("18i") else RAW
+    raw = RAW.parent / f"stage{a.label[:3]}" if a.label.startswith(("18i", "18j")) else RAW
     raw.mkdir(parents=True, exist_ok=True)
     p = raw / f"{a.label}-{ts}.json"
     p.write_text(json.dumps(ev, indent=2, sort_keys=True) + "\n", encoding="utf-8")

@@ -1,0 +1,42 @@
+{
+  "audit": "attribution_hygiene",
+  "generated_utc": "2026-12-07T18:07:05Z",
+  "tool_location": "PRIVATE_AUDIT_TOOL_OUTSIDE_REPOSITORY",
+  "pattern_list_location": "PRIVATE_AUDIT_TOOL_OUTSIDE_REPOSITORY",
+  "pattern_groups": [
+    "assistant_or_vendor_name",
+    "co_author_trailer",
+    "generated_by_statement",
+    "transcript_artifact"
+  ],
+  "head": "1063795784656a1d28a5c3a53ccf7848d2dbfd6b",
+  "scope": {
+    "tracked_files": 1086,
+    "staged_files": 0,
+    "commits": 43,
+    "reachable_blobs": 1160,
+    "reachable_paths": 1106,
+    "distinct_identities": 1,
+    "untracked_not_ignored_files": 7
+  },
+  "tracked_current_tree_hits": 0,
+  "staged_file_hits": 0,
+  "filename_hits": 0,
+  "commit_message_hits": 20,
+  "commit_trailer_hits": 5,
+  "commits_with_any_trailer": 5,
+  "identity_hits": 0,
+  "reachable_history_attribution_hits": 1,
+  "submission_artifact_hits": 0,
+  "commit_message_hits_since_attribution_rule": 0,
+  "commit_trailer_hits_since_attribution_rule": 0,
+  "historical_commits_with_findings": [
+    "668997c",
+    "6cb07e2",
+    "76d0e2b",
+    "7788ac2",
+    "e07d401"
+  ],
+  "reachable_history_hit_paths": 1,
+  "result": "STOP"
+}

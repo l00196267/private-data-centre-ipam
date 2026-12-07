@@ -47,7 +47,7 @@ terraform test          # mocked AWS provider: no credentials, no API calls, no 
 The normal local AWS credential chain is used; nothing is stored in this repository. The pinned provider
 (5.100.0) does not read the newer `aws login` session directly, so a local **`credential_process`** profile
 (the AWS compatibility mechanism for tools/SDKs that do not consume `aws login` credentials) bridges it. It
-lives only in the user's own `%USERPROFILE%\.aws\config`, never in Git:
+lives only in the operator's own `%USERPROFILE%\.aws\config`, never in Git:
 
 ```ini
 [profile ipam-terraform-process]
@@ -58,7 +58,7 @@ region = eu-west-1
 ```powershell
 aws login
 terraform plan -input=false -var-file=example.tfvars -var=aws_profile=ipam-terraform-process -out=18h-a.tfplan
-python ..\..-automation;-stage18h-plan-analysis.py     # offline, fail-closed policy analysis of the saved plan
+python ..\..\05-automation\73-stage18h-plan-analysis.py     # offline, fail-closed policy analysis of the saved plan
 ```
 
 `*.tfplan`, state and `.terraform/` are git-ignored; no access keys are created or used.
@@ -66,7 +66,7 @@ python ..\..-automation;-stage18h-plan-analysis.py     # offline, fail-closed p
 ## Run against AWS (applied in Stage 18H-B; destroy only on an explicit decision)
 
 ```powershell
-cd "C:\Users\willy\OneDrive\Área de Trabalho\Private-Data-Centre-IPAM\terraform\aws-vpc-ipam"
+cd .\terraform\aws-vpc-ipam            # from the repository root
 .\RUN-TERRAFORM.ps1 -Stage plan       # no changes; saves plan + logs
 .\RUN-TERRAFORM.ps1 -Stage apply      # asks YES
 .\RUN-TERRAFORM.ps1 -Stage evidence   # outputs + reconciliation (read-only)

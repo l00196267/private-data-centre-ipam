@@ -137,12 +137,12 @@ not an invoice. Taxes and other services are not included.
 
 ## 8. Authentication
 
-- The user's local `aws login` (short-lived credentials) is the source.
+- The operator's local `aws login` (short-lived credentials) is the source.
 - The pinned provider `hashicorp/aws` 5.100.0 cannot read the `aws login` session directly; it was not upgraded for this
   reason. Terraform therefore uses a local **`credential_process`** profile (`ipam-terraform-process`, calling
   `aws configure export-credentials --format process`). This is the AWS compatibility mechanism for tools and SDKs that do
   not consume `aws login` credentials.
-- The profile exists only in the user's own `~/.aws/config` and is passed through the existing `aws_profile` variable.
+- The profile exists only in the operator's own `~/.aws/config` and is passed through the existing `aws_profile` variable.
 - No access key was created. No credential is stored in the repository, in tfvars, in logs or in evidence. Only
   `AWS_IDENTITY_VALID` and `PROCESS_PROFILE_VALID` booleans are recorded.
 - One earlier plan attempt failed before the plan was produced (the session had expired and the provider could not use the

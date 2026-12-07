@@ -1,4 +1,4 @@
-# Private Data Centre IPAM — Current State Audit
+# Private Data Centre IPAM â€” Current State Audit
 
 ## Audit Status
 
@@ -122,14 +122,14 @@ Current IPAM baseline:
 
 ### Current Addressing Structure
 
-- 10.0.0.0/8 — Corporate private IPv4 address space
-- 10.10.0.0/16 — Management
-- 10.20.0.0/16 — Compute
-- 10.30.0.0/16 — Storage
-- 10.40.0.0/16 — Backup
-- 10.50.0.0/16 — DMZ
-- 10.100.0.0/16 — Hybrid cloud reserved
-- 10.110.0.0/16 — Remote site reserved
+- 10.0.0.0/8 â€” Corporate private IPv4 address space
+- 10.10.0.0/16 â€” Management
+- 10.20.0.0/16 â€” Compute
+- 10.30.0.0/16 â€” Storage
+- 10.40.0.0/16 â€” Backup
+- 10.50.0.0/16 â€” DMZ
+- 10.100.0.0/16 â€” Hybrid cloud reserved
+- 10.110.0.0/16 â€” Remote site reserved
 
 Existing management IP addresses were preserved throughout the rack automation process.
 

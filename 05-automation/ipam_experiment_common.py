@@ -1,7 +1,7 @@
 """
 Shared helpers for the T04-T10 controlled experiments.
 
-Design rules (see 07-testing/test-plan.md and CLAUDE handoff):
+Design rules (see 07-testing/test-plan.md):
 - The NetBox token is read from the project .env and is never printed.
 - Raw evidence files are immutable: a script refuses to run if its raw
   output already exists, which also prevents accidental re-runs of

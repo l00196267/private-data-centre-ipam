@@ -168,6 +168,7 @@ in 18I changes that conclusion.
 * Single account, single region (eu-west-1), single pool hierarchy, IPv4 only, 0 live VPC consumers; allocation
   governance is proven on fixtures, not on live consumers.
 * Earlier material superseded: the 03 Dec draft `45-hybrid-ipam-reconcile.py` (two-way, AWS-first, VPC-centric,
-  whole-`/16` delegation, raw resource identifiers in output, no Terraform layer, no write guard) is not used. The
+  whole-`/16` delegation, raw resource identifiers in output, no Terraform layer, no write guard) is not used; it was
+  never committed and was moved to a private archive outside the repository in Stage 18J-A. The
   earlier Azure AVNM feature comparison is withdrawn from this document: it relied on vendor and secondary sources that
   were not re-verified, and Azure is outside the implemented scope (future work only).

@@ -1,0 +1,40 @@
+====================================================================================================
+Stage 18D final validation (READ-ONLY) | 20261207T190519Z
+====================================================================================================
+  PASS  t01_t10_canonical_120_unchanged
+  PASS  brownfield_unchanged
+  PASS  protected_equals_r2_baseline
+  PASS  preexisting_ips_unchanged
+  PASS  delete_count_unchanged_291
+  PASS  18c_fabric_cables_unchanged
+  PASS  18c_underlay_and_loopback_ips_unchanged
+  PASS  18c_asns_unchanged
+  PASS  18c_config_contexts_unchanged
+  PASS  18c_cisco_dell_device_types_unchanged
+  PASS  18c_cisco_dell_templates_unchanged
+  PASS  18c_oob_console_cables_unchanged
+  PASS  18c_primary_ip4_unchanged
+  PASS  18c_brk_non_mgmt_interfaces_unchanged
+  PASS  18c_vlans_unchanged
+  PASS  18c_ip_ranges_unchanged
+  PASS  prefixes_semantic_unchanged_since_18d0_precheck
+  PASS  cooling_topology_unchanged_since_18d0_precheck
+  PASS  power_topology_equals_r2_baseline
+  PASS  18c4_physical_validation_pass_20_20
+  PASS  no_device_config_push_code
+  PASS  p0_open_zero
+  PASS  18d0_D0_apply_verify_idempotency_pass
+  PASS  18d_D1_apply_verify_idempotency_pass
+  PASS  18d_D2_apply_verify_idempotency_pass
+  PASS  18d_D3_apply_verify_idempotency_pass
+  PASS  18d_D4_apply_verify_idempotency_pass
+  PASS  18d5_G_apply_verify_idempotency_pass
+  PASS  devices_evaluated_22
+  PASS  asset_identity_22_synthetic_serial_empty
+  PASS  readiness_22_ready_and_state_consistent
+  PASS  health_22_healthy
+  PASS  no_unresolved_tt
+  PASS  replacement_not_pending
+  PASS  read_only_changelog_unchanged
+Readiness not-applicable checks: {"dub-b01-r01-oob-sw-a": ["management_path", "console_path", "network_metadata_intact"], "dub-b01-r01-cs-a": ["console_path", "network_metadata_intact"], "dub-b01-r02-oob-sw-b": ["management_path", "console_path", "network_metadata_intact"], "dub-b01-r02-cs-b": ["console_path", "network_metadata_intact"], "dub-b01-r03-sim-cmp-01": ["console_path", "network_metadata_intact"], "dub-b01-r04-sim-sto-01": ["console_path", "network_metadata_intact"]}
+RESULT: PASS  (35/35)

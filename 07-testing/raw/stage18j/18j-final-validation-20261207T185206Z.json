@@ -1,0 +1,827 @@
+{
+  "baseline": {
+    "audit_52": {
+      "maturity": {
+        "Automation": 3,
+        "Cloud Integration": 2,
+        "DCIM": 3,
+        "Governance": 3,
+        "IPAM": 4,
+        "Operations": 3,
+        "Routing Source of Truth": 3
+      },
+      "p0_open": 0,
+      "p1_open": 7,
+      "p1_open_items": [
+        "Asset identity",
+        "Brownfield device metadata",
+        "Change log",
+        "Custom-field schema",
+        "IP address ownership / DNS",
+        "Monitoring integration",
+        "Service ownership"
+      ],
+      "status_summary": {
+        "FUTURE": 2,
+        "IMPLEMENTED": 52,
+        "MISSING": 3,
+        "NOT REQUIRED": 1,
+        "PARTIAL": 14
+      }
+    },
+    "commit_lineage": [
+      {
+        "ancestor_of_head": true,
+        "checkpoint": "T01-T10 evidence freeze and audit 52 origin",
+        "commit": "7788ac2",
+        "stage": "17B"
+      },
+      {
+        "ancestor_of_head": true,
+        "checkpoint": "professional IPAM governance",
+        "commit": "6cb07e2",
+        "stage": "18B"
+      },
+      {
+        "ancestor_of_head": true,
+        "checkpoint": "OOB management and console connectivity",
+        "commit": "668997c",
+        "stage": "18C-2"
+      },
+      {
+        "ancestor_of_head": true,
+        "checkpoint": "physical DCIM, power, cooling and validation",
+        "commit": "e07d401",
+        "stage": "18C"
+      },
+      {
+        "ancestor_of_head": true,
+        "checkpoint": "operational break-fix, remediation and readiness workflows",
+        "commit": "76d0e2b",
+        "stage": "18D/18E"
+      },
+      {
+        "ancestor_of_head": true,
+        "checkpoint": "physical media, optical transport and DCI model",
+        "commit": "b13bbc0",
+        "stage": "18F"
+      },
+      {
+        "ancestor_of_head": true,
+        "checkpoint": "Terraform source-of-truth integration foundation",
+        "commit": "eb5e013",
+        "stage": "18G"
+      },
+      {
+        "ancestor_of_head": true,
+        "checkpoint": "AWS VPC IPAM preflight and allocation plan",
+        "commit": "a98b57c",
+        "stage": "18H-A"
+      },
+      {
+        "ancestor_of_head": true,
+        "checkpoint": "AWS VPC IPAM deployment and validation",
+        "commit": "c96867a",
+        "stage": "18H-B"
+      },
+      {
+        "ancestor_of_head": true,
+        "checkpoint": "hybrid reconciliation and drift detection (end of implementation)",
+        "commit": "1063795",
+        "stage": "18I"
+      }
+    ],
+    "fingerprints_sha256_12": {
+      "aws_observed_sha256": "8b60b94c2c4c327f915b07f9d4c5c7d89dd60465d8568e16b5c14e2f1980b97d",
+      "netbox_intent_sha256": "20bc05d1f52ee4b113b94cc94c889ed2d573a8bfbc076f3ea97a2ab84d7e3a62",
+      "terraform_managed_state_sha256": "f84b971fc7064b564d67e52f3b884f3e7d42de7039fc267d78185b36e98addcb"
+    },
+    "freeze_document": "03-architecture/FINAL-IMPLEMENTATION-FREEZE.md",
+    "generated_by": "05-automation/80-stage18j-final-implementation-validation.py",
+    "generated_utc": "20261207T185206Z",
+    "hybrid": {
+      "aws_ipam_tier": "advanced",
+      "aws_lifecycle_decision": "KEEP_TEMPORARILY_FOR_FINAL_EVIDENCE_CAPTURE",
+      "aws_pools": {
+        "regional": [
+          "10.100.0.0/20"
+        ],
+        "regional_locale": "eu-west-1",
+        "top_level": [
+          "10.100.0.0/20"
+        ]
+      },
+      "aws_region": "eu-west-1",
+      "aws_sync_state": "synced",
+      "aws_write_calls": 0,
+      "netbox_child": "10.100.0.0/20",
+      "netbox_child_status": "reserved",
+      "netbox_parent": "10.100.0.0/16",
+      "netbox_write_requests": 0,
+      "project_vpc_count": 0,
+      "reconciliation_read_only": true,
+      "reconciliation_result": "MATCH",
+      "terraform_plan": {
+        "adds": 0,
+        "changes": 0,
+        "data_reads": 0,
+        "destroys": 0,
+        "replaces": 0
+      },
+      "terraform_resources": [
+        "aws_vpc_ipam.hybrid",
+        "aws_vpc_ipam_pool.regional",
+        "aws_vpc_ipam_pool.top_level",
+        "aws_vpc_ipam_pool_cidr.regional",
+        "aws_vpc_ipam_pool_cidr.top_level"
+      ]
+    },
+    "implementation_end": "Stage 18I",
+    "key_evidence_sha256": {
+      "07-testing/evidence-freeze-manifest.json": "89b4f9fcbbfec7ca3d3e7781237f819499c09a1bb7c7a12e03078e496d6389d7",
+      "07-testing/processed/professional-ipam-audit-18a-baseline.json": "0610659b7941bee8dd363437fb46d0ca19c46980a63721128c5102fb2f549ce0",
+      "07-testing/processed/professional-ipam-audit.json": "850b21d0764d90f8de95124ddfec2a2f37775100190cafcd35fd3af23fb1fe73",
+      "07-testing/processed/t01-t10-master-results.csv": "dba60b7aac413efc2c0fcf9bec7ae78c9c49190ff5538279caf6ad64194d5ed0",
+      "07-testing/processed/t01-t10-statistical-summary.json": "5f067023fa3bf312a03583bba79b0ed1a56159c39339a670b4665319231253ba",
+      "07-testing/processed/t04-duplicate-detection-summary.json": "0a0e6d04f42de5e0c45762c94c7b8e85ce2b4916377f50e59b2c4f8cd5bd3ac8",
+      "07-testing/processed/t05-invalid-subnet-summary.json": "eab6a07ce990ab3386176f92cfa88b84ab89a371bfbe90c4d29f47a62535f786",
+      "07-testing/processed/t10-rebuild-summary.json": "ed425daf44f0297cde3656f625ae5f9980512e209f40317f9c429556cee71116",
+      "07-testing/raw/stage18c/18c-final-invariants-20261204T233801Z.json": "c8c5800a82613674f5225dc75cb56266ccfbfbbfe172aaeae473a02570005440",
+      "07-testing/raw/stage18d/18d-final-validation-20261205T111719Z.json": "e53c9305ef1f55a0682f5a5b26bd8dd902a5f6418b6afc453345e5a3faf37512",
+      "07-testing/raw/stage18d/18d-final-validation-20261207T073706Z.json": "aabc705994c28d7ee4f215f70b29bfae0a7fdeddfa8b34ca893c34e6a9cf67eb",
+      "07-testing/raw/stage18e/18de-final-validation-20261205T112153Z.json": "d8c439b71d27e188a99c936e9932a70e84759990c48175bcce0c6178b45ecade",
+      "07-testing/raw/stage18e/18de-final-validation-20261207T073749Z.json": "a144803adbb7f82bf69bdf13a98e652faa74c179bda6904e9e2c3b982b385871",
+      "07-testing/raw/stage18f/18f-final-validation-20261205T223145Z.json": "f7f94de3fb78c5a6a18526afaaf6add56c12898f4a55a4a9f2ea9313dd62fbc4",
+      "07-testing/raw/stage18f/18f-final-validation-20261207T073835Z.json": "0acf19cab2488139f09f1564561767d480068f328419bdb1602f3cbf6fd00ea1",
+      "07-testing/raw/stage18g/18g-final-validation-20261206T031021Z.json": "39639be6ea1243cf25490a33fd955a58b1a94fab6dc4b3d072cf2de7fa963cf2",
+      "07-testing/raw/stage18h/18h-a-final-validation-20261206T091518Z.json": "37ed0f41fdfcb1679cfb3347a83117f42debebc2a4b8ab5f50694f6a1a373f1d",
+      "07-testing/raw/stage18h/18h-b-final-validation-20261206T094212Z.json": "310bd0e6b5d69f49d74ea7616e4293b42bf060ece41a48a2bf3f9b05bdca9552",
+      "07-testing/raw/stage18h/18h-b-postapply-plan-analysis-20261206T093353Z.json": "568f1300c5d884397fe91ccc2fc118d52b0099e051fe66e4a3ede5ad847ecde0",
+      "07-testing/raw/stage18i/18i-final-validation-20261207T073450Z.json": "778e192c5693bddd842ebeff495686504d8cb870bf0982154141898aa615c107",
+      "07-testing/raw/stage18i/18i-fixture-reconciliation-20261207T073618Z.json": "07fc04a319653c49da4b03cf28ee7f71a89ff88977e12473e7d675719900c8e2",
+      "07-testing/raw/stage18i/18i-live-reconciliation-20261207T073451Z.json": "d9cc886e8d34eba2a394768d2d8a7bf0277e9e582ee2c2cdb9ead6227c639939",
+      "07-testing/raw/stage18i/18i-postreconcile-plan-analysis-20261207T073629Z.json": "dca20c4232fce73b5e517c057559dcc914dee1fc461276384af42072c4078b50",
+      "07-testing/raw/stage18i/18i-readonly-proof-20261207T073451Z.json": "63b29a4002a92d11b7473bb13b8da1fc57f1e1cc95c4b10f357b3a9a0ec24a76",
+      "07-testing/raw/stage18i/18i-state-protection-20261207T070014Z.json": "125051c39e5f5ca585ddea022572e0757eb97cf6330dab9785c5b413bff6a5d3"
+    },
+    "netbox_counts": {
+      "cable_count": 140,
+      "canonical_ip_count": 120,
+      "changelog_deletes": 291,
+      "changelog_total": 6469,
+      "device_count": 61,
+      "ip_address_count": 221,
+      "prefix_count": 54
+    },
+    "platform": {
+      "aws_provider_version": "5.100.0",
+      "aws_region": "eu-west-1",
+      "netbox_version": "4.7.1",
+      "terraform_version": "1.17.2"
+    },
+    "redaction": "no account ID, ARN, AWS resource ID, credential, token, local username or absolute path",
+    "schema": "final-technical-baseline/v1",
+    "stage_status": {
+      "18D": "RESULT: PASS  (35/35)",
+      "18E": "RESULT: PASS  (53/53)",
+      "18F": "RESULT: PASS  (57/57)",
+      "18G": "CLOSED (PASS 29/29)",
+      "18H-A": "PASS 34/34",
+      "18H-B": "PASS 37/37",
+      "18I": "PASS 49/49"
+    },
+    "t01_t10": {
+      "canonical_address_set_sha256": "c01f9570e4ad805d681322294f5d35b0c0a4df6afbcf3b37b584559db9c1a286",
+      "canonical_matches_baseline": true,
+      "evidence_freeze_files": 69,
+      "evidence_freeze_hashes_intact": true,
+      "statistics_recomputed_match": "90/90",
+      "tests": {
+        "T01": {
+          "evidence_frozen": true,
+          "result": "RECORDED",
+          "status": "COMPLETED"
+        },
+        "T02": {
+          "evidence_frozen": true,
+          "result": "RECORDED",
+          "status": "COMPLETED"
+        },
+        "T03": {
+          "evidence_frozen": true,
+          "result": "RECORDED",
+          "status": "COMPLETED"
+        },
+        "T04": {
+          "evidence_frozen": true,
+          "result": "RECORDED",
+          "status": "COMPLETED"
+        },
+        "T05": {
+          "evidence_frozen": true,
+          "result": "PASS",
+          "status": "COMPLETED"
+        },
+        "T06": {
+          "evidence_frozen": true,
+          "result": "PASS",
+          "status": "COMPLETED"
+        },
+        "T07": {
+          "evidence_frozen": true,
+          "result": "PASS",
+          "status": "COMPLETED"
+        },
+        "T08": {
+          "evidence_frozen": true,
+          "result": "PASS",
+          "status": "COMPLETED"
+        },
+        "T09": {
+          "evidence_frozen": true,
+          "result": "PASS",
+          "status": "COMPLETED"
+        },
+        "T10": {
+          "evidence_frozen": true,
+          "result": "PASS",
+          "status": "COMPLETED"
+        }
+      }
+    }
+  },
+  "checks": {
+    "attribution_current_material_clean": true,
+    "audit_scores_unchanged_since_freeze": true,
+    "aws_identifier_scan_clean": true,
+    "aws_lifecycle_keep_temporarily_recorded": true,
+    "backup_location_never_published": true,
+    "external_attribution_audit_current_material_clean": true,
+    "external_privacy_audit_clean": true,
+    "figure_manifest_12_figures_none_approved_before_review": true,
+    "final_evidence_manifest_hashes_match": true,
+    "final_technical_baseline_safe_and_complete": true,
+    "freeze_declared_end_of_implementation_18i": true,
+    "git_commit_attribution_clean_since_rule": true,
+    "git_history_historical_findings_owner_decision_recorded": true,
+    "historical_raw_evidence_local_paths_owner_decision_recorded": true,
+    "historical_validators_documented": true,
+    "internal_confidentiality_scan_clean": true,
+    "live_aws_ipam_advanced_eu_west_1_child_pools": true,
+    "live_netbox_hybrid_reservation_governed": true,
+    "live_read_only_proof": true,
+    "live_three_way_match": true,
+    "netbox_unchanged_after_full_validation": true,
+    "no_netbox_change_since_freeze": true,
+    "no_new_aws_infrastructure_since_freeze": true,
+    "no_new_infrastructure_or_netbox_code_after_freeze": true,
+    "no_new_terraform_resources_since_freeze": true,
+    "offline_test_stage18d_semantics_pass": true,
+    "offline_test_stage18g_pass": true,
+    "offline_test_stage18h_pass": true,
+    "offline_test_stage18i_pass": true,
+    "p0_zero": true,
+    "p1_every_open_item_classified": true,
+    "private_path_scan_current_material_clean": true,
+    "readme_covers_final_technical_scope": true,
+    "regression_18d_pass": true,
+    "regression_18e_pass": true,
+    "regression_18f_pass": true,
+    "screenshot_guide_complete": true,
+    "secret_scan_clean": true,
+    "stage_18d_accepted_evidence_pass_unchanged": true,
+    "stage_18e_accepted_evidence_pass_unchanged": true,
+    "stage_18f_accepted_evidence_pass_unchanged": true,
+    "stage_18g_evidence_pass_29": true,
+    "stage_18h_a_evidence_pass_34": true,
+    "stage_18h_b_evidence_pass_37": true,
+    "stage_18i_evidence_pass_49": true,
+    "stage_18i_final_evidence_pass_49": true,
+    "submission_audit_checklist_complete": true,
+    "superseded_and_private_files_out_of_working_tree": true,
+    "t01_t10_canonical_state_intact": true,
+    "t01_t10_evidence_freeze_hashes_intact": true,
+    "t01_t10_statistics_recomputed_match": true,
+    "terraform_aws_vpc_ipam_validate_and_tests_pass": true,
+    "terraform_fmt_check": true,
+    "terraform_hybrid_ipam_intent_validate_and_tests_pass": true,
+    "terraform_plan_0_add_0_change_0_destroy": true,
+    "terraform_state_protected": true,
+    "terraform_state_unchanged_by_validation": true
+  },
+  "checks_passed": "57/57",
+  "details": {
+    "audit": {
+      "bfc": "PARTIAL",
+      "levels": {
+        "Automation": 3,
+        "Cloud Integration": 2,
+        "DCIM": 3,
+        "Governance": 3,
+        "IPAM": 4,
+        "Operations": 3,
+        "Routing Source of Truth": 3
+      },
+      "open_p0": [],
+      "open_p1": [
+        "Asset identity",
+        "Brownfield device metadata",
+        "Change log",
+        "Custom-field schema",
+        "IP address ownership / DNS",
+        "Monitoring integration",
+        "Service ownership"
+      ],
+      "status_summary": {
+        "FUTURE": 2,
+        "IMPLEMENTED": 52,
+        "MISSING": 3,
+        "NOT REQUIRED": 1,
+        "PARTIAL": 14
+      }
+    },
+    "baseline_forbidden_content": [],
+    "code_changes_since_freeze": [
+      "05-automation/73-stage18h-plan-analysis.py",
+      "05-automation/80-stage18j-final-implementation-validation.py",
+      "05-automation/ipam_experiment_common.py",
+      "terraform/aws-vpc-ipam/README.md",
+      "terraform/aws-vpc-ipam/TEARDOWN-CHECKLIST.md"
+    ],
+    "evidence_manifest": {
+      "mismatch": [],
+      "rows": 25,
+      "untracked": []
+    },
+    "external_audits": {
+      "attribution": "18j-attribution-audit-20261207T184943Z.json",
+      "attribution_counts": {
+        "commit_message_hits": 20,
+        "commit_trailer_hits": 5,
+        "filename_hits": 0,
+        "identity_hits": 0,
+        "reachable_history_attribution_hits": 1,
+        "staged_file_hits": 0,
+        "submission_artifact_hits": 0,
+        "tracked_current_tree_hits": 0
+      },
+      "privacy": "18j-privacy-audit-20261207T184943Z.json",
+      "privacy_counts": {
+        "aws_account_identifier_hits": 0,
+        "aws_resource_identifier_hits": 0,
+        "aws_secret_hits": 0,
+        "commit_message_hits": {
+          "aws_account_identifier_hits": 0,
+          "aws_resource_identifier_hits": 0,
+          "aws_secret_hits": 0,
+          "email_address_hits": 5,
+          "internal_material_hits": 0,
+          "private_path_hits": 0
+        },
+        "email_address_hits": 0,
+        "historical_raw_evidence_hits": {
+          "aws_account_identifier_hits": 0,
+          "aws_resource_identifier_hits": 0,
+          "aws_secret_hits": 0,
+          "email_address_hits": 0,
+          "internal_material_hits": 0,
+          "private_path_hits": 268
+        },
+        "internal_material_hits": 0,
+        "private_path_hits": 0,
+        "reachable_history_blob_hits": {
+          "aws_account_identifier_hits": 0,
+          "aws_resource_identifier_hits": 0,
+          "aws_secret_hits": 0,
+          "email_address_hits": 0,
+          "internal_material_hits": 0,
+          "private_path_hits": 280
+        }
+      }
+    },
+    "figure_manifest": {
+      "approved_yes": 0,
+      "captured_no": 12,
+      "rows": 12
+    },
+    "git_commit_attribution": {
+      "commits_scanned": 43,
+      "commits_with_findings": 5,
+      "findings_since_rule": [],
+      "historical_findings_before_rule": [
+        "76d0e2b",
+        "e07d401",
+        "668997c",
+        "6cb07e2",
+        "7788ac2"
+      ]
+    },
+    "hygiene": {
+      "attribution": [],
+      "aws_identifiers": [],
+      "backup_location_leaks": [],
+      "confidentiality": [],
+      "files_scanned": 1088,
+      "netbox_token_value_hits": 0,
+      "private_paths_current": [],
+      "private_paths_historical_raw_files": [
+        "07-testing/raw/t01-preflight.json",
+        "07-testing/raw/t04-duplicate-detection-result.json",
+        "08-evidence/logs/brick-architecture-plan.txt",
+        "08-evidence/logs/brick-b01-asn-correction-run.txt",
+        "08-evidence/logs/brick-b01-canary-render-run.txt",
+        "08-evidence/logs/brick-b01-full-render-run.txt",
+        "08-evidence/logs/brick-b01-routed-links-run.txt",
+        "08-evidence/logs/brick-b01-routing-intent-run.txt",
+        "08-evidence/logs/config-rendering-api-discovery-run.txt",
+        "08-evidence/logs/data-centre-metadata-plan.txt",
+        "08-evidence/logs/ipam-routing-foundation-run.txt",
+        "08-evidence/logs/netbox-current-state-audit.txt",
+        "08-evidence/logs/netbox-data-model-discovery.txt",
+        "08-evidence/logs/netbox-full-coverage-after-config-foundation.txt",
+        "08-evidence/logs/netbox-full-coverage-after-ipam-canary-fixed.txt",
+        "08-evidence/logs/netbox-full-coverage-after-ipam-canary.txt",
+        "08-evidence/logs/netbox-full-coverage-after-loopbacks.txt",
+        "08-evidence/logs/netbox-full-coverage-after-platform-assignment.txt",
+        "08-evidence/logs/netbox-full-coverage-after-routed-links.txt",
+        "08-evidence/logs/netbox-full-coverage-run.txt",
+        "08-evidence/logs/pre-rack-automation-backup-sha256.txt",
+        "08-evidence/logs/repository-current-state-audit.txt",
+        "08-evidence/logs/t01-fixture-apply.txt",
+        "08-evidence/logs/t01-fixture-idempotency.txt",
+        "08-evidence/logs/t01-fixture-precheck.txt",
+        "08-evidence/logs/t01-next-available-benchmark-run.txt",
+        "08-evidence/logs/t01-preflight-after-fixture.txt",
+        "08-evidence/logs/t01-preflight-run.txt",
+        "08-evidence/logs/t02-single-ip-allocation-run.txt",
+        "08-evidence/logs/t03-bulk-allocation-run.txt",
+        "08-evidence/logs/t04-duplicate-detection-precheck.txt",
+        "08-evidence/logs/t04-duplicate-detection-run.txt",
+        "08-evidence/logs/t05-invalid-subnet-precheck.txt",
+        "08-evidence/logs/t05-invalid-subnet-run.txt",
+        "08-evidence/logs/t06-owner-lookup-precheck.txt",
+        "08-evidence/logs/t06-owner-lookup-run.txt",
+        "08-evidence/logs/t07-utilisation-precheck.txt",
+        "08-evidence/logs/t07-utilisation-run.txt",
+        "08-evidence/logs/t08-release-precheck.txt",
+        "08-evidence/logs/t08-release-run.txt",
+        "08-evidence/logs/t09-reallocation-precheck.txt",
+        "08-evidence/logs/t09-reallocation-run.txt",
+        "08-evidence/logs/t10-rebuild-precheck.txt",
+        "08-evidence/logs/t10-rebuild-run.txt"
+      ],
+      "secrets": []
+    },
+    "live": {
+      "auto_remediation": false,
+      "classification": "MATCH",
+      "differences": 0,
+      "fingerprints": {
+        "aws_observed_sha256": "8b60b94c2c4c327f915b07f9d4c5c7d89dd60465d8568e16b5c14e2f1980b97d",
+        "netbox_intent_sha256": "20bc05d1f52ee4b113b94cc94c889ed2d573a8bfbc076f3ea97a2ab84d7e3a62",
+        "terraform_managed_state_sha256": "f84b971fc7064b564d67e52f3b884f3e7d42de7039fc267d78185b36e98addcb"
+      },
+      "matrix": [
+        {
+          "attribute": "parent space",
+          "aws": "never delegated",
+          "netbox": "10.100.0.0/16",
+          "result": "MATCH",
+          "terraform": "10.100.0.0/16"
+        },
+        {
+          "attribute": "AWS child",
+          "aws": [
+            "10.100.0.0/20"
+          ],
+          "netbox": "10.100.0.0/20",
+          "result": "MATCH",
+          "terraform": "10.100.0.0/20"
+        },
+        {
+          "attribute": "region",
+          "aws": [
+            "eu-west-1",
+            "eu-west-1"
+          ],
+          "netbox": "eu-west-1",
+          "result": "MATCH",
+          "terraform": "eu-west-1"
+        },
+        {
+          "attribute": "tier",
+          "aws": "advanced",
+          "netbox": "policy: advanced",
+          "result": "MATCH",
+          "terraform": "advanced"
+        },
+        {
+          "attribute": "scope",
+          "aws": "private",
+          "netbox": "private",
+          "result": "MATCH",
+          "terraform": "private default scope"
+        },
+        {
+          "attribute": "top pool",
+          "aws": [
+            "10.100.0.0/20"
+          ],
+          "netbox": "10.100.0.0/20",
+          "result": "MATCH",
+          "terraform": "10.100.0.0/20"
+        },
+        {
+          "attribute": "regional pool",
+          "aws": [
+            "10.100.0.0/20"
+          ],
+          "netbox": "10.100.0.0/20 in eu-west-1",
+          "result": "MATCH",
+          "terraform": "10.100.0.0/20"
+        },
+        {
+          "attribute": "allocation policy",
+          "aws": 24,
+          "netbox": "/24 per VPC",
+          "result": "MATCH",
+          "terraform": 24
+        },
+        {
+          "attribute": "lifecycle / sync state",
+          "aws": "provisioned",
+          "netbox": [
+            "synced",
+            true
+          ],
+          "result": "MATCH",
+          "terraform": "managed"
+        },
+        {
+          "attribute": "unexpected allocation",
+          "aws": "none",
+          "netbox": "none approved",
+          "result": "MATCH",
+          "terraform": "none declared"
+        }
+      ],
+      "out_of_scope_observations": 2,
+      "read_only_proof": {
+        "aws_calls": {
+          "describe-ipam-pools": 2,
+          "describe-ipam-scopes": 2,
+          "describe-ipams": 2,
+          "describe-vpcs": 2,
+          "get-ipam-pool-allocations": 4,
+          "get-ipam-pool-cidrs": 4,
+          "get-ipam-resource-cidrs": 2
+        },
+        "aws_counts_after": {
+          "ipams": 1,
+          "pool_allocations": 1,
+          "pool_cidrs": 2,
+          "pools": 2,
+          "project_ipams": 1,
+          "project_vpcs": 0,
+          "resource_cidrs": 7,
+          "scopes": 2,
+          "vpcs": 2
+        },
+        "aws_counts_before": {
+          "ipams": 1,
+          "pool_allocations": 1,
+          "pool_cidrs": 2,
+          "pools": 2,
+          "project_ipams": 1,
+          "project_vpcs": 0,
+          "resource_cidrs": 7,
+          "scopes": 2,
+          "vpcs": 2
+        },
+        "aws_observed_sha256_after": "8b60b94c2c4c327f915b07f9d4c5c7d89dd60465d8568e16b5c14e2f1980b97d",
+        "aws_observed_sha256_before": "8b60b94c2c4c327f915b07f9d4c5c7d89dd60465d8568e16b5c14e2f1980b97d",
+        "aws_write_calls": 0,
+        "blocked_during_run": [],
+        "guard_self_test_all_blocked": true,
+        "guard_self_test_blocked": "22/22",
+        "netbox_changelog_after": 6469,
+        "netbox_changelog_before": 6469,
+        "netbox_methods": {
+          "GET": 3
+        },
+        "netbox_write_requests": 0,
+        "read_only": true,
+        "terraform_calls": {
+          "show": 1,
+          "state list": 1
+        },
+        "terraform_state_sha256_after": "e54d08e505b9188a149f8d143771ea72a335a2804c781ffe7652994116d73697",
+        "terraform_state_sha256_before": "e54d08e505b9188a149f8d143771ea72a335a2804c781ffe7652994116d73697"
+      }
+    },
+    "live_three_way": {
+      "aws": {
+        "home_region": "eu-west-1",
+        "project_allocations": [],
+        "project_vpcs": 0,
+        "regional_locale": "eu-west-1",
+        "regional_pool": [
+          "10.100.0.0/20"
+        ],
+        "tier": "advanced",
+        "top_pool": [
+          "10.100.0.0/20"
+        ]
+      },
+      "netbox": {
+        "aws_sync_state": "synced",
+        "change_ticket": "CHG-18H-B-AWS-IPAM-PROVISIONED",
+        "child": "10.100.0.0/20",
+        "parent": "10.100.0.0/16",
+        "status": "reserved",
+        "terraform_managed": true
+      },
+      "terraform": [
+        "aws_vpc_ipam.hybrid",
+        "aws_vpc_ipam_pool.regional",
+        "aws_vpc_ipam_pool.top_level",
+        "aws_vpc_ipam_pool_cidr.regional",
+        "aws_vpc_ipam_pool_cidr.top_level"
+      ]
+    },
+    "netbox_changelog_end": 6469,
+    "offline_tests": {
+      "test_stage18d_semantics.py": "ALL 18D SEMANTICS TESTS PASS",
+      "test_stage18g.py": "ALL STAGE 18G TESTS PASS",
+      "test_stage18h.py": "ALL STAGE 18H TESTS PASS",
+      "test_stage18i.py": "ALL STAGE 18I TESTS PASS (30)"
+    },
+    "owner_decisions": {
+      "HISTORICAL_GIT_HISTORY_DECISION": "KEEP_HISTORY_UNCHANGED_DOCUMENTED",
+      "HISTORICAL_RAW_EVIDENCE_LOCAL_PATHS_DECISION": "KEEP_IMMUTABLE_EXCLUDE_FROM_SUBMISSION"
+    },
+    "p1_disposition": {
+      "Asset identity": [
+        "PRODUCTION_DEPENDENCY"
+      ],
+      "Brownfield device metadata": [
+        "LIMITATION"
+      ],
+      "Change log": [
+        "PRODUCTION_DEPENDENCY"
+      ],
+      "Custom-field schema": [
+        "LIMITATION"
+      ],
+      "IP address ownership / DNS": [
+        "FUTURE_WORK",
+        "NOT REQUIRED FOR RQ"
+      ],
+      "Monitoring integration": [
+        "PRODUCTION_DEPENDENCY"
+      ],
+      "Service ownership": [
+        "NOT REQUIRED FOR RQ"
+      ]
+    },
+    "readme_missing_topics": [],
+    "regression": {
+      "18d": "RESULT: PASS  (35/35)",
+      "18e": "RESULT: PASS  (53/53)",
+      "18f": "RESULT: PASS  (57/57)"
+    },
+    "since_freeze": {
+      "aws_counts_freeze": {
+        "ipams": 1,
+        "pool_allocations": 1,
+        "pool_cidrs": 2,
+        "pools": 2,
+        "project_ipams": 1,
+        "project_vpcs": 0,
+        "resource_cidrs": 7,
+        "scopes": 2,
+        "vpcs": 2
+      },
+      "aws_counts_now": {
+        "ipams": 1,
+        "pool_allocations": 1,
+        "pool_cidrs": 2,
+        "pools": 2,
+        "project_ipams": 1,
+        "project_vpcs": 0,
+        "resource_cidrs": 7,
+        "scopes": 2,
+        "vpcs": 2
+      },
+      "netbox_changelog_freeze": 6469,
+      "netbox_changelog_now": 6469,
+      "netbox_deletes": 291,
+      "state_sha256_freeze": "e54d08e505b9188a149f8d143771ea72a335a2804c781ffe7652994116d73697",
+      "state_sha256_now": "e54d08e505b9188a149f8d143771ea72a335a2804c781ffe7652994116d73697",
+      "terraform_state_list": [
+        "aws_vpc_ipam.hybrid",
+        "aws_vpc_ipam_pool.regional",
+        "aws_vpc_ipam_pool.top_level",
+        "aws_vpc_ipam_pool_cidr.regional",
+        "aws_vpc_ipam_pool_cidr.top_level",
+        "data.aws_region.current"
+      ]
+    },
+    "stage_results": {
+      "18D": "PASS 35/35 (accepted at 76d0e2b)",
+      "18E": "PASS 53/53 (accepted at 76d0e2b)",
+      "18F": "PASS 57/57 (accepted at b13bbc0)",
+      "18G": "PASS 29/29",
+      "18H-A": "PASS 34/34",
+      "18H-B": "PASS 37/37",
+      "18I": "PASS 49/49"
+    },
+    "state_protection": {
+      "backup_location": "REDACTED_OUTSIDE_REPOSITORY",
+      "backup_method": "byte copy of the live state (terraform state pull re-serialises the JSON, so its bytes cannot be hash-compared with the file)",
+      "backup_outside_repository": true,
+      "backup_outside_synced_folder": true,
+      "backup_owner_only_acl": true,
+      "backup_sha256": "e54d08e505b9188a149f8d143771ea72a335a2804c781ffe7652994116d73697",
+      "git_tracked_state_files": 0,
+      "hash_match": true,
+      "live_state_git_ignored": true,
+      "live_state_present": true,
+      "result": "PASS",
+      "state_backup_present": true,
+      "state_sha256": "e54d08e505b9188a149f8d143771ea72a335a2804c781ffe7652994116d73697",
+      "terraform_state_git_tracked": false
+    },
+    "t01_t10_freeze": {
+      "files": 69,
+      "mismatch": [],
+      "tests": [
+        "T01",
+        "T02",
+        "T03",
+        "T04",
+        "T05",
+        "T06",
+        "T07",
+        "T08",
+        "T09",
+        "T10"
+      ]
+    },
+    "t01_t10_live": {
+      "cable_count": 140,
+      "canonical_address_set_sha256": "c01f9570e4ad805d681322294f5d35b0c0a4df6afbcf3b37b584559db9c1a286",
+      "canonical_count": 120,
+      "canonical_csv_sha256_ok": true,
+      "canonical_matches_baseline": true,
+      "changelog_deletes": 291,
+      "changelog_total": 6469,
+      "ip_address_count": 221,
+      "prefix14_utilisation": 47.2441
+    },
+    "t01_t10_statistics": "90/90",
+    "terraform": {
+      "aws-vpc-ipam": {
+        "test": {
+          "exit": 0,
+          "failed": 0,
+          "passed": 5,
+          "summary": "Success! 5 passed, 0 failed"
+        },
+        "validate": "Success! The configuration is valid."
+      },
+      "aws_provider": "5.100.0",
+      "hybrid-ipam-intent": {
+        "test": {
+          "exit": 0,
+          "failed": 0,
+          "passed": 19,
+          "summary": "Success! 19 passed, 0 failed"
+        },
+        "validate": "Success! The configuration is valid."
+      },
+      "version": "1.17.2"
+    },
+    "terraform_plan": {
+      "detailed_exitcode": 0,
+      "drift_benign": [
+        "aws_vpc_ipam.hybrid",
+        "aws_vpc_ipam_pool.regional",
+        "aws_vpc_ipam_pool.top_level"
+      ],
+      "drift_material": [],
+      "evidence": "18j-final-plan-analysis-20261207T185445Z.json",
+      "no_changes_text": true,
+      "summary": {
+        "adds": 0,
+        "changes": 0,
+        "data_reads": 0,
+        "destroys": 0,
+        "replaces": 0
+      }
+    }
+  },
+  "result": "PASS",
+  "stage": "18J-A",
+  "timestamp_utc": "20261207T185206Z"
+}
