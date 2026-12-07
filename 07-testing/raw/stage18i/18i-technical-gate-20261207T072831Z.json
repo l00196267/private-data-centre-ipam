@@ -1,0 +1,507 @@
+{
+  "checks": {
+    "attribution_scan_clean": true,
+    "audit_18a_baseline_untouched": true,
+    "audit_bfc_still_partial": true,
+    "audit_current_metadata_not_18a": true,
+    "aws-vpc-ipam_validate_and_tests_pass": true,
+    "aws_resources_unchanged_since_capture": true,
+    "boundary_tests_all_pass": true,
+    "comparison_doc_matrix_classes_canary": true,
+    "confidentiality_scan_clean": true,
+    "drift_allowlist_exactly_observed_attributes": true,
+    "drift_benign_only_for_allowlisted_empty_maps": true,
+    "fixture_R01_MATCH": true,
+    "fixture_R02_MISSING_IN_AWS": true,
+    "fixture_R03_MISSING_IN_NETBOX": true,
+    "fixture_R04_OVERLAP": true,
+    "fixture_R05_METADATA_DRIFT": true,
+    "fixture_R06_UNAUTHORIZED_ALLOCATION": true,
+    "historical_18h_b_stop_and_pass_preserved": true,
+    "hybrid-ipam-intent_validate_and_tests_pass": true,
+    "live_aws_advanced_eu_west_1_pools_child": true,
+    "live_netbox_parent_and_child": true,
+    "live_no_unexpected_project_allocation": true,
+    "live_read_only_proof": true,
+    "live_reconciliation_fresh_match": true,
+    "live_terraform_expected_structure": true,
+    "netbox_changelog_equals_18h_b_baseline": true,
+    "netbox_delete_count_unchanged_291": true,
+    "netbox_unchanged_after_full_validation": true,
+    "netbox_unchanged_since_capture": true,
+    "no_auto_remediation": true,
+    "no_state_or_plan_or_backup_in_commit_list": true,
+    "offline_test_stage18d_semantics_pass": true,
+    "offline_test_stage18g_pass": true,
+    "offline_test_stage18h_pass": true,
+    "offline_test_stage18i_pass": true,
+    "post_plan_drift_only_allowlisted_benign": true,
+    "post_reconciliation_plan_no_changes": true,
+    "regression_18d_pass": true,
+    "regression_18e_pass": true,
+    "regression_18f_pass": true,
+    "secret_scan_clean": true,
+    "stage18h_b_live_readback_still_pass": true,
+    "state_backup_outside_repo_hash_match_untracked": true,
+    "static_single_guarded_aws_and_terraform_call_sites": true,
+    "terraform_fmt_check": true,
+    "terraform_managed_unchanged_since_capture": true,
+    "terraform_state_unchanged_equals_backup": true
+  },
+  "checks_passed": "47/47",
+  "details": {
+    "audit_metadata": {
+      "audit_origin_stage": "18A",
+      "current_checkpoint": "18H-B",
+      "current_checkpoint_evidence": "07-testing/processed/stage18h-b-deployment-validation.json",
+      "stage": "18H-B"
+    },
+    "aws_readback_18h_b": {
+      "evidence": "18h-b-aws-readback-20261207T073059Z.json",
+      "netbox_aws": "MATCH",
+      "result": "PASS"
+    },
+    "backup_location_leaks": 0,
+    "commit_files": [
+      "03-architecture/atu-learning-outcomes-alignment.md",
+      "03-architecture/hybrid-ipam-comparison.md",
+      "03-architecture/professional-ipam-gap-analysis.md",
+      "03-architecture/stage18h-aws-vpc-ipam.md",
+      "05-automation/52-professional-sot-audit.py",
+      "05-automation/73-stage18h-plan-analysis.py",
+      "05-automation/78-stage18i-hybrid-reconcile.py",
+      "05-automation/79-stage18i-hybrid-reconciliation-validation.py",
+      "05-automation/config/stage18i-reconciliation-fixture.json",
+      "05-automation/hybrid_drift_policy.py",
+      "05-automation/stage18i_reconcile.py",
+      "05-automation/test_stage18i.py",
+      "07-testing/processed/professional-ipam-audit.json",
+      "07-testing/processed/stage18d-operational-validation.json",
+      "07-testing/processed/stage18e-failure-validation.json",
+      "07-testing/processed/stage18f-physical-media-dci-validation.json",
+      "07-testing/raw/stage18d/18d-final-validation-20261207T073100Z.json",
+      "07-testing/raw/stage18e/18de-final-validation-20261207T073150Z.json",
+      "07-testing/raw/stage18f/18f-final-validation-20261207T073242Z.json",
+      "07-testing/raw/stage18h/18h-b-aws-readback-20261207T073059Z.json",
+      "07-testing/raw/stage18i/18i-0b-drift-policy-reanalysis-20261207T060801Z.json",
+      "07-testing/raw/stage18i/18i-fixture-reconciliation-20261207T072043Z.json",
+      "07-testing/raw/stage18i/18i-fixture-reconciliation-20261207T073010Z.json",
+      "07-testing/raw/stage18i/18i-live-reconciliation-20261207T071844Z.json",
+      "07-testing/raw/stage18i/18i-live-reconciliation-20261207T072832Z.json",
+      "07-testing/raw/stage18i/18i-postreconcile-plan-analysis-20261207T073023Z.json",
+      "07-testing/raw/stage18i/18i-readonly-proof-20261207T071844Z.json",
+      "07-testing/raw/stage18i/18i-readonly-proof-20261207T072832Z.json",
+      "07-testing/raw/stage18i/18i-state-protection-20261207T061516Z.json",
+      "07-testing/raw/stage18i/18i-state-protection-20261207T070014Z.json",
+      "08-evidence/logs/stage18d/18d-final-validation-20261207T073100Z.txt",
+      "08-evidence/logs/stage18e/18de-final-validation-20261207T073150Z.txt",
+      "08-evidence/logs/stage18f/18f-final-validation-20261207T073242Z.txt",
+      "08-evidence/logs/stage18i/18i-fixture-reconciliation-20261207T072043Z.txt",
+      "08-evidence/logs/stage18i/18i-fixture-reconciliation-20261207T073010Z.txt",
+      "08-evidence/logs/stage18i/18i-live-reconciliation-20261207T071844Z.txt",
+      "08-evidence/logs/stage18i/18i-live-reconciliation-20261207T072832Z.txt",
+      "08-evidence/logs/stage18i/18i-state-protection-20261207T061516Z.txt",
+      "08-evidence/logs/stage18i/18i-state-protection-20261207T070014Z.txt",
+      "09-paper/academic-traceability-matrix.md",
+      "terraform/README.md",
+      "terraform/aws-vpc-ipam/README.md",
+      "terraform/aws-vpc-ipam/RUN-TERRAFORM.ps1",
+      "terraform/aws-vpc-ipam/outputs.tf"
+    ],
+    "drift_probes": {
+      "allowlisted_with_planned_update": "MATERIAL_DRIFT",
+      "cidr": "MATERIAL_DRIFT",
+      "empty_to_null_allowlisted": "BENIGN_PROVIDER_NORMALISATION",
+      "non_allowlisted_null_to_empty": "MATERIAL_DRIFT",
+      "null_to_empty_allowlisted": "BENIGN_PROVIDER_NORMALISATION",
+      "pool_relationship": "MATERIAL_DRIFT",
+      "region": "MATERIAL_DRIFT",
+      "tag_value": "MATERIAL_DRIFT",
+      "tier": "MATERIAL_DRIFT",
+      "value_added": "MATERIAL_DRIFT",
+      "value_removed": "MATERIAL_DRIFT"
+    },
+    "fixtures": {
+      "evidence": "18i-fixture-reconciliation-20261207T073010Z.json",
+      "matrix": [
+        {
+          "actual": "MATCH",
+          "expected": "MATCH",
+          "id": "R01",
+          "result": "PASS"
+        },
+        {
+          "actual": "MISSING_IN_AWS",
+          "expected": "MISSING_IN_AWS",
+          "id": "R02",
+          "result": "PASS"
+        },
+        {
+          "actual": "MISSING_IN_NETBOX",
+          "expected": "MISSING_IN_NETBOX",
+          "id": "R03",
+          "result": "PASS"
+        },
+        {
+          "actual": "OVERLAP",
+          "expected": "OVERLAP",
+          "id": "R04",
+          "result": "PASS"
+        },
+        {
+          "actual": "METADATA_DRIFT",
+          "expected": "METADATA_DRIFT",
+          "id": "R05",
+          "result": "PASS"
+        },
+        {
+          "actual": "UNAUTHORIZED_ALLOCATION",
+          "expected": "UNAUTHORIZED_ALLOCATION",
+          "id": "R06",
+          "result": "PASS"
+        },
+        {
+          "actual": "MATCH",
+          "expected": "MATCH",
+          "id": "B01",
+          "result": "PASS"
+        },
+        {
+          "actual": "MATCH",
+          "expected": "MATCH",
+          "id": "B02",
+          "result": "PASS"
+        },
+        {
+          "actual": "MATCH",
+          "expected": "MATCH",
+          "id": "B03",
+          "result": "PASS"
+        },
+        {
+          "actual": "METADATA_DRIFT",
+          "expected": "METADATA_DRIFT",
+          "id": "B04",
+          "result": "PASS"
+        },
+        {
+          "actual": "UNAUTHORIZED_ALLOCATION",
+          "expected": "UNAUTHORIZED_ALLOCATION",
+          "id": "B05",
+          "result": "PASS"
+        },
+        {
+          "actual": "OVERLAP",
+          "expected": "OVERLAP",
+          "id": "B06",
+          "result": "PASS"
+        },
+        {
+          "actual": "OVERLAP",
+          "expected": "OVERLAP",
+          "id": "B07",
+          "result": "PASS"
+        },
+        {
+          "actual": "MATCH",
+          "expected": "MATCH",
+          "id": "B08",
+          "result": "PASS"
+        },
+        {
+          "actual": "MATCH",
+          "expected": "MATCH",
+          "id": "B09",
+          "result": "PASS"
+        },
+        {
+          "actual": "METADATA_DRIFT",
+          "expected": "METADATA_DRIFT",
+          "id": "B10",
+          "result": "PASS"
+        },
+        {
+          "actual": "METADATA_DRIFT",
+          "expected": "METADATA_DRIFT",
+          "id": "B11",
+          "result": "PASS"
+        },
+        {
+          "actual": "METADATA_DRIFT",
+          "expected": "METADATA_DRIFT",
+          "id": "B12",
+          "result": "PASS"
+        },
+        {
+          "actual": "METADATA_DRIFT",
+          "expected": "METADATA_DRIFT",
+          "id": "B13",
+          "result": "PASS"
+        },
+        {
+          "actual": "UNAUTHORIZED_ALLOCATION",
+          "expected": "UNAUTHORIZED_ALLOCATION",
+          "id": "B14",
+          "result": "PASS"
+        }
+      ]
+    },
+    "live": {
+      "aws_calls": {
+        "describe-ipam-pools": 2,
+        "describe-ipam-scopes": 2,
+        "describe-ipams": 2,
+        "describe-vpcs": 2,
+        "get-ipam-pool-allocations": 4,
+        "get-ipam-pool-cidrs": 4,
+        "get-ipam-resource-cidrs": 2
+      },
+      "classification": "MATCH",
+      "evidence": "18i-live-reconciliation-20261207T072832Z.json",
+      "fingerprints": {
+        "aws_observed_sha256": "8b60b94c2c4c327f915b07f9d4c5c7d89dd60465d8568e16b5c14e2f1980b97d",
+        "netbox_intent_sha256": "20bc05d1f52ee4b113b94cc94c889ed2d573a8bfbc076f3ea97a2ab84d7e3a62",
+        "terraform_managed_state_sha256": "f84b971fc7064b564d67e52f3b884f3e7d42de7039fc267d78185b36e98addcb"
+      },
+      "netbox_methods": {
+        "GET": 3
+      },
+      "out_of_scope_observations": [
+        {
+          "aws_cidr": "10.10.0.0/16",
+          "classified": false,
+          "is_default_vpc": false,
+          "note": "unrelated AWS VPC outside project scope; not classified. Overlaps NetBox space: it must not be connected to the private DC (VPN / Direct Connect) without re-addressing.",
+          "overlapping_netbox_space": [
+            "10.10.0.0/16",
+            "10.10.10.0/24",
+            "10.10.20.0/24",
+            "10.10.30.0/24"
+          ],
+          "project_tagged": false
+        },
+        {
+          "aws_cidr": "172.31.0.0/16",
+          "classified": false,
+          "is_default_vpc": true,
+          "note": "unrelated AWS VPC outside project scope; not classified. No overlap with NetBox space.",
+          "overlapping_netbox_space": [],
+          "project_tagged": false
+        }
+      ],
+      "read_only": true,
+      "terraform_calls": {
+        "show": 1,
+        "state list": 1
+      }
+    },
+    "live_three_way": {
+      "aws": {
+        "allocation_default_netmask": 24,
+        "home_region": "eu-west-1",
+        "non_project_ipams": 0,
+        "project_allocations": [],
+        "project_vpcs": 0,
+        "regional_locale": "eu-west-1",
+        "regional_pool": [
+          "10.100.0.0/20"
+        ],
+        "tier": "advanced",
+        "top_pool": [
+          "10.100.0.0/20"
+        ]
+      },
+      "netbox": {
+        "aws_sync_state": "synced",
+        "change_ticket": "CHG-18H-B-AWS-IPAM-PROVISIONED",
+        "child": "10.100.0.0/20",
+        "child_id": 90,
+        "parent": "10.100.0.0/16",
+        "status": "reserved",
+        "terraform_managed": true
+      },
+      "terraform": [
+        "aws_vpc_ipam.hybrid",
+        "aws_vpc_ipam_pool.regional",
+        "aws_vpc_ipam_pool.top_level",
+        "aws_vpc_ipam_pool_cidr.regional",
+        "aws_vpc_ipam_pool_cidr.top_level"
+      ]
+    },
+    "netbox": {
+      "baseline": "18h-b-post-provisioning-baseline-20261206T093752Z.json",
+      "changelog_18h_b_baseline": 6469,
+      "changelog_now": 6469,
+      "deletes": 291
+    },
+    "offline_tests": {
+      "test_stage18d_semantics.py": "ALL 18D SEMANTICS TESTS PASS",
+      "test_stage18g.py": "ALL STAGE 18G TESTS PASS",
+      "test_stage18h.py": "ALL STAGE 18H TESTS PASS",
+      "test_stage18i.py": "ALL STAGE 18I TESTS PASS (30)"
+    },
+    "post_reconciliation_plan": {
+      "detailed_exitcode": 0,
+      "drift": {
+        "benign_provider_normalisation": [
+          "aws_vpc_ipam.hybrid",
+          "aws_vpc_ipam_pool.regional",
+          "aws_vpc_ipam_pool.top_level"
+        ],
+        "entries": [
+          {
+            "address": "aws_vpc_ipam.hybrid",
+            "attributes": {
+              "tags": "BENIGN_PROVIDER_NORMALISATION"
+            },
+            "classification": "BENIGN_PROVIDER_NORMALISATION",
+            "planned_actions": [
+              "no-op"
+            ]
+          },
+          {
+            "address": "aws_vpc_ipam_pool.regional",
+            "attributes": {
+              "allocation_resource_tags": "BENIGN_PROVIDER_NORMALISATION"
+            },
+            "classification": "BENIGN_PROVIDER_NORMALISATION",
+            "planned_actions": [
+              "no-op"
+            ]
+          },
+          {
+            "address": "aws_vpc_ipam_pool.top_level",
+            "attributes": {
+              "allocation_resource_tags": "BENIGN_PROVIDER_NORMALISATION"
+            },
+            "classification": "BENIGN_PROVIDER_NORMALISATION",
+            "planned_actions": [
+              "no-op"
+            ]
+          }
+        ],
+        "material": [],
+        "policy": "hybrid_drift_policy (explicit allowlist)",
+        "semantic_empty_map_attributes": [
+          "allocation_resource_tags",
+          "tags"
+        ]
+      },
+      "evidence": "18i-postreconcile-plan-analysis-20261207T073023Z.json",
+      "no_changes_text": true,
+      "summary": {
+        "adds": 0,
+        "changes": 0,
+        "data_reads": 0,
+        "destroys": 0,
+        "replaces": 0
+      }
+    },
+    "read_only_proof": {
+      "aws_counts_after": {
+        "ipams": 1,
+        "pool_allocations": 1,
+        "pool_cidrs": 2,
+        "pools": 2,
+        "project_ipams": 1,
+        "project_vpcs": 0,
+        "resource_cidrs": 7,
+        "scopes": 2,
+        "vpcs": 2
+      },
+      "aws_counts_before": {
+        "ipams": 1,
+        "pool_allocations": 1,
+        "pool_cidrs": 2,
+        "pools": 2,
+        "project_ipams": 1,
+        "project_vpcs": 0,
+        "resource_cidrs": 7,
+        "scopes": 2,
+        "vpcs": 2
+      },
+      "aws_write_calls": 0,
+      "evidence": "18i-readonly-proof-20261207T072832Z.json",
+      "netbox_changelog": [
+        6469,
+        6469
+      ],
+      "netbox_write_requests": 0
+    },
+    "regression": {
+      "18d": {
+        "exit": 0,
+        "result": "RESULT: PASS  (35/35)"
+      },
+      "18e": {
+        "exit": 0,
+        "result": "RESULT: PASS  (53/53)"
+      },
+      "18f": {
+        "exit": 0,
+        "result": "RESULT: PASS  (57/57)"
+      }
+    },
+    "scans": {
+      "attribution": [],
+      "confidentiality": [],
+      "content_scan_excluded_scan_reports": [],
+      "files_scanned": 44,
+      "netbox_token_value_hits": 0,
+      "secrets": []
+    },
+    "state_protection": {
+      "backup_location": "REDACTED_OUTSIDE_REPOSITORY",
+      "backup_method": "byte copy of the live state (terraform state pull re-serialises the JSON, so its bytes cannot be hash-compared with the file)",
+      "backup_outside_repository": true,
+      "backup_outside_synced_folder": true,
+      "backup_owner_only_acl": true,
+      "backup_sha256": "e54d08e505b9188a149f8d143771ea72a335a2804c781ffe7652994116d73697",
+      "git_tracked_state_files": 0,
+      "hash_match": true,
+      "live_state_git_ignored": true,
+      "live_state_present": true,
+      "result": "PASS",
+      "state_backup_present": true,
+      "state_sha256": "e54d08e505b9188a149f8d143771ea72a335a2804c781ffe7652994116d73697",
+      "terraform_state_git_tracked": false
+    },
+    "terraform": {
+      "aws-vpc-ipam": {
+        "test": {
+          "exit": 0,
+          "failed": 0,
+          "passed": 5,
+          "summary": "Success! 5 passed, 0 failed"
+        },
+        "validate": "Success! The configuration is valid."
+      },
+      "hybrid-ipam-intent": {
+        "test": {
+          "exit": 0,
+          "failed": 0,
+          "passed": 19,
+          "summary": "Success! 19 passed, 0 failed"
+        },
+        "validate": "Success! The configuration is valid."
+      }
+    },
+    "unchanged": {
+      "fixture": {
+        "aws_observed_sha256": "8b60b94c2c4c327f915b07f9d4c5c7d89dd60465d8568e16b5c14e2f1980b97d",
+        "netbox_intent_sha256": "20bc05d1f52ee4b113b94cc94c889ed2d573a8bfbc076f3ea97a2ab84d7e3a62",
+        "terraform_managed_state_sha256": "f84b971fc7064b564d67e52f3b884f3e7d42de7039fc267d78185b36e98addcb"
+      },
+      "fixture_captured_utc": "20261207T071634Z",
+      "live": {
+        "aws_observed_sha256": "8b60b94c2c4c327f915b07f9d4c5c7d89dd60465d8568e16b5c14e2f1980b97d",
+        "netbox_intent_sha256": "20bc05d1f52ee4b113b94cc94c889ed2d573a8bfbc076f3ea97a2ab84d7e3a62",
+        "terraform_managed_state_sha256": "f84b971fc7064b564d67e52f3b884f3e7d42de7039fc267d78185b36e98addcb"
+      }
+    }
+  },
+  "mode": "technical-gate",
+  "result": "PASS",
+  "stage": "18I",
+  "timestamp_utc": "20261207T072831Z"
+}

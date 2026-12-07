@@ -1,0 +1,25 @@
+Stage 18I | offline fixture reconciliation | fixture 81a1893919334776 | 20261207T072043Z
+
+id  | expected | actual | result | description
+R01 | MATCH | MATCH | PASS | live sanitised baseline, unchanged
+R02 | MISSING_IN_AWS | MISSING_IN_AWS | PASS | expected regional pool removed from AWS
+R03 | MISSING_IN_NETBOX | MISSING_IN_NETBOX | PASS | NetBox governed child removed (fixture only)
+R04 | OVERLAP | OVERLAP | PASS | unmanaged AWS VPC 10.100.0.0/16 wraps the governed child
+R05 | METADATA_DRIFT | METADATA_DRIFT | PASS | regional pool tags Environment/SourceOfTruth and netmask policy changed
+R06 | UNAUTHORIZED_ALLOCATION | UNAUTHORIZED_ALLOCATION | PASS | unknown /24 VPC allocated from the governed regional pool (AWS reports it compliant)
+B01 | MATCH | MATCH | PASS | unrelated existing AWS VPC 10.10.0.0/16 is not MISSING_IN_NETBOX (out-of-scope observation)
+B02 | MATCH | MATCH | PASS | default AWS VPC 172.31.0.0/16 is not MISSING_IN_NETBOX
+B03 | MATCH | MATCH | PASS | provider null/{} on allowlisted empty-map attributes is not METADATA_DRIFT
+B04 | METADATA_DRIFT | METADATA_DRIFT | PASS | same CIDR, wrong region
+B05 | UNAUTHORIZED_ALLOCATION | UNAUTHORIZED_ALLOCATION | PASS | unexpected /24 VPC inside the governed pool space, not allocated through IPAM
+B06 | OVERLAP | OVERLAP | PASS | NetBox private (compute) prefix inside the governed child that AWS provisions
+B07 | OVERLAP | OVERLAP | PASS | extra project pool CIDR on NetBox OOB management space 10.10.10.0/24
+B08 | MATCH | MATCH | PASS | reservation-only lifecycle (pending, nothing in AWS or Terraform) is not MISSING_IN_AWS
+B09 | MATCH | MATCH | PASS | AWS-native 'overlapping' between two out-of-scope VPCs is context only
+B10 | METADATA_DRIFT | METADATA_DRIFT | PASS | regional pool exists in AWS but not in Terraform state (management drift, not MISSING_IN_AWS)
+B11 | METADATA_DRIFT | METADATA_DRIFT | PASS | allowlisted attribute with a real value ({'x':'y'} vs empty) stays material
+B12 | METADATA_DRIFT | METADATA_DRIFT | PASS | NetBox lifecycle pending while AWS is provisioned
+B13 | METADATA_DRIFT | METADATA_DRIFT | PASS | same CIDR, wrong IPAM tier
+B14 | UNAUTHORIZED_ALLOCATION | UNAUTHORIZED_ALLOCATION | PASS | precedence: unauthorised /24 allocation AND wrong region in one fixture -> UNAUTHORIZED_ALLOCATION
+
+scenarios PASS 6/6   boundary PASS 14/14   RESULT: PASS

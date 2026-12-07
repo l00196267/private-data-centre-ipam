@@ -1,0 +1,64 @@
+====================================================================================================
+Stage 18I | hybrid reconciliation and drift detection | final validation | 20261207T072831Z
+====================================================================================================
+  PASS  state_backup_outside_repo_hash_match_untracked
+  PASS  audit_current_metadata_not_18a
+  PASS  audit_18a_baseline_untouched
+  PASS  audit_bfc_still_partial
+  PASS  drift_allowlist_exactly_observed_attributes
+  PASS  drift_benign_only_for_allowlisted_empty_maps
+  PASS  historical_18h_b_stop_and_pass_preserved
+  PASS  static_single_guarded_aws_and_terraform_call_sites
+  PASS  live_reconciliation_fresh_match
+  PASS  live_read_only_proof
+  PASS  live_netbox_parent_and_child
+  PASS  live_terraform_expected_structure
+  PASS  live_aws_advanced_eu_west_1_pools_child
+  PASS  live_no_unexpected_project_allocation
+  PASS  fixture_R01_MATCH
+  PASS  fixture_R02_MISSING_IN_AWS
+  PASS  fixture_R03_MISSING_IN_NETBOX
+  PASS  fixture_R04_OVERLAP
+  PASS  fixture_R05_METADATA_DRIFT
+  PASS  fixture_R06_UNAUTHORIZED_ALLOCATION
+  PASS  boundary_tests_all_pass
+  PASS  no_auto_remediation
+  PASS  aws_resources_unchanged_since_capture
+  PASS  netbox_unchanged_since_capture
+  PASS  terraform_managed_unchanged_since_capture
+  PASS  netbox_changelog_equals_18h_b_baseline
+  PASS  netbox_delete_count_unchanged_291
+  PASS  post_reconciliation_plan_no_changes
+  PASS  post_plan_drift_only_allowlisted_benign
+  PASS  terraform_state_unchanged_equals_backup
+  PASS  stage18h_b_live_readback_still_pass
+  PASS  regression_18d_pass
+  PASS  regression_18e_pass
+  PASS  regression_18f_pass
+  PASS  offline_test_stage18i_pass
+  PASS  offline_test_stage18h_pass
+  PASS  offline_test_stage18g_pass
+  PASS  offline_test_stage18d_semantics_pass
+  PASS  terraform_fmt_check
+  PASS  hybrid-ipam-intent_validate_and_tests_pass
+  PASS  aws-vpc-ipam_validate_and_tests_pass
+  PASS  netbox_unchanged_after_full_validation
+  PASS  comparison_doc_matrix_classes_canary
+  PASS  secret_scan_clean
+  PASS  confidentiality_scan_clean
+  PASS  attribution_scan_clean
+  PASS  no_state_or_plan_or_backup_in_commit_list
+audit_metadata: {"stage": "18H-B", "current_checkpoint": "18H-B", "audit_origin_stage": "18A", "current_checkpoint_evidence": "07-testing/processed/stage18h-b-deployment-validation.json"}
+state_protection: {"state_backup_present": true, "backup_location": "REDACTED_OUTSIDE_REPOSITORY", "git_tracked_state_files": 0, "live_state_git_ignored": true, "terraform_state_git_tracked": false, "live_state_present": true, "state_sha256": "e54d08e505b9188a149f8d143771ea72a335a2804c781ffe7652994116d73697", "backup_sha256": "e54d08e505b9188a149f8d143771ea72a335a2804c781ffe7652994116d73697", "backup_method": "byte copy of the live state (terraform state pull re-serialises the JSON, so its bytes cannot be hash-compared with the file)", "backup_outside_repository": true, "backup_outside_synced_folder": true, "backup_owner_only_acl": true, "hash_match": true, "result": "PASS"}
+live: {"evidence": "18i-live-reconciliation-20261207T072832Z.json", "classification": "MATCH", "fingerprints": {"aws_observed_sha256": "8b60b94c2c4c327f915b07f9d4c5c7d89dd60465d8568e16b5c14e2f1980b97d", "netbox_intent_sha256": "20bc05d1f52ee4b113b94cc94c889ed2d573a8bfbc076f3ea97a2ab84d7e3a62", "terraform_managed_state_sha256": "f84b971fc7064b564d67e52f3b884f3e7d42de7039fc267d78185b36e98addcb"}, "read_only": true, "netbox_methods": {"GET": 3}, "aws_calls": {"describe-ipam-pools": 2, "describe-ipam-scopes": 2, "describe-ipams": 2, "describe-vpcs": 2, "get-ipam-pool-allocations": 4, "get-ipam-pool-cidrs": 4, "get-ipam-resource-cidrs": 2}, "terraform_calls": {"show": 1, "state list": 1}, "out_of_scope_observations": [{"aws_cidr": "10.10.0.0/16", "classified": false, "is_default_vpc": false, "note": "unrelated AWS VPC outside project scope; not classified. Overlaps NetBox space: it must not be connected to the private DC (VPN / Direct Connect) without re-addressing.", "overlapping_netbox_space": ["10.10.0.0/16", "10.10.10.0/24", "10.10.20.0/24", "10.10.30.0/24"], "project_tagged": false}, {"aws_cidr": "172.31.0.0/16", "classified": false, "is_default_vpc": true, "note": "unrelated AWS VPC outside project scope; not classified. No overlap with NetBox space.", "overlapping_netbox_space": [], "project_tagged": false}]}
+live_three_way: {"netbox": {"parent": "10.100.0.0/16", "child": "10.100.0.0/20", "child_id": 90, "status": "reserved", "aws_sync_state": "synced", "terraform_managed": true, "change_ticket": "CHG-18H-B-AWS-IPAM-PROVISIONED"}, "terraform": ["aws_vpc_ipam.hybrid", "aws_vpc_ipam_pool.regional", "aws_vpc_ipam_pool.top_level", "aws_vpc_ipam_pool_cidr.regional", "aws_vpc_ipam_pool_cidr.top_level"], "aws": {"tier": "advanced", "home_region": "eu-west-1", "top_pool": ["10.100.0.0/20"], "regional_pool": ["10.100.0.0/20"], "regional_locale": "eu-west-1", "allocation_default_netmask": 24, "project_allocations": [], "project_vpcs": 0, "non_project_ipams": 0}}
+fixtures: {"evidence": "18i-fixture-reconciliation-20261207T073010Z.json", "matrix": [{"id": "R01", "expected": "MATCH", "actual": "MATCH", "result": "PASS"}, {"id": "R02", "expected": "MISSING_IN_AWS", "actual": "MISSING_IN_AWS", "result": "PASS"}, {"id": "R03", "expected": "MISSING_IN_NETBOX", "actual": "MISSING_IN_NETBOX", "result": "PASS"}, {"id": "R04", "expected": "OVERLAP", "actual": "OVERLAP", "result": "PASS"}, {"id": "R05", "expected": "METADATA_DRIFT", "actual": "METADATA_DRIFT", "result": "PASS"}, {"id": "R06", "expected": "UNAUTHORIZED_ALLOCATION", "actual": "UNAUTHORIZED_ALLOCATION", "result": "PASS"}, {"id": "B01", "expected": "MATCH", "actual": "MATCH", "result": "PASS"}, {"id": "B02", "expected": "MATCH", "actual": "MATCH", "result": "PASS"}, {"id": "B03", "expected": "MATCH", "actual": "MATCH", "result": "PASS"}, {"id": "B04", "expected": "METADATA_DRIFT", "actual": "METADATA_DRIFT", "result": "PASS"}, {"id": "B05", "expected": "UNAUTHORIZED_ALLOCATION", "actual": "UNAUTHORIZED_ALLOCATION", "result": "PASS"}, {"id": "B06", "expected": "OVERLAP", "actual": "OVERLAP", "result": "PASS"}, {"id": "B07", "expected": "OVERLAP", "actual": "OVERLAP", "result": "PASS"}, {"id": "B08", "expected": "MATCH", "actual": "MATCH", "result": "PASS"}, {"id": "B09", "expected": "MATCH", "actual": "MATCH", "result": "PASS"}, {"id": "B10", "expected": "METADATA_DRIFT", "actual": "METADATA_DRIFT", "result": "PASS"}, {"id": "B11", "expected": "METADATA_DRIFT", "actual": "METADATA_DRIFT", "res
+unchanged: {"fixture_captured_utc": "20261207T071634Z", "fixture": {"netbox_intent_sha256": "20bc05d1f52ee4b113b94cc94c889ed2d573a8bfbc076f3ea97a2ab84d7e3a62", "terraform_managed_state_sha256": "f84b971fc7064b564d67e52f3b884f3e7d42de7039fc267d78185b36e98addcb", "aws_observed_sha256": "8b60b94c2c4c327f915b07f9d4c5c7d89dd60465d8568e16b5c14e2f1980b97d"}, "live": {"aws_observed_sha256": "8b60b94c2c4c327f915b07f9d4c5c7d89dd60465d8568e16b5c14e2f1980b97d", "netbox_intent_sha256": "20bc05d1f52ee4b113b94cc94c889ed2d573a8bfbc076f3ea97a2ab84d7e3a62", "terraform_managed_state_sha256": "f84b971fc7064b564d67e52f3b884f3e7d42de7039fc267d78185b36e98addcb"}}
+netbox: {"changelog_now": 6469, "changelog_18h_b_baseline": 6469, "baseline": "18h-b-post-provisioning-baseline-20261206T093752Z.json", "deletes": 291}
+post_reconciliation_plan: {"detailed_exitcode": 0, "no_changes_text": true, "evidence": "18i-postreconcile-plan-analysis-20261207T073023Z.json", "summary": {"adds": 0, "changes": 0, "data_reads": 0, "destroys": 0, "replaces": 0}, "drift": {"benign_provider_normalisation": ["aws_vpc_ipam.hybrid", "aws_vpc_ipam_pool.regional", "aws_vpc_ipam_pool.top_level"], "entries": [{"address": "aws_vpc_ipam.hybrid", "attributes": {"tags": "BENIGN_PROVIDER_NORMALISATION"}, "classification": "BENIGN_PROVIDER_NORMALISATION", "planned_actions": ["no-op"]}, {"address": "aws_vpc_ipam_pool.regional", "attributes": {"allocation_resource_tags": "BENIGN_PROVIDER_NORMALISATION"}, "classification": "BENIGN_PROVIDER_NORMALISATION", "planned_actions": ["no-op"]}, {"address": "aws_vpc_ipam_pool.top_level", "attributes": {"allocation_resource_tags": "BENIGN_PROVIDER_NORMALISATION"}, "classification": "BENIGN_PROVIDER_NORMALISATION", "planned_actions": ["no-op"]}], "material": [], "policy": "hybrid_drift_policy (explicit allowlist)", "semantic_empty_map_attributes": ["allocation_resource_tags", "tags"]}}
+aws_readback_18h_b: {"evidence": "18h-b-aws-readback-20261207T073059Z.json", "result": "PASS", "netbox_aws": "MATCH"}
+regression 18d: RESULT: PASS  (35/35)
+regression 18e: RESULT: PASS  (53/53)
+regression 18f: RESULT: PASS  (57/57)
+scans: files=44 secrets=0 token_value_hits=0 confidentiality=0 attribution=0
+RESULT: PASS  (47/47)

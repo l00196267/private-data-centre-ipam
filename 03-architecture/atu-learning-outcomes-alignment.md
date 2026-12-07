@@ -28,6 +28,7 @@ Matrix with objectives, experiments and paper sections: `09-paper/academic-trace
 | /31 point-to-point links (RFC 3021) | 28 /31 links consistent with 28 traced cables | 18C evidence; `07-testing/processed/stage18c-physical-connectivity.json` | IMPLEMENTED |
 | Network topology | spine/ToR fabric, OOB management plane, console plane, DCI paths A/B | 03-architecture stage 18C / 18F documents | IMPLEMENTED |
 | Monitoring / troubleshooting | simulated monitoring events mapped to SoT objects; break-fix diagnosis and validation | 18D/18E/18F workflows | PARTIAL (simulated fixtures, no live monitoring) |
+| Address-overlap detection (private DC ↔ cloud) | Stage 18I reconciliation classifies OVERLAP / UNAUTHORIZED_ALLOCATION inside governed space and reports unrelated cloud VPCs as out-of-scope observations (live: pre-existing VPC `10.10.0.0/16` overlaps NetBox OOB space, not to be connected without re-addressing) | `03-architecture/hybrid-ipam-comparison.md` §4–§7 | IMPLEMENTED (on demand) |
 
 ## Data Centre Operations
 
@@ -42,6 +43,7 @@ Matrix with objectives, experiments and paper sections: `09-paper/academic-trace
 | Operational health | health / readiness state per operational asset | `03-architecture/stage18d-operational-workflows.md` | IMPLEMENTED (simulated) |
 | Failure / remediation | DIMM, media, network, PSU and optic failure → ticket → authorised replacement → validation → return to service | `03-architecture/stage18e-failure-remediation.md`; 18F optic scenario | IMPLEMENTED (simulated) |
 | DCI traceability | dual DCI paths, provider circuits, cross-connects, DWDM concept | 18F final validation 57/57 | IMPLEMENTED (simulated / conceptual) |
+| Operational verification before change | read-only reconciliation run before any hybrid change; read-only proof (guards, self-test, before/after fingerprints, change log unchanged) | Stage 18I `07-testing/raw/stage18i/18i-readonly-proof-*.json` | IMPLEMENTED |
 
 ## Infrastructure as Code
 
@@ -49,7 +51,9 @@ Matrix with objectives, experiments and paper sections: `09-paper/academic-trace
 |---|---|---|---|
 | Declared-state infrastructure | gated Python reconcilers (plan → canary → apply → verify → idempotency) | `05-automation/` stages 18B–18F | IMPLEMENTED |
 | Reproducibility | T10 cold rebuilds identical; idempotent re-runs with 0 writes | `07-testing/processed/t10-rebuild-summary.json` | IMPLEMENTED |
-| Terraform | NetBox → Terraform intent contract (read-only export, fail-closed overlap validation), provider-less validation module, root module consuming the validated child, `terraform test` (mocked AWS provider) | `03-architecture/stage18g-terraform-foundation.md`; `07-testing/processed/stage18g-terraform-foundation-validation.json` | IMPLEMENTED (foundation only; no AWS resources) |
+| Terraform | NetBox → Terraform intent contract (read-only export, fail-closed overlap validation), provider-less validation module, root module consuming the validated child, `terraform test` (mocked AWS provider) | `03-architecture/stage18g-terraform-foundation.md`; `07-testing/processed/stage18g-terraform-foundation-validation.json` | IMPLEMENTED (18G foundation; AWS VPC IPAM applied in 18H-B) |
+| Drift detection (declared vs observed) | Stage 18I: Terraform state compared with NetBox intent and live AWS; strict drift-normalisation allowlist (only `tags` / `allocation_resource_tags` `null` ↔ `{}` with no planned action); post-reconciliation plan 0 / 0 / 0 | `05-automation/hybrid_drift_policy.py`; `07-testing/processed/stage18i-hybrid-reconciliation-validation.json` | IMPLEMENTED |
+| State management | local state protected by a private byte-copy backup outside the repository, hash-verified, never tracked; secured remote backend with locking documented as the production recommendation | `terraform/aws-vpc-ipam/README.md` | PARTIAL (no remote backend by design) |
 
 ## Hybrid Cloud Technology
 
@@ -58,7 +62,8 @@ Matrix with objectives, experiments and paper sections: `09-paper/academic-trace
 | Private DC IP governance | NetBox as authoritative IPAM with write-time conflict prevention | T04; audit 52 IPAM 4 | IMPLEMENTED |
 | Reserved hybrid address space | `10.100.0.0/16` reserved with role Hybrid Cloud; AWS child `10.100.0.0/20` reserved in NetBox (18H-A) before any AWS use | NetBox prefix ids 7 and 90 | IMPLEMENTED |
 | AWS VPC IPAM | delegation of the NetBox-reserved child (`10.100.0.0/20`) to AWS IPAM pools (Advanced tier, private scope, top-level and regional pool, 0 VPCs) | Stage 18H-B applied and verified: live read-back, NetBox ↔ AWS MATCH, post-apply plan no changes (`03-architecture/stage18h-aws-vpc-ipam.md` §14) | IMPLEMENTED |
-| Reconciliation | NetBox ↔ AWS read-only reconciliation | Stage 18I (`05-automation/45-hybrid-ipam-reconcile.py` draft, not yet validated) | PLANNED |
+| Reconciliation | Stage 18I read-only three-way reconciliation (NetBox intent ↔ Terraform declared ↔ AWS live) with drift classification into six classes; live MATCH with 0 AWS / 0 NetBox writes; R01–R06 and 14 boundary tests on fixtures derived from the live snapshot | `03-architecture/hybrid-ipam-comparison.md`; `07-testing/processed/stage18i-hybrid-reconciliation-validation.json` | IMPLEMENTED (on demand) |
+| Continuous reconciliation | scheduled / event-driven reconciliation maintaining `aws_sync_state` | not implemented (audit 52 Cloud Integration stays level 2) | FUTURE |
 
 ## Placement / Professional Project
 
@@ -67,5 +72,6 @@ Matrix with objectives, experiments and paper sections: `09-paper/academic-trace
 | Source of Truth | NetBox 4.7.1 as IPAM/DCIM source of truth | audit 52 (`07-testing/processed/professional-ipam-audit.json`) | IMPLEMENTED |
 | API automation (Python / REST) | read-back-verified writes, read-only validators, DELETE refused | `05-automation/stage18c_engine.py` and stage scripts | IMPLEMENTED |
 | Professional operational workflows | change references, journals, tickets, authorisation gates | 18B–18F evidence | IMPLEMENTED (simulated) |
+| Governance of cloud drift | detect-only reconciliation with a recommended action per class and no automatic remediation (DETECT → REVIEW → AUTHORISE → REMEDIATE SEPARATELY) | Stage 18I; `03-architecture/hybrid-ipam-comparison.md` §4 | IMPLEMENTED |
 | Reproducible evidence | immutable raw evidence, processed summaries, SHA256 freeze of T01–T10 | `07-testing/EVIDENCE-INDEX.md`; `07-testing/evidence-freeze-manifest.json` | IMPLEMENTED |
 | Controlled evaluation | T01–T10 against a CSV baseline | `09-paper/results-t01-t10.md` | IMPLEMENTED |

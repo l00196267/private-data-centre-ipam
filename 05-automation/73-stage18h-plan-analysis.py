@@ -7,6 +7,9 @@ Stage 18H-A13 - analysis of the REAL saved Terraform plan (terraform/aws-vpc-ipa
   top-level pool CIDR == NetBox-reserved child from the intent, never the hybrid parent,
   only the generic academic tags, IPAM tier advanced, no drift on existing objects.
 
+Drift (18I-0B): resource_drift is classified by hybrid_drift_policy - an explicit allowlist of semantically empty map
+attributes; everything else stays strict.
+
 Modes (18H-B): --plan <file> analyses another saved plan; --expect create (default, ADD-only policy above, optionally
 --match-approved compares the resource set with the 18H-A approved plan analysis) or --expect noop (post-apply idempotency:
 every managed resource no-op, 0 add / change / destroy).
@@ -22,6 +25,9 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE))
+import hybrid_drift_policy as P  # noqa: E402
+
 PROJECT = HERE.parent
 ROOT = PROJECT / "terraform/aws-vpc-ipam"
 PLAN = ROOT / "18h-a.tfplan"
@@ -66,17 +72,11 @@ def main():
     top = next((x for x in rows if x["address"] == "aws_vpc_ipam_pool_cidr.top_level"), {})
     ipam = next((x for x in rows if x["type"] == "aws_vpc_ipam"), {})
     tag_rows = [x for x in rows if x["tags_all"] is not None]
-    # Drift classification: the provider may normalise an unset map to an empty one on read (null -> {}), e.g. `tags` or
-    # `allocation_resource_tags` right after create. That is not a change of any value and plans no action; it is recorded
-    # as normalisation-only. Any other attribute difference is MATERIAL drift and fails the check.
-    empty = (None, {}, [], "")
-    drift = []
-    for d in plan.get("resource_drift", []):
-        b, af = d["change"].get("before") or {}, d["change"].get("after") or {}
-        diff = sorted(k for k in set(b) | set(af) if b.get(k) != af.get(k))
-        mat = [k for k in diff if not (b.get(k) in empty and af.get(k) in empty)]
-        drift.append({"address": d["address"], "attributes": diff, "material_attributes": mat})
-    material = [x for x in drift if x["material_attributes"]]
+    # Drift classification (Stage 18I-0B, hybrid_drift_policy): null <-> {} is benign ONLY for the explicitly allowlisted
+    # empty-map attributes observed in 18H-B (`tags`, `allocation_resource_tags`), ONLY when both sides are empty and
+    # Terraform plans no action for the resource. Any other difference is MATERIAL drift and fails the check.
+    drift = P.classify_plan_drift(plan)
+    material = [x for x in drift if x["classification"] == P.MATERIAL]
     if a.expect == "noop":
         checks = {
             "managed_resources_present": bool(managed),
@@ -108,14 +108,16 @@ def main():
     if a.match_approved:
         appr = sorted(RAW.glob("18h-a-plan-analysis-*.json"))
         aj = json.loads(appr[0].read_text(encoding="utf-8")) if appr else {}
-        checks["matches_approved_18h_a_plan"] = bool(aj) and aj.get("result") == "PASS" and             sorted((x["address"], tuple(x["actions"]), x["cidr"]) for x in aj["resources"]) ==             sorted((x["address"], tuple(x["actions"]), x["cidr"]) for x in rows)
+        approved = sorted((x["address"], tuple(x["actions"]), x["cidr"]) for x in aj.get("resources", []))
+        checks["matches_approved_18h_a_plan"] = bool(aj) and aj.get("result") == "PASS" and             approved == sorted((x["address"], tuple(x["actions"]), x["cidr"]) for x in rows)
     return finish(a, plan, counts, types, unexpected, rows, checks, drift)
 
 
 def finish(a, plan, counts, types, unexpected, rows, checks, drift=()):
     ok = all(checks.values())
     ts = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
-    ev = {"stage": "18H-A13" if a.label.startswith("18h-a") else "18H-B", "timestamp_utc": ts, "result": "PASS" if ok else "STOP",
+    stage = "18H-A13" if a.label.startswith("18h-a") else ("18I" if a.label.startswith("18i") else "18H-B")
+    ev = {"stage": stage, "timestamp_utc": ts, "result": "PASS" if ok else "STOP",
           "expect": a.expect,
           "plan_file": f"terraform/aws-vpc-ipam/{a.plan} (local only, git-ignored)",
           "terraform_version": plan.get("terraform_version"), "summary": {
@@ -123,12 +125,15 @@ def finish(a, plan, counts, types, unexpected, rows, checks, drift=()):
               "replaces": counts["replace"], "data_reads": counts["read"]},
           "resource_types": types, "unexpected_resource_types": unexpected,
           "planned_vpc_count": sum(1 for x in rows if x["type"] == "aws_vpc"), "resources": rows, "checks": checks,
-          "drift": {"entries": list(drift), "normalisation_only": [x["address"] for x in drift if not x["material_attributes"]],
-                    "material": [x["address"] for x in drift if x["material_attributes"]]},
+          "drift": {"policy": "hybrid_drift_policy (explicit allowlist)",
+                    "semantic_empty_map_attributes": sorted(P.SEMANTIC_EMPTY_MAP_ATTRIBUTES), "entries": list(drift),
+                    "benign_provider_normalisation": [x["address"] for x in drift if x["classification"] == P.BENIGN],
+                    "material": [x["address"] for x in drift if x["classification"] == P.MATERIAL]},
           "redaction": "no account ID, ARN or provider configuration recorded",
           "note": "analysis of a saved plan; the analysis itself makes no AWS call"}
-    RAW.mkdir(parents=True, exist_ok=True)
-    p = RAW / f"{a.label}-{ts}.json"
+    raw = RAW.parent / "stage18i" if a.label.startswith("18i") else RAW
+    raw.mkdir(parents=True, exist_ok=True)
+    p = raw / f"{a.label}-{ts}.json"
     p.write_text(json.dumps(ev, indent=2, sort_keys=True) + "\n", encoding="utf-8")
     for k, v in checks.items():
         print(f"  {'PASS' if v else 'FAIL'}  {k}")

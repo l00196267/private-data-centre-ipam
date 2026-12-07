@@ -1,8 +1,10 @@
-# Professional IPAM / DCIM Source-of-Truth Gap Analysis (Stage 18A)
+# Professional IPAM / DCIM Source-of-Truth Gap Analysis
+
+Audit originated at Stage 18A; current checkpoint: **18I** (latest PASS final validation: `07-testing/processed/stage18i-hybrid-reconciliation-validation.json`). The Stage 18A result itself is preserved unchanged in `07-testing/processed/professional-ipam-audit-18a-baseline.json`.
 
 AWS-inspired private data centre operations and network deployment prototype.
 Audit of the **live** NetBox 4.7.1 API, read-only (178 GET calls; change log 6469 → 6469, unchanged = True).
-Report source: `05-automation/52-professional-sot-audit.py` (run 2026-12-06T09:48:41.592748+00:00). Machine-readable twin: `07-testing/processed/professional-ipam-audit.json`.
+Report source: `05-automation/52-professional-sot-audit.py` (run 2026-12-07T07:41:25.279005+00:00). Machine-readable twin: `07-testing/processed/professional-ipam-audit.json`.
 
 Status: IMPLEMENTED · PARTIAL · MISSING · NOT REQUIRED · FUTURE · UNDEFINED. Priority: P0 authoritative IPAM integrity · P1 operational DCO/GND · P2 professional enhancement · P3 cloud/future.
 
@@ -20,7 +22,7 @@ IMPLEMENTED for an operational workflow requires executable logic and/or evidenc
 | virtualization | clusters 0, virtual-machines 0 |
 | vpn | tunnels 0, l2vpns 0 |
 | extras | tags 14, custom-fields 34, custom-field-choice-sets 21, config-contexts 1, config-templates 1, journal-entries 1360, saved-filters 0, export-templates 0, custom-links 0, event-rules 0, webhooks 0, scripts 0 |
-| core | object-changes 6469, data-sources 0, jobs 4099 |
+| core | object-changes 6469, data-sources 0, jobs 4100 |
 | users | owners 3, owner-groups 1 |
 
 ## 2. Can the Source of Truth answer it?
@@ -120,7 +122,7 @@ IMPLEMENTED for an operational workflow requires executable logic and/or evidenc
 | **Underlay VRF** (Routing) | Underlay in dedicated VRF | DUB-FABRIC-UNDERLAY enforce_unique | IMPLEMENTED | ipam/vrfs | - | - | P2 | done |
 | **BFC** (Routing) | Architectural meaning defined and represented in the SoT | Defined at an abstract level as a brick-based Clos core/fabric architecture; represented by the BRK-B01 spine/ToR brick (loopbacks, /31 links, private ASNs, underlay VRF, traced cabling). Single brick; inter-brick core tier not modelled; proprietary implementation details intentionally excluded; not a reproduction of any provider's internal architecture | PARTIAL | BRK-B01 fabric objects + 03-architecture documentation | Overclaiming risk if presented as a provider standard; public text uses the generic abstraction only | Keep the generic abstraction; model a second brick / inter-brick core tier only if the research scope requires it | P2 | abstraction (18A term; generic Clos model) |
 | **Operational wireless (Ops WLAN)** (Wireless) | Operational wireless domain separate from the wired production fabric: WLAN group, Operations SSID, dedicated VLAN + prefix, AP device(s), site/location, owner. Never attached to the Spine/ToR fabric. | {'wireless-lan-groups': 0, 'wireless-lans': 0, 'wireless-links': 0, 'wireless_interfaces': 0} | FUTURE | wireless/* = 0; no wireless interfaces | No staff/operations connectivity modelled (low risk to IPAM integrity) | DEFERRED (Stage 18C decision) - not required for authoritative private data-centre IPAM/DCIM core; must not delay submission. Optional later demonstrator: WLAN group 'DUB-OPS', SSID, VLAN + /24 in the management domain, AP in Data Hall A, owner DCO | P2 | 18C (optional) |
-| **Cloud sync fields** (Cloud) | aws_sync_state / terraform_managed reflect reality | aws_sync_state 1/54 (AWS child 10.100.0.0/20 = synced, terraform_managed true after verified 18H-B provisioning); terraform_managed on devices 16/61 | PARTIAL | 07-testing/processed/stage18h-b-deployment-validation.json | - | Stage 18I reconciliation keeps aws_sync_state truthful (drift / error) instead of a one-off update | P3 | Cloud (Terraform -> AWS VPC IPAM) |
+| **Cloud sync fields** (Cloud) | aws_sync_state / terraform_managed reflect reality | aws_sync_state 1/54 (AWS child 10.100.0.0/20 = synced, terraform_managed true after verified 18H-B provisioning); terraform_managed on devices 16/61 | PARTIAL | 07-testing/processed/stage18i-hybrid-reconciliation-validation.json | - | Schedule the 18I reconciliation and let it set aws_sync_state=drift/error; today the lifecycle is verified on demand, not maintained automatically | P3 | Cloud (Terraform -> AWS VPC IPAM) |
 | **Config deployment** (Configuration) | No push in this project (by design) | push modules in repo: [] | NOT REQUIRED | no netmiko/napalm/scrapli import | - | Keep render-only | P3 | - |
 | **Optical transport (DWDM concept)** (Optical/DCI) | Muxponder / mux-demux / channel representation | passive mux/demux with 4 synthetic channel front ports mapped to LINE rear-port positions; muxponder 4x100G client / 400G-class line; client<->line association declared (NetBox trace stops at active devices) | PARTIAL | 07-testing/raw/stage18f/ (18f-*, 18f-final-validation-*); 07-testing/processed/stage18f-physical-media-dci-validation.json; 03-architecture/stage18f-physical-media-optical-dci.md | Conceptual: no optical engineering (power budget, ITU grid) | Only if a real optical design becomes in scope | P3 | 18B |
 | **Patch panels** (Physical) | Front/rear ports for structured cabling | one SIMULATED patching canary (SIM-PP-A / SIM-PP-B, 12xLC front -> MPO-12 rear, single-mode backbone); native trace interface -> front -> rear -> rear -> front -> interface; production fabric links not retrofitted. SIMULATED / CONCEPTUAL academic model (fictitious provider, synthetic channels, fixture measurements). | PARTIAL | 07-testing/raw/stage18f/ (18f-*, 18f-final-validation-*); 07-testing/processed/stage18f-physical-media-dci-validation.json; 03-architecture/stage18f-physical-media-optical-dci.md | Only one structured path; fabric cabling records stay point-to-point | Structured patching for production links when real cabling records exist | P3 | 18C |
@@ -139,7 +141,7 @@ Status totals: {'IMPLEMENTED': 52, 'MISSING': 3, 'PARTIAL': 14, 'NOT REQUIRED': 
 | Operations | **3** | Controlled: executable failure -> J5-style priority TT -> Break-Fix -> authorised replacement -> validation -> readiness gate -> return-to-service workflow, exercised in 4 scenarios (DIMM, storage media, network link, PSU) with compare-and-set transitions, read-back on every write, one journal entry per transition, replacement blocked without explicit authorisation, duplicate-event suppression and verified idempotency (second apply = 0 writes). SIMULATED: synthetic monitoring fixture, simulated J5-style TT in the SoT (no ITSM), SIMULATED_REMEDIATION. | Not 4: events come from a deterministic fixture (no live monitoring), tickets are simulated in the SoT (no ITSM integration), workflows run on demand (not event-driven), single shared API identity. | Live monitoring source -> event rules/webhooks -> TT; external ITSM; per-operator identity. |
 | Automation | **3** | Controlled: idempotent Python precheck/apply/validate scripts, canaries, read-only guards, rendered configs; NetBox as API-driven SoT. | Not 4: no event rules/webhooks/scripts in NetBox, nothing triggered by SoT changes, no CI. | Event rules/webhooks or scheduled reconciliation; CI checks. |
 | Governance | **3** | Controlled: native ownership model, journal entries and change references written by every governed apply, gated plan/canary/apply/verify workflow with invariant checks. | Not 4: single shared API identity; custom fields still optional (validated by report, not enforced); no event rules. | Per-operator identities, enforced required fields, event-driven controls. |
-| Cloud Integration | **2** | Structured: AWS VPC IPAM (Advanced tier, eu-west-1, private scope, top-level pool = NetBox-reserved child 10.100.0.0/20, regional pool eu-west-1; 0 VPCs) created by Terraform from the validated NetBox intent (18H-B), read back live from AWS, bounded NetBox <-> AWS MATCH, post-apply plan with no changes, NetBox lifecycle state populated (aws_sync_state=synced, terraform_managed). | Not 3: no continuous NetBox <-> AWS reconciliation or drift detection (18I), lifecycle state set by a gated on-demand script, single region / single pool hierarchy, no VPC allocations consumed from the pool. | Stage 18I read-only NetBox <-> AWS reconciliation with drift classification. |
+| Cloud Integration | **2** | Structured: AWS VPC IPAM (Advanced tier, eu-west-1, private scope, top-level pool = NetBox-reserved child 10.100.0.0/20, regional pool eu-west-1; 0 VPCs) created by Terraform from the validated NetBox intent (18H-B), plus an on-demand READ-ONLY three-way reconciliation NetBox intent <-> Terraform state <-> AWS observed (18I): live MATCH with 0 AWS / 0 NetBox writes, six-class drift detection (MATCH, MISSING_IN_AWS, MISSING_IN_NETBOX, OVERLAP, METADATA_DRIFT, UNAUTHORIZED_ALLOCATION) proven on offline fixtures and boundary tests, post-reconciliation plan no changes. | Not 3: reconciliation runs on demand, not continuously (no scheduled or event-driven run); lifecycle state (aws_sync_state) is set by gated on-demand scripts, not maintained by the reconciliation; single region / single pool hierarchy; no live VPC allocation consumed from the pool (allocation governance proven on fixtures only); detect-only, remediation manual. | Scheduled reconciliation that keeps aws_sync_state truthful (drift / error), live allocation governance for at least one consumer, CI checks. |
 | Monitoring/Observability | **1** | Basic: health_state per operational asset and a reproducible SIMULATED_MONITORING event model mapped to SoT objects (device, component, correlation key) and consumed by the 18E workflows. | Not 2: no live monitoring system, telemetry or alert source; health reflects synthetic fixtures only. | Integrate a real monitoring source and map its alerts to the event model. |
 | Physical Media | **2** | Structured: media classes mapped to native interface/cable/connector types and audited coherent across BRK-B01 and 18F (no RJ45 on production links, no speed/media mismatch); generic-class optics recorded per DCI interface; one structured patching canary traced natively. | Not 3: optics and lengths only on the 12 simulated DCI interfaces; fabric optics, interface speed and structured patching of production links not recorded; no media lifecycle workflow. | Optic/length records for production links (from real data), structured patching beyond the canary, media checks in CI. |
 | Optical/DCI | **2** | Structured: two independently traceable SIMULATED DCI paths with native provider/circuit/termination/cross-connect objects, a conceptual DWDM channel model traced through rear-port positions and the circuit, labelled fixture optical validation with expected-neighbour derivation, and a gated optic failure workflow returning the path to READY. | Not 3: conceptual and fixture-driven (fictitious carrier, synthetic channels, no live DOM/LLDP, no DCI addressing/routing intent, diversity assumed). | Real circuit records, telemetry ingestion and DCI routing intent, if ever in scope. |
@@ -153,7 +155,7 @@ Status totals: {'IMPLEMENTED': 52, 'MISSING': 3, 'PARTIAL': 14, 'NOT REQUIRED': 
 - Implemented as: generic brick-based Clos fabric abstraction: brick BRK-B01 (spine/ToR, /32 loopbacks, /31 links, private ASNs, underlay VRF, traced cabling).
 - Why PARTIAL: meaning defined at an abstract level only; single brick; no inter-brick core tier modelled; proprietary implementation details intentionally excluded; not intended to reproduce any provider's internal architecture.
 - Not claimed: BFC is not presented as a public AWS product or public AWS standard.
-- Origin: Introduced in the project owner's Stage 18A operations checklist. Literal `BFC` occurrences — working tree (incl. `_local/`, UTF-16 logs): 11; git history commits: 7.
+- Origin: Introduced in the project owner's Stage 18A operations checklist. Literal `BFC` occurrences — working tree (incl. `_local/`, UTF-16 logs): 11; git history commits: 8.
 - Decision: **Public text uses the generic abstraction; the literal acronym is kept only for traceability. Maturity scores are not changed by this classification.**
 
 ## 6. Wireless
@@ -202,7 +204,7 @@ Nothing was created in 18A.
 
 ### P3
 - [PARTIAL] **Patch panels** (18C) — Structured patching for production links when real cabling records exist
-- [PARTIAL] **Cloud sync fields** (Cloud (Terraform -> AWS VPC IPAM)) — Stage 18I reconciliation keeps aws_sync_state truthful (drift / error) instead of a one-off update
+- [PARTIAL] **Cloud sync fields** (Cloud (Terraform -> AWS VPC IPAM)) — Schedule the 18I reconciliation and let it set aws_sync_state=drift/error; today the lifecycle is verified on demand, not maintained automatically
 - [PARTIAL] **Optical transport (DWDM concept)** (18B) — Only if a real optical design becomes in scope
 
 ## 8. Implementation sequence
@@ -215,9 +217,9 @@ Every stage follows DISCOVER → PLAN → PRECHECK → DRY-RUN → CANARY → AP
 | 18C | Physical model | Console servers, console server ports, console cables, power panels, power feeds A/B, PDUs, PSU cabling, cooling zones, remaining physical connectivity; optional operational WLAN (P2) |
 | 18D | Operational detection & ticketing | Operational health state, monitoring signal, asset correlation, J5-style priority TT, break-fix ticket, asset identity (serial/asset tag), event rules |
 | 18E | Remediation & return to service | DIMM/media/network failure scenarios, replacement authorisation, Morpheus-style readiness gate, validation, return to service, ticket closure |
-| Cloud-1 | Terraform | Validated Terraform project (plan only first) |
-| Cloud-2 | AWS VPC IPAM | Pool sourced from the 10.100.0.0/16 hybrid reservation held in NetBox |
-| Cloud-3 | Hybrid reconciliation | NetBox <-> AWS VPC IPAM read-only reconciliation (script 45) |
+| Cloud-1 | Terraform | Validated Terraform project from the NetBox intent contract (18G / 18H-A plan) - done |
+| Cloud-2 | AWS VPC IPAM | Top-level pool = NetBox-reserved child 10.100.0.0/20 of the 10.100.0.0/16 hybrid reservation (18H-B apply) - done |
+| Cloud-3 | Hybrid reconciliation | Three-way NetBox <-> Terraform <-> AWS VPC IPAM read-only reconciliation and drift classification (18I, script 78) |
 | Cloud-4 | AWS hybrid connectivity | VPC / Transit Gateway with Site-to-Site VPN and Direct Connect to the private DC |
 
 Gaps assigned per stage: - 1, 18B 12, 18C 1, 18C (optional) 1, 18D 3, Cloud (Terraform -> AWS VPC IPAM) 1, abstraction (18A term; generic Clos model) 1
@@ -260,13 +262,14 @@ Ticket closed
 ### Cloud sequence (after 18E)
 
 ```text
-Private DC / NetBox (private addressing, routing intent, owners/prefixes, 10.100.0.0/16 hybrid reservation)
+Private DC / NetBox (private addressing, routing intent, owners/prefixes, 10.100.0.0/16 hybrid reservation,
+                     AWS child 10.100.0.0/20 reserved first)
     ↓
 Terraform
     ↓
 AWS VPC IPAM
     ↓
-Hybrid reconciliation (NetBox <-> AWS)
+Hybrid reconciliation (NetBox <-> Terraform <-> AWS, read-only)
     ↓
 AWS VPC / Transit Gateway  --  Site-to-Site VPN + Direct Connect  --  Private DC
 ```

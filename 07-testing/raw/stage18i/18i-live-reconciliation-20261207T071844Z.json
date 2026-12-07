@@ -1,0 +1,804 @@
+{
+  "authority_model": {
+    "aws_vpc_ipam": "live observed cloud state",
+    "netbox": "authoritative address INTENT",
+    "rule": "AWS is never the authority for private-DC intent; Terraform state is not a competing IPAM",
+    "terraform": "declared infrastructure / management state"
+  },
+  "classification": "MATCH",
+  "fingerprints": {
+    "aws_observed_sha256": "8b60b94c2c4c327f915b07f9d4c5c7d89dd60465d8568e16b5c14e2f1980b97d",
+    "netbox_intent_sha256": "20bc05d1f52ee4b113b94cc94c889ed2d573a8bfbc076f3ea97a2ab84d7e3a62",
+    "terraform_managed_state_sha256": "f84b971fc7064b564d67e52f3b884f3e7d42de7039fc267d78185b36e98addcb"
+  },
+  "mode": "live",
+  "read_only_proof": {
+    "aws_calls": {
+      "describe-ipam-pools": 2,
+      "describe-ipam-scopes": 2,
+      "describe-ipams": 2,
+      "describe-vpcs": 2,
+      "get-ipam-pool-allocations": 4,
+      "get-ipam-pool-cidrs": 4,
+      "get-ipam-resource-cidrs": 2
+    },
+    "aws_counts_after": {
+      "ipams": 1,
+      "pool_allocations": 1,
+      "pool_cidrs": 2,
+      "pools": 2,
+      "project_ipams": 1,
+      "project_vpcs": 0,
+      "resource_cidrs": 7,
+      "scopes": 2,
+      "vpcs": 2
+    },
+    "aws_counts_before": {
+      "ipams": 1,
+      "pool_allocations": 1,
+      "pool_cidrs": 2,
+      "pools": 2,
+      "project_ipams": 1,
+      "project_vpcs": 0,
+      "resource_cidrs": 7,
+      "scopes": 2,
+      "vpcs": 2
+    },
+    "aws_observed_sha256_after": "8b60b94c2c4c327f915b07f9d4c5c7d89dd60465d8568e16b5c14e2f1980b97d",
+    "aws_observed_sha256_before": "8b60b94c2c4c327f915b07f9d4c5c7d89dd60465d8568e16b5c14e2f1980b97d",
+    "aws_write_calls": 0,
+    "blocked_during_run": [],
+    "guard_self_test": [
+      {
+        "operation": "POST",
+        "outcome": "BLOCKED_BY_POLICY",
+        "system": "netbox"
+      },
+      {
+        "operation": "PATCH",
+        "outcome": "BLOCKED_BY_POLICY",
+        "system": "netbox"
+      },
+      {
+        "operation": "PUT",
+        "outcome": "BLOCKED_BY_POLICY",
+        "system": "netbox"
+      },
+      {
+        "operation": "DELETE",
+        "outcome": "BLOCKED_BY_POLICY",
+        "system": "netbox"
+      },
+      {
+        "operation": "create-vpc",
+        "outcome": "BLOCKED_BY_POLICY",
+        "system": "aws"
+      },
+      {
+        "operation": "delete-ipam",
+        "outcome": "BLOCKED_BY_POLICY",
+        "system": "aws"
+      },
+      {
+        "operation": "modify-ipam-pool",
+        "outcome": "BLOCKED_BY_POLICY",
+        "system": "aws"
+      },
+      {
+        "operation": "allocate-ipam-pool-cidr",
+        "outcome": "BLOCKED_BY_POLICY",
+        "system": "aws"
+      },
+      {
+        "operation": "provision-ipam-pool-cidr",
+        "outcome": "BLOCKED_BY_POLICY",
+        "system": "aws"
+      },
+      {
+        "operation": "create-tags",
+        "outcome": "BLOCKED_BY_POLICY",
+        "system": "aws"
+      },
+      {
+        "operation": "delete-tags",
+        "outcome": "BLOCKED_BY_POLICY",
+        "system": "aws"
+      },
+      {
+        "operation": "release-ipam-pool-allocation",
+        "outcome": "BLOCKED_BY_POLICY",
+        "system": "aws"
+      },
+      {
+        "operation": "apply",
+        "outcome": "BLOCKED_BY_POLICY",
+        "system": "terraform"
+      },
+      {
+        "operation": "destroy",
+        "outcome": "BLOCKED_BY_POLICY",
+        "system": "terraform"
+      },
+      {
+        "operation": "import x",
+        "outcome": "BLOCKED_BY_POLICY",
+        "system": "terraform"
+      },
+      {
+        "operation": "state rm",
+        "outcome": "BLOCKED_BY_POLICY",
+        "system": "terraform"
+      },
+      {
+        "operation": "state mv",
+        "outcome": "BLOCKED_BY_POLICY",
+        "system": "terraform"
+      },
+      {
+        "operation": "state push",
+        "outcome": "BLOCKED_BY_POLICY",
+        "system": "terraform"
+      },
+      {
+        "operation": "refresh",
+        "outcome": "BLOCKED_BY_POLICY",
+        "system": "terraform"
+      },
+      {
+        "operation": "taint x",
+        "outcome": "BLOCKED_BY_POLICY",
+        "system": "terraform"
+      },
+      {
+        "operation": "plan -destroy",
+        "outcome": "BLOCKED_BY_POLICY",
+        "system": "terraform"
+      },
+      {
+        "operation": "force-unlock x",
+        "outcome": "BLOCKED_BY_POLICY",
+        "system": "terraform"
+      }
+    ],
+    "guard_self_test_all_blocked": true,
+    "netbox_changelog_after": 6469,
+    "netbox_changelog_before": 6469,
+    "netbox_methods": {
+      "GET": 3
+    },
+    "netbox_write_requests": 0,
+    "read_only": true,
+    "terraform_calls": {
+      "show": 1,
+      "state list": 1
+    },
+    "terraform_state_sha256_after": "e54d08e505b9188a149f8d143771ea72a335a2804c781ffe7652994116d73697",
+    "terraform_state_sha256_before": "e54d08e505b9188a149f8d143771ea72a335a2804c781ffe7652994116d73697"
+  },
+  "read_only_proof_file": "07-testing/raw/stage18i/18i-readonly-proof-20261207T071844Z.json",
+  "redaction": "no account ID, owner ID, ARN, resource name or raw resource ID; Terraform state body not stored",
+  "result": {
+    "auto_remediation": false,
+    "aws_native_status": [
+      {
+        "cidr": "10.10.0.0/16",
+        "compliance_status": "unmanaged",
+        "in_project_scope": false,
+        "management_state": "unmanaged",
+        "overlap_status": "nonoverlapping",
+        "project_mapping": "CONTEXT_ONLY_OUT_OF_PROJECT_SCOPE",
+        "resource_type": "vpc"
+      },
+      {
+        "cidr": "172.31.0.0/16",
+        "compliance_status": "unmanaged",
+        "in_project_scope": false,
+        "management_state": "unmanaged",
+        "overlap_status": "nonoverlapping",
+        "project_mapping": "CONTEXT_ONLY_OUT_OF_PROJECT_SCOPE",
+        "resource_type": "vpc"
+      },
+      {
+        "cidr": "10.10.1.0/24",
+        "compliance_status": null,
+        "in_project_scope": false,
+        "management_state": null,
+        "overlap_status": null,
+        "project_mapping": "CONTEXT_ONLY_OUT_OF_PROJECT_SCOPE",
+        "resource_type": "subnet"
+      },
+      {
+        "cidr": "10.10.2.0/24",
+        "compliance_status": null,
+        "in_project_scope": false,
+        "management_state": null,
+        "overlap_status": null,
+        "project_mapping": "CONTEXT_ONLY_OUT_OF_PROJECT_SCOPE",
+        "resource_type": "subnet"
+      },
+      {
+        "cidr": "172.31.0.0/20",
+        "compliance_status": null,
+        "in_project_scope": false,
+        "management_state": null,
+        "overlap_status": null,
+        "project_mapping": "CONTEXT_ONLY_OUT_OF_PROJECT_SCOPE",
+        "resource_type": "subnet"
+      },
+      {
+        "cidr": "172.31.16.0/20",
+        "compliance_status": null,
+        "in_project_scope": false,
+        "management_state": null,
+        "overlap_status": null,
+        "project_mapping": "CONTEXT_ONLY_OUT_OF_PROJECT_SCOPE",
+        "resource_type": "subnet"
+      },
+      {
+        "cidr": "172.31.32.0/20",
+        "compliance_status": null,
+        "in_project_scope": false,
+        "management_state": null,
+        "overlap_status": null,
+        "project_mapping": "CONTEXT_ONLY_OUT_OF_PROJECT_SCOPE",
+        "resource_type": "subnet"
+      }
+    ],
+    "classes_present": [],
+    "classification": "MATCH",
+    "differences": [],
+    "matrix": [
+      {
+        "attribute": "parent space",
+        "aws": "never delegated",
+        "netbox": "10.100.0.0/16",
+        "result": "MATCH",
+        "terraform": "10.100.0.0/16"
+      },
+      {
+        "attribute": "AWS child",
+        "aws": [
+          "10.100.0.0/20"
+        ],
+        "netbox": "10.100.0.0/20",
+        "result": "MATCH",
+        "terraform": "10.100.0.0/20"
+      },
+      {
+        "attribute": "region",
+        "aws": [
+          "eu-west-1",
+          "eu-west-1"
+        ],
+        "netbox": "eu-west-1",
+        "result": "MATCH",
+        "terraform": "eu-west-1"
+      },
+      {
+        "attribute": "tier",
+        "aws": "advanced",
+        "netbox": "policy: advanced",
+        "result": "MATCH",
+        "terraform": "advanced"
+      },
+      {
+        "attribute": "scope",
+        "aws": "private",
+        "netbox": "private",
+        "result": "MATCH",
+        "terraform": "private default scope"
+      },
+      {
+        "attribute": "top pool",
+        "aws": [
+          "10.100.0.0/20"
+        ],
+        "netbox": "10.100.0.0/20",
+        "result": "MATCH",
+        "terraform": "10.100.0.0/20"
+      },
+      {
+        "attribute": "regional pool",
+        "aws": [
+          "10.100.0.0/20"
+        ],
+        "netbox": "10.100.0.0/20 in eu-west-1",
+        "result": "MATCH",
+        "terraform": "10.100.0.0/20"
+      },
+      {
+        "attribute": "allocation policy",
+        "aws": 24,
+        "netbox": "/24 per VPC",
+        "result": "MATCH",
+        "terraform": 24
+      },
+      {
+        "attribute": "lifecycle / sync state",
+        "aws": "provisioned",
+        "netbox": [
+          "synced",
+          true
+        ],
+        "result": "MATCH",
+        "terraform": "managed"
+      },
+      {
+        "attribute": "unexpected allocation",
+        "aws": "none",
+        "netbox": "none approved",
+        "result": "MATCH",
+        "terraform": "none declared"
+      }
+    ],
+    "out_of_scope_observations": [
+      {
+        "aws_cidr": "10.10.0.0/16",
+        "classified": false,
+        "is_default_vpc": false,
+        "note": "unrelated AWS VPC outside project scope; not classified. Overlaps NetBox space: it must not be connected to the private DC (VPN / Direct Connect) without re-addressing.",
+        "overlapping_netbox_space": [
+          "10.10.0.0/16",
+          "10.10.10.0/24",
+          "10.10.20.0/24",
+          "10.10.30.0/24"
+        ],
+        "project_tagged": false
+      },
+      {
+        "aws_cidr": "172.31.0.0/16",
+        "classified": false,
+        "is_default_vpc": true,
+        "note": "unrelated AWS VPC outside project scope; not classified. No overlap with NetBox space.",
+        "overlapping_netbox_space": [],
+        "project_tagged": false
+      }
+    ],
+    "recommended_action": "No action. Keep the read-only reconciliation in the operating routine.",
+    "safe_to_continue": true
+  },
+  "snapshot": {
+    "aws": {
+      "ipams": [
+        {
+          "home_region": "eu-west-1",
+          "id_fp": "8af78015f150",
+          "operating_regions": [
+            "eu-west-1"
+          ],
+          "private_scope_fp": "442354be8837",
+          "project": true,
+          "state": "create-complete",
+          "tags": {
+            "Environment": "simulated-lab",
+            "ManagedBy": "Terraform",
+            "Project": "Private-Data-Centre-IPAM",
+            "Purpose": "hybrid-ipam-research",
+            "SourceOfTruth": "NetBox",
+            "Stage": "18H"
+          },
+          "tier": "advanced"
+        }
+      ],
+      "non_project_ipam_count": 0,
+      "pools": [
+        {
+          "address_family": "ipv4",
+          "allocation_default_netmask": null,
+          "allocation_max_netmask": null,
+          "allocation_min_netmask": null,
+          "allocation_resource_tags": {},
+          "allocations": [
+            {
+              "cidr": "10.100.0.0/20",
+              "resource_fp": "495e955caecd",
+              "resource_region": null,
+              "resource_type": "ipam-pool"
+            }
+          ],
+          "id_fp": "3847e37fb079",
+          "ipam_fp": "8af78015f150",
+          "locale": null,
+          "provisioned_cidrs": [
+            "10.100.0.0/20"
+          ],
+          "scope_fp": "442354be8837",
+          "source_fp": null,
+          "state": "create-complete",
+          "tags": {
+            "Environment": "simulated-lab",
+            "ManagedBy": "Terraform",
+            "Name": "ipam-top-hybrid-cloud",
+            "Project": "Private-Data-Centre-IPAM",
+            "Purpose": "hybrid-ipam-research",
+            "SourceOfTruth": "NetBox",
+            "Stage": "18H"
+          }
+        },
+        {
+          "address_family": "ipv4",
+          "allocation_default_netmask": 24,
+          "allocation_max_netmask": 28,
+          "allocation_min_netmask": 24,
+          "allocation_resource_tags": {},
+          "allocations": [],
+          "id_fp": "495e955caecd",
+          "ipam_fp": "8af78015f150",
+          "locale": "eu-west-1",
+          "provisioned_cidrs": [
+            "10.100.0.0/20"
+          ],
+          "scope_fp": "442354be8837",
+          "source_fp": "3847e37fb079",
+          "state": "create-complete",
+          "tags": {
+            "Environment": "simulated-lab",
+            "ManagedBy": "Terraform",
+            "Name": "ipam-regional-eu-west-1",
+            "Project": "Private-Data-Centre-IPAM",
+            "Purpose": "hybrid-ipam-research",
+            "SourceOfTruth": "NetBox",
+            "Stage": "18H"
+          }
+        }
+      ],
+      "region": "eu-west-1",
+      "resource_cidrs": [
+        {
+          "cidr": "10.10.0.0/16",
+          "compliance_status": "unmanaged",
+          "management_state": "unmanaged",
+          "overlap_status": "nonoverlapping",
+          "project_tagged": false,
+          "resource_fp": "83440af2140c",
+          "resource_type": "vpc",
+          "vpc_fp": "83440af2140c"
+        },
+        {
+          "cidr": "10.10.1.0/24",
+          "compliance_status": null,
+          "management_state": null,
+          "overlap_status": null,
+          "project_tagged": false,
+          "resource_fp": "32b5a4d955c2",
+          "resource_type": "subnet",
+          "vpc_fp": "83440af2140c"
+        },
+        {
+          "cidr": "10.10.2.0/24",
+          "compliance_status": null,
+          "management_state": null,
+          "overlap_status": null,
+          "project_tagged": false,
+          "resource_fp": "59c350a8a888",
+          "resource_type": "subnet",
+          "vpc_fp": "83440af2140c"
+        },
+        {
+          "cidr": "172.31.0.0/16",
+          "compliance_status": "unmanaged",
+          "management_state": "unmanaged",
+          "overlap_status": "nonoverlapping",
+          "project_tagged": false,
+          "resource_fp": "c0f8f400c6d8",
+          "resource_type": "vpc",
+          "vpc_fp": "c0f8f400c6d8"
+        },
+        {
+          "cidr": "172.31.0.0/20",
+          "compliance_status": null,
+          "management_state": null,
+          "overlap_status": null,
+          "project_tagged": false,
+          "resource_fp": "fd3455cd3fa2",
+          "resource_type": "subnet",
+          "vpc_fp": "c0f8f400c6d8"
+        },
+        {
+          "cidr": "172.31.16.0/20",
+          "compliance_status": null,
+          "management_state": null,
+          "overlap_status": null,
+          "project_tagged": false,
+          "resource_fp": "95017eaeebcf",
+          "resource_type": "subnet",
+          "vpc_fp": "c0f8f400c6d8"
+        },
+        {
+          "cidr": "172.31.32.0/20",
+          "compliance_status": null,
+          "management_state": null,
+          "overlap_status": null,
+          "project_tagged": false,
+          "resource_fp": "0a6f47731e27",
+          "resource_type": "subnet",
+          "vpc_fp": "c0f8f400c6d8"
+        }
+      ],
+      "scopes": [
+        {
+          "id_fp": "2f797580d437",
+          "ipam_fp": "8af78015f150",
+          "is_default": true,
+          "state": "create-complete",
+          "type": "public"
+        },
+        {
+          "id_fp": "442354be8837",
+          "ipam_fp": "8af78015f150",
+          "is_default": true,
+          "state": "create-complete",
+          "type": "private"
+        }
+      ],
+      "vpcs": [
+        {
+          "cidrs": [
+            "10.10.0.0/16"
+          ],
+          "id_fp": "83440af2140c",
+          "is_default": false,
+          "project_tagged": false
+        },
+        {
+          "cidrs": [
+            "172.31.0.0/16"
+          ],
+          "id_fp": "c0f8f400c6d8",
+          "is_default": true,
+          "project_tagged": false
+        }
+      ]
+    },
+    "intent": {
+      "aws_state": "provisioned",
+      "child": "10.100.0.0/20",
+      "intent_sha256": "1f421fd9bd8c782f328a5f4e22754573ba488ff50866f6d5d44cfd88960fa630",
+      "netbox_state": "reserved",
+      "parent": "10.100.0.0/16",
+      "region": "eu-west-1"
+    },
+    "netbox": {
+      "governed_children": [
+        {
+          "aws_sync_state": "synced",
+          "change_ticket": "CHG-18H-B-AWS-IPAM-PROVISIONED",
+          "environment": "simulated_lab",
+          "netbox_id": 90,
+          "owner": "Network Engineering",
+          "prefix": "10.100.0.0/20",
+          "role": "hybrid",
+          "status": "reserved",
+          "terraform_managed": true
+        }
+      ],
+      "parent": {
+        "environment": "simulated_lab",
+        "netbox_id": 7,
+        "owner": "Network Engineering",
+        "prefix": "10.100.0.0/16",
+        "role": "hybrid",
+        "status": "reserved"
+      },
+      "prefixes": [
+        {
+          "prefix": "10.0.0.0/8",
+          "role": null,
+          "status": "container"
+        },
+        {
+          "prefix": "10.10.0.0/16",
+          "role": "management",
+          "status": "container"
+        },
+        {
+          "prefix": "10.10.10.0/24",
+          "role": "management",
+          "status": "active"
+        },
+        {
+          "prefix": "10.10.20.0/24",
+          "role": "management",
+          "status": "active"
+        },
+        {
+          "prefix": "10.10.30.0/24",
+          "role": "management",
+          "status": "active"
+        },
+        {
+          "prefix": "10.20.0.0/16",
+          "role": "compute",
+          "status": "container"
+        },
+        {
+          "prefix": "10.20.10.0/24",
+          "role": "compute",
+          "status": "active"
+        },
+        {
+          "prefix": "10.20.20.0/24",
+          "role": "compute",
+          "status": "active"
+        },
+        {
+          "prefix": "10.20.30.0/24",
+          "role": "compute",
+          "status": "active"
+        },
+        {
+          "prefix": "10.30.0.0/16",
+          "role": "storage",
+          "status": "container"
+        },
+        {
+          "prefix": "10.30.10.0/24",
+          "role": "storage",
+          "status": "active"
+        },
+        {
+          "prefix": "10.30.20.0/24",
+          "role": "storage",
+          "status": "active"
+        },
+        {
+          "prefix": "10.40.0.0/16",
+          "role": "backup",
+          "status": "container"
+        },
+        {
+          "prefix": "10.40.10.0/24",
+          "role": "backup",
+          "status": "active"
+        },
+        {
+          "prefix": "10.50.0.0/16",
+          "role": "dmz",
+          "status": "container"
+        },
+        {
+          "prefix": "10.50.10.0/24",
+          "role": "dmz",
+          "status": "active"
+        },
+        {
+          "prefix": "10.60.0.0/16",
+          "role": "fabric-a",
+          "status": "reserved"
+        },
+        {
+          "prefix": "10.70.0.0/16",
+          "role": "fabric-b",
+          "status": "reserved"
+        },
+        {
+          "prefix": "10.100.0.0/16",
+          "role": "hybrid",
+          "status": "reserved"
+        },
+        {
+          "prefix": "10.100.0.0/20",
+          "role": "hybrid",
+          "status": "reserved"
+        },
+        {
+          "prefix": "10.110.0.0/16",
+          "role": "remote-site",
+          "status": "reserved"
+        }
+      ]
+    },
+    "policy": {
+      "allocation_max_netmask": 28,
+      "change_lineage": [
+        "CHG-18H-A-AWS-IPAM-RESERVATION",
+        "CHG-18H-B-AWS-IPAM-PROVISIONED"
+      ],
+      "environment": "simulated_lab",
+      "expected_tags": {
+        "Environment": "simulated-lab",
+        "ManagedBy": "Terraform",
+        "Project": "Private-Data-Centre-IPAM",
+        "Purpose": "hybrid-ipam-research",
+        "SourceOfTruth": "NetBox",
+        "Stage": "18H"
+      },
+      "project_tag": "Private-Data-Centre-IPAM",
+      "region": "eu-west-1",
+      "tier": "advanced",
+      "vpc_allocation_netmask": 24
+    },
+    "schema": "stage18i-reconcile-snapshot/v1",
+    "terraform": {
+      "managed": {
+        "aws_vpc_ipam.hybrid": {
+          "id_fp": "8af78015f150",
+          "operating_regions": [
+            "eu-west-1"
+          ],
+          "private_scope_fp": "442354be8837",
+          "tags": null,
+          "tags_all": {
+            "Environment": "simulated-lab",
+            "ManagedBy": "Terraform",
+            "Project": "Private-Data-Centre-IPAM",
+            "Purpose": "hybrid-ipam-research",
+            "SourceOfTruth": "NetBox",
+            "Stage": "18H"
+          },
+          "tier": "advanced",
+          "type": "aws_vpc_ipam"
+        },
+        "aws_vpc_ipam_pool.regional": {
+          "address_family": "ipv4",
+          "allocation_default_netmask": 24,
+          "allocation_max_netmask": 28,
+          "allocation_min_netmask": 24,
+          "allocation_resource_tags": null,
+          "id_fp": "495e955caecd",
+          "locale": "eu-west-1",
+          "scope_fp": "442354be8837",
+          "source_fp": "3847e37fb079",
+          "tags": {
+            "Name": "ipam-regional-eu-west-1"
+          },
+          "tags_all": {
+            "Environment": "simulated-lab",
+            "ManagedBy": "Terraform",
+            "Name": "ipam-regional-eu-west-1",
+            "Project": "Private-Data-Centre-IPAM",
+            "Purpose": "hybrid-ipam-research",
+            "SourceOfTruth": "NetBox",
+            "Stage": "18H"
+          },
+          "type": "aws_vpc_ipam_pool"
+        },
+        "aws_vpc_ipam_pool.top_level": {
+          "address_family": "ipv4",
+          "allocation_default_netmask": null,
+          "allocation_max_netmask": null,
+          "allocation_min_netmask": null,
+          "allocation_resource_tags": null,
+          "id_fp": "3847e37fb079",
+          "locale": null,
+          "scope_fp": "442354be8837",
+          "source_fp": null,
+          "tags": {
+            "Name": "ipam-top-hybrid-cloud"
+          },
+          "tags_all": {
+            "Environment": "simulated-lab",
+            "ManagedBy": "Terraform",
+            "Name": "ipam-top-hybrid-cloud",
+            "Project": "Private-Data-Centre-IPAM",
+            "Purpose": "hybrid-ipam-research",
+            "SourceOfTruth": "NetBox",
+            "Stage": "18H"
+          },
+          "type": "aws_vpc_ipam_pool"
+        },
+        "aws_vpc_ipam_pool_cidr.regional": {
+          "cidr": "10.100.0.0/20",
+          "pool_fp": "495e955caecd",
+          "type": "aws_vpc_ipam_pool_cidr"
+        },
+        "aws_vpc_ipam_pool_cidr.top_level": {
+          "cidr": "10.100.0.0/20",
+          "pool_fp": "3847e37fb079",
+          "type": "aws_vpc_ipam_pool_cidr"
+        }
+      },
+      "state_present": true
+    }
+  },
+  "stage": "18I",
+  "terraform_state_list": [
+    "aws_vpc_ipam.hybrid",
+    "aws_vpc_ipam_pool.regional",
+    "aws_vpc_ipam_pool.top_level",
+    "aws_vpc_ipam_pool_cidr.regional",
+    "aws_vpc_ipam_pool_cidr.top_level",
+    "data.aws_region.current"
+  ],
+  "timestamp_utc": "20261207T071844Z"
+}

@@ -1,0 +1,16 @@
+Stage 18I-0A | Terraform state protection | 20261207T070014Z
+backup_location: REDACTED_OUTSIDE_REPOSITORY
+backup_method: byte copy of the live state (terraform state pull re-serialises the JSON, so its bytes cannot be hash-compared with the file)
+backup_outside_repository: True
+backup_outside_synced_folder: True
+backup_owner_only_acl: True
+backup_sha256: e54d08e505b9188a149f8d143771ea72a335a2804c781ffe7652994116d73697
+git_tracked_state_files: 0
+hash_match: True
+live_state_git_ignored: True
+live_state_present: True
+note: local state kept for this bounded single-user PoC; remote state (encrypted, locked, versioned backend) is the production recommendation and is out of scope here
+result: PASS
+state_backup_present: True
+state_sha256: e54d08e505b9188a149f8d143771ea72a335a2804c781ffe7652994116d73697
+terraform_state_git_tracked: False

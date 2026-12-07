@@ -1,0 +1,166 @@
+{
+  "aws_calls": {
+    "describe-ipam-pools": 2,
+    "describe-ipam-scopes": 2,
+    "describe-ipams": 2,
+    "describe-vpcs": 2,
+    "get-ipam-pool-allocations": 4,
+    "get-ipam-pool-cidrs": 4,
+    "get-ipam-resource-cidrs": 2
+  },
+  "aws_counts_after": {
+    "ipams": 1,
+    "pool_allocations": 1,
+    "pool_cidrs": 2,
+    "pools": 2,
+    "project_ipams": 1,
+    "project_vpcs": 0,
+    "resource_cidrs": 7,
+    "scopes": 2,
+    "vpcs": 2
+  },
+  "aws_counts_before": {
+    "ipams": 1,
+    "pool_allocations": 1,
+    "pool_cidrs": 2,
+    "pools": 2,
+    "project_ipams": 1,
+    "project_vpcs": 0,
+    "resource_cidrs": 7,
+    "scopes": 2,
+    "vpcs": 2
+  },
+  "aws_observed_sha256_after": "8b60b94c2c4c327f915b07f9d4c5c7d89dd60465d8568e16b5c14e2f1980b97d",
+  "aws_observed_sha256_before": "8b60b94c2c4c327f915b07f9d4c5c7d89dd60465d8568e16b5c14e2f1980b97d",
+  "aws_write_calls": 0,
+  "blocked_during_run": [],
+  "guard_self_test": [
+    {
+      "operation": "POST",
+      "outcome": "BLOCKED_BY_POLICY",
+      "system": "netbox"
+    },
+    {
+      "operation": "PATCH",
+      "outcome": "BLOCKED_BY_POLICY",
+      "system": "netbox"
+    },
+    {
+      "operation": "PUT",
+      "outcome": "BLOCKED_BY_POLICY",
+      "system": "netbox"
+    },
+    {
+      "operation": "DELETE",
+      "outcome": "BLOCKED_BY_POLICY",
+      "system": "netbox"
+    },
+    {
+      "operation": "create-vpc",
+      "outcome": "BLOCKED_BY_POLICY",
+      "system": "aws"
+    },
+    {
+      "operation": "delete-ipam",
+      "outcome": "BLOCKED_BY_POLICY",
+      "system": "aws"
+    },
+    {
+      "operation": "modify-ipam-pool",
+      "outcome": "BLOCKED_BY_POLICY",
+      "system": "aws"
+    },
+    {
+      "operation": "allocate-ipam-pool-cidr",
+      "outcome": "BLOCKED_BY_POLICY",
+      "system": "aws"
+    },
+    {
+      "operation": "provision-ipam-pool-cidr",
+      "outcome": "BLOCKED_BY_POLICY",
+      "system": "aws"
+    },
+    {
+      "operation": "create-tags",
+      "outcome": "BLOCKED_BY_POLICY",
+      "system": "aws"
+    },
+    {
+      "operation": "delete-tags",
+      "outcome": "BLOCKED_BY_POLICY",
+      "system": "aws"
+    },
+    {
+      "operation": "release-ipam-pool-allocation",
+      "outcome": "BLOCKED_BY_POLICY",
+      "system": "aws"
+    },
+    {
+      "operation": "apply",
+      "outcome": "BLOCKED_BY_POLICY",
+      "system": "terraform"
+    },
+    {
+      "operation": "destroy",
+      "outcome": "BLOCKED_BY_POLICY",
+      "system": "terraform"
+    },
+    {
+      "operation": "import x",
+      "outcome": "BLOCKED_BY_POLICY",
+      "system": "terraform"
+    },
+    {
+      "operation": "state rm",
+      "outcome": "BLOCKED_BY_POLICY",
+      "system": "terraform"
+    },
+    {
+      "operation": "state mv",
+      "outcome": "BLOCKED_BY_POLICY",
+      "system": "terraform"
+    },
+    {
+      "operation": "state push",
+      "outcome": "BLOCKED_BY_POLICY",
+      "system": "terraform"
+    },
+    {
+      "operation": "refresh",
+      "outcome": "BLOCKED_BY_POLICY",
+      "system": "terraform"
+    },
+    {
+      "operation": "taint x",
+      "outcome": "BLOCKED_BY_POLICY",
+      "system": "terraform"
+    },
+    {
+      "operation": "plan -destroy",
+      "outcome": "BLOCKED_BY_POLICY",
+      "system": "terraform"
+    },
+    {
+      "operation": "force-unlock x",
+      "outcome": "BLOCKED_BY_POLICY",
+      "system": "terraform"
+    }
+  ],
+  "guard_self_test_all_blocked": true,
+  "live_reconciliation": "18i-live-reconciliation-20261207T072832Z.json",
+  "netbox_changelog_after": 6469,
+  "netbox_changelog_before": 6469,
+  "netbox_methods": {
+    "GET": 3
+  },
+  "netbox_write_requests": 0,
+  "read_only": true,
+  "stage": "18I",
+  "terraform_calls": {
+    "show": 1,
+    "state list": 1
+  },
+  "terraform_state_sha256_after": "e54d08e505b9188a149f8d143771ea72a335a2804c781ffe7652994116d73697",
+  "terraform_state_sha256_before": "e54d08e505b9188a149f8d143771ea72a335a2804c781ffe7652994116d73697",
+  "timestamp_utc": "20261207T072832Z"
+}

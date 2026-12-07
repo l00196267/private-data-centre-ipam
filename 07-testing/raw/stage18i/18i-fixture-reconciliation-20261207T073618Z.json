@@ -1,0 +1,306 @@
+{
+  "boundary_tests": [
+    {
+      "actual": "MATCH",
+      "auto_remediation": false,
+      "description": "unrelated existing AWS VPC 10.10.0.0/16 is not MISSING_IN_NETBOX (out-of-scope observation)",
+      "expected": "MATCH",
+      "expected_reason": null,
+      "id": "B01",
+      "out_of_scope_observations": 2,
+      "reasons": [],
+      "recommended_action": "No action. Keep the read-only reconciliation in the operating routine.",
+      "result": "PASS"
+    },
+    {
+      "actual": "MATCH",
+      "auto_remediation": false,
+      "description": "default AWS VPC 172.31.0.0/16 is not MISSING_IN_NETBOX",
+      "expected": "MATCH",
+      "expected_reason": null,
+      "id": "B02",
+      "out_of_scope_observations": 2,
+      "reasons": [],
+      "recommended_action": "No action. Keep the read-only reconciliation in the operating routine.",
+      "result": "PASS"
+    },
+    {
+      "actual": "MATCH",
+      "auto_remediation": false,
+      "description": "provider null/{} on allowlisted empty-map attributes is not METADATA_DRIFT",
+      "expected": "MATCH",
+      "expected_reason": null,
+      "id": "B03",
+      "out_of_scope_observations": 2,
+      "reasons": [],
+      "recommended_action": "No action. Keep the read-only reconciliation in the operating routine.",
+      "result": "PASS"
+    },
+    {
+      "actual": "METADATA_DRIFT",
+      "auto_remediation": false,
+      "description": "same CIDR, wrong region",
+      "expected": "METADATA_DRIFT",
+      "expected_reason": "regional_pool_region",
+      "id": "B04",
+      "out_of_scope_observations": 2,
+      "reasons": [
+        "regional_pool_region",
+        "terraform_state_differs_from_aws"
+      ],
+      "recommended_action": "Review Terraform declared metadata and approved NetBox intent before any write.",
+      "result": "PASS"
+    },
+    {
+      "actual": "UNAUTHORIZED_ALLOCATION",
+      "auto_remediation": false,
+      "description": "unexpected /24 VPC inside the governed pool space, not allocated through IPAM",
+      "expected": "UNAUTHORIZED_ALLOCATION",
+      "expected_reason": "unmanaged_consumer_in_governed_space",
+      "id": "B05",
+      "out_of_scope_observations": 2,
+      "reasons": [
+        "unmanaged_consumer_in_governed_space"
+      ],
+      "recommended_action": "Identify the owner of the consumer, then either approve it (NetBox reservation + Terraform declaration) or schedule its removal through change control. No automatic deletion.",
+      "result": "PASS"
+    },
+    {
+      "actual": "OVERLAP",
+      "auto_remediation": false,
+      "description": "NetBox private (compute) prefix inside the governed child that AWS provisions",
+      "expected": "OVERLAP",
+      "expected_reason": "aws_project_space_overlaps_netbox",
+      "id": "B06",
+      "out_of_scope_observations": 2,
+      "reasons": [
+        "aws_project_space_overlaps_netbox"
+      ],
+      "recommended_action": "Treat as an address conflict. Do not route or connect the overlapping space; resolve the allocation through NetBox-governed change control before any write.",
+      "result": "PASS"
+    },
+    {
+      "actual": "OVERLAP",
+      "auto_remediation": false,
+      "description": "extra project pool CIDR on NetBox OOB management space 10.10.10.0/24",
+      "expected": "OVERLAP",
+      "expected_reason": "aws_project_space_overlaps_netbox",
+      "id": "B07",
+      "out_of_scope_observations": 1,
+      "reasons": [
+        "aws_project_space_overlaps_netbox",
+        "aws_resource_contains_governed_space",
+        "aws_structure_not_in_terraform_state"
+      ],
+      "recommended_action": "Treat as an address conflict. Do not route or connect the overlapping space; resolve the allocation through NetBox-governed change control before any write.",
+      "result": "PASS"
+    },
+    {
+      "actual": "MATCH",
+      "auto_remediation": false,
+      "description": "reservation-only lifecycle (pending, nothing in AWS or Terraform) is not MISSING_IN_AWS",
+      "expected": "MATCH",
+      "expected_reason": null,
+      "id": "B08",
+      "out_of_scope_observations": 2,
+      "reasons": [],
+      "recommended_action": "No action. Keep the read-only reconciliation in the operating routine.",
+      "result": "PASS"
+    },
+    {
+      "actual": "MATCH",
+      "auto_remediation": false,
+      "description": "AWS-native 'overlapping' between two out-of-scope VPCs is context only",
+      "expected": "MATCH",
+      "expected_reason": null,
+      "id": "B09",
+      "out_of_scope_observations": 4,
+      "reasons": [],
+      "recommended_action": "No action. Keep the read-only reconciliation in the operating routine.",
+      "result": "PASS"
+    },
+    {
+      "actual": "METADATA_DRIFT",
+      "auto_remediation": false,
+      "description": "regional pool exists in AWS but not in Terraform state (management drift, not MISSING_IN_AWS)",
+      "expected": "METADATA_DRIFT",
+      "expected_reason": "aws_structure_not_in_terraform_state",
+      "id": "B10",
+      "out_of_scope_observations": 2,
+      "reasons": [
+        "aws_structure_not_in_terraform_state"
+      ],
+      "recommended_action": "Review Terraform declared metadata and approved NetBox intent before any write.",
+      "result": "PASS"
+    },
+    {
+      "actual": "METADATA_DRIFT",
+      "auto_remediation": false,
+      "description": "allowlisted attribute with a real value ({'x':'y'} vs empty) stays material",
+      "expected": "METADATA_DRIFT",
+      "expected_reason": "terraform_state_differs_from_aws",
+      "id": "B11",
+      "out_of_scope_observations": 2,
+      "reasons": [
+        "terraform_state_differs_from_aws"
+      ],
+      "recommended_action": "Review Terraform declared metadata and approved NetBox intent before any write.",
+      "result": "PASS"
+    },
+    {
+      "actual": "METADATA_DRIFT",
+      "auto_remediation": false,
+      "description": "NetBox lifecycle pending while AWS is provisioned",
+      "expected": "METADATA_DRIFT",
+      "expected_reason": "unexpected_lifecycle_state",
+      "id": "B12",
+      "out_of_scope_observations": 2,
+      "reasons": [
+        "intent_contract_stale",
+        "unexpected_lifecycle_state"
+      ],
+      "recommended_action": "Review Terraform declared metadata and approved NetBox intent before any write.",
+      "result": "PASS"
+    },
+    {
+      "actual": "METADATA_DRIFT",
+      "auto_remediation": false,
+      "description": "same CIDR, wrong IPAM tier",
+      "expected": "METADATA_DRIFT",
+      "expected_reason": "tier",
+      "id": "B13",
+      "out_of_scope_observations": 2,
+      "reasons": [
+        "terraform_state_differs_from_aws",
+        "tier"
+      ],
+      "recommended_action": "Review Terraform declared metadata and approved NetBox intent before any write.",
+      "result": "PASS"
+    },
+    {
+      "actual": "UNAUTHORIZED_ALLOCATION",
+      "auto_remediation": false,
+      "description": "precedence: unauthorised /24 allocation AND wrong region in one fixture -> UNAUTHORIZED_ALLOCATION",
+      "expected": "UNAUTHORIZED_ALLOCATION",
+      "expected_reason": "allocation_not_authorised",
+      "id": "B14",
+      "out_of_scope_observations": 2,
+      "reasons": [
+        "allocation_not_authorised",
+        "regional_pool_region",
+        "terraform_state_differs_from_aws"
+      ],
+      "recommended_action": "Identify the owner of the consumer, then either approve it (NetBox reservation + Terraform declaration) or schedule its removal through change control. No automatic deletion.",
+      "result": "PASS"
+    }
+  ],
+  "fixture": {
+    "captured_utc": "20261207T071634Z",
+    "file": "05-automation/config/stage18i-reconciliation-fixture.json",
+    "live_classification": "MATCH",
+    "redaction": "fingerprints only; no account ID, ARN, owner ID or raw resource ID",
+    "snapshot_sha256": "81a1893919334776e241d11cfac736a1d8bdf858f68cfedaa24747f1858ed8f8",
+    "source": "live sanitised snapshot (Stage 18I-8)"
+  },
+  "mode": "fixtures",
+  "network_calls": 0,
+  "note": "offline deterministic mutations of the sanitised live snapshot; no AWS or NetBox access",
+  "precedence": [
+    "OVERLAP",
+    "UNAUTHORIZED_ALLOCATION",
+    "MISSING_IN_NETBOX",
+    "MISSING_IN_AWS",
+    "METADATA_DRIFT"
+  ],
+  "result": "PASS",
+  "scenarios": [
+    {
+      "actual": "MATCH",
+      "auto_remediation": false,
+      "description": "live sanitised baseline, unchanged",
+      "expected": "MATCH",
+      "expected_reason": null,
+      "id": "R01",
+      "out_of_scope_observations": 2,
+      "reasons": [],
+      "recommended_action": "No action. Keep the read-only reconciliation in the operating routine.",
+      "result": "PASS"
+    },
+    {
+      "actual": "MISSING_IN_AWS",
+      "auto_remediation": false,
+      "description": "expected regional pool removed from AWS",
+      "expected": "MISSING_IN_AWS",
+      "expected_reason": "regional_pool_missing",
+      "id": "R02",
+      "out_of_scope_observations": 2,
+      "reasons": [
+        "regional_pool_missing",
+        "terraform_declared_object_absent_in_aws"
+      ],
+      "recommended_action": "Confirm the NetBox lifecycle and the Terraform declaration, then re-plan; apply only an approved, reviewed saved plan.",
+      "result": "PASS"
+    },
+    {
+      "actual": "MISSING_IN_NETBOX",
+      "auto_remediation": false,
+      "description": "NetBox governed child removed (fixture only)",
+      "expected": "MISSING_IN_NETBOX",
+      "expected_reason": "aws_pool_cidr_without_netbox_reservation",
+      "id": "R03",
+      "out_of_scope_observations": 2,
+      "reasons": [
+        "aws_pool_cidr_without_netbox_reservation",
+        "intent_contract_stale"
+      ],
+      "recommended_action": "Stop cloud allocation from this space. Decide via change control whether NetBox should reserve it or the AWS space should be withdrawn; NetBox is never back-filled from AWS automatically.",
+      "result": "PASS"
+    },
+    {
+      "actual": "OVERLAP",
+      "auto_remediation": false,
+      "description": "unmanaged AWS VPC 10.100.0.0/16 wraps the governed child",
+      "expected": "OVERLAP",
+      "expected_reason": "aws_resource_contains_governed_space",
+      "id": "R04",
+      "out_of_scope_observations": 2,
+      "reasons": [
+        "aws_resource_contains_governed_space"
+      ],
+      "recommended_action": "Treat as an address conflict. Do not route or connect the overlapping space; resolve the allocation through NetBox-governed change control before any write.",
+      "result": "PASS"
+    },
+    {
+      "actual": "METADATA_DRIFT",
+      "auto_remediation": false,
+      "description": "regional pool tags Environment/SourceOfTruth and netmask policy changed",
+      "expected": "METADATA_DRIFT",
+      "expected_reason": "project_tags",
+      "id": "R05",
+      "out_of_scope_observations": 2,
+      "reasons": [
+        "allocation_netmask_policy",
+        "project_tags",
+        "terraform_state_differs_from_aws"
+      ],
+      "recommended_action": "Review Terraform declared metadata and approved NetBox intent before any write.",
+      "result": "PASS"
+    },
+    {
+      "actual": "UNAUTHORIZED_ALLOCATION",
+      "auto_remediation": false,
+      "description": "unknown /24 VPC allocated from the governed regional pool (AWS reports it compliant)",
+      "expected": "UNAUTHORIZED_ALLOCATION",
+      "expected_reason": "allocation_not_authorised",
+      "id": "R06",
+      "out_of_scope_observations": 2,
+      "reasons": [
+        "allocation_not_authorised"
+      ],
+      "recommended_action": "Identify the owner of the consumer, then either approve it (NetBox reservation + Terraform declaration) or schedule its removal through change control. No automatic deletion.",
+      "result": "PASS"
+    }
+  ],
+  "stage": "18I",
+  "timestamp_utc": "20261207T073618Z"
+}

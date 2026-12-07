@@ -20,6 +20,6 @@ output "regional_pool" {
 }
 
 output "vpc_allocations" {
-  description = "CIDRs chosen by AWS IPAM - fed into 45-hybrid-ipam-reconcile.py"
+  description = "CIDRs chosen by AWS IPAM - compared by the Stage 18I reconciliation (78-stage18i-hybrid-reconcile.py)"
   value       = { for v in aws_vpc.test : v.tags["Name"] => { id = v.id, cidr = v.cidr_block } }
 }

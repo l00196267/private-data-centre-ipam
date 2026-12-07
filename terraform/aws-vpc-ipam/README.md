@@ -28,9 +28,10 @@ estimate is in `03-architecture/stage18h-aws-vpc-ipam.md` (labelled ESTIMATE).
 
 **Governance finding (pre-apply, 03 Dec 2026, read-only).** The account already holds
 `hybrid-vpn-dissertation-lab-vpc` = `10.10.0.0/16`, which overlaps the private DC
-Management block `10.10.0.0/16`. `45-hybrid-ipam-reconcile.py` reports it as
-`CONFLICT`. It is deliberately left unchanged (separate dissertation lab) and used as
-a real example of why a shared source of truth is needed before hybrid connectivity.
+Management block `10.10.0.0/16`. It is not project-governed (no project tag, not allocated from the project
+pools), so the Stage 18I reconciler (`05-automation/78-stage18i-hybrid-reconcile.py`) reports it as an
+**out-of-scope observation**, not as a project classification. It is deliberately left unchanged (separate
+dissertation lab) and used as a real example of why a shared source of truth is needed before hybrid connectivity.
 
 ## Credential-free checks (Stage 18G / 18H-A)
 
@@ -74,3 +75,17 @@ cd "C:\Users\willy\OneDrive\Área de Trabalho\Private-Data-Centre-IPAM\terraform
 
 Logs: `08-evidence/logs/terraform-*.txt`. State stays local and is git-ignored
 (`terraform.tfstate`), never committed.
+
+**State protection (Stage 18I-0A).** The local state is the management record of real AWS resources. A private
+byte-copy backup is kept outside the repository (its location is never published); `python
+05-automation/78-stage18i-hybrid-reconcile.py state-protection`, with `IPAM_STATE_BACKUP_DIR` pointing to that private
+directory, verifies that the backup hash equals the live state hash and that no state file is tracked by Git
+(`terraform state pull` re-serialises the JSON, so a byte copy is used for the hash comparison). The state body is never
+printed or stored as evidence. *Production recommendation:* a secured remote backend with state locking, encryption,
+versioning and controlled access. It is deliberately not added for this bounded single-user PoC, which keeps the
+protected local state until the experiment is destroyed or archived.
+
+**Read-only reconciliation (Stage 18I).** `.\RUN-TERRAFORM.ps1 -Stage evidence` (or `python
+05-automation/78-stage18i-hybrid-reconcile.py live --profile <local profile>`) compares NetBox intent, this Terraform
+state and live AWS VPC IPAM, and classifies the result; it never writes and never remediates. See
+`03-architecture/hybrid-ipam-comparison.md`.

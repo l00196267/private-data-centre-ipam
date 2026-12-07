@@ -1,0 +1,32 @@
+Stage 18I | live NetBox <-> Terraform <-> AWS reconciliation | 20261207T071844Z
+classification: MATCH   safe_to_continue: True   auto_remediation: False
+differences: 0   out-of-scope observations: 2
+
+attribute | NetBox intent | Terraform state | AWS live | result
+parent space | 10.100.0.0/16 | 10.100.0.0/16 | never delegated | MATCH
+AWS child | 10.100.0.0/20 | 10.100.0.0/20 | ['10.100.0.0/20'] | MATCH
+region | eu-west-1 | eu-west-1 | ['eu-west-1', 'eu-west-1'] | MATCH
+tier | policy: advanced | advanced | advanced | MATCH
+scope | private | private default scope | private | MATCH
+top pool | 10.100.0.0/20 | 10.100.0.0/20 | ['10.100.0.0/20'] | MATCH
+regional pool | 10.100.0.0/20 in eu-west-1 | 10.100.0.0/20 | ['10.100.0.0/20'] | MATCH
+allocation policy | /24 per VPC | 24 | 24 | MATCH
+lifecycle / sync state | ['synced', True] | managed | provisioned | MATCH
+unexpected allocation | none approved | none declared | none | MATCH
+
+AWS native status (context, mapped):
+  vpc 10.10.0.0/16 mgmt=unmanaged compliance=unmanaged overlap=nonoverlapping -> CONTEXT_ONLY_OUT_OF_PROJECT_SCOPE
+  vpc 172.31.0.0/16 mgmt=unmanaged compliance=unmanaged overlap=nonoverlapping -> CONTEXT_ONLY_OUT_OF_PROJECT_SCOPE
+  subnet 10.10.1.0/24 mgmt=None compliance=None overlap=None -> CONTEXT_ONLY_OUT_OF_PROJECT_SCOPE
+  subnet 10.10.2.0/24 mgmt=None compliance=None overlap=None -> CONTEXT_ONLY_OUT_OF_PROJECT_SCOPE
+  subnet 172.31.0.0/20 mgmt=None compliance=None overlap=None -> CONTEXT_ONLY_OUT_OF_PROJECT_SCOPE
+  subnet 172.31.16.0/20 mgmt=None compliance=None overlap=None -> CONTEXT_ONLY_OUT_OF_PROJECT_SCOPE
+  subnet 172.31.32.0/20 mgmt=None compliance=None overlap=None -> CONTEXT_ONLY_OUT_OF_PROJECT_SCOPE
+
+Out-of-scope observations:
+  10.10.0.0/16 default=False overlaps NetBox ['10.10.0.0/16', '10.10.10.0/24', '10.10.20.0/24', '10.10.30.0/24']
+  172.31.0.0/16 default=True overlaps NetBox []
+
+read-only: True  netbox methods {'GET': 3}  aws calls 18 (writes 0)  terraform {'show': 1, 'state list': 1}
+guard self-test blocked: 22/22
+fingerprints: {'netbox_intent_sha256': '20bc05d1f52ee4b113b94cc94c889ed2d573a8bfbc076f3ea97a2ab84d7e3a62', 'terraform_managed_state_sha256': 'f84b971fc7064b564d67e52f3b884f3e7d42de7039fc267d78185b36e98addcb', 'aws_observed_sha256': '8b60b94c2c4c327f915b07f9d4c5c7d89dd60465d8568e16b5c14e2f1980b97d'}

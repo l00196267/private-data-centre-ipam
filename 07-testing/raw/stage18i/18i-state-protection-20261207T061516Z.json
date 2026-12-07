@@ -1,0 +1,17 @@
+{
+  "backup_location": "REDACTED_OUTSIDE_REPOSITORY",
+  "backup_outside_repository": true,
+  "backup_outside_synced_folder": true,
+  "backup_owner_only_acl": true,
+  "git_tracked_state_files": 0,
+  "hash_match": true,
+  "live_state_git_ignored": true,
+  "live_state_present": true,
+  "live_state_sha256": "e54d08e505b9188a149f8d143771ea72a335a2804c781ffe7652994116d73697",
+  "note": "local state kept for this bounded single-user PoC; remote state (encrypted, locked, versioned backend) is the production recommendation and is out of scope here",
+  "result": "PASS",
+  "stage": "18I-0A",
+  "state_backup_present": true,
+  "state_backup_sha256": "e54d08e505b9188a149f8d143771ea72a335a2804c781ffe7652994116d73697",
+  "timestamp_utc": "20261207T061516Z"
+}

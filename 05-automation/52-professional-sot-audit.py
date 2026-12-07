@@ -1,5 +1,8 @@
 """
-Stage 18A - Professional Source-of-Truth audit of the LIVE NetBox instance.
+Professional Source-of-Truth audit of the LIVE NetBox instance. The audit ORIGINATED at Stage 18A and is regenerated
+at every checkpoint: its output records `audit_origin_stage` (18A) separately from `current_checkpoint`, which is the
+latest stage whose processed final validation is PASS. The frozen Stage 18A result stays in
+07-testing/processed/professional-ipam-audit-18a-baseline.json (never rewritten).
 
 READ-ONLY:
   * every NetBox API call goes through a session guard that refuses any
@@ -1233,6 +1236,47 @@ if hb_ok:
                       f"{D['custom_field_fill_rate'].get('terraform_managed')}")
     row["evidence"] = "07-testing/processed/stage18h-b-deployment-validation.json"
     row["action"] = "Stage 18I reconciliation keeps aws_sync_state truthful (drift / error) instead of a one-off update"
+# Stage 18I (evidence-gated). Honest rubric check, no rule change: the 18H-B "Not 3" text for Cloud Integration names
+# four gaps - (1) no continuous NetBox <-> AWS reconciliation or drift detection, (2) lifecycle state set by a gated
+# on-demand script, (3) single region / single pool hierarchy, (4) no VPC allocations consumed from the pool. Stage 18I
+# closes only the drift-detection part of (1): reconciliation is on demand, not continuous, and (2)-(4) are unchanged.
+# The level therefore STAYS at 2; only the evidence and the why / why-not text are updated.
+HI_EVID = PROJECT / "07-testing/processed/stage18i-hybrid-reconciliation-validation.json"
+v18i = json.loads(HI_EVID.read_text(encoding="utf-8")) if HI_EVID.exists() else {}
+hi_ck = v18i.get("checks") or {}
+hi_req = ("live_reconciliation_fresh_match", "live_read_only_proof", "fixture_R01_MATCH", "fixture_R02_MISSING_IN_AWS",
+          "fixture_R03_MISSING_IN_NETBOX", "fixture_R04_OVERLAP", "fixture_R05_METADATA_DRIFT",
+          "fixture_R06_UNAUTHORIZED_ALLOCATION", "boundary_tests_all_pass", "post_reconciliation_plan_no_changes",
+          "state_backup_outside_repo_hash_match_untracked", "no_auto_remediation")
+hi_ok = hb_ok and v18i.get("result") == "PASS" and all(hi_ck.get(k) for k in hi_req)
+facts["stage18i"] = {"validation": {"result": v18i.get("result"), "timestamp_utc": v18i.get("timestamp_utc")},
+                     "checks_passed": v18i.get("checks_passed"), "reconciliation_evidence_pass": hi_ok,
+                     "level_3_conditions_met": False,
+                     "level_3_open_gaps": ["continuous / scheduled / event-driven reconciliation",
+                                           "lifecycle state maintained by gated on-demand scripts",
+                                           "single region / single pool hierarchy",
+                                           "no live VPC allocation consumed from the pool"],
+                     "implemented": "on-demand, deterministic, read-only three-way reconciliation and drift detection",
+                     "not_implemented": "continuous / scheduled / event-driven reconciliation; automatic remediation"}
+for s_ in SCORE:
+    if s_[0] == "Cloud Integration" and hi_ok:
+        s_[1:] = [2, ("Structured: AWS VPC IPAM (Advanced tier, eu-west-1, private scope, top-level pool = NetBox-reserved "
+                      "child 10.100.0.0/20, regional pool eu-west-1; 0 VPCs) created by Terraform from the validated NetBox "
+                      "intent (18H-B), plus an on-demand READ-ONLY three-way reconciliation NetBox intent <-> Terraform "
+                      "state <-> AWS observed (18I): live MATCH with 0 AWS / 0 NetBox writes, six-class drift detection "
+                      "(MATCH, MISSING_IN_AWS, MISSING_IN_NETBOX, OVERLAP, METADATA_DRIFT, UNAUTHORIZED_ALLOCATION) proven "
+                      "on offline fixtures and boundary tests, post-reconciliation plan no changes."),
+                  ("Not 3: reconciliation runs on demand, not continuously (no scheduled or event-driven run); lifecycle "
+                   "state (aws_sync_state) is set by gated on-demand scripts, not maintained by the reconciliation; single "
+                   "region / single pool hierarchy; no live VPC allocation consumed from the pool (allocation governance "
+                   "proven on fixtures only); detect-only, remediation manual."),
+                  "Scheduled reconciliation that keeps aws_sync_state truthful (drift / error), live allocation governance "
+                  "for at least one consumer, CI checks."]
+if hi_ok:
+    row = next(g for g in gaps if g["component"] == "Cloud sync fields")
+    row["evidence"] = "07-testing/processed/stage18i-hybrid-reconciliation-validation.json"
+    row["action"] = ("Schedule the 18I reconciliation and let it set aws_sync_state=drift/error; today the lifecycle is "
+                     "verified on demand, not maintained automatically")
 SCORE.append(["Physical Media", 2 if (media_ok and patch_ok and fchk("F5_live_validation_pass")) else 1,
               ("Structured: media classes mapped to native interface/cable/connector types and audited coherent across BRK-B01 and 18F "
                "(no RJ45 on production links, no speed/media mismatch); generic-class optics recorded per DCI interface; one structured "
@@ -1277,18 +1321,41 @@ STAGE_PLAN = [
      "J5-style priority TT, break-fix ticket, asset identity (serial/asset tag), event rules"),
     ("18E", "Remediation & return to service", "DIMM/media/network failure scenarios, replacement authorisation, "
      "Morpheus-style readiness gate, validation, return to service, ticket closure"),
-    ("Cloud-1", "Terraform", "Validated Terraform project (plan only first)"),
-    ("Cloud-2", "AWS VPC IPAM", "Pool sourced from the 10.100.0.0/16 hybrid reservation held in NetBox"),
-    ("Cloud-3", "Hybrid reconciliation", "NetBox <-> AWS VPC IPAM read-only reconciliation (script 45)"),
+    ("Cloud-1", "Terraform", "Validated Terraform project from the NetBox intent contract (18G / 18H-A plan) - done"),
+    ("Cloud-2", "AWS VPC IPAM", "Top-level pool = NetBox-reserved child 10.100.0.0/20 of the 10.100.0.0/16 hybrid reservation "
+                                "(18H-B apply) - done"),
+    ("Cloud-3", "Hybrid reconciliation", "Three-way NetBox <-> Terraform <-> AWS VPC IPAM read-only reconciliation and drift "
+                                         "classification (18I, script 78)"),
     ("Cloud-4", "AWS hybrid connectivity", "VPC / Transit Gateway with Site-to-Site VPN and Direct Connect to the private DC"),
 ]
 OPS_FLOW = ["Event / failure", "Asset correlation", "NetBox Source of Truth",
             "Device / rack / IP / owner / criticality", "J5-style priority TT", "Break-fix workflow",
             "Replacement / remediation", "Validation", "Return to service", "Ticket closed"]
 
+# Current checkpoint = newest stage whose processed final validation is PASS (evidence-driven, never typed by hand).
+CHECKPOINT_EVIDENCE = [("18I", "stage18i-hybrid-reconciliation-validation.json"), ("18H-B", "stage18h-b-deployment-validation.json"),
+                       ("18H-A", "stage18h-a-preflight-plan-validation.json"),
+                       ("18G", "stage18g-terraform-foundation-validation.json"),
+                       ("18F", "stage18f-physical-media-dci-validation.json"), ("18E", "stage18e-failure-validation.json"),
+                       ("18D", "stage18d-operational-validation.json")]
+
+
+def current_checkpoint():
+    for stage_, fname in CHECKPOINT_EVIDENCE:
+        f = PROJECT / "07-testing/processed" / fname
+        if f.exists() and json.loads(f.read_text(encoding="utf-8")).get("result") == "PASS":
+            return stage_, f"07-testing/processed/{fname}"
+    return "18A", None
+
+
+CURRENT_CHECKPOINT, CURRENT_CHECKPOINT_EVIDENCE = current_checkpoint()
 finished = datetime.now(timezone.utc).isoformat()
 result = {
-    "stage": "18A", "title": "Professional Source-of-Truth audit (read-only)", "started_utc": started, "finished_utc": finished,
+    # `stage` kept for backward compatibility; it now names the CURRENT checkpoint, not the audit's origin.
+    "stage": CURRENT_CHECKPOINT, "current_checkpoint": CURRENT_CHECKPOINT,
+    "current_checkpoint_evidence": CURRENT_CHECKPOINT_EVIDENCE, "audit_origin_stage": "18A",
+    "historical_18a_baseline": "07-testing/processed/professional-ipam-audit-18a-baseline.json",
+    "title": "Professional Source-of-Truth audit (read-only)", "started_utc": started, "finished_utc": finished,
     "netbox_version": status.get("netbox-version"), "plugins": status.get("plugins"),
     "read_only_proof": {"method_guard": "GET/HEAD/OPTIONS only", "api_get_calls": GETS["calls"],
                         "object_changes_before": changes_before, "object_changes_after": changes_after,
@@ -1312,7 +1379,10 @@ def esc(s):
 
 order = {"P0": 0, "P1": 1, "P1 (blocked)": 1, "P2": 2, "P3": 3}
 L = [
-    "# Professional IPAM / DCIM Source-of-Truth Gap Analysis (Stage 18A)", "",
+    "# Professional IPAM / DCIM Source-of-Truth Gap Analysis", "",
+    f"Audit originated at Stage 18A; current checkpoint: **{CURRENT_CHECKPOINT}** "
+    f"(latest PASS final validation: `{CURRENT_CHECKPOINT_EVIDENCE}`). The Stage 18A result itself is preserved unchanged "
+    "in `07-testing/processed/professional-ipam-audit-18a-baseline.json`.", "",
     "AWS-inspired private data centre operations and network deployment prototype.",
     f"Audit of the **live** NetBox {status.get('netbox-version')} API, read-only "
     f"({GETS['calls']} GET calls; change log {changes_before} → {changes_after}, unchanged = {changes_before == changes_after}).",
@@ -1399,8 +1469,9 @@ L += ["", "Gaps assigned per stage: " + ", ".join(f"{k} {v}" for k, v in sorted(
       "```text", "\n    ↓\n".join(OPS_FLOW), "```", "",
       "### Cloud sequence (after 18E)", "",
       "```text",
-      "Private DC / NetBox (private addressing, routing intent, owners/prefixes, 10.100.0.0/16 hybrid reservation)",
-      "    ↓", "Terraform", "    ↓", "AWS VPC IPAM", "    ↓", "Hybrid reconciliation (NetBox <-> AWS)", "    ↓",
+      "Private DC / NetBox (private addressing, routing intent, owners/prefixes, 10.100.0.0/16 hybrid reservation,",
+      "                     AWS child 10.100.0.0/20 reserved first)",
+      "    ↓", "Terraform", "    ↓", "AWS VPC IPAM", "    ↓", "Hybrid reconciliation (NetBox <-> Terraform <-> AWS, read-only)", "    ↓",
       "AWS VPC / Transit Gateway  --  Site-to-Site VPN + Direct Connect  --  Private DC",
       "```"]
 OUT_MD.write_text("\n".join(L) + "\n", encoding="utf-8")

@@ -243,6 +243,14 @@ reconciliation. This was carried out in Stage 18H-B (§14).
 went from `null` to `{}`, and no value changed. The analysis now separates this normalisation-only drift, which it records,
 from material drift, which fails the check. The re-analysis passes with material drift 0. Both evidence files are kept.
 
+*Stage 18I-0B update.* The first STOP was correct fail-closed behaviour: Terraform reported a difference that the
+analysis could not yet classify, so the pipeline stopped until the difference was understood. The 18H-B re-analysis then
+treated "both sides empty" as benign for any attribute, which was broader than the evidence. Stage 18I replaced it with
+an explicit allowlist (`05-automation/hybrid_drift_policy.py`): `null` ↔ `{}` is benign only for `tags` and
+`allocation_resource_tags` (the attributes observed here), only when both values are empty maps, and only when Terraform
+plans no action. Everything else, including `tags_all`, stays material. The two 18H-B evidence files above are unchanged;
+the re-analysis under the allowlist is `07-testing/raw/stage18i/18i-0b-drift-policy-reanalysis-20261207T060801Z.json`.
+
 **Cost (ESTIMATE).** The pre-apply and post-apply active-IP basis is the same: 1 active IP. That gives USD 0.00027/h,
 USD 0.0065/day and USD 0.19 per 30 days. The pools and the IPAM add no active IPs. This is not billing data; actual
 charges appear only in AWS billing.

@@ -53,7 +53,7 @@ try {
         "evidence" {
             Run "output"     @("output", "-json")
             Run "state-list" @("state", "list")
-            & $Python (Join-Path $Project "05-automation\45-hybrid-ipam-reconcile.py")
+            & $Python (Join-Path $Project "05-automation\78-stage18i-hybrid-reconcile.py") live --profile $AwsProfile
         }
         "destroy" {
             $a = Read-Host "Destroy ONLY the resources in this Terraform state (IPAM PoC). Evidence first! Type YES"
