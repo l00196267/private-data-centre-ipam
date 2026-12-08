@@ -45,9 +45,10 @@ searches are the same private lists used in Stage 18J-A; they are held outside t
    for the private pattern lists; confirm bookmarks and hyperlinks.
 4. Images: inspect every figure at 200 % against the rules in `09-paper/SCREENSHOT-CAPTURE-GUIDE.md` §2; strip metadata
    before insertion if any is present; every row in `09-paper/FIGURE-MANIFEST.md` must be APPROVED FOR WORD = YES.
-5. Package: build source archives from tracked files only (`git archive`), never by zipping the working folder; this keeps
-   out `_local/`, `.venv/`, `.env`, Terraform state, saved plans, `.terraform/` and anything private. List the ZIP
-   entries and compare them with the intended contents.
+5. Package: follow `09-paper/SUBMISSION-PACKAGE-MANIFEST.md` (allowed content and exclusions). Build any source archive
+   from tracked files only (`git archive`), never by zipping the working folder; this keeps out `.venv/`, `.env`,
+   Terraform state, saved plans, `.terraform/`, local settings and anything private. List the ZIP entries and compare
+   them with the manifest.
 6. Raw evidence: decision `KEEP_IMMUTABLE_EXCLUDE_FROM_SUBMISSION` (freeze document §9). The 44 historical raw logs that
    contain a local path stay unchanged in the repository and are not placed in the submission package; the paper cites
    them by file name and SHA256 only. Never edit the hash-frozen originals.
@@ -55,8 +56,9 @@ searches are the same private lists used in Stage 18J-A; they are held outside t
    `Morpheus-style`, `BFC`, `DCEO`) are generic and not employer-internal names before they appear in the paper; prefer
    the generic equivalents in the paper text (network deployment team, priority trouble ticket, readiness gate,
    brick-based Clos fabric, data-centre engineering operations).
-8. Declarations: complete every declaration the ATU submission process requires (originality, use of tools, ethics),
-   consistent with the evidence.
+8. Declarations: if the ATU submission process presents a mandatory academic-integrity or tool-use declaration, complete
+   it truthfully as a separate compliance item. It is not pre-filled in the repository and is not part of the engineering
+   documentation.
 
 ## 4. Result record
 

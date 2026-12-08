@@ -39,5 +39,7 @@ assembled in Stage 18K.
 
 Reviewed in Stage 18J-A: 18 files show only NetBox application content. `IPAM (1).png` (NetBox login page) also showed the
 browser tab strip and bookmarks bar; that strip was cropped in 18J-A (redaction correction) and the file now shows the
-NetBox page only. These screenshots are setup evidence; none is planned as a paper figure. If one is used later, it gets
-its own row above and the same review.
+NetBox page only. Re-inspected visually later in Stage 18J-A: `CURRENT_IPAM_SCREENSHOT_PRIVACY = PASS` (record and file
+hash in `09-paper/SUBMISSION-PACKAGE-MANIFEST.md` §4); none of the 19 files carries PNG text or EXIF metadata. These
+screenshots are setup evidence; none is planned as a paper figure. If one is used later, it gets its own row above and
+the same review.

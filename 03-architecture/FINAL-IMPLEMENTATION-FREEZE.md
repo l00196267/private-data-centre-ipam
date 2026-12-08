@@ -134,6 +134,21 @@ HISTORICAL_GIT_HISTORY_DECISION: KEEP_HISTORY_UNCHANGED_DOCUMENTED
 HISTORICAL_RAW_EVIDENCE_LOCAL_PATHS_DECISION: KEEP_IMMUTABLE_EXCLUDE_FROM_SUBMISSION
 ```
 
+Provenance record (the content of the legacy trailers is not repeated in the paper, the Word document, the figures or
+the submission package):
+
+```text
+GIT_HISTORY_DECISION = KEEP_HISTORY_UNCHANGED_DOCUMENTED
+historical_legacy_commits_with_findings = 5
+history_rewritten = false
+historical_raw_private_path_files = 44
+historical_raw_preserved = true
+included_in_submission_package = false
+```
+
+The 44 files are listed in `09-paper/SUBMISSION-PACKAGE-MANIFEST.md`. Where the paper needs a result that originates in
+one of them, it uses the sanitised processed result (`07-testing/processed/`) instead.
+
 ## 10. Private material removed from the working tree (18J-A)
 
 ```text
@@ -145,3 +160,21 @@ archive_location = REDACTED_OUTSIDE_REPOSITORY
 The superseded draft reconciliation script (replaced by `05-automation/78-stage18i-hybrid-reconcile.py`) and the private
 working log were never committed. They were moved to a private archive outside the repository, not deleted, and are not
 part of the artifact.
+
+The same private archive also received, in Stage 18J-A, the git-ignored local working folder (superseded experiment
+drafts and the owner's private progress tracker) and the saved Terraform plan binaries of Stages 18H-B, 18I and 18J. Saved
+plans can contain provider identifiers, so they are kept only privately; their sanitised summaries remain in the committed
+plan-analysis evidence and the SHA256 of each archived binary is recorded here:
+
+| Saved plan (archived privately) | SHA256 |
+|---|---|
+| `18h-b-preapply.tfplan` (the reviewed plan applied in Stage 18H-B) | `2b5b1ed224cb849cde0ffa11d84a27f4c31b90a042f0b10a02d83bd825b8e15e` |
+| `18h-b-postapply.tfplan` | `8d1978901a4b6c88cbe3a3923c0672ef8083ea2b63f0b49f4cf55d658074bba0` |
+| `18i-postreconcile.tfplan` | `b1270147423eee86ca59870c7c4ed06deac841192a6a3208bac053b4daf13736` |
+| `18j-final.tfplan` (first 18J-A validation runs) | `3489a20e339e0ca58f060ab25f5d4d94a545645f7a16e67d72443fe606f3718f` |
+
+From this point the final validator records the SHA256 of its own validation-only plan and removes the binary after the
+policy analysis. The local Python bytecode cache was deleted (regenerated on demand; the final
+validator no longer writes it). The working directory keeps only the git-ignored files that the artifact needs in order
+to run: the local environment file, the Python virtual environment, the Terraform state and provider cache, and two local
+operator settings files. None of them is committed or packaged.

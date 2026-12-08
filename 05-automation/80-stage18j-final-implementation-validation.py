@@ -16,7 +16,10 @@ Checks
   Terraform plan 0 add / 0 change / 0 destroy; T01-T10 canonical state; 18D / 18E / 18F regressions; offline tests
   P0 = 0 and audit scores unchanged
   hygiene: attribution, secrets, AWS identifiers, private paths, confidentiality, backup location; owner decisions on
-    historical findings that cannot be corrected without rewriting immutable history
+    historical findings that cannot be corrected without rewriting immutable history, and their provenance records
+  submission boundary: package manifest (allowed / excluded content, the historical raw files excluded by name), current
+    IPAM screenshot privacy record bound to the file hash, no disposable or private files left in the working tree
+    (the validator itself writes no bytecode cache and removes its validation-only saved plan after analysing it)
 Writes the final technical baseline (07-testing/processed/final-technical-baseline.json) from validated values only, and
 only when every check passes.
 
@@ -32,6 +35,9 @@ import subprocess
 import sys
 from datetime import datetime, timezone
 from pathlib import Path
+
+sys.dont_write_bytecode = True                  # no __pycache__ in the working tree
+os.environ["PYTHONDONTWRITEBYTECODE"] = "1"     # inherited by the regression validators and offline tests
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
@@ -54,7 +60,12 @@ DOCS = {"freeze": "03-architecture/FINAL-IMPLEMENTATION-FREEZE.md",
         "figure_manifest": "09-paper/FIGURE-MANIFEST.md",
         "evidence_manifest": "08-evidence/FINAL-EVIDENCE-MANIFEST.md",
         "submission_checklist": "09-paper/FINAL-SUBMISSION-AUDIT-CHECKLIST.md",
+        "submission_manifest": "09-paper/SUBMISSION-PACKAGE-MANIFEST.md",
         "readme": "README.md"}
+IPAM_SCREENSHOT = "08-evidence/screenshots/IPAM (1).png"
+DISPOSABLE_DIRS = {"__pycache__", ".pytest_cache", ".mypy_cache", ".ruff_cache", ".ipynb_checkpoints", "_local"}
+DISPOSABLE_FILE_RX = re.compile(r"(?i)(\.(tmp|bak|old|orig|swp|pyc|tfplan)$|~$|^WORKLOG|^45-hybrid-ipam-reconcile)")
+WALK_SKIP_DIRS = {".git", ".venv", ".terraform"}   # version control, virtual environment, Terraform provider cache
 LINEAGE = [("17B", "T01-T10 evidence freeze and audit 52 origin", "7788ac2"),
            ("18B", "professional IPAM governance", "6cb07e2"),
            ("18C-2", "OOB management and console connectivity", "668997c"),
@@ -416,6 +427,11 @@ def main():
     det["terraform_plan"] = {"detailed_exitcode": cp, "no_changes_text": "No changes." in op, "evidence": pn_name,
                              "summary": pn and pn["summary"], "drift_material": pn and pn["drift"]["material"],
                              "drift_benign": pn and pn["drift"]["benign_provider_normalisation"]}
+    plan_bin = ROOT / "18j-final.tfplan"
+    det["terraform_plan"]["validation_plan_sha256"] = sha256_file(plan_bin) if plan_bin.exists() else None
+    if plan_bin.exists():
+        plan_bin.unlink()   # validation-only no-op plan; it can hold provider identifiers. Hash and summary are kept.
+    det["terraform_plan"]["validation_plan_removed"] = not plan_bin.exists()
     checks["terraform_plan_0_add_0_change_0_destroy"] = cp == 0 and "No changes." in op and code == 0 and bool(pn) and \
         pn["result"] == "PASS" and pn["summary"]["adds"] == pn["summary"]["changes"] == pn["summary"]["destroys"] == 0 and \
         not pn["drift"]["material"]
@@ -548,8 +564,61 @@ def main():
         all(ea[k] == 0 for k in ("tracked_current_tree_hits", "staged_file_hits", "filename_hits", "identity_hits",
                                  "submission_artifact_hits"))
     checks["external_privacy_audit_clean"] = bool(pa) and pa["generated_utc"][:10] >= "2026-12-07" and \
+        pa.get("live_inventory_available") is True and \
         all(pa[k] == 0 for k in ("aws_secret_hits", "aws_account_identifier_hits", "aws_resource_identifier_hits",
-                                 "private_path_hits", "internal_material_hits"))
+                                 "private_path_hits", "internal_material_hits", "email_address_hits"))
+
+    # ---- provenance records, submission boundary, screenshot record, disposable files
+    legacy = det["git_commit_attribution"]["historical_findings_before_rule"]
+    legacy_in_history = all(git_cmd(["merge-base", "--is-ancestor", c, "HEAD"])[0] == 0 for c in legacy)
+    sm = doc("submission_manifest")
+    records = ["GIT_HISTORY_DECISION = KEEP_HISTORY_UNCHANGED_DOCUMENTED",
+               f"historical_legacy_commits_with_findings = {len(legacy)}", "history_rewritten = false",
+               f"historical_raw_private_path_files = {len(hy['private_paths_historical_raw_files'])}",
+               "historical_raw_preserved = true", "included_in_submission_package = false"]
+    det["provenance_records"] = {"legacy_commits": legacy, "legacy_commits_still_in_history": legacy_in_history,
+                                 "missing_in_freeze_document": [r for r in records if r not in fz],
+                                 "missing_in_submission_manifest": [r for r in records if r not in sm]}
+    checks["historical_provenance_records_consistent"] = legacy_in_history and \
+        not det["provenance_records"]["missing_in_freeze_document"] and \
+        not det["provenance_records"]["missing_in_submission_manifest"]
+    sm_excluded = set(re.findall(r"^\|\s*`([^`]+)`\s*\|\s*$", sm, re.M))
+    hist_set = set(hy["private_paths_historical_raw_files"])
+    sm_terms = ("final DOCX", "final PDF", "approved figures", "processed evidence", "final evidence manifest", ".git/",
+                "Git history", "private archive", "state backup", "terraform.tfstate", "terraform.tfstate.backup", "*.tfplan",
+                ".terraform/", ".env", "AWS CLI configuration", "worklogs", "superseded drafts", "scratchpads", "prompts",
+                "chat transcripts", "tool transcripts", "unapproved screenshots", "temporary files", "__pycache__")
+    det["submission_manifest"] = {"excluded_files_listed": len(sm_excluded), "historical_raw_files_detected": len(hist_set),
+                                  "listed_not_detected": sorted(sm_excluded - hist_set),
+                                  "detected_not_listed": sorted(hist_set - sm_excluded),
+                                  "missing_terms": [s for s in sm_terms if s not in sm]}
+    checks["submission_package_manifest_complete"] = sm_excluded == hist_set and \
+        not det["submission_manifest"]["missing_terms"]
+    png = PROJECT / IPAM_SCREENSHOT
+    pb = png.read_bytes() if png.exists() else b""
+    meta, i = [], 8
+    while pb and i + 8 <= len(pb):
+        n, ctype = int.from_bytes(pb[i:i + 4], "big"), pb[i + 4:i + 8].decode("latin-1")
+        if ctype in ("tEXt", "iTXt", "zTXt", "eXIf"):
+            meta.append(ctype)
+        i += 12 + n
+    rec = re.search(r"^IPAM_SCREENSHOT_SHA256 = ([0-9a-f]{64})\s*$", sm, re.M)
+    det["ipam_screenshot"] = {"file": IPAM_SCREENSHOT, "sha256": sha256_file(png) if pb else None,
+                              "recorded_sha256": rec and rec.group(1), "metadata_chunks": meta,
+                              "privacy_record": "CURRENT_IPAM_SCREENSHOT_PRIVACY = PASS" in sm}
+    checks["ipam_screenshot_privacy_recorded_for_current_file"] = bool(pb) and bool(rec) and \
+        rec.group(1) == det["ipam_screenshot"]["sha256"] and not meta and det["ipam_screenshot"]["privacy_record"]
+    disposable = []
+    for dp, dns, fns in os.walk(PROJECT):
+        rel = Path(dp).relative_to(PROJECT)
+        dns[:] = [d for d in dns if d not in WALK_SKIP_DIRS]
+        for d in [d for d in dns if d in DISPOSABLE_DIRS]:
+            disposable.append((rel / d).as_posix() + "/")
+            dns.remove(d)
+        disposable += [(rel / f).as_posix() for f in fns if DISPOSABLE_FILE_RX.search(f)]
+    det["disposable_files_in_working_tree"] = disposable
+    checks["working_tree_free_of_disposable_and_private_files"] = not disposable and \
+        det["terraform_plan"]["validation_plan_removed"]
 
     # ---- final technical baseline (validated values only)
     ok_lineage = {}
