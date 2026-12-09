@@ -1,0 +1,80 @@
+====================================================================================================
+Stage 18J-A | final implementation validation (current state) | 20261209T001112Z
+====================================================================================================
+  PASS  freeze_declared_end_of_implementation_18i
+  PASS  historical_validators_documented
+  PASS  freeze_records_18jb0_authorised_metadata_exception
+  PASS  p1_every_open_item_classified
+  PASS  aws_lifecycle_keep_temporarily_recorded
+  PASS  screenshot_guide_complete
+  PASS  figure_manifest_12_figures_none_approved_before_review
+  FAIL  final_evidence_manifest_hashes_match
+  PASS  submission_audit_checklist_complete
+  PASS  readme_covers_final_technical_scope
+  PASS  superseded_and_private_files_out_of_working_tree
+  PASS  terraform_state_protected
+  PASS  t01_t10_evidence_freeze_hashes_intact
+  PASS  t01_t10_statistics_recomputed_match
+  PASS  stage_18g_evidence_pass_29
+  PASS  stage_18h_a_evidence_pass_34
+  PASS  stage_18h_b_evidence_pass_37
+  PASS  stage_18i_evidence_pass_49
+  PASS  stage_18d_accepted_evidence_pass_unchanged
+  PASS  stage_18e_accepted_evidence_pass_unchanged
+  PASS  stage_18f_accepted_evidence_pass_unchanged
+  PASS  stage_18i_final_evidence_pass_49
+  PASS  live_three_way_match
+  PASS  live_read_only_proof
+  PASS  live_netbox_hybrid_reservation_governed
+  PASS  live_aws_ipam_advanced_eu_west_1_child_pools
+  PASS  stage_18jb0_authorised_metadata_correction_evidence_pass
+  PASS  no_new_aws_infrastructure_since_freeze
+  PASS  no_new_terraform_resources_since_freeze
+  PASS  no_netbox_change_since_freeze
+  PASS  no_new_infrastructure_or_netbox_code_after_freeze
+  PASS  t01_t10_canonical_state_intact
+  PASS  terraform_plan_0_add_0_change_0_destroy
+  PASS  terraform_state_unchanged_by_validation
+  PASS  terraform_fmt_check
+  PASS  terraform_hybrid_ipam_intent_validate_and_tests_pass
+  PASS  terraform_aws_vpc_ipam_validate_and_tests_pass
+  PASS  regression_18d_pass
+  PASS  regression_18e_pass
+  PASS  regression_18f_pass
+  PASS  offline_test_stage18i_pass
+  PASS  offline_test_stage18h_pass
+  PASS  offline_test_stage18g_pass
+  PASS  offline_test_stage18d_semantics_pass
+  PASS  netbox_unchanged_after_full_validation
+  PASS  p0_zero
+  PASS  audit_scores_unchanged_since_freeze
+  PASS  attribution_current_material_clean
+  PASS  secret_scan_clean
+  PASS  aws_identifier_scan_clean
+  PASS  internal_confidentiality_scan_clean
+  PASS  private_path_scan_current_material_clean
+  PASS  backup_location_never_published
+  PASS  git_commit_attribution_clean_since_rule
+  PASS  git_history_historical_findings_owner_decision_recorded
+  PASS  historical_raw_evidence_local_paths_owner_decision_recorded
+  PASS  external_attribution_audit_current_material_clean
+  PASS  external_privacy_audit_clean
+  PASS  historical_provenance_records_consistent
+  PASS  submission_package_manifest_complete
+  PASS  ipam_screenshot_privacy_recorded_for_current_file
+  PASS  working_tree_free_of_disposable_and_private_files
+  PASS  final_technical_baseline_safe_and_complete
+stage_results: {"18G": "PASS 29/29", "18H-A": "PASS 34/34", "18H-B": "PASS 37/37", "18I": "PASS 49/49", "18D": "PASS 35/35 (accepted at 76d0e2b)", "18E": "PASS 53/53 (accepted at 76d0e2b)", "18F": "PASS 57/57 (accepted at b13bbc0)"}
+state_protection: {"state_backup_present": true, "backup_location": "REDACTED_OUTSIDE_REPOSITORY", "git_tracked_state_files": 0, "live_state_git_ignored": true, "terraform_state_git_tracked": false, "live_state_present": true, "state_sha256": "6b880a2edaf6e751c7f7ad2e8f62f988dd6ab833985c910a1e0342e194dead06", "backup_sha256": "6b880a2edaf6e751c7f7ad2e8f62f988dd6ab833985c910a1e0342e194dead06", "backup_method": "byte copy of the live state (terraform state pull re-serialises the JSON, so its bytes cannot be hash-compared with the file)", "backup_outside_repository": true, "backup_outside_synced_folder": true, "backup_owner_only_acl": true, "hash_match": true, "result": "PASS"}
+live_three_way: {"netbox": {"parent": "10.100.0.0/16", "child": "10.100.0.0/20", "status": "reserved", "aws_sync_state": "synced", "terraform_managed": true, "change_ticket": "CHG-18H-B-AWS-IPAM-PROVISIONED"}, "terraform": ["aws_vpc_ipam.hybrid", "aws_vpc_ipam_pool.regional", "aws_vpc_ipam_pool.top_level", "aws_vpc_ipam_pool_cidr.regional", "aws_vpc_ipam_pool_cidr.top_level"], "aws": {"tier": "advanced", "home_region": "eu-west-1", "top_pool": ["10.100.0.0/20"], "regional_pool": ["10.100.0.0/20"], "regional_locale": "eu-west-1", "project_allocations": [], "project_vpcs": 0}}
+since_freeze: {"aws_counts_freeze": {"ipams": 1, "pool_allocations": 1, "pool_cidrs": 2, "pools": 2, "project_ipams": 1, "project_vpcs": 0, "resource_cidrs": 7, "scopes": 2, "vpcs": 2}, "aws_counts_now": {"ipams": 1, "project_ipams": 1, "scopes": 2, "pools": 2, "pool_cidrs": 2, "pool_allocations": 1, "vpcs": 2, "project_vpcs": 0, "resource_cidrs": 7}, "state_sha256_freeze": "e54d08e505b9188a149f8d143771ea72a335a2804c781ffe7652994116d73697", "state_sha256_now": "6b880a2edaf6e751c7f7ad2e8f62f988dd6ab833985c910a1e0342e194dead06", "netbox_changelog_freeze": 6469, "netbox_changelog_now": 6469, "terraform_state_list": ["aws_vpc_ipam.hybrid", "aws_vpc_ipam_pool.regional", "aws_vpc_ipam_pool.top_level", "aws_vpc_ipam_pool_cidr.regional", "aws_vpc_ipam_pool_cidr.top_level", "data.aws_region.current"], "netbox_deletes": 291}
+t01_t10_live: {"canonical_address_set_sha256": "c01f9570e4ad805d681322294f5d35b0c0a4df6afbcf3b37b584559db9c1a286", "canonical_matches_baseline": true, "canonical_count": 120, "canonical_csv_sha256_ok": true, "prefix14_utilisation": 47.2441, "ip_address_count": 221, "cable_count": 140, "changelog_total": 6469, "changelog_deletes": 291}
+terraform_plan: {"detailed_exitcode": 0, "no_changes_text": true, "evidence": "18j-final-plan-analysis-20261209T001603Z.json", "summary": {"adds": 0, "changes": 0, "data_reads": 0, "destroys": 0, "replaces": 0}, "drift_material": [], "drift_benign": [], "validation_plan_sha256": "c0ab70279f2d073959282591a4f0577c55123df38aa151ab3b52ab5937370cc7", "validation_plan_removed": true}
+regression: {"18d": "RESULT: PASS  (35/35)", "18e": "RESULT: PASS  (53/53)", "18f": "RESULT: PASS  (57/57)"}
+offline_tests: {"test_stage18i.py": "ALL STAGE 18I TESTS PASS (38)", "test_stage18h.py": "ALL STAGE 18H TESTS PASS", "test_stage18g.py": "ALL STAGE 18G TESTS PASS", "test_stage18d_semantics.py": "ALL 18D SEMANTICS TESTS PASS"}
+audit: {"open_p0": [], "open_p1": ["Asset identity", "Brownfield device metadata", "Change log", "Custom-field schema", "IP address ownership / DNS", "Monitoring integration", "Service ownership"], "levels": {"IPAM": 4, "DCIM": 3, "Routing Source of Truth": 3, "Operations": 3, "Automation": 3, "Governance": 3, "Cloud Integration": 2}, "status_summary": {"IMPLEMENTED": 52, "MISSING": 3, "PARTIAL": 14, "NOT REQUIRED": 1, "FUTURE": 2}, "bfc": "PARTIAL"}
+owner_decisions: {"HISTORICAL_GIT_HISTORY_DECISION": "KEEP_HISTORY_UNCHANGED_DOCUMENTED", "HISTORICAL_RAW_EVIDENCE_LOCAL_PATHS_DECISION": "KEEP_IMMUTABLE_EXCLUDE_FROM_SUBMISSION"}
+git_commit_attribution: {"commits_scanned": 48, "commits_with_findings": 5, "findings_since_rule": [], "historical_findings_before_rule": ["76d0e2b", "e07d401", "668997c", "6cb07e2", "7788ac2"]}
+external_audits: {"attribution": "18j-attribution-audit-20261208T053857Z.json", "privacy": "18j-privacy-audit-20261208T053857Z.json", "attribution_counts": {"tracked_current_tree_hits": 0, "staged_file_hits": 0, "filename_hits": 0, "commit_message_hits": 20, "commit_trailer_hits": 5, "identity_hits": 0, "reachable_history_attribution_hits": 1, "submission_artifact_hits": 0}, "privacy_counts": {"aws_secret_hits": 0, "aws_account_identifier_hits": 0, "aws_resource_identifier_hits": 0, "private_path_hits": 0, "internal_material_hits": 0, "email_address_hits": 0, "historical_raw_evidence_hits": {"aws_secret_hits": 0, "aws_account_identifier_hits": 0, "aws_resource_identifier_hits": 0, "private_path_hits": 268, "internal_material_hits": 0, "email_address_hits": 0}, "commit_message_hits": {"aws_secret_hits": 0, "aws_account_identifier_hits": 0, "aws_resource_identifier_hits": 0, "private_path_hits": 0, "internal_material_hits": 0, "email_address_hits": 5}, "reachable_history_blob_hits": {"aws_secret_hits": 0, "aws_account_identifier_hits": 0, "aws_resource_identifier_hits": 0, "private_path_hits": 280, "internal_material_hits": 0, "email_address_hits": 0}}}
+hygiene: files=1140 attribution=0 secrets=0 token_value_hits=0 aws_identifiers=0 confidentiality=0 private_paths_current=0 historical_raw_files_with_local_paths=44 backup_location_leaks=0
+RESULT: FAIL  (62/63)

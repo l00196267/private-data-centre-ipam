@@ -1,0 +1,29 @@
+  terraform: aws_vpc_ipam.hybrid: Modifying... [id=<redacted>]
+  terraform: aws_vpc_ipam.hybrid: Modifications complete after 5s [id=<redacted>]
+  terraform: aws_vpc_ipam_pool.top_level: Modifying... [id=<redacted>]
+  terraform: aws_vpc_ipam_pool.top_level: Modifications complete after 6s [id=<redacted>]
+  terraform: aws_vpc_ipam_pool.regional: Modifying... [id=<redacted>]
+  terraform: aws_vpc_ipam_pool.regional: Modifications complete after 12s [id=<redacted>]
+  terraform: Apply complete! Resources: 0 added, 3 changed, 0 destroyed.
+Stage 18J-B0 apply | 20261208T065207Z | FAIL
+  post-apply live reconciliation: MATCH (0 differences)
+  aws counts: {'ipams': 1, 'project_ipams': 1, 'scopes': 2, 'pools': 2, 'pool_cidrs': 2, 'pool_allocations': 1, 'vpcs': 2, 'project_vpcs': 0, 'resource_cidrs': 7}
+  aws_vpc_ipam.hybrid            Name='pdc-ipam-euw1'
+  aws_vpc_ipam_pool.regional     Name='pdc-ipam-euw1-private'
+  aws_vpc_ipam_pool.top_level    Name='pdc-ipam-top-private'
+  [PASS] apply_from_saved_reviewed_plan
+  [PASS] apply_summary_0_added_3_changed_0_destroyed
+  [PASS] private_state_backup_before_apply
+  [PASS] post_apply_plan_0_add_0_change_0_destroy
+  [PASS] live_reconciliation_match
+  [PASS] authorised_names_and_descriptions_live
+  [PASS] aws_project_counts_unchanged
+  [PASS] aws_stable_during_post_checks
+  [PASS] only_name_changed_in_aws_and_terraform_records
+  [PASS] out_of_scope_existing_unchanged
+  [PASS] aws_default_unchanged
+  [PASS] ownership_classes_unchanged
+  [PASS] netbox_0_writes_changelog_unchanged
+  [PASS] no_aws_write_outside_terraform
+  [PASS] private_state_backup_matches_post_apply_state
+  [FAIL] terraform_backup_file_and_plans_removed_from_repository

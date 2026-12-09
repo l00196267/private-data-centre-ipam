@@ -1,0 +1,57 @@
+{
+  "audit": "aws_privacy_confidentiality",
+  "generated_utc": "2026-12-09T00:24:45Z",
+  "tool_location": "PRIVATE_AUDIT_TOOL_OUTSIDE_REPOSITORY",
+  "pattern_list_location": "PRIVATE_AUDIT_TOOL_OUTSIDE_REPOSITORY",
+  "live_values_compared": "account, alias, principal, profile, resource identifiers and secrets read in memory only; never written",
+  "head": "581d552f6d4d62873bf63dcf48bfa7b3492ba944",
+  "scope": {
+    "current_files": 1168,
+    "tracked_files": 1158,
+    "untracked_not_ignored": 10,
+    "historical_raw_evidence_files": 842,
+    "reachable_blobs": 1235
+  },
+  "live_inventory_available": true,
+  "literal_value_categories": {
+    "aws_account_identifier": 2,
+    "aws_principal_name": 1,
+    "aws_profile_detail": 1,
+    "aws_profile_name": 1,
+    "aws_resource_identifier": 41,
+    "private_path": 7,
+    "secret_value": 1
+  },
+  "aws_secret_hits": 0,
+  "aws_account_identifier_hits": 0,
+  "aws_resource_identifier_hits": 0,
+  "private_path_hits": 0,
+  "internal_material_hits": 0,
+  "email_address_hits": 0,
+  "historical_raw_evidence_hits": {
+    "aws_secret_hits": 0,
+    "aws_account_identifier_hits": 0,
+    "aws_resource_identifier_hits": 0,
+    "private_path_hits": 268,
+    "internal_material_hits": 0,
+    "email_address_hits": 0
+  },
+  "historical_raw_evidence_files_with_private_paths": 44,
+  "commit_message_hits": {
+    "aws_secret_hits": 0,
+    "aws_account_identifier_hits": 0,
+    "aws_resource_identifier_hits": 0,
+    "private_path_hits": 0,
+    "internal_material_hits": 0,
+    "email_address_hits": 5
+  },
+  "reachable_history_blob_hits": {
+    "aws_secret_hits": 0,
+    "aws_account_identifier_hits": 0,
+    "aws_resource_identifier_hits": 0,
+    "private_path_hits": 280,
+    "internal_material_hits": 0,
+    "email_address_hits": 0
+  },
+  "result": "PASS"
+}

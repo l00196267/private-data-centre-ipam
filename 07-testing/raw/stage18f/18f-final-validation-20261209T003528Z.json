@@ -1,0 +1,643 @@
+{
+  "stage": "18F",
+  "timestamp_utc": "20261209T003528Z",
+  "result": "PASS",
+  "checks": {
+    "F1_apply_verify_idempotency_pass": true,
+    "F1_live_validation_pass": true,
+    "F2_apply_verify_idempotency_pass": true,
+    "F2_live_validation_pass": true,
+    "F3_apply_verify_idempotency_pass": true,
+    "F3_live_validation_pass": true,
+    "F4_apply_verify_idempotency_pass": true,
+    "F4_live_validation_pass": true,
+    "F5_apply_verify_idempotency_pass": true,
+    "F5_live_validation_pass": true,
+    "G_apply_verify_idempotency_pass": true,
+    "G_live_validation_pass": true,
+    "media_audit_no_findings_brk_b01_and_18f": true,
+    "media_model_maps_to_native_netbox_enumerations": true,
+    "dci_cables_all_single_mode_fibre": true,
+    "dci_separated_from_oob_console_and_fabric": true,
+    "console_oob_refinement_documented": true,
+    "patch_canary_trace_end_to_end": true,
+    "dci_primary_path_valid": true,
+    "dci_secondary_path_valid": true,
+    "paths_independent_no_shared_device_or_circuit": true,
+    "provider_circuit_demarcation_traceability": true,
+    "dwdm_channels_mapped_to_line_positions": true,
+    "optical_transport_traces_pass_channel_and_circuit": true,
+    "synthetic_measurements_labelled_simulated": true,
+    "expected_neighbour_validation_represented": true,
+    "optic_scenario_verify_pass": true,
+    "optic_scenario_idempotency_pass": true,
+    "optic_scenario_transitions_complete": true,
+    "optic_unauthorised_replacement_blocked_0_http": true,
+    "optic_duplicate_event_deduplicated": true,
+    "optic_dci_serviceable_via_path_b_at_failure": true,
+    "optic_original_retained_replacement_active": true,
+    "optic_scenario_closed": true,
+    "readiness_restored_all_18f_devices": true,
+    "18d_checks_still_pass_34_34": true,
+    "18e_checks_still_pass_18_18": true,
+    "t01_t10_canonical_120_unchanged": true,
+    "brownfield_unchanged": true,
+    "protected_equals_r2_baseline": true,
+    "preexisting_ips_unchanged_since_18f_precheck": true,
+    "ip_address_count_unchanged_since_18f_precheck": true,
+    "delete_count_unchanged_291": true,
+    "protected_fabric_cables_unchanged_since_18f_precheck": true,
+    "protected_asns_unchanged_since_18f_precheck": true,
+    "protected_underlay_and_loopback_ips_unchanged_since_18f_precheck": true,
+    "protected_config_contexts_unchanged_since_18f_precheck": true,
+    "protected_oob_console_cables_unchanged_since_18f_precheck": true,
+    "protected_power_topology_unchanged_since_18f_precheck": true,
+    "protected_cooling_topology_unchanged_since_18f_precheck": true,
+    "protected_brk_non_mgmt_interfaces_unchanged_since_18f_precheck": true,
+    "protected_cisco_dell_device_types_unchanged_since_18f_precheck": true,
+    "protected_cisco_dell_templates_unchanged_since_18f_precheck": true,
+    "protected_prefixes_semantic_unchanged_since_18f_precheck": true,
+    "no_device_config_push_code": true,
+    "sot_questions_answered_16": true,
+    "read_only_changelog_unchanged": true
+  },
+  "facts": {
+    "substage_evidence": {
+      "F1": {
+        "apply": "PASS",
+        "verify": "PASS",
+        "idempotency": "PASS"
+      },
+      "F2": {
+        "apply": "PASS",
+        "verify": "PASS",
+        "idempotency": "PASS"
+      },
+      "F3": {
+        "apply": "PASS",
+        "verify": "PASS",
+        "idempotency": "PASS"
+      },
+      "F4": {
+        "apply": "PASS",
+        "verify": "PASS",
+        "idempotency": "PASS"
+      },
+      "F5": {
+        "apply": "PASS",
+        "verify": "PASS",
+        "idempotency": "PASS"
+      },
+      "G": {
+        "apply": "PASS",
+        "verify": "PASS",
+        "idempotency": "PASS"
+      }
+    },
+    "media_audit": {
+      "interface_types": {
+        "1000base-t": 70,
+        "25gbase-x-sfp28": 672,
+        "100gbase-x-qsfp28": 236,
+        "virtual": 16,
+        "10gbase-x-sfpp": 4,
+        "400gbase-x-osfp": 4
+      },
+      "cabled_interfaces_coherent": 108,
+      "findings": []
+    },
+    "media_enumerations_missing": [],
+    "path_A": {
+      "path": "A",
+      "ready": true,
+      "checks": {
+        "segment_local-client_traced": true,
+        "segment_optical-transport_traced": true,
+        "segment_remote-client_traced": true,
+        "circuit_active": true,
+        "circuit_provider_sim": true,
+        "circuit_terminations_a_z_cabled": true,
+        "demarcation_xconnect_recorded": true,
+        "transport_passes_channel_and_circuit": true,
+        "optics_present_on_every_path_interface": true,
+        "devices_present": true,
+        "devices_lifecycle_active": true,
+        "devices_healthy": true,
+        "no_open_tt": true,
+        "owner_known": true,
+        "optical_tx_rx_in_simulated_range": true,
+        "lldp_expected_neighbour_observed": true
+      },
+      "reasons": [],
+      "detail": {
+        "segments": {
+          "local-client (patching canary)": {
+            "hops": [
+              [
+                "sim-dci-rtr-a",
+                "interface",
+                "qsfp28-0/0/0"
+              ],
+              [
+                "SIM-PP-A",
+                "frontport",
+                "LC-01"
+              ],
+              [
+                "SIM-PP-A",
+                "rearport",
+                "MPO-1"
+              ],
+              [
+                "SIM-PP-B",
+                "rearport",
+                "MPO-1"
+              ],
+              [
+                "SIM-PP-B",
+                "frontport",
+                "LC-01"
+              ],
+              [
+                "sim-otn-a",
+                "interface",
+                "client-1"
+              ]
+            ],
+            "cables": [
+              {
+                "label": "SIM-DCI-A-PL-01",
+                "type": "smf-os2"
+              },
+              {
+                "label": "SIM-DCI-A-BB-01",
+                "type": "smf-os2"
+              },
+              {
+                "label": "SIM-DCI-A-PL-02",
+                "type": "smf-os2"
+              }
+            ],
+            "far_end": [
+              "sim-otn-a",
+              "interface",
+              "client-1"
+            ]
+          },
+          "optical-transport": {
+            "hops": [
+              [
+                "sim-otn-a",
+                "interface",
+                "line-1"
+              ],
+              [
+                "sim-dwdm-a",
+                "frontport",
+                "SIM-CH-01"
+              ],
+              [
+                "sim-dwdm-a",
+                "rearport",
+                "LINE"
+              ],
+              [
+                "circuit",
+                "SIM-DCI-PRIMARY",
+                "A"
+              ],
+              [
+                "circuit",
+                "SIM-DCI-PRIMARY",
+                "Z"
+              ],
+              [
+                "sim-remote-dwdm-a",
+                "rearport",
+                "LINE"
+              ],
+              [
+                "sim-remote-dwdm-a",
+                "frontport",
+                "SIM-CH-01"
+              ],
+              [
+                "sim-remote-otn-a",
+                "interface",
+                "line-1"
+              ]
+            ],
+            "cables": [
+              {
+                "label": "SIM-DCI-A-OPT-01",
+                "type": "smf-os2"
+              },
+              {
+                "label": "SIM-DCI-A-XC-01",
+                "type": "smf-os2"
+              },
+              {
+                "label": "SIM-DCI-A-XC-Z1",
+                "type": "smf-os2"
+              },
+              {
+                "label": "SIM-DCI-A-OPT-Z1",
+                "type": "smf-os2"
+              }
+            ],
+            "far_end": [
+              "sim-remote-otn-a",
+              "interface",
+              "line-1"
+            ]
+          },
+          "remote-client": {
+            "hops": [
+              [
+                "sim-remote-otn-a",
+                "interface",
+                "client-1"
+              ],
+              [
+                "sim-remote-dci-rtr-a",
+                "interface",
+                "qsfp28-0/0/0"
+              ]
+            ],
+            "cables": [
+              {
+                "label": "SIM-DCI-A-PL-Z1",
+                "type": "smf-os2"
+              }
+            ],
+            "far_end": [
+              "sim-remote-dci-rtr-a",
+              "interface",
+              "qsfp28-0/0/0"
+            ]
+          }
+        }
+      },
+      "measurement_set": "after_remediation",
+      "expected_neighbour": [
+        "sim-remote-dci-rtr-a",
+        "qsfp28-0/0/0"
+      ]
+    },
+    "path_B": {
+      "path": "B",
+      "ready": true,
+      "checks": {
+        "segment_local-client_traced": true,
+        "segment_optical-transport_traced": true,
+        "segment_remote-client_traced": true,
+        "circuit_active": true,
+        "circuit_provider_sim": true,
+        "circuit_terminations_a_z_cabled": true,
+        "demarcation_xconnect_recorded": true,
+        "transport_passes_channel_and_circuit": true,
+        "optics_present_on_every_path_interface": true,
+        "devices_present": true,
+        "devices_lifecycle_active": true,
+        "devices_healthy": true,
+        "no_open_tt": true,
+        "owner_known": true,
+        "optical_tx_rx_in_simulated_range": "N/A",
+        "lldp_expected_neighbour_observed": "N/A"
+      },
+      "reasons": [],
+      "detail": {
+        "segments": {
+          "local-client": {
+            "hops": [
+              [
+                "sim-dci-rtr-b",
+                "interface",
+                "qsfp28-0/0/0"
+              ],
+              [
+                "sim-otn-b",
+                "interface",
+                "client-1"
+              ]
+            ],
+            "cables": [
+              {
+                "label": "SIM-DCI-B-PL-01",
+                "type": "smf-os2"
+              }
+            ],
+            "far_end": [
+              "sim-otn-b",
+              "interface",
+              "client-1"
+            ]
+          },
+          "optical-transport": {
+            "hops": [
+              [
+                "sim-otn-b",
+                "interface",
+                "line-1"
+              ],
+              [
+                "sim-dwdm-b",
+                "frontport",
+                "SIM-CH-02"
+              ],
+              [
+                "sim-dwdm-b",
+                "rearport",
+                "LINE"
+              ],
+              [
+                "circuit",
+                "SIM-DCI-SECONDARY",
+                "A"
+              ],
+              [
+                "circuit",
+                "SIM-DCI-SECONDARY",
+                "Z"
+              ],
+              [
+                "sim-remote-dwdm-b",
+                "rearport",
+                "LINE"
+              ],
+              [
+                "sim-remote-dwdm-b",
+                "frontport",
+                "SIM-CH-02"
+              ],
+              [
+                "sim-remote-otn-b",
+                "interface",
+                "line-1"
+              ]
+            ],
+            "cables": [
+              {
+                "label": "SIM-DCI-B-OPT-01",
+                "type": "smf-os2"
+              },
+              {
+                "label": "SIM-DCI-B-XC-01",
+                "type": "smf-os2"
+              },
+              {
+                "label": "SIM-DCI-B-XC-Z1",
+                "type": "smf-os2"
+              },
+              {
+                "label": "SIM-DCI-B-OPT-Z1",
+                "type": "smf-os2"
+              }
+            ],
+            "far_end": [
+              "sim-remote-otn-b",
+              "interface",
+              "line-1"
+            ]
+          },
+          "remote-client": {
+            "hops": [
+              [
+                "sim-remote-otn-b",
+                "interface",
+                "client-1"
+              ],
+              [
+                "sim-remote-dci-rtr-b",
+                "interface",
+                "qsfp28-0/0/0"
+              ]
+            ],
+            "cables": [
+              {
+                "label": "SIM-DCI-B-PL-Z1",
+                "type": "smf-os2"
+              }
+            ],
+            "far_end": [
+              "sim-remote-dci-rtr-b",
+              "interface",
+              "qsfp28-0/0/0"
+            ]
+          }
+        }
+      },
+      "measurement_set": null,
+      "expected_neighbour": [
+        "sim-remote-dci-rtr-b",
+        "qsfp28-0/0/0"
+      ]
+    },
+    "optic_scenario": {
+      "verify": "18f-optic-verify-20261205T222539Z.json",
+      "idempotency": "18f-optic-idempotency-20261205T222653Z.json",
+      "apply": [
+        "18f-optic-apply-20261205T222219Z.json"
+      ],
+      "journal_transitions": 14,
+      "optics_on_device": {
+        "OPT-qsfp28-0/0/0": "decommissioning",
+        "OPT-qsfp28-0/0/0-R1": "active"
+      },
+      "policy_blocks": [
+        {
+          "step": 8,
+          "name": "UNAUTHORISED_REPLACEMENT_ATTEMPT_BLOCKED",
+          "writes": [],
+          "status": "BLOCKED_BY_POLICY",
+          "attempted_payload": {
+            "custom_fields": {
+              "replacement_state": "repair_or_replacement"
+            }
+          },
+          "state_at_attempt": {
+            "replacement_state": "replacement_requested",
+            "replacement_authorized": false,
+            "replacement_ticket": "RPL-18F-0001"
+          },
+          "rule": "optic replacement requires replacement_authorized=true AND replacement_state=replacement_authorized",
+          "http_calls": 0
+        }
+      ],
+      "deduplication": [
+        {
+          "step": 2,
+          "name": "DUPLICATE_EVENT_DEDUPLICATED",
+          "writes": [],
+          "status": "DEDUPLICATED",
+          "event": "EVT-18F-0002",
+          "correlation_key": "sim-dci-rtr-a:qsfp28-0/0/0:optic",
+          "active_event": "EVT-18F-0001"
+        }
+      ],
+      "questions_at_failure": {
+        "WHAT failed?": "optic_tx_rx_power_low on OPT-qsfp28-0/0/0 (SIMULATED: local optic TX and far-end RX below expected range; LLDP neighbour lost on DCI path A; source SIMULATED_MONITORING)",
+        "WHERE is it?": "Dublin Private Data Centre / DUB-A01-R02 U40.0 / sim-dci-rtr-a",
+        "WHO owns it?": "Network Engineering (operational_owner=network, criticality=high)",
+        "WHAT interface?": "sim-dci-rtr-a:qsfp28-0/0/0 (100gbase-x-qsfp28)",
+        "WHAT optic/media?": "OPT-qsfp28-0/0/0 [100G-LR4-CLASS] status=failed | cable media ['smf-os2', 'smf-os2', 'smf-os2']",
+        "WHAT connector?": "LC duplex (patch leads / front ports), MPO-12 (backbone rear ports), LC (DWDM line)",
+        "WHAT patch path?": "sim-dci-rtr-a:qsfp28-0/0/0 -> SIM-PP-A:LC-01 -> SIM-PP-A:MPO-1 -> SIM-PP-B:MPO-1 -> SIM-PP-B:LC-01 -> sim-otn-a:client-1",
+        "WHAT physical path?": "cables ['SIM-DCI-A-PL-01', 'SIM-DCI-A-BB-01', 'SIM-DCI-A-PL-02', 'SIM-DCI-A-OPT-01', 'SIM-DCI-A-XC-01', 'SIM-DCI-A-XC-Z1', 'SIM-DCI-A-OPT-Z1']",
+        "WHAT circuit?": "SIM-DCI-PRIMARY status=active A xconnect SIM-XC-A-0001 (SIM-DEMARC-A port 1 (meet-me room, conceptual)) / Z xconnect SIM-XC-Z-0001; channel SIM-CH-01 (synthetic)",
+        "WHAT provider?": "SIM-CARRIER-A (SIMULATED, fictitious)",
+        "WHAT remote endpoint?": "sim-remote-dci-rtr-a:qsfp28-0/0/0 at SIM Remote Data Centre (via ('sim-remote-otn-a', 'interface', 'line-1'))",
+        "WHAT expected neighbour?": "sim-remote-dci-rtr-a:qsfp28-0/0/0 (derived from the SoT path; LLDP observed None - SIMULATED fixture 'failure')",
+        "WHAT simulated TX/RX result?": "SIMULATED fixture 'failure': TX -9 dBm, RX -14 dBm, range TX [-3, 3] RX [-8, 2] -> OUT OF RANGE",
+        "WHAT incident?": "None state=None priority=None (simulated priority TT in the SoT)",
+        "WHAT health?": "device degraded; path A not ready ['optics_present_on_every_path_interface', 'devices_healthy', 'optical_tx_rx_in_simulated_range', 'lldp_expected_neighbour_observed']; path B ready",
+        "WHAT readiness?": "readiness_state=ready; active optic []"
+      }
+    },
+    "18d_checks_failed": [],
+    "18e_checks_failed": [],
+    "questions": {
+      "WHAT failed?": "EVT-18F-0001 optic_tx_rx_power_low on OPT-qsfp28-0/0/0 (SIMULATED: local optic TX and far-end RX below expected range; LLDP neighbour lost on DCI path A; source SIMULATED_MONITORING); cleared by EVT-18F-0003 (optic_tx_rx_power_normal)",
+      "WHERE is it?": "Dublin Private Data Centre / DUB-A01-R02 U40.0 / sim-dci-rtr-a",
+      "WHO owns it?": "Network Engineering (operational_owner=network, criticality=high)",
+      "WHAT interface?": "sim-dci-rtr-a:qsfp28-0/0/0 (100gbase-x-qsfp28)",
+      "WHAT optic/media?": "OPT-qsfp28-0/0/0 [100G-LR4-CLASS] status=decommissioning; OPT-qsfp28-0/0/0-R1 [100G-LR4-CLASS] status=active | cable media ['smf-os2', 'smf-os2', 'smf-os2']",
+      "WHAT connector?": "LC duplex (patch leads / front ports), MPO-12 (backbone rear ports), LC (DWDM line)",
+      "WHAT patch path?": "sim-dci-rtr-a:qsfp28-0/0/0 -> SIM-PP-A:LC-01 -> SIM-PP-A:MPO-1 -> SIM-PP-B:MPO-1 -> SIM-PP-B:LC-01 -> sim-otn-a:client-1",
+      "WHAT physical path?": "cables ['SIM-DCI-A-PL-01', 'SIM-DCI-A-BB-01', 'SIM-DCI-A-PL-02', 'SIM-DCI-A-OPT-01', 'SIM-DCI-A-XC-01', 'SIM-DCI-A-XC-Z1', 'SIM-DCI-A-OPT-Z1']",
+      "WHAT circuit?": "SIM-DCI-PRIMARY status=active A xconnect SIM-XC-A-0001 (SIM-DEMARC-A port 1 (meet-me room, conceptual)) / Z xconnect SIM-XC-Z-0001; channel SIM-CH-01 (synthetic)",
+      "WHAT provider?": "SIM-CARRIER-A (SIMULATED, fictitious)",
+      "WHAT remote endpoint?": "sim-remote-dci-rtr-a:qsfp28-0/0/0 at SIM Remote Data Centre (via ('sim-remote-otn-a', 'interface', 'line-1'))",
+      "WHAT expected neighbour?": "sim-remote-dci-rtr-a:qsfp28-0/0/0 (derived from the SoT path; LLDP observed ['sim-remote-dci-rtr-a', 'qsfp28-0/0/0'] - SIMULATED fixture 'after_remediation')",
+      "WHAT simulated TX/RX result?": "SIMULATED fixture 'after_remediation': TX 0 dBm, RX -3 dBm, range TX [-3, 3] RX [-8, 2] -> IN RANGE",
+      "WHAT incident?": "TT-18F-0001 state=closed priority=p2 (simulated priority TT in the SoT)",
+      "WHAT health?": "device healthy; path A ready; path B ready",
+      "WHAT readiness?": "readiness_state=ready; active optic ['OPT-qsfp28-0/0/0-R1']"
+    }
+  },
+  "invariants": {
+    "canonical_address_set_sha256": "c01f9570e4ad805d681322294f5d35b0c0a4df6afbcf3b37b584559db9c1a286",
+    "canonical_matches_baseline": true,
+    "canonical_count": 120,
+    "canonical_csv_sha256_ok": true,
+    "prefix14_utilisation": 47.2441,
+    "ip_address_count": 221,
+    "cable_count": 140,
+    "changelog_total": 6469,
+    "changelog_deletes": 291,
+    "brownfield_sha256": "4f7ac1e4f19c2a7ddb1a4eb1b347a5b7a4a668f84d78d172d7435ba074a8ac55",
+    "protected_sha256": "8d8ba2474aa23ca79db66769b2fcbf71ca0ac690dfa10f875ca314ce2e139fd5",
+    "protected_component_sha256": {
+      "fabric_cables": "333e7957810fe197",
+      "brk_non_mgmt_interfaces": "9b3469a25a55c02c",
+      "brk_devices_identity": "21aff6c9c1793f8a",
+      "underlay_and_loopback_ips": "6928b3033c6b3fba",
+      "asns": "e86b1fd6bcfde136",
+      "config_contexts": "8689e70c6a463020",
+      "prefixes_semantic": "5486a647e2e03bb6",
+      "vlans": "d06f1b25d0a938b9",
+      "ip_ranges": "7072950bc3af617e",
+      "cisco_dell_device_types": "322a6b75d9b0fb00",
+      "cisco_dell_templates": "a6cc464f33ce97d6",
+      "oob_console_cables": "100d3f4e09282e9b",
+      "oob_ips": "8033e5893aac15c8",
+      "primary_ip4": "7ae6a815b95bcd8a",
+      "power_topology": "c8238f1564825305",
+      "cooling_topology": "6173647fc531a618"
+    },
+    "brownfield_counts": {
+      "devices": 7,
+      "interfaces": 7,
+      "console_ports": 0,
+      "power_ports": 0,
+      "ips": 7
+    },
+    "protected_counts": {
+      "fabric_cables": 28,
+      "brk_non_mgmt_interfaces": 904,
+      "brk_devices_identity": 16,
+      "underlay_and_loopback_ips": 72,
+      "asns": 16,
+      "config_contexts": 1,
+      "prefixes_semantic": 53,
+      "vlans": 10,
+      "ip_ranges": 10,
+      "cisco_dell_device_types": 4,
+      "cisco_dell_templates": 128,
+      "oob_console_cables": 34,
+      "oob_ips": 22,
+      "primary_ip4": 20,
+      "power_topology": 118,
+      "cooling_topology": 40
+    },
+    "preexisting_ips_sha256": "00c889e31ab767d76b6318a8523df7ed98a01c494408c58e850213297ff02397",
+    "preexisting_ip_count": 219,
+    "simulated_asset_ips": [
+      "10.10.10.40/24",
+      "10.10.10.41/24"
+    ],
+    "legacy_18c_protected_sha256": "32869222ced0043c70c270a343e3fb1c4529c0b8cad79e7ed8ca6fe2feb61ddb",
+    "legacy_18c_protected_component_sha256": {
+      "fabric_cables": "5fe9f66a2e2d38cc",
+      "brk_non_mgmt_interfaces": "9b3469a25a55c02c",
+      "brk_devices_identity": "be72376d823d0a8d",
+      "underlay_and_loopback_ips": "6928b3033c6b3fba",
+      "asns": "e86b1fd6bcfde136",
+      "config_contexts": "8689e70c6a463020",
+      "prefixes": "28e081558179ea60",
+      "vlans": "d06f1b25d0a938b9",
+      "ip_ranges": "7072950bc3af617e",
+      "cisco_dell_device_types": "322a6b75d9b0fb00",
+      "cisco_dell_templates": "a6cc464f33ce97d6",
+      "oob_console_cables": "f8351299d3228c24",
+      "oob_ips": "875d551519bf8cdf",
+      "primary_ip4": "7ae6a815b95bcd8a"
+    },
+    "legacy_18c_protected_component_sha256_display_reverted": {
+      "fabric_cables": "d8b8f100ae573626",
+      "brk_non_mgmt_interfaces": "9b3469a25a55c02c",
+      "brk_devices_identity": "be72376d823d0a8d",
+      "underlay_and_loopback_ips": "6928b3033c6b3fba",
+      "asns": "e86b1fd6bcfde136",
+      "config_contexts": "8689e70c6a463020",
+      "prefixes": "28e081558179ea60",
+      "vlans": "d06f1b25d0a938b9",
+      "ip_ranges": "7072950bc3af617e",
+      "cisco_dell_device_types": "322a6b75d9b0fb00",
+      "cisco_dell_templates": "a6cc464f33ce97d6",
+      "oob_console_cables": "540d6867f616b6f2",
+      "oob_ips": "875d551519bf8cdf",
+      "primary_ip4": "7ae6a815b95bcd8a"
+    },
+    "protected_definition": "18D-r2 (see stage18d_engine.py docstring)",
+    "authorised_baseline_additions": [
+      {
+        "change_reference": "CHG-18H-A-AWS-IPAM-RESERVATION",
+        "id": 90,
+        "prefix": "10.100.0.0/20"
+      }
+    ],
+    "prefixes_semantic_raw_sha256": "a9c0d632fba186fc"
+  },
+  "baselines": {
+    "18d0_precheck": "first 18d0-P-precheck",
+    "18f_precheck": "18f-P-precheck-20261205T202158Z.json",
+    "r2": "18d-r2-baseline-20261205T101559Z.json"
+  },
+  "changelog": {
+    "object_changes_total_count_before": 6469,
+    "object_changes_total_count_after": 6469,
+    "object_changes_delete_count": 291,
+    "change_log_serializer_exclusions_for_detail_only": {
+      "dcim.portmapping": 49,
+      "dcim.porttemplatemapping": 69
+    }
+  },
+  "labels": {
+    "model": "SIMULATED academic Source-of-Truth model, not a production carrier or hyperscale optical design",
+    "monitoring": "SIMULATED_MONITORING",
+    "remediation": "SIMULATED_REMEDIATION",
+    "measurements": "SIMULATED fixture values, never live telemetry"
+  },
+  "read_only": true
+}

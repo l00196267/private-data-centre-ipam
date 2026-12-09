@@ -178,3 +178,38 @@ policy analysis. The local Python bytecode cache was deleted (regenerated on dem
 validator no longer writes it). The working directory keeps only the git-ignored files that the artifact needs in order
 to run: the local environment file, the Python virtual environment, the Terraform state and provider cache, and two local
 operator settings files. None of them is committed or packaged.
+
+## 11. Authorised exception: Stage 18J-B0 metadata-only presentation correction
+
+```text
+authorised metadata-only presentation correction
+no architecture change
+no new infrastructure
+```
+
+Authorised by the owner on 08 Dec 2026, before the final figure capture. Only the three Terraform-managed Stage 18H-B
+objects changed, and only their presentation metadata, through Terraform from a reviewed saved plan:
+
+| Object | Name tag (new) | Description (new) |
+|---|---|---|
+| AWS VPC IPAM (`aws_vpc_ipam.hybrid`) | `pdc-ipam-euw1` | Private data-centre hybrid IPAM research environment governed by NetBox. |
+| top-level private pool (`aws_vpc_ipam_pool.top_level`) | `pdc-ipam-top-private` | Top-level private hybrid address pool governed by NetBox intent. |
+| regional pool (`aws_vpc_ipam_pool.regional`) | `pdc-ipam-euw1-private` | Regional private address pool for eu-west-1 governed by NetBox intent. |
+
+The governance tags (Project, Environment, ManagedBy, SourceOfTruth, Purpose, Stage) are unchanged. The plan was 0 add,
+3 in-place change, 0 destroy, 0 replace; both pool CIDR resources were no-op; no CIDR, scope, region, tier or allocation
+policy changed. After the apply the plan is 0 / 0 / 0, the live reconciliation is MATCH, the AWS project resource counts
+are unchanged, the existing out-of-scope resources and the AWS default VPC are untouched, and NetBox received no write.
+The reconciliation models the Name tag as a separate naming policy (`resource_name`); the generic governance-tag check is
+unchanged. Record and evidence: `03-architecture/stage18jb0-aws-naming-and-netbox-realism-audit.md`.
+
+The final validator accepts exactly this change in its since-freeze checks: AWS and Terraform fingerprints must equal the
+Stage 18I fixture once the Name tag (and the create/modify-complete lifecycle word) is set aside, the live Names must be
+the authorised ones, the Terraform state may differ from the Stage 18I state only by the recorded authorised apply, and
+the only code changed after the freeze is the listed Stage 18J-B0 files, with a metadata-only `main.tf` diff.
+
+The saved plan applied in Stage 18J-B0 is archived privately like the earlier plans:
+
+| Saved plan (archived privately) | SHA256 |
+|---|---|
+| `18jb0-metadata.tfplan` (the reviewed plan applied in Stage 18J-B0) | `59bf15b4d5a3ef2b41bc05c3e10766a2dcae44284cdd3777cb53c6dc14e3dbf0` |

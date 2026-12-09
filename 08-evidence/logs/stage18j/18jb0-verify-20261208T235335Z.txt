@@ -1,0 +1,17 @@
+Stage 18J-B0 verify | 20261208T235335Z | PASS
+  housekeeping: {'terraform_backup_file_present': False, 'git_ignored': True}
+  live reconciliation: MATCH (0 differences); aws counts {'ipams': 1, 'project_ipams': 1, 'scopes': 2, 'pools': 2, 'pool_cidrs': 2, 'pool_allocations': 1, 'vpcs': 2, 'project_vpcs': 0, 'resource_cidrs': 7}
+  [PASS] apply_evidence_only_housekeeping_check_failed
+  [PASS] terraform_backup_file_equivalent_to_private_preapply_copy_and_git_ignored
+  [PASS] repository_free_of_saved_plans
+  [PASS] post_apply_plan_0_add_0_change_0_destroy
+  [PASS] live_reconciliation_match
+  [PASS] authorised_names_and_descriptions_live
+  [PASS] aws_project_counts_unchanged_since_18i
+  [PASS] only_name_changed_since_18i_fixture
+  [PASS] out_of_scope_existing_unchanged_since_discover
+  [PASS] aws_default_unchanged_since_discover
+  [PASS] ownership_classes_unchanged_since_discover
+  [PASS] netbox_0_writes_changelog_unchanged
+  [PASS] no_aws_write
+  [PASS] private_state_backup_matches_live_state

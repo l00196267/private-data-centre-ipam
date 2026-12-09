@@ -1,0 +1,255 @@
+{
+  "authorisation": "authorised metadata-only presentation correction / no architecture change / no new infrastructure",
+  "checks": {
+    "adds_0": true,
+    "destroys_0": true,
+    "drift_only_known_empty_map_normalisation": true,
+    "in_place_updates_exactly_ipam_and_two_pools": true,
+    "netbox_read_only": true,
+    "only_description_and_tags_change": true,
+    "other_actions_0": true,
+    "outputs_unchanged": true,
+    "pool_cidrs_not_changed_or_replaced": true,
+    "pre_change_drift_is_resource_name_only": true,
+    "replaces_0": true,
+    "resource_set_exact": true,
+    "state_unchanged_by_plan": true,
+    "terraform_plan_exit_2_changes_present": true
+  },
+  "drift": {
+    "entries": [
+      {
+        "acceptable": true,
+        "address": "aws_vpc_ipam.hybrid",
+        "attributes": {
+          "tags": "BENIGN_PROVIDER_NORMALISATION"
+        }
+      },
+      {
+        "acceptable": true,
+        "address": "aws_vpc_ipam_pool.regional",
+        "attributes": {
+          "allocation_resource_tags": "BENIGN_PROVIDER_NORMALISATION"
+        }
+      },
+      {
+        "acceptable": true,
+        "address": "aws_vpc_ipam_pool.top_level",
+        "attributes": {
+          "allocation_resource_tags": "BENIGN_PROVIDER_NORMALISATION"
+        }
+      }
+    ],
+    "note": "hybrid_drift_policy classifies the known null<->{} provider normalisation as MATERIAL whenever an action is planned (strict rule, unchanged). 18J-B0 accepts a drift entry only if it is that same allowlisted empty-map normalisation on one of the three authorised objects.",
+    "strict_hybrid_drift_policy": [
+      {
+        "address": "aws_vpc_ipam.hybrid",
+        "attributes": {
+          "tags": "MATERIAL_DRIFT"
+        },
+        "classification": "MATERIAL_DRIFT",
+        "planned_actions": [
+          "update"
+        ]
+      },
+      {
+        "address": "aws_vpc_ipam_pool.regional",
+        "attributes": {
+          "allocation_resource_tags": "MATERIAL_DRIFT"
+        },
+        "classification": "MATERIAL_DRIFT",
+        "planned_actions": [
+          "update"
+        ]
+      },
+      {
+        "address": "aws_vpc_ipam_pool.top_level",
+        "attributes": {
+          "allocation_resource_tags": "MATERIAL_DRIFT"
+        },
+        "classification": "MATERIAL_DRIFT",
+        "planned_actions": [
+          "update"
+        ]
+      }
+    ]
+  },
+  "generated_utc": "20261208T064947Z",
+  "mode": "plan-check",
+  "naming_policy": {
+    "ipam": "pdc-ipam-euw1",
+    "regional_pool": "pdc-ipam-euw1-private",
+    "top_level_pool": "pdc-ipam-top-private"
+  },
+  "plan": {
+    "counts": {
+      "add": 0,
+      "change": 3,
+      "destroy": 0,
+      "no-op": 2,
+      "other": 0,
+      "replace": 0
+    },
+    "detailed_exitcode": 2,
+    "file": "18jb0-metadata.tfplan",
+    "outputs": {
+      "ipam_id": [
+        "no-op"
+      ],
+      "netbox_intent": [
+        "no-op"
+      ],
+      "regional_pool": [
+        "no-op"
+      ],
+      "top_level_pool": [
+        "no-op"
+      ],
+      "vpc_allocations": [
+        "no-op"
+      ]
+    },
+    "resources": [
+      {
+        "actions": [
+          "update"
+        ],
+        "address": "aws_vpc_ipam.hybrid",
+        "after": {
+          "Name": "pdc-ipam-euw1",
+          "description": "Private data-centre hybrid IPAM research environment governed by NetBox."
+        },
+        "before": {
+          "Name": null,
+          "description": "Hybrid IPAM research - child reserved in private DC NetBox"
+        },
+        "benign_empty_map_normalisation": [],
+        "changed_attributes": [
+          "description",
+          "tags",
+          "tags_all"
+        ],
+        "governance_tags_unchanged": true,
+        "non_metadata_changes": [],
+        "policy": "PASS",
+        "replace_paths_present": false,
+        "resource_tags_after": [
+          "Name"
+        ],
+        "type": "aws_vpc_ipam"
+      },
+      {
+        "actions": [
+          "update"
+        ],
+        "address": "aws_vpc_ipam_pool.regional",
+        "after": {
+          "Name": "pdc-ipam-euw1-private",
+          "description": "Regional private address pool for eu-west-1 governed by NetBox intent."
+        },
+        "before": {
+          "Name": "ipam-regional-eu-west-1",
+          "description": "Regional pool for eu-west-1"
+        },
+        "benign_empty_map_normalisation": [],
+        "changed_attributes": [
+          "description",
+          "tags",
+          "tags_all"
+        ],
+        "governance_tags_unchanged": true,
+        "non_metadata_changes": [],
+        "policy": "PASS",
+        "replace_paths_present": false,
+        "resource_tags_after": [
+          "Name"
+        ],
+        "type": "aws_vpc_ipam_pool"
+      },
+      {
+        "actions": [
+          "update"
+        ],
+        "address": "aws_vpc_ipam_pool.top_level",
+        "after": {
+          "Name": "pdc-ipam-top-private",
+          "description": "Top-level private hybrid address pool governed by NetBox intent."
+        },
+        "before": {
+          "Name": "ipam-top-hybrid-cloud",
+          "description": "Top-level pool = validated AWS child of the NetBox hybrid reservation"
+        },
+        "benign_empty_map_normalisation": [],
+        "changed_attributes": [
+          "description",
+          "tags",
+          "tags_all"
+        ],
+        "governance_tags_unchanged": true,
+        "non_metadata_changes": [],
+        "policy": "PASS",
+        "replace_paths_present": false,
+        "resource_tags_after": [
+          "Name"
+        ],
+        "type": "aws_vpc_ipam_pool"
+      },
+      {
+        "actions": [
+          "no-op"
+        ],
+        "address": "aws_vpc_ipam_pool_cidr.regional",
+        "benign_empty_map_normalisation": [],
+        "changed_attributes": [],
+        "non_metadata_changes": [],
+        "policy": "PASS",
+        "replace_paths_present": false,
+        "type": "aws_vpc_ipam_pool_cidr"
+      },
+      {
+        "actions": [
+          "no-op"
+        ],
+        "address": "aws_vpc_ipam_pool_cidr.top_level",
+        "benign_empty_map_normalisation": [],
+        "changed_attributes": [],
+        "non_metadata_changes": [],
+        "policy": "PASS",
+        "replace_paths_present": false,
+        "type": "aws_vpc_ipam_pool_cidr"
+      }
+    ],
+    "sha256": "59bf15b4d5a3ef2b41bc05c3e10766a2dcae44284cdd3777cb53c6dc14e3dbf0",
+    "terraform_summary": "Plan: 0 to add, 3 to change, 0 to destroy."
+  },
+  "pre_change_reconciliation": {
+    "auto_remediation": false,
+    "classification": "METADATA_DRIFT",
+    "differences": [
+      {
+        "aws": null,
+        "class": "METADATA_DRIFT",
+        "object": "ipam",
+        "policy": "pdc-ipam-euw1",
+        "reason": "resource_name"
+      },
+      {
+        "aws": "ipam-top-hybrid-cloud",
+        "class": "METADATA_DRIFT",
+        "object": "top_level_pool",
+        "policy": "pdc-ipam-top-private",
+        "reason": "resource_name"
+      },
+      {
+        "aws": "ipam-regional-eu-west-1",
+        "class": "METADATA_DRIFT",
+        "object": "regional_pool",
+        "policy": "pdc-ipam-euw1-private",
+        "reason": "resource_name"
+      }
+    ]
+  },
+  "result": "PASS",
+  "stage": "18J-B0",
+  "state_sha256_at_plan": "e54d08e505b9188a149f8d143771ea72a335a2804c781ffe7652994116d73697"
+}

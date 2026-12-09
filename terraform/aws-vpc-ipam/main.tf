@@ -12,24 +12,33 @@
 # Cost: Advanced tier bills per ACTIVE IP managed per hour (IP on an ENI attached to a resource). Pools and an empty VPC
 # add no active IPs, but IPAM also counts active IPs of existing VPCs in the operating region (see 18H-A preflight).
 # No application workloads or virtual machines are part of this artifact.
+#
+# Stage 18J-B0 (authorised metadata-only presentation correction): resource-specific Name tags and descriptions only.
+# The generic governance tags stay in the provider default_tags (intent.tf); no CIDR, scope, region or policy change.
 
 data "aws_region" "current" {}
 
+locals {
+  region_code = lookup({ "eu-west-1" = "euw1" }, data.aws_region.current.name, replace(data.aws_region.current.name, "-", ""))
+}
+
 resource "aws_vpc_ipam" "hybrid" {
-  description = "Hybrid IPAM research - child reserved in private DC NetBox"
+  description = "Private data-centre hybrid IPAM research environment governed by NetBox."
   tier        = "advanced"
 
   operating_regions {
     region_name = data.aws_region.current.name
   }
+
+  tags = { Name = "pdc-ipam-${local.region_code}" }
 }
 
 resource "aws_vpc_ipam_pool" "top_level" {
   address_family = "ipv4"
   ipam_scope_id  = aws_vpc_ipam.hybrid.private_default_scope_id
-  description    = "Top-level pool = validated AWS child of the NetBox hybrid reservation"
+  description    = "Top-level private hybrid address pool governed by NetBox intent."
 
-  tags = { Name = "ipam-top-hybrid-cloud" }
+  tags = { Name = "pdc-ipam-top-private" }
 }
 
 resource "aws_vpc_ipam_pool_cidr" "top_level" {
@@ -42,13 +51,13 @@ resource "aws_vpc_ipam_pool" "regional" {
   ipam_scope_id       = aws_vpc_ipam.hybrid.private_default_scope_id
   source_ipam_pool_id = aws_vpc_ipam_pool.top_level.id
   locale              = data.aws_region.current.name
-  description         = "Regional pool for ${data.aws_region.current.name}"
+  description         = "Regional private address pool for ${data.aws_region.current.name} governed by NetBox intent."
 
   allocation_default_netmask_length = var.vpc_netmask
   allocation_min_netmask_length     = var.vpc_netmask
   allocation_max_netmask_length     = 28
 
-  tags = { Name = "ipam-regional-${data.aws_region.current.name}" }
+  tags = { Name = "pdc-ipam-${local.region_code}-private" }
 
   depends_on = [aws_vpc_ipam_pool_cidr.top_level]
 }

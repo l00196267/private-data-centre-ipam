@@ -3,6 +3,7 @@ three-way reconciliation classifier against the sanitised live fixture and its d
 
 import copy
 import json
+import re
 import sys
 from pathlib import Path
 
@@ -196,6 +197,103 @@ def test_unrelated_vpcs_are_observations_not_classifications():
     r = R.classify(copy.deepcopy(BASE))
     assert r["classification"] == "MATCH"
     assert all(o["classified"] is False for o in r["out_of_scope_observations"])
+
+
+# ---- Stage 18J-B0 resource naming policy: Name is modelled apart from the generic governance tags
+NAMES = {"ipam": "pdc-ipam-euw1", "top_level_pool": "pdc-ipam-top-private", "regional_pool": "pdc-ipam-euw1-private"}
+TF_ADDR = {"ipam": "aws_vpc_ipam.hybrid", "top_level_pool": "aws_vpc_ipam_pool.top_level",
+           "regional_pool": "aws_vpc_ipam_pool.regional"}
+AWS_ID_RX = re.compile(r"(?i)\b(ipam|ipam-pool|ipam-scope|vpc|subnet|rtb|igw|vgw|cgw|vpn)-[0-9a-f]{8,17}\b|\b\d{12}\b|arn:aws")
+
+
+def _aws_obj(s, role):
+    if role == "ipam":
+        return next(i for i in s["aws"]["ipams"] if i.get("project"))
+    ref = s["terraform"]["managed"][TF_ADDR[role]]["id_fp"]
+    return next(p for p in s["aws"]["pools"] if p["id_fp"] == ref)
+
+
+def _named(names=None):
+    """BASE as it is after the authorised 18J-B0 apply: naming policy declared, Name in Terraform state and in AWS."""
+    s = copy.deepcopy(BASE)
+    s["policy"]["expected_names"] = dict(NAMES)
+    for role, name in (names or NAMES).items():
+        t = s["terraform"]["managed"][TF_ADDR[role]]
+        t["tags"] = {**(t.get("tags") or {}), "Name": name}
+        t["tags_all"] = {**(t.get("tags_all") or {}), "Name": name}
+        a = _aws_obj(s, role)
+        a["tags"] = {**(a.get("tags") or {}), "Name": name}
+    return s
+
+
+def _reasons(r):
+    return {(x["class"], x["reason"]) for x in r["differences"]}
+
+
+def _project_tag_diff(r, role):
+    return next(x for x in r["differences"] if x["reason"] == "project_tags" and x["object"] == role)
+
+
+def test_naming_policy_absent_from_18i_fixture():
+    assert "expected_names" not in BASE["policy"]
+
+
+def test_correct_name_is_match():
+    r = R.classify(_named())
+    assert r["classification"] == "MATCH" and not r["differences"], r["differences"]
+
+
+def test_previous_names_under_naming_policy_are_resource_name_drift_only():
+    s = copy.deepcopy(BASE)
+    s["policy"]["expected_names"] = dict(NAMES)
+    r = R.classify(s)
+    assert r["classification"] == "METADATA_DRIFT"
+    assert _reasons(r) == {("METADATA_DRIFT", "resource_name")}
+    assert sorted(x["object"] for x in r["differences"]) == sorted(NAMES)
+
+
+def test_wrong_name_is_naming_policy_not_governance_tags():
+    s = _named({**NAMES, "regional_pool": "pool-for-testing"})
+    r = R.classify(s)
+    assert r["classification"] == "METADATA_DRIFT"
+    assert _reasons(r) == {("METADATA_DRIFT", "resource_name")}
+
+
+def test_missing_project_tag_is_metadata_drift():
+    s = _named()
+    del _aws_obj(s, "regional_pool")["tags"]["Project"]
+    r = R.classify(s)
+    assert r["classification"] == "METADATA_DRIFT"
+    assert _project_tag_diff(r, "regional_pool")["missing"] == ["Project"]
+
+
+def test_wrong_environment_is_metadata_drift():
+    s = _named()
+    _aws_obj(s, "top_level_pool")["tags"]["Environment"] = "production"
+    r = R.classify(s)
+    assert r["classification"] == "METADATA_DRIFT"
+    assert _project_tag_diff(r, "top_level_pool")["changed"] == ["Environment"]
+
+
+def test_wrong_source_of_truth_is_metadata_drift():
+    s = _named()
+    _aws_obj(s, "ipam")["tags"]["SourceOfTruth"] = "AWS"
+    r = R.classify(s)
+    assert r["classification"] == "METADATA_DRIFT"
+    assert _project_tag_diff(r, "ipam")["changed"] == ["SourceOfTruth"]
+
+
+def test_aws_identity_is_redacted_fingerprint_not_naming_policy():
+    assert not [n for n in NAMES.values() if AWS_ID_RX.search(n)]
+    s = _named()
+    old = s["terraform"]["managed"]["aws_vpc_ipam.hybrid"]["id_fp"]
+    renumbered = json.loads(json.dumps(s).replace(old, R.fp("another-aws-identity")))
+    assert R.classify(renumbered)["classification"] == "MATCH"
+    _aws_obj(s, "ipam")["id_fp"] = R.fp("unrelated-aws-identity")
+    r = R.classify(s)
+    assert ("METADATA_DRIFT", "terraform_identity_mismatch") in _reasons(r)
+    assert ("METADATA_DRIFT", "resource_name") not in _reasons(r)
+    assert not AWS_ID_RX.search(json.dumps(r))
 
 
 if __name__ == "__main__":

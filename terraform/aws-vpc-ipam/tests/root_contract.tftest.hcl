@@ -43,6 +43,16 @@ run "committed_intent_drives_top_level_pool" {
     condition     = aws_vpc_ipam.hybrid.tier == "advanced"
     error_message = "private IPv4 management requires the IPAM Advanced tier"
   }
+  assert {
+    condition = (aws_vpc_ipam.hybrid.tags["Name"] == "pdc-ipam-euw1" &&
+      aws_vpc_ipam_pool.top_level.tags["Name"] == "pdc-ipam-top-private" &&
+    aws_vpc_ipam_pool.regional.tags["Name"] == "pdc-ipam-euw1-private")
+    error_message = "Stage 18J-B0: project resources carry the generic pdc-* Name tags"
+  }
+  assert {
+    condition     = length(setsubtract(keys(aws_vpc_ipam_pool.regional.tags), ["Name"])) == 0
+    error_message = "resource tags hold only the Name; the generic governance tags stay in the provider default_tags"
+  }
 }
 
 run "single_empty_vpc_allowed" {

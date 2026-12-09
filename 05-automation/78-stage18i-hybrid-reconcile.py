@@ -49,6 +49,10 @@ LOGS = PROJECT / "08-evidence" / "logs" / "stage18i"
 PROJECT_TAG = "Private-Data-Centre-IPAM"
 EXPECTED_TAGS = {"Project": PROJECT_TAG, "Environment": "simulated-lab", "ManagedBy": "Terraform",
                  "SourceOfTruth": "NetBox", "Purpose": "hybrid-ipam-research", "Stage": "18H"}
+# Stage 18J-B0 naming policy (authorised metadata-only presentation correction): generic Name tags of the three
+# Terraform-managed objects, checked apart from the governance tags above. No account or resource identifier in a Name.
+EXPECTED_NAMES = {"ipam": "pdc-ipam-euw1", "top_level_pool": "pdc-ipam-top-private",
+                  "regional_pool": "pdc-ipam-euw1-private"}
 TIER = "advanced"                 # private IPv4 pools need the Advanced tier (Terraform declares it)
 VPC_ALLOCATION_NETMASK = 24       # project allocation policy: one /24 per VPC (Terraform var.vpc_netmask = min netmask)
 ALLOCATION_MAX_NETMASK = 28       # smallest allocation the regional pool accepts (Terraform allocation_max_netmask_length)
@@ -293,6 +297,7 @@ def collect(c):
     snap = {"schema": "stage18i-reconcile-snapshot/v1",
             "policy": {"region": c.region, "tier": TIER, "vpc_allocation_netmask": VPC_ALLOCATION_NETMASK,
                        "allocation_max_netmask": ALLOCATION_MAX_NETMASK, "expected_tags": EXPECTED_TAGS,
+                       "expected_names": EXPECTED_NAMES,
                        "project_tag": PROJECT_TAG, "environment": policy.get("environment"),
                        "change_lineage": sorted(policy.get("reservation_change_references") or [])},
             "intent": {"parent": intent["hybrid_parent"]["prefix"], "child": intent["aws_allocation"]["cidr"],

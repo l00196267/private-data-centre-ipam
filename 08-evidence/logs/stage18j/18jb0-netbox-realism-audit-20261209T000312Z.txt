@@ -1,0 +1,80 @@
+Stage 18J-B0 NetBox realism audit | 20261209T000312Z | PASS
+  IPAM           Prefixes                     54  IN_SCOPE                   naming=GOOD
+  IPAM           IP ranges                    10  IN_SCOPE                   naming=GOOD
+  IPAM           IP addresses                221  IN_SCOPE                   naming=GOOD
+  IPAM           VLANs                        10  IN_SCOPE                   naming=GOOD
+  IPAM           VLAN groups                   1  IN_SCOPE                   naming=GOOD
+  IPAM           VRFs                          1  IN_SCOPE                   naming=GOOD
+  IPAM           ASNs                         16  IN_SCOPE                   naming=GOOD
+  IPAM           Aggregates                    1  IN_SCOPE                   naming=GOOD
+  IPAM           RIRs                          2  IN_SCOPE                   naming=GOOD
+  IPAM           Prefix / VLAN roles          10  IN_SCOPE                   naming=GOOD
+  DCIM           Sites                         2  IN_SCOPE                   naming=GOOD
+  DCIM           Locations                     2  IN_SCOPE                   naming=GOOD
+  DCIM           Rack groups                  20  IN_SCOPE                   naming=RECOMMENDATIONS
+  DCIM           Racks                       200  IN_SCOPE                   naming=RECOMMENDATIONS
+  DCIM           Rack types                    1  IN_SCOPE                   naming=GOOD
+  DCIM           Rack roles                    5  IN_SCOPE                   naming=GOOD
+  DCIM           Rack reservations             0  INTENTIONALLY_EMPTY        naming=N/A (empty)
+  DCIM           Devices                      61  IN_SCOPE                   naming=GOOD
+  DCIM           Device roles                 14  IN_SCOPE                   naming=GOOD
+  DCIM           Device types                 13  IN_SCOPE                   naming=RECOMMENDATIONS
+  DCIM           Manufacturers                 3  IN_SCOPE                   naming=GOOD
+  DCIM           Platforms                     1  IN_SCOPE                   naming=GOOD
+  DCIM           Interfaces                 1009  IN_SCOPE                   naming=GOOD
+  DCIM           Front ports                  40  IN_SCOPE                   naming=GOOD
+  DCIM           Rear ports                    6  IN_SCOPE                   naming=GOOD
+  DCIM           Cables                      140  IN_SCOPE                   naming=GOOD
+  DCIM           Inventory items              23  IN_SCOPE                   naming=GOOD
+  DCIM           Modules                       0  INTENTIONALLY_EMPTY        naming=N/A (empty)
+  DCIM           Module bays                   0  INTENTIONALLY_EMPTY        naming=N/A (empty)
+  DCIM           Module types                  0  INTENTIONALLY_EMPTY        naming=N/A (empty)
+  DCIM           MAC addresses                 0  OPTIONAL_FUTURE_DETAIL     naming=N/A (empty)
+  Power          Power panels                  2  IN_SCOPE                   naming=GOOD
+  Power          Power feeds                  18  IN_SCOPE                   naming=GOOD
+  Power          Power ports                  62  IN_SCOPE                   naming=GOOD
+  Power          Power outlets               216  IN_SCOPE                   naming=GOOD
+  Cooling        Cooling sources               2  IN_SCOPE                   naming=GOOD
+  Cooling        Cooling feeds                18  IN_SCOPE                   naming=GOOD
+  Cooling        Cooling intakes               0  INTENTIONALLY_EMPTY        naming=N/A (empty)
+  Cooling        Cooling outflows              0  INTENTIONALLY_EMPTY        naming=N/A (empty)
+  Wireless       Wireless LANs                 0  INTENTIONALLY_NOT_MODELLED naming=N/A (empty)
+  Wireless       Wireless LAN groups           0  INTENTIONALLY_NOT_MODELLED naming=N/A (empty)
+  Wireless       Wireless links                0  INTENTIONALLY_NOT_MODELLED naming=N/A (empty)
+  Virtualisation Clusters                      0  INTENTIONALLY_EMPTY        naming=N/A (empty)
+  Virtualisation Cluster types                 0  INTENTIONALLY_EMPTY        naming=N/A (empty)
+  Virtualisation Cluster groups                0  INTENTIONALLY_EMPTY        naming=N/A (empty)
+  Virtualisation Virtual machines              0  INTENTIONALLY_EMPTY        naming=N/A (empty)
+  Virtualisation Virtual device contexts       0  INTENTIONALLY_EMPTY        naming=N/A (empty)
+  Circuits       Circuits                      2  IN_SCOPE                   naming=GOOD
+  Circuits       Circuit types                 1  IN_SCOPE                   naming=GOOD
+  Circuits       Circuit terminations          4  IN_SCOPE                   naming=GOOD
+  Circuits       Providers                     1  IN_SCOPE                   naming=GOOD
+  Circuits       Provider accounts             0  INTENTIONALLY_EMPTY        naming=N/A (empty)
+  Circuits       Provider networks             0  INTENTIONALLY_EMPTY        naming=N/A (empty)
+  platforms: {'(none)': 45, 'Cisco NX-OS': 16} fabric=[['Cisco', 'Nexus 93180YC-FX3', 'Cisco NX-OS', 14], ['Cisco', 'Nexus 9364C', 'Cisco NX-OS', 2]]
+  modules: {"modules": 0, "module_bays": 0, "module_types": 0, "fabric_types_module_bay_templates": 0, "inventory_items": 23, "inventory_item_roles": {"Memory Module": 5, "Storage Media": 5, "Optical Transceiver": 13}}
+  circuits: [{'cid': 'SIM-DCI-PRIMARY', 'provider': 'SIM-CARRIER-A', 'provider_account': None, 'type': 'Dark Fibre (simulated)', 'status': 'active', 'terminations': ['A', 'Z'], 'termination_types': ['dcim.site']}, {'cid': 'SIM-DCI-SECONDARY', 'provider': 'SIM-CARRIER-A', 'provider_account': None, 'type': 'Dark Fibre (simulated)', 'status': 'active', 'terminations': ['A', 'Z'], 'termination_types': ['dcim.site']}] providers=[{'name': 'SIM-CARRIER-A', 'description': 'SIMULATED fictitious carrier - no real carrier or customer data'}]
+  reservations: 0 utilisation=[('DUB-B01-R01', 9.5), ('DUB-B01-R02', 9.5), ('DUB-B01-R03', 7.1), ('DUB-B01-R04', 9.5), ('DUB-B01-R05', 4.8), ('DUB-B01-R06', 4.8), ('DUB-B01-R07', 4.8), ('DUB-B01-R08', 4.8), ('DUB-B01-R09', 4.8)]
+  mac: {"mac_addresses": 0, "interfaces_with_primary_mac": 0, "code_references": ["16-audit-netbox-full-coverage.py", "52-professional-sot-audit.py"], "code_references_are_audit_coverage_only": true}
+  cooling: sources=2 feeds=18 intakes=0 outflows=0 device_methods={'None': 39, 'air': 22} rack_capability={'None': 200} COOLING_MODEL_INCONSISTENT=False
+  devices without platform by role: {'Core Switch': 2, 'Console Server': 2, 'Management Switch': 2, 'PDU': 18, 'Hypervisor': 4, 'Storage': 3, 'DCI Router': 4, 'Optical Transport': 8, 'Patch Panel': 2}
+  devices by cooling method and role: [['None', 'Core Switch', 2], ['None', 'DCI Router', 4], ['None', 'Hypervisor', 3], ['None', 'Optical Transport', 8], ['None', 'PDU', 18], ['None', 'Patch Panel', 2], ['None', 'Storage', 2], ['air', 'Console Server', 2], ['air', 'Hypervisor', 1], ['air', 'Management Switch', 2], ['air', 'Spine Switch', 2], ['air', 'Storage', 1], ['air', 'ToR Switch', 14]]
+  rack type cooling capability: {'Standard 42U 19-inch': None}; feeds/source {'DUB-DHB-CRAH-A': 9, 'DUB-DHB-CRAH-B': 9}; racks with feeds 9
+    = [Prefixes] deliberate environment label (no change): 'Development' x1 | Development compute network
+    = [VLANs] deliberate environment label (no change): 'DEV' x1 | Development compute network
+    = [Prefix / VLAN roles] deliberate environment label (no change): 'development' x1 | Production, development and test compute networks
+  recommendations: 5
+    - [Rack groups] employer-style cloud wording in a private-DC description: 'AWS-inspired' x1 e.g. ['Row A01'] | Primary rack row in Data Hall A containing network, compute, storage and infrastructure racks.
+    - [Rack groups] identical description on different catalogue objects: 'Automated rack row in Data Hall A for the simulated DUB-SOUTH private data centre.' x8 e.g. ['Row A03', 'Row A04', 'Row A05'] | Automated rack row in Data Hall A for the simulated DUB-SOUTH private data centre.
+    - [Rack groups] identical description on different catalogue objects: 'Automated rack row in Data Hall B for the simulated DUB-SOUTH private data centre.' x8 e.g. ['Row B03', 'Row B04', 'Row B05'] | Automated rack row in Data Hall B for the simulated DUB-SOUTH private data centre.
+    - [Racks] employer-style cloud wording in a private-DC description: 'AWS-inspired' x197 e.g. ['DUB-A01-R03', 'DUB-A01-R04', 'DUB-A01-R05'] | Compute rack created automatically for the simulated DUB-SOUTH AWS-inspired private cloud.
+    - [Device types] employer-style cloud wording in a private-DC description: 'AWS-inspired' x1 e.g. ['Nexus 9364C'] | Network device type used by the simulated AWS-inspired private data centre fabric.
+  [PASS] guard_self_test_all_blocked
+  [PASS] netbox_read_only_0_writes
+  [PASS] netbox_changelog_unchanged
+  [PASS] cooling_model_consistent
+  [PASS] no_aws_account_as_provider_object
+  [PASS] no_unexpected_objects_in_intentionally_empty_domains
+  [PASS] platform_decision_valid
+  [PASS] modules_decision_valid

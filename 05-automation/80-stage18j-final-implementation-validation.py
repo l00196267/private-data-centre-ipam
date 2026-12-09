@@ -13,6 +13,10 @@ Checks
     final evidence manifest hashes
   live READ-ONLY NetBox <-> Terraform <-> AWS reconciliation (MATCH, 0 writes; Stage 18I guards and collectors)
   no new infrastructure since the freeze (AWS counts and fingerprint, Terraform resources and state hash, NetBox change log)
+  Stage 18J-B0 authorised metadata-only presentation correction (no architecture change, no new infrastructure): the
+    since-freeze checks accept exactly that change - fingerprints equal to the Stage 18I fixture once the Name tag (and
+    the create/modify-complete lifecycle word) is set aside, the authorised live Names, a state that differs from 18I only
+    by the recorded apply of the reviewed plan, and only the listed 18J-B0 files changed with a metadata-only main.tf diff
   Terraform plan 0 add / 0 change / 0 destroy; T01-T10 canonical state; 18D / 18E / 18F regressions; offline tests
   P0 = 0 and audit scores unchanged
   hygiene: attribution, secrets, AWS identifiers, private paths, confidentiality, backup location; owner decisions on
@@ -94,6 +98,22 @@ EXPECTED_MATURITY = {"IPAM": 4, "DCIM": 3, "Routing Source of Truth": 3, "Operat
 ALLOWED_CHANGED_CODE = {"05-automation/80-stage18j-final-implementation-validation.py",
                         "05-automation/73-stage18h-plan-analysis.py", "05-automation/ipam_experiment_common.py",
                         "terraform/aws-vpc-ipam/README.md", "terraform/aws-vpc-ipam/TEARDOWN-CHECKLIST.md"}
+# Stage 18J-B0 (owner, 08 Dec 2026): authorised metadata-only presentation correction / no architecture change / no new
+# infrastructure (FINAL-IMPLEMENTATION-FREEZE.md §11). Pinned evidence and the only code it may have changed.
+B0 = {"plan_check": "07-testing/raw/stage18j/18jb0-plan-check-20261208T064947Z.json",
+      "apply": "07-testing/raw/stage18j/18jb0-apply-20261208T065207Z.json",
+      "verify": "07-testing/raw/stage18j/18jb0-verify-20261208T235335Z.json",
+      "audit": "07-testing/raw/stage18j/18jb0-netbox-realism-audit-20261209T000312Z.json"}
+B0_HOUSEKEEPING_CHECK = "terraform_backup_file_and_plans_removed_from_repository"   # recorded FAIL; see 18J-B0 doc §4
+B0_CHANGED_CODE = {"05-automation/81-stage18jb0-aws-naming-polish.py", "05-automation/82-stage18jb0-netbox-realism-audit.py",
+                   "05-automation/stage18i_reconcile.py", "05-automation/78-stage18i-hybrid-reconcile.py",
+                   "05-automation/test_stage18i.py", "terraform/aws-vpc-ipam/tests/root_contract.tftest.hcl"}
+B0_METADATA_TF = {"terraform/aws-vpc-ipam/main.tf"}
+# every added / removed line of the main.tf diff must be one of these (comment, blank, description, Name tag, the
+# region-code local that builds the Name); anything else fails the code-change check
+B0_TF_LINE_RX = [re.compile(p) for p in (r"^\s*(#.*)?$", r'^\s*description\s*=\s*"[^"]*"$',
+                                         r'^\s*tags\s*=\s*\{\s*Name\s*=\s*"[^"]*"\s*\}$', r"^\s*locals\s*\{$",
+                                         r"^\s*region_code\s*=\s*lookup\(.*\)$", r"^\s*\}$")]
 DECISIONS = {"HISTORICAL_GIT_HISTORY_DECISION": {"KEEP_HISTORY_UNCHANGED_DOCUMENTED", "REWRITE_IN_SEPARATE_AUTHORISED_STAGE"},
              "HISTORICAL_RAW_EVIDENCE_LOCAL_PATHS_DECISION": {"KEEP_IMMUTABLE_EXCLUDE_FROM_SUBMISSION",
                                                               "REDACTED_COPIES_FOR_SUBMISSION"}}
@@ -146,6 +166,14 @@ def git_cmd(args):
     """Git with stdout only: warnings on stderr (for example line-ending notices) must not be parsed as file names."""
     r = subprocess.run(["git", *args], cwd=PROJECT, capture_output=True, text=True, encoding="utf-8", errors="replace")
     return r.returncode, r.stdout or ""
+
+
+def metadata_only_tf_diff(rel):
+    """Stage 18J-B0: True when every line added or removed in `rel` since the freeze is metadata (B0_TF_LINE_RX)."""
+    _, d = git_cmd(["diff", "-U0", FREEZE_COMMIT, "--", rel])
+    changed = [ln[1:].rstrip("\r") for ln in d.splitlines() if ln[:1] in "+-" and not ln.startswith(("+++", "---"))]
+    bad = [ln for ln in changed if not any(rx.match(ln) for rx in B0_TF_LINE_RX)]
+    return bool(changed) and not bad, bad
 
 
 def sha256_file(p):
@@ -274,6 +302,9 @@ def main():
         all(a in fz for a in allowed) and all(n in fz for n in not_allowed)
     checks["historical_validators_documented"] = "77-stage18h-b-final-validation.py" in fz and \
         "historical validator" in fz.lower() and "valid for its original checkpoint" in fz
+    checks["freeze_records_18jb0_authorised_metadata_exception"] = all(s in fz for s in (
+        "Stage 18J-B0 metadata-only presentation correction", "authorised metadata-only presentation correction",
+        "no architecture change", "no new infrastructure", "pdc-ipam-euw1", "pdc-ipam-top-private", "pdc-ipam-euw1-private"))
     open_p1 = sorted(r["component"] for r in aud["gap_analysis"] if r["priority"] == "P1" and r["status"] in ("PARTIAL", "MISSING"))
     p1_rows = {name: next((l for l in fz.splitlines() if l.startswith("|") and name in l), "") for name in open_p1}
     det["p1_disposition"] = {k: [c for c in P1_CLASSES if c in v] for k, v in p1_rows.items()}
@@ -385,7 +416,31 @@ def main():
         lt["aws"]["regional_pool"] == ["10.100.0.0/20"] and lt["aws"]["regional_locale"] == "eu-west-1" and \
         lt["aws"]["project_allocations"] == [] and lt["aws"]["project_vpcs"] == 0
 
-    # ---- no new infrastructure since the freeze
+    # ---- Stage 18J-B0 authorised metadata-only presentation correction (pinned evidence)
+    B0M = load_module("b0_81", "81-stage18jb0-aws-naming-polish.py")
+    pc0, ap0, vf0, au0 = (rjson(B0[k]) for k in ("plan_check", "apply", "verify", "audit"))
+    b0_apply_failed = sorted(k for k, v in ap0["checks"].items() if not v)
+    nf_live, nf_fix = B0M.normalised_fingerprints(snap), B0M.fixture_normalised_fingerprints()
+    live_names = {"ipam": (ipam.get("tags") or {}).get("Name"), "top_level_pool": (top.get("tags") or {}).get("Name"),
+                  "regional_pool": (reg.get("tags") or {}).get("Name")}
+    det["stage_18jb0"] = {"evidence": B0, "plan_counts": pc0["plan"]["counts"], "plan_sha256": pc0["plan"]["sha256"],
+                          "applied_plan_sha256": ap0["applied_plan_sha256"], "apply_failed_checks": b0_apply_failed,
+                          "verify": vf0["result"], "netbox_audit": au0["result"],
+                          "cooling_model_inconsistent": au0["cooling"]["COOLING_MODEL_INCONSISTENT"],
+                          "live_names": live_names, "normalised_fingerprints_live": nf_live,
+                          "normalised_fingerprints_18i_fixture": nf_fix, "state_sha256_after_apply": ap0["state"]["sha256_after"]}
+    b0_ok = pc0["result"] == "PASS" and pc0["plan"]["counts"]["add"] == pc0["plan"]["counts"]["destroy"] == \
+        pc0["plan"]["counts"]["replace"] == 0 and pc0["plan"]["counts"]["change"] == 3 and \
+        ap0["applied_plan_sha256"] == pc0["plan"]["sha256"] and b0_apply_failed == [B0_HOUSEKEEPING_CHECK] and \
+        vf0["result"] == "PASS" and au0["result"] == "PASS" and au0["cooling"]["COOLING_MODEL_INCONSISTENT"] is False and \
+        au0["read_only_proof"]["netbox_write_requests"] == 0
+    checks["stage_18jb0_authorised_metadata_correction_evidence_pass"] = b0_ok and live_names == RC.EXPECTED_NAMES
+    b0_aws_only_names = live_names == RC.EXPECTED_NAMES and \
+        nf_live["aws_observed_excluding_name_sha256"] == nf_fix["aws_observed_excluding_name_sha256"]
+    b0_tf_only_names = b0_ok and \
+        nf_live["terraform_managed_excluding_name_sha256"] == nf_fix["terraform_managed_excluding_name_sha256"]
+
+    # ---- no new infrastructure since the freeze (the only accepted difference is the authorised 18J-B0 correction)
     rop = rjson(I18["readonly_proof"])
     i18_state = rjson(I18["state_protection"])
     det["since_freeze"] = {"aws_counts_freeze": rop["aws_counts_after"], "aws_counts_now": proof["aws_counts_after"],
@@ -393,11 +448,12 @@ def main():
                            "netbox_changelog_freeze": rop["netbox_changelog_after"],
                            "netbox_changelog_now": proof["netbox_changelog_after"],
                            "terraform_state_list": meta["terraform_state_list"]}
-    checks["no_new_aws_infrastructure_since_freeze"] = proof["aws_counts_after"] == rop["aws_counts_after"] and \
-        fps["aws_observed_sha256"] == fpx["aws_observed_sha256"]
-    checks["no_new_terraform_resources_since_freeze"] = lt["terraform"] == EXPECTED_TF_RESOURCES and \
-        fps["terraform_managed_state_sha256"] == fpx["terraform_managed_state_sha256"] and \
-        sp["state_sha256"] == i18_state["state_sha256"]
+    checks["no_new_aws_infrastructure_since_freeze"] = proof["aws_counts_after"] == rop["aws_counts_after"] and (
+        fps["aws_observed_sha256"] == fpx["aws_observed_sha256"] or b0_aws_only_names)
+    checks["no_new_terraform_resources_since_freeze"] = lt["terraform"] == EXPECTED_TF_RESOURCES and (
+        (fps["terraform_managed_state_sha256"] == fpx["terraform_managed_state_sha256"] and
+         sp["state_sha256"] == i18_state["state_sha256"]) or
+        (b0_tf_only_names and sp["state_sha256"] == ap0["state"]["sha256_after"]))
     dels = E.object_change_count(action="delete")
     det["since_freeze"]["netbox_deletes"] = dels
     checks["no_netbox_change_since_freeze"] = proof["netbox_changelog_after"] == rop["netbox_changelog_after"] and \
@@ -406,8 +462,13 @@ def main():
     _, new = git_cmd(["ls-files", "--others", "--exclude-standard", "--", "05-automation", "terraform"])
     code_changes = sorted(set(chg.split()) | set(new.split()))
     det["code_changes_since_freeze"] = code_changes
-    checks["no_new_infrastructure_or_netbox_code_after_freeze"] = set(code_changes) <= ALLOWED_CHANGED_CODE and \
-        not [f for f in code_changes if f.endswith((".tf", ".tfvars", ".yaml", ".yml"))]
+    tf_meta_ok, tf_meta_bad = metadata_only_tf_diff("terraform/aws-vpc-ipam/main.tf")
+    det["stage_18jb0"]["main_tf_metadata_only"] = {"ok": tf_meta_ok, "non_metadata_lines": tf_meta_bad}
+    b0_tf_changed = set(code_changes) & B0_METADATA_TF
+    checks["no_new_infrastructure_or_netbox_code_after_freeze"] = \
+        set(code_changes) <= (ALLOWED_CHANGED_CODE | B0_CHANGED_CODE | B0_METADATA_TF) and \
+        not [f for f in code_changes if f.endswith((".tf", ".tfvars", ".yaml", ".yml")) and f not in B0_METADATA_TF] and \
+        (not b0_tf_changed or (tf_meta_ok and b0_ok))
 
     # ---- T01-T10 canonical state (live, guarded)
     inv = E.invariants(E.load())

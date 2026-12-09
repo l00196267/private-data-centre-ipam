@@ -1,0 +1,2134 @@
+{
+  "checks": {
+    "cooling_model_consistent": true,
+    "guard_self_test_all_blocked": true,
+    "modules_decision_valid": true,
+    "netbox_changelog_unchanged": true,
+    "netbox_read_only_0_writes": true,
+    "no_aws_account_as_provider_object": true,
+    "no_unexpected_objects_in_intentionally_empty_domains": true,
+    "platform_decision_valid": true
+  },
+  "cooling": {
+    "COOLING_MODEL_INCONSISTENT": false,
+    "air_cooled_devices": 22,
+    "device_cooling_method": {
+      "None": 39,
+      "air": 22
+    },
+    "device_type_cooling_method": {
+      "None": 11,
+      "air": 2
+    },
+    "devices_by_cooling_method_and_role": [
+      [
+        "None",
+        "Core Switch",
+        2
+      ],
+      [
+        "None",
+        "DCI Router",
+        4
+      ],
+      [
+        "None",
+        "Hypervisor",
+        3
+      ],
+      [
+        "None",
+        "Optical Transport",
+        8
+      ],
+      [
+        "None",
+        "PDU",
+        18
+      ],
+      [
+        "None",
+        "Patch Panel",
+        2
+      ],
+      [
+        "None",
+        "Storage",
+        2
+      ],
+      [
+        "air",
+        "Console Server",
+        2
+      ],
+      [
+        "air",
+        "Hypervisor",
+        1
+      ],
+      [
+        "air",
+        "Management Switch",
+        2
+      ],
+      [
+        "air",
+        "Spine Switch",
+        2
+      ],
+      [
+        "air",
+        "Storage",
+        1
+      ],
+      [
+        "air",
+        "ToR Switch",
+        14
+      ]
+    ],
+    "feed_count": 18,
+    "feeds_per_rack": [
+      2
+    ],
+    "feeds_per_source": {
+      "DUB-DHB-CRAH-A": 9,
+      "DUB-DHB-CRAH-B": 9
+    },
+    "hybrid_cooled_devices": 0,
+    "intake_count": 0,
+    "intakes_outflows_absent_for_air_devices": true,
+    "liquid_cooled_devices": 0,
+    "liquid_or_hybrid": {
+      "device_types": [],
+      "devices": [],
+      "racks": [],
+      "sources": []
+    },
+    "missing_liquid_topology": [],
+    "outflow_count": 0,
+    "rack_cooling_capability": {
+      "None": 200
+    },
+    "rack_cooling_capacity_set": 0,
+    "rack_type_cooling_capability": {
+      "Standard 42U 19-inch": null
+    },
+    "racks_with_feeds": 9,
+    "source_count": 2,
+    "sources": [
+      {
+        "cooling_capacity": null,
+        "fluid_type": null,
+        "name": "DUB-DHB-CRAH-A",
+        "status": "active",
+        "type": "crah"
+      },
+      {
+        "cooling_capacity": null,
+        "fluid_type": null,
+        "name": "DUB-DHB-CRAH-B",
+        "status": "active",
+        "type": "crah"
+      }
+    ]
+  },
+  "deliberate_environment_labels": [
+    {
+      "count": 1,
+      "domain": "Prefixes",
+      "examples": [
+        "10.20.20.0/24"
+      ],
+      "match": "Development",
+      "sample_text": "Development compute network"
+    },
+    {
+      "count": 1,
+      "domain": "VLANs",
+      "examples": [
+        "DEV"
+      ],
+      "match": "DEV",
+      "sample_text": "Development compute network"
+    },
+    {
+      "count": 1,
+      "domain": "Prefix / VLAN roles",
+      "examples": [
+        "Compute"
+      ],
+      "match": "development",
+      "sample_text": "Production, development and test compute networks"
+    }
+  ],
+  "domains": [
+    {
+      "count": 54,
+      "decision": "IN_SCOPE",
+      "domain": "Prefixes",
+      "endpoint": "ipam/prefixes/",
+      "group": "IPAM",
+      "naming": {
+        "ambiguous_shared_descriptions": [],
+        "blank": 0,
+        "blank_is_operational_gap": false,
+        "case_classes": {},
+        "cloud_mentions": 1,
+        "deliberate_environment_labels": [
+          {
+            "count": 1,
+            "distinct_texts": 1,
+            "examples": [
+              "10.20.20.0/24"
+            ],
+            "match": "Development",
+            "sample_text": "Development compute network"
+          }
+        ],
+        "development_only_wording": [
+          {
+            "count": 1,
+            "distinct_texts": 1,
+            "examples": [
+              "10.20.20.0/24"
+            ],
+            "match": "Development",
+            "sample_text": "Development compute network"
+          }
+        ],
+        "employer_style_wording": [],
+        "field": "prefix",
+        "name_shape_count": 0,
+        "name_shapes_top": [],
+        "named": 54,
+        "temporary_or_debug_wording": []
+      },
+      "naming_quality": "GOOD",
+      "purpose": "private-DC address hierarchy, T01-T10 target prefix and the hybrid reservation"
+    },
+    {
+      "count": 10,
+      "decision": "IN_SCOPE",
+      "domain": "IP ranges",
+      "endpoint": "ipam/ip-ranges/",
+      "group": "IPAM",
+      "naming": {
+        "ambiguous_shared_descriptions": [],
+        "blank": 0,
+        "blank_is_operational_gap": false,
+        "case_classes": {},
+        "cloud_mentions": 0,
+        "deliberate_environment_labels": [],
+        "development_only_wording": [],
+        "employer_style_wording": [],
+        "field": "start_address",
+        "name_shape_count": 0,
+        "name_shapes_top": [],
+        "named": 10,
+        "temporary_or_debug_wording": []
+      },
+      "naming_quality": "GOOD",
+      "purpose": "reserved / DHCP-style ranges inside governed prefixes"
+    },
+    {
+      "count": 221,
+      "decision": "IN_SCOPE",
+      "domain": "IP addresses",
+      "endpoint": "ipam/ip-addresses/",
+      "group": "IPAM",
+      "naming": {
+        "ambiguous_shared_descriptions": [],
+        "blank": 0,
+        "blank_is_operational_gap": false,
+        "case_classes": {},
+        "cloud_mentions": 0,
+        "deliberate_environment_labels": [],
+        "development_only_wording": [],
+        "employer_style_wording": [],
+        "field": "address",
+        "name_shape_count": 0,
+        "name_shapes_top": [],
+        "named": 221,
+        "temporary_or_debug_wording": []
+      },
+      "naming_quality": "GOOD",
+      "purpose": "canonical T01-T10 address set, OOB management and fabric addressing"
+    },
+    {
+      "count": 10,
+      "decision": "IN_SCOPE",
+      "domain": "VLANs",
+      "endpoint": "ipam/vlans/",
+      "group": "IPAM",
+      "naming": {
+        "ambiguous_shared_descriptions": [],
+        "blank": 0,
+        "blank_is_operational_gap": false,
+        "case_classes": {
+          "UPPER": 10
+        },
+        "cloud_mentions": 0,
+        "deliberate_environment_labels": [
+          {
+            "count": 1,
+            "distinct_texts": 1,
+            "examples": [
+              "DEV"
+            ],
+            "match": "DEV",
+            "sample_text": "Development compute network"
+          }
+        ],
+        "development_only_wording": [
+          {
+            "count": 1,
+            "distinct_texts": 1,
+            "examples": [
+              "DEV"
+            ],
+            "match": "DEV",
+            "sample_text": "Development compute network"
+          }
+        ],
+        "employer_style_wording": [],
+        "field": "name",
+        "name_shape_count": 2,
+        "name_shapes_top": [
+          [
+            "A",
+            6
+          ],
+          [
+            "A-A",
+            4
+          ]
+        ],
+        "named": 10,
+        "temporary_or_debug_wording": []
+      },
+      "naming_quality": "GOOD",
+      "purpose": "layer-2 segments of the simulated DC"
+    },
+    {
+      "count": 1,
+      "decision": "IN_SCOPE",
+      "domain": "VLAN groups",
+      "endpoint": "ipam/vlan-groups/",
+      "group": "IPAM",
+      "naming": {
+        "ambiguous_shared_descriptions": [],
+        "blank": 0,
+        "blank_is_operational_gap": false,
+        "case_classes": {
+          "Mixed": 1
+        },
+        "cloud_mentions": 0,
+        "deliberate_environment_labels": [],
+        "development_only_wording": [],
+        "employer_style_wording": [],
+        "field": "name",
+        "name_shape_count": 1,
+        "name_shapes_top": [
+          [
+            "A Aa A Aa",
+            1
+          ]
+        ],
+        "named": 1,
+        "temporary_or_debug_wording": []
+      },
+      "naming_quality": "GOOD",
+      "purpose": "VLAN scoping"
+    },
+    {
+      "count": 1,
+      "decision": "IN_SCOPE",
+      "domain": "VRFs",
+      "endpoint": "ipam/vrfs/",
+      "group": "IPAM",
+      "naming": {
+        "ambiguous_shared_descriptions": [],
+        "blank": 0,
+        "blank_is_operational_gap": false,
+        "case_classes": {
+          "UPPER": 1
+        },
+        "cloud_mentions": 0,
+        "deliberate_environment_labels": [],
+        "development_only_wording": [],
+        "employer_style_wording": [],
+        "field": "name",
+        "name_shape_count": 1,
+        "name_shapes_top": [
+          [
+            "A-A-A",
+            1
+          ]
+        ],
+        "named": 1,
+        "temporary_or_debug_wording": []
+      },
+      "naming_quality": "GOOD",
+      "purpose": "routing / tenancy separation of address space"
+    },
+    {
+      "count": 16,
+      "decision": "IN_SCOPE",
+      "domain": "ASNs",
+      "endpoint": "ipam/asns/",
+      "group": "IPAM",
+      "naming": {
+        "ambiguous_shared_descriptions": [],
+        "blank": 0,
+        "blank_is_operational_gap": false,
+        "case_classes": {},
+        "cloud_mentions": 0,
+        "deliberate_environment_labels": [],
+        "development_only_wording": [],
+        "employer_style_wording": [],
+        "field": "asn",
+        "name_shape_count": 0,
+        "name_shapes_top": [],
+        "named": 16,
+        "temporary_or_debug_wording": []
+      },
+      "naming_quality": "GOOD",
+      "purpose": "BGP autonomous systems of the brick-based Clos fabric"
+    },
+    {
+      "count": 1,
+      "decision": "IN_SCOPE",
+      "domain": "Aggregates",
+      "endpoint": "ipam/aggregates/",
+      "group": "IPAM",
+      "naming": {
+        "ambiguous_shared_descriptions": [],
+        "blank": 0,
+        "blank_is_operational_gap": false,
+        "case_classes": {},
+        "cloud_mentions": 0,
+        "deliberate_environment_labels": [],
+        "development_only_wording": [],
+        "employer_style_wording": [],
+        "field": "prefix",
+        "name_shape_count": 0,
+        "name_shapes_top": [],
+        "named": 1,
+        "temporary_or_debug_wording": []
+      },
+      "naming_quality": "GOOD",
+      "purpose": "top-level private RFC 1918 allocations"
+    },
+    {
+      "count": 2,
+      "decision": "IN_SCOPE",
+      "domain": "RIRs",
+      "endpoint": "ipam/rirs/",
+      "group": "IPAM",
+      "naming": {
+        "ambiguous_shared_descriptions": [],
+        "blank": 0,
+        "blank_is_operational_gap": false,
+        "case_classes": {
+          "Mixed": 1,
+          "UPPER": 1
+        },
+        "cloud_mentions": 0,
+        "deliberate_environment_labels": [],
+        "development_only_wording": [],
+        "employer_style_wording": [],
+        "field": "name",
+        "name_shape_count": 2,
+        "name_shapes_top": [
+          [
+            "A 9",
+            1
+          ],
+          [
+            "A 9 Aa A",
+            1
+          ]
+        ],
+        "named": 2,
+        "temporary_or_debug_wording": []
+      },
+      "naming_quality": "GOOD",
+      "purpose": "aggregate authority (RFC 1918)"
+    },
+    {
+      "count": 10,
+      "decision": "IN_SCOPE",
+      "domain": "Prefix / VLAN roles",
+      "endpoint": "ipam/roles/",
+      "group": "IPAM",
+      "naming": {
+        "ambiguous_shared_descriptions": [],
+        "blank": 0,
+        "blank_is_operational_gap": false,
+        "case_classes": {
+          "Mixed": 9,
+          "UPPER": 1
+        },
+        "cloud_mentions": 1,
+        "deliberate_environment_labels": [
+          {
+            "count": 1,
+            "distinct_texts": 1,
+            "examples": [
+              "Compute"
+            ],
+            "match": "development",
+            "sample_text": "Production, development and test compute networks"
+          }
+        ],
+        "development_only_wording": [
+          {
+            "count": 1,
+            "distinct_texts": 1,
+            "examples": [
+              "Compute"
+            ],
+            "match": "development",
+            "sample_text": "Production, development and test compute networks"
+          }
+        ],
+        "employer_style_wording": [],
+        "field": "name",
+        "name_shape_count": 4,
+        "name_shapes_top": [
+          [
+            "Aa",
+            4
+          ],
+          [
+            "Aa Aa",
+            3
+          ],
+          [
+            "Aa-A Aa",
+            2
+          ],
+          [
+            "A",
+            1
+          ]
+        ],
+        "named": 10,
+        "temporary_or_debug_wording": []
+      },
+      "naming_quality": "GOOD",
+      "purpose": "functional role of prefixes (management, fabric, hybrid cloud ...)"
+    },
+    {
+      "count": 2,
+      "decision": "IN_SCOPE",
+      "domain": "Sites",
+      "endpoint": "dcim/sites/",
+      "group": "DCIM",
+      "naming": {
+        "ambiguous_shared_descriptions": [],
+        "blank": 0,
+        "blank_is_operational_gap": false,
+        "case_classes": {
+          "Mixed": 2
+        },
+        "cloud_mentions": 0,
+        "deliberate_environment_labels": [],
+        "development_only_wording": [],
+        "employer_style_wording": [],
+        "field": "name",
+        "name_shape_count": 2,
+        "name_shapes_top": [
+          [
+            "Aa Aa Aa Aa",
+            1
+          ],
+          [
+            "A Aa Aa Aa",
+            1
+          ]
+        ],
+        "named": 2,
+        "temporary_or_debug_wording": []
+      },
+      "naming_quality": "GOOD",
+      "purpose": "the simulated private data centre site(s)"
+    },
+    {
+      "count": 2,
+      "decision": "IN_SCOPE",
+      "domain": "Locations",
+      "endpoint": "dcim/locations/",
+      "group": "DCIM",
+      "naming": {
+        "ambiguous_shared_descriptions": [],
+        "blank": 0,
+        "blank_is_operational_gap": false,
+        "case_classes": {
+          "Mixed": 2
+        },
+        "cloud_mentions": 0,
+        "deliberate_environment_labels": [],
+        "development_only_wording": [],
+        "employer_style_wording": [],
+        "field": "name",
+        "name_shape_count": 1,
+        "name_shapes_top": [
+          [
+            "Aa Aa A",
+            2
+          ]
+        ],
+        "named": 2,
+        "temporary_or_debug_wording": []
+      },
+      "naming_quality": "GOOD",
+      "purpose": "data halls inside the site"
+    },
+    {
+      "count": 20,
+      "decision": "IN_SCOPE",
+      "domain": "Rack groups",
+      "endpoint": "dcim/rack-groups/",
+      "group": "DCIM",
+      "naming": {
+        "ambiguous_shared_descriptions": [
+          {
+            "description": "Automated rack row in Data Hall A for the simulated DUB-SOUTH private data centre.",
+            "objects": [
+              "Row A03",
+              "Row A04",
+              "Row A05",
+              "Row A06",
+              "Row A07",
+              "Row A08",
+              "Row A09",
+              "Row A10"
+            ]
+          },
+          {
+            "description": "Automated rack row in Data Hall B for the simulated DUB-SOUTH private data centre.",
+            "objects": [
+              "Row B03",
+              "Row B04",
+              "Row B05",
+              "Row B06",
+              "Row B07",
+              "Row B08",
+              "Row B09",
+              "Row B10"
+            ]
+          }
+        ],
+        "blank": 0,
+        "blank_is_operational_gap": false,
+        "case_classes": {
+          "Mixed": 20
+        },
+        "cloud_mentions": 1,
+        "deliberate_environment_labels": [],
+        "development_only_wording": [],
+        "employer_style_wording": [
+          {
+            "count": 1,
+            "distinct_texts": 1,
+            "examples": [
+              "Row A01"
+            ],
+            "match": "AWS-inspired",
+            "sample_text": "Primary rack row in Data Hall A containing network, compute, storage and infrastructure racks."
+          }
+        ],
+        "field": "name",
+        "name_shape_count": 1,
+        "name_shapes_top": [
+          [
+            "Aa A9",
+            20
+          ]
+        ],
+        "named": 20,
+        "temporary_or_debug_wording": []
+      },
+      "naming_quality": "RECOMMENDATIONS",
+      "purpose": "rack rows / groupings"
+    },
+    {
+      "count": 200,
+      "decision": "IN_SCOPE",
+      "domain": "Racks",
+      "endpoint": "dcim/racks/",
+      "group": "DCIM",
+      "naming": {
+        "ambiguous_shared_descriptions": [],
+        "blank": 0,
+        "blank_is_operational_gap": false,
+        "case_classes": {
+          "UPPER": 200
+        },
+        "cloud_mentions": 197,
+        "deliberate_environment_labels": [],
+        "development_only_wording": [],
+        "employer_style_wording": [
+          {
+            "count": 197,
+            "distinct_texts": 4,
+            "examples": [
+              "DUB-A01-R03",
+              "DUB-A01-R04",
+              "DUB-A01-R05"
+            ],
+            "match": "AWS-inspired",
+            "sample_text": "Compute rack created automatically for the simulated DUB-SOUTH AWS-inspired private cloud."
+          }
+        ],
+        "field": "name",
+        "name_shape_count": 1,
+        "name_shapes_top": [
+          [
+            "A-A9-A9",
+            200
+          ]
+        ],
+        "named": 200,
+        "temporary_or_debug_wording": []
+      },
+      "naming_quality": "RECOMMENDATIONS",
+      "purpose": "cabinets of the data halls (BRK-B01 fabric racks DUB-B01-R01..R09)"
+    },
+    {
+      "count": 1,
+      "decision": "IN_SCOPE",
+      "domain": "Rack types",
+      "endpoint": "dcim/rack-types/",
+      "group": "DCIM",
+      "naming": {
+        "ambiguous_shared_descriptions": [],
+        "blank": 0,
+        "blank_is_operational_gap": false,
+        "case_classes": {},
+        "cloud_mentions": 0,
+        "deliberate_environment_labels": [],
+        "development_only_wording": [],
+        "employer_style_wording": [],
+        "field": "model",
+        "name_shape_count": 0,
+        "name_shapes_top": [],
+        "named": 1,
+        "temporary_or_debug_wording": []
+      },
+      "naming_quality": "GOOD",
+      "purpose": "shared cabinet model"
+    },
+    {
+      "count": 5,
+      "decision": "IN_SCOPE",
+      "domain": "Rack roles",
+      "endpoint": "dcim/rack-roles/",
+      "group": "DCIM",
+      "naming": {
+        "ambiguous_shared_descriptions": [],
+        "blank": 0,
+        "blank_is_operational_gap": false,
+        "case_classes": {
+          "Mixed": 5
+        },
+        "cloud_mentions": 0,
+        "deliberate_environment_labels": [],
+        "development_only_wording": [],
+        "employer_style_wording": [],
+        "field": "name",
+        "name_shape_count": 2,
+        "name_shapes_top": [
+          [
+            "Aa",
+            4
+          ],
+          [
+            "Aa Aa",
+            1
+          ]
+        ],
+        "named": 5,
+        "temporary_or_debug_wording": []
+      },
+      "naming_quality": "GOOD",
+      "purpose": "functional rack role"
+    },
+    {
+      "count": 0,
+      "decision": "INTENTIONALLY_EMPTY",
+      "domain": "Rack reservations",
+      "endpoint": "dcim/rack-reservations/",
+      "group": "DCIM",
+      "naming": {
+        "ambiguous_shared_descriptions": [],
+        "blank": 0,
+        "blank_is_operational_gap": false,
+        "case_classes": {},
+        "cloud_mentions": 0,
+        "deliberate_environment_labels": [],
+        "development_only_wording": [],
+        "employer_style_wording": [],
+        "field": "name",
+        "name_shape_count": 0,
+        "name_shapes_top": [],
+        "named": 0,
+        "temporary_or_debug_wording": []
+      },
+      "naming_quality": "N/A (empty)",
+      "purpose": "planned future installations"
+    },
+    {
+      "count": 61,
+      "decision": "IN_SCOPE",
+      "domain": "Devices",
+      "endpoint": "dcim/devices/",
+      "group": "DCIM",
+      "naming": {
+        "ambiguous_shared_descriptions": [],
+        "blank": 0,
+        "blank_is_operational_gap": false,
+        "case_classes": {
+          "UPPER": 2,
+          "lower": 59
+        },
+        "cloud_mentions": 0,
+        "deliberate_environment_labels": [],
+        "development_only_wording": [],
+        "employer_style_wording": [],
+        "field": "name",
+        "name_shape_count": 10,
+        "name_shapes_top": [
+          [
+            "a-a9-a9-a-a",
+            34
+          ],
+          [
+            "a-a-a-a",
+            6
+          ],
+          [
+            "a-9",
+            5
+          ],
+          [
+            "a-a-a",
+            4
+          ],
+          [
+            "a-a-9",
+            2
+          ],
+          [
+            "a-a9-a9-a-a-a",
+            2
+          ]
+        ],
+        "named": 61,
+        "temporary_or_debug_wording": []
+      },
+      "naming_quality": "GOOD",
+      "purpose": "fabric switches, OOB / console plane, PDUs, simulated DCI and optical transport"
+    },
+    {
+      "count": 14,
+      "decision": "IN_SCOPE",
+      "domain": "Device roles",
+      "endpoint": "dcim/device-roles/",
+      "group": "DCIM",
+      "naming": {
+        "ambiguous_shared_descriptions": [],
+        "blank": 0,
+        "blank_is_operational_gap": false,
+        "case_classes": {
+          "Mixed": 13,
+          "UPPER": 1
+        },
+        "cloud_mentions": 0,
+        "deliberate_environment_labels": [],
+        "development_only_wording": [],
+        "employer_style_wording": [],
+        "field": "name",
+        "name_shape_count": 5,
+        "name_shapes_top": [
+          [
+            "Aa Aa",
+            8
+          ],
+          [
+            "Aa",
+            3
+          ],
+          [
+            "A Aa",
+            1
+          ],
+          [
+            "A",
+            1
+          ],
+          [
+            "AaA Aa",
+            1
+          ]
+        ],
+        "named": 14,
+        "temporary_or_debug_wording": []
+      },
+      "naming_quality": "GOOD",
+      "purpose": "spine / ToR / OOB / console / PDU / DCI roles"
+    },
+    {
+      "count": 13,
+      "decision": "IN_SCOPE",
+      "domain": "Device types",
+      "endpoint": "dcim/device-types/",
+      "group": "DCIM",
+      "naming": {
+        "ambiguous_shared_descriptions": [],
+        "blank": 0,
+        "blank_is_operational_gap": false,
+        "case_classes": {},
+        "cloud_mentions": 1,
+        "deliberate_environment_labels": [],
+        "development_only_wording": [],
+        "employer_style_wording": [
+          {
+            "count": 1,
+            "distinct_texts": 1,
+            "examples": [
+              "Nexus 9364C"
+            ],
+            "match": "AWS-inspired",
+            "sample_text": "Network device type used by the simulated AWS-inspired private data centre fabric."
+          }
+        ],
+        "field": "model",
+        "name_shape_count": 0,
+        "name_shapes_top": [],
+        "named": 13,
+        "temporary_or_debug_wording": []
+      },
+      "naming_quality": "RECOMMENDATIONS",
+      "purpose": "hardware models of the modelled devices"
+    },
+    {
+      "count": 3,
+      "decision": "IN_SCOPE",
+      "domain": "Manufacturers",
+      "endpoint": "dcim/manufacturers/",
+      "group": "DCIM",
+      "naming": {
+        "ambiguous_shared_descriptions": [],
+        "blank": 0,
+        "blank_is_operational_gap": false,
+        "case_classes": {
+          "Mixed": 3
+        },
+        "cloud_mentions": 0,
+        "deliberate_environment_labels": [],
+        "development_only_wording": [],
+        "employer_style_wording": [],
+        "field": "name",
+        "name_shape_count": 2,
+        "name_shapes_top": [
+          [
+            "Aa Aa",
+            2
+          ],
+          [
+            "Aa",
+            1
+          ]
+        ],
+        "named": 3,
+        "temporary_or_debug_wording": []
+      },
+      "naming_quality": "GOOD",
+      "purpose": "hardware vendors of the modelled device types"
+    },
+    {
+      "count": 1,
+      "decision": "IN_SCOPE",
+      "domain": "Platforms",
+      "endpoint": "dcim/platforms/",
+      "group": "DCIM",
+      "naming": {
+        "ambiguous_shared_descriptions": [],
+        "blank": 0,
+        "blank_is_operational_gap": false,
+        "case_classes": {
+          "Mixed": 1
+        },
+        "cloud_mentions": 0,
+        "deliberate_environment_labels": [],
+        "development_only_wording": [],
+        "employer_style_wording": [],
+        "field": "name",
+        "name_shape_count": 1,
+        "name_shapes_top": [
+          [
+            "Aa A-A",
+            1
+          ]
+        ],
+        "named": 1,
+        "temporary_or_debug_wording": []
+      },
+      "naming_quality": "GOOD",
+      "purpose": "network operating systems of the modelled devices"
+    },
+    {
+      "count": 1009,
+      "decision": "IN_SCOPE",
+      "domain": "Interfaces",
+      "endpoint": "dcim/interfaces/",
+      "group": "DCIM",
+      "naming": {
+        "ambiguous_shared_descriptions": [],
+        "blank": 0,
+        "blank_is_operational_gap": false,
+        "case_classes": {
+          "Mixed": 952,
+          "lower": 57
+        },
+        "cloud_mentions": 0,
+        "deliberate_environment_labels": [],
+        "development_only_wording": [],
+        "employer_style_wording": [],
+        "field": "name",
+        "name_shape_count": 6,
+        "name_shapes_top": [
+          [
+            "Aa9/9",
+            888
+          ],
+          [
+            "AaAa9/9/9",
+            48
+          ],
+          [
+            "a9",
+            29
+          ],
+          [
+            "a-9",
+            20
+          ],
+          [
+            "Aa9",
+            16
+          ],
+          [
+            "a9-9/9/9",
+            8
+          ]
+        ],
+        "named": 1009,
+        "temporary_or_debug_wording": []
+      },
+      "naming_quality": "GOOD",
+      "purpose": "physical / management interfaces used by cabling and addressing"
+    },
+    {
+      "count": 40,
+      "decision": "IN_SCOPE",
+      "domain": "Front ports",
+      "endpoint": "dcim/front-ports/",
+      "group": "DCIM",
+      "naming": {
+        "ambiguous_shared_descriptions": [],
+        "blank": 0,
+        "blank_is_operational_gap": false,
+        "case_classes": {
+          "UPPER": 40
+        },
+        "cloud_mentions": 0,
+        "deliberate_environment_labels": [],
+        "development_only_wording": [],
+        "employer_style_wording": [],
+        "field": "name",
+        "name_shape_count": 2,
+        "name_shapes_top": [
+          [
+            "A-9",
+            24
+          ],
+          [
+            "A-A-9",
+            16
+          ]
+        ],
+        "named": 40,
+        "temporary_or_debug_wording": []
+      },
+      "naming_quality": "GOOD",
+      "purpose": "patch-panel front ports (Stage 18F physical media)"
+    },
+    {
+      "count": 6,
+      "decision": "IN_SCOPE",
+      "domain": "Rear ports",
+      "endpoint": "dcim/rear-ports/",
+      "group": "DCIM",
+      "naming": {
+        "ambiguous_shared_descriptions": [],
+        "blank": 0,
+        "blank_is_operational_gap": false,
+        "case_classes": {
+          "UPPER": 6
+        },
+        "cloud_mentions": 0,
+        "deliberate_environment_labels": [],
+        "development_only_wording": [],
+        "employer_style_wording": [],
+        "field": "name",
+        "name_shape_count": 2,
+        "name_shapes_top": [
+          [
+            "A",
+            4
+          ],
+          [
+            "A-9",
+            2
+          ]
+        ],
+        "named": 6,
+        "temporary_or_debug_wording": []
+      },
+      "naming_quality": "GOOD",
+      "purpose": "patch-panel rear / MPO trunk ports (Stage 18F)"
+    },
+    {
+      "count": 140,
+      "decision": "IN_SCOPE",
+      "domain": "Cables",
+      "endpoint": "dcim/cables/",
+      "group": "DCIM",
+      "naming": {
+        "ambiguous_shared_descriptions": [],
+        "blank": 0,
+        "blank_is_operational_gap": false,
+        "case_classes": {},
+        "cloud_mentions": 0,
+        "deliberate_environment_labels": [],
+        "development_only_wording": [],
+        "employer_style_wording": [],
+        "field": "label",
+        "name_shape_count": 0,
+        "name_shapes_top": [],
+        "named": 140,
+        "temporary_or_debug_wording": []
+      },
+      "naming_quality": "GOOD",
+      "purpose": "physical connectivity (fabric, OOB, console, power, DCI)"
+    },
+    {
+      "count": 23,
+      "decision": "IN_SCOPE",
+      "domain": "Inventory items",
+      "endpoint": "dcim/inventory-items/",
+      "group": "DCIM",
+      "naming": {
+        "ambiguous_shared_descriptions": [],
+        "blank": 0,
+        "blank_is_operational_gap": false,
+        "case_classes": {
+          "Mixed": 13,
+          "UPPER": 10
+        },
+        "cloud_mentions": 0,
+        "deliberate_environment_labels": [],
+        "development_only_wording": [],
+        "employer_style_wording": [],
+        "field": "name",
+        "name_shape_count": 7,
+        "name_shapes_top": [
+          [
+            "A-a-9",
+            8
+          ],
+          [
+            "A-A9",
+            4
+          ],
+          [
+            "A-9",
+            4
+          ],
+          [
+            "A-a9-9/9/9",
+            4
+          ],
+          [
+            "A-A9-A9",
+            1
+          ],
+          [
+            "A-9-A9",
+            1
+          ]
+        ],
+        "named": 23,
+        "temporary_or_debug_wording": []
+      },
+      "naming_quality": "GOOD",
+      "purpose": "pluggable optics (Stage 18F)"
+    },
+    {
+      "count": 0,
+      "decision": "INTENTIONALLY_EMPTY",
+      "domain": "Modules",
+      "endpoint": "dcim/modules/",
+      "group": "DCIM",
+      "naming": {
+        "ambiguous_shared_descriptions": [],
+        "blank": 0,
+        "blank_is_operational_gap": false,
+        "case_classes": {},
+        "cloud_mentions": 0,
+        "deliberate_environment_labels": [],
+        "development_only_wording": [],
+        "employer_style_wording": [],
+        "field": "name",
+        "name_shape_count": 0,
+        "name_shapes_top": [],
+        "named": 0,
+        "temporary_or_debug_wording": []
+      },
+      "naming_quality": "N/A (empty)",
+      "purpose": "field-replaceable modules installed in module bays"
+    },
+    {
+      "count": 0,
+      "decision": "INTENTIONALLY_EMPTY",
+      "domain": "Module bays",
+      "endpoint": "dcim/module-bays/",
+      "group": "DCIM",
+      "naming": {
+        "ambiguous_shared_descriptions": [],
+        "blank": 0,
+        "blank_is_operational_gap": false,
+        "case_classes": {},
+        "cloud_mentions": 0,
+        "deliberate_environment_labels": [],
+        "development_only_wording": [],
+        "employer_style_wording": [],
+        "field": "name",
+        "name_shape_count": 0,
+        "name_shapes_top": [],
+        "named": 0,
+        "temporary_or_debug_wording": []
+      },
+      "naming_quality": "N/A (empty)",
+      "purpose": "chassis slots for modules"
+    },
+    {
+      "count": 0,
+      "decision": "INTENTIONALLY_EMPTY",
+      "domain": "Module types",
+      "endpoint": "dcim/module-types/",
+      "group": "DCIM",
+      "naming": {
+        "ambiguous_shared_descriptions": [],
+        "blank": 0,
+        "blank_is_operational_gap": false,
+        "case_classes": {},
+        "cloud_mentions": 0,
+        "deliberate_environment_labels": [],
+        "development_only_wording": [],
+        "employer_style_wording": [],
+        "field": "model",
+        "name_shape_count": 0,
+        "name_shapes_top": [],
+        "named": 0,
+        "temporary_or_debug_wording": []
+      },
+      "naming_quality": "N/A (empty)",
+      "purpose": "module hardware models"
+    },
+    {
+      "count": 0,
+      "decision": "OPTIONAL_FUTURE_DETAIL",
+      "domain": "MAC addresses",
+      "endpoint": "dcim/mac-addresses/",
+      "group": "DCIM",
+      "naming": {
+        "ambiguous_shared_descriptions": [],
+        "blank": 0,
+        "blank_is_operational_gap": false,
+        "case_classes": {},
+        "cloud_mentions": 0,
+        "deliberate_environment_labels": [],
+        "development_only_wording": [],
+        "employer_style_wording": [],
+        "field": "mac_address",
+        "name_shape_count": 0,
+        "name_shapes_top": [],
+        "named": 0,
+        "temporary_or_debug_wording": []
+      },
+      "naming_quality": "N/A (empty)",
+      "purpose": "explicit layer-2 identity of interfaces"
+    },
+    {
+      "count": 2,
+      "decision": "IN_SCOPE",
+      "domain": "Power panels",
+      "endpoint": "dcim/power-panels/",
+      "group": "Power",
+      "naming": {
+        "ambiguous_shared_descriptions": [],
+        "blank": 0,
+        "blank_is_operational_gap": false,
+        "case_classes": {
+          "UPPER": 2
+        },
+        "cloud_mentions": 0,
+        "deliberate_environment_labels": [],
+        "development_only_wording": [],
+        "employer_style_wording": [],
+        "field": "name",
+        "name_shape_count": 1,
+        "name_shapes_top": [
+          [
+            "A-A-A-A",
+            2
+          ]
+        ],
+        "named": 2,
+        "temporary_or_debug_wording": []
+      },
+      "naming_quality": "GOOD",
+      "purpose": "A/B power distribution (Stage 18C-3)"
+    },
+    {
+      "count": 18,
+      "decision": "IN_SCOPE",
+      "domain": "Power feeds",
+      "endpoint": "dcim/power-feeds/",
+      "group": "Power",
+      "naming": {
+        "ambiguous_shared_descriptions": [],
+        "blank": 0,
+        "blank_is_operational_gap": false,
+        "case_classes": {
+          "UPPER": 18
+        },
+        "cloud_mentions": 0,
+        "deliberate_environment_labels": [],
+        "development_only_wording": [],
+        "employer_style_wording": [],
+        "field": "name",
+        "name_shape_count": 1,
+        "name_shapes_top": [
+          [
+            "A-A9-A9-A-A",
+            18
+          ]
+        ],
+        "named": 18,
+        "temporary_or_debug_wording": []
+      },
+      "naming_quality": "GOOD",
+      "purpose": "rack power feeds per domain (Stage 18C-3)"
+    },
+    {
+      "count": 62,
+      "decision": "IN_SCOPE",
+      "domain": "Power ports",
+      "endpoint": "dcim/power-ports/",
+      "group": "Power",
+      "naming": {
+        "ambiguous_shared_descriptions": [],
+        "blank": 0,
+        "blank_is_operational_gap": false,
+        "case_classes": {
+          "Mixed": 18,
+          "UPPER": 44
+        },
+        "cloud_mentions": 0,
+        "deliberate_environment_labels": [],
+        "development_only_wording": [],
+        "employer_style_wording": [],
+        "field": "name",
+        "name_shape_count": 2,
+        "name_shapes_top": [
+          [
+            "A9",
+            44
+          ],
+          [
+            "Aa",
+            18
+          ]
+        ],
+        "named": 62,
+        "temporary_or_debug_wording": []
+      },
+      "naming_quality": "GOOD",
+      "purpose": "device PSU inlets"
+    },
+    {
+      "count": 216,
+      "decision": "IN_SCOPE",
+      "domain": "Power outlets",
+      "endpoint": "dcim/power-outlets/",
+      "group": "Power",
+      "naming": {
+        "ambiguous_shared_descriptions": [],
+        "blank": 0,
+        "blank_is_operational_gap": false,
+        "case_classes": {
+          "Mixed": 216
+        },
+        "cloud_mentions": 0,
+        "deliberate_environment_labels": [],
+        "development_only_wording": [],
+        "employer_style_wording": [],
+        "field": "name",
+        "name_shape_count": 1,
+        "name_shapes_top": [
+          [
+            "Aa 9",
+            216
+          ]
+        ],
+        "named": 216,
+        "temporary_or_debug_wording": []
+      },
+      "naming_quality": "GOOD",
+      "purpose": "PDU outlets"
+    },
+    {
+      "count": 2,
+      "decision": "IN_SCOPE",
+      "domain": "Cooling sources",
+      "endpoint": "dcim/cooling-sources/",
+      "group": "Cooling",
+      "naming": {
+        "ambiguous_shared_descriptions": [],
+        "blank": 0,
+        "blank_is_operational_gap": false,
+        "case_classes": {
+          "UPPER": 2
+        },
+        "cloud_mentions": 0,
+        "deliberate_environment_labels": [],
+        "development_only_wording": [],
+        "employer_style_wording": [],
+        "field": "name",
+        "name_shape_count": 1,
+        "name_shapes_top": [
+          [
+            "A-A-A-A",
+            2
+          ]
+        ],
+        "named": 2,
+        "temporary_or_debug_wording": []
+      },
+      "naming_quality": "GOOD",
+      "purpose": "air-handling units of the data hall (Stage 18C-5)"
+    },
+    {
+      "count": 18,
+      "decision": "IN_SCOPE",
+      "domain": "Cooling feeds",
+      "endpoint": "dcim/cooling-feeds/",
+      "group": "Cooling",
+      "naming": {
+        "ambiguous_shared_descriptions": [],
+        "blank": 0,
+        "blank_is_operational_gap": false,
+        "case_classes": {
+          "UPPER": 18
+        },
+        "cloud_mentions": 0,
+        "deliberate_environment_labels": [],
+        "development_only_wording": [],
+        "employer_style_wording": [],
+        "field": "name",
+        "name_shape_count": 1,
+        "name_shapes_top": [
+          [
+            "A-A9-A9-A-A",
+            18
+          ]
+        ],
+        "named": 18,
+        "temporary_or_debug_wording": []
+      },
+      "naming_quality": "GOOD",
+      "purpose": "per-rack cooling paths from each source (Stage 18C-5)"
+    },
+    {
+      "count": 0,
+      "decision": "INTENTIONALLY_EMPTY",
+      "domain": "Cooling intakes",
+      "endpoint": "dcim/cooling-intakes/",
+      "group": "Cooling",
+      "naming": {
+        "ambiguous_shared_descriptions": [],
+        "blank": 0,
+        "blank_is_operational_gap": false,
+        "case_classes": {},
+        "cloud_mentions": 0,
+        "deliberate_environment_labels": [],
+        "development_only_wording": [],
+        "employer_style_wording": [],
+        "field": "name",
+        "name_shape_count": 0,
+        "name_shapes_top": [],
+        "named": 0,
+        "temporary_or_debug_wording": []
+      },
+      "naming_quality": "N/A (empty)",
+      "purpose": "liquid / hybrid coolant inlets on devices"
+    },
+    {
+      "count": 0,
+      "decision": "INTENTIONALLY_EMPTY",
+      "domain": "Cooling outflows",
+      "endpoint": "dcim/cooling-outflows/",
+      "group": "Cooling",
+      "naming": {
+        "ambiguous_shared_descriptions": [],
+        "blank": 0,
+        "blank_is_operational_gap": false,
+        "case_classes": {},
+        "cloud_mentions": 0,
+        "deliberate_environment_labels": [],
+        "development_only_wording": [],
+        "employer_style_wording": [],
+        "field": "name",
+        "name_shape_count": 0,
+        "name_shapes_top": [],
+        "named": 0,
+        "temporary_or_debug_wording": []
+      },
+      "naming_quality": "N/A (empty)",
+      "purpose": "liquid / hybrid coolant outlets on devices"
+    },
+    {
+      "count": 0,
+      "decision": "INTENTIONALLY_NOT_MODELLED",
+      "domain": "Wireless LANs",
+      "endpoint": "wireless/wireless-lans/",
+      "group": "Wireless",
+      "naming": {
+        "ambiguous_shared_descriptions": [],
+        "blank": 0,
+        "blank_is_operational_gap": false,
+        "case_classes": {},
+        "cloud_mentions": 0,
+        "deliberate_environment_labels": [],
+        "development_only_wording": [],
+        "employer_style_wording": [],
+        "field": "name",
+        "name_shape_count": 0,
+        "name_shapes_top": [],
+        "named": 0,
+        "temporary_or_debug_wording": []
+      },
+      "naming_quality": "N/A (empty)",
+      "purpose": "enterprise / technician WLANs"
+    },
+    {
+      "count": 0,
+      "decision": "INTENTIONALLY_NOT_MODELLED",
+      "domain": "Wireless LAN groups",
+      "endpoint": "wireless/wireless-lan-groups/",
+      "group": "Wireless",
+      "naming": {
+        "ambiguous_shared_descriptions": [],
+        "blank": 0,
+        "blank_is_operational_gap": false,
+        "case_classes": {},
+        "cloud_mentions": 0,
+        "deliberate_environment_labels": [],
+        "development_only_wording": [],
+        "employer_style_wording": [],
+        "field": "name",
+        "name_shape_count": 0,
+        "name_shapes_top": [],
+        "named": 0,
+        "temporary_or_debug_wording": []
+      },
+      "naming_quality": "N/A (empty)",
+      "purpose": "WLAN grouping"
+    },
+    {
+      "count": 0,
+      "decision": "INTENTIONALLY_NOT_MODELLED",
+      "domain": "Wireless links",
+      "endpoint": "wireless/wireless-links/",
+      "group": "Wireless",
+      "naming": {
+        "ambiguous_shared_descriptions": [],
+        "blank": 0,
+        "blank_is_operational_gap": false,
+        "case_classes": {},
+        "cloud_mentions": 0,
+        "deliberate_environment_labels": [],
+        "development_only_wording": [],
+        "employer_style_wording": [],
+        "field": "name",
+        "name_shape_count": 0,
+        "name_shapes_top": [],
+        "named": 0,
+        "temporary_or_debug_wording": []
+      },
+      "naming_quality": "N/A (empty)",
+      "purpose": "point-to-point radio links"
+    },
+    {
+      "count": 0,
+      "decision": "INTENTIONALLY_EMPTY",
+      "domain": "Clusters",
+      "endpoint": "virtualization/clusters/",
+      "group": "Virtualisation",
+      "naming": {
+        "ambiguous_shared_descriptions": [],
+        "blank": 0,
+        "blank_is_operational_gap": false,
+        "case_classes": {},
+        "cloud_mentions": 0,
+        "deliberate_environment_labels": [],
+        "development_only_wording": [],
+        "employer_style_wording": [],
+        "field": "name",
+        "name_shape_count": 0,
+        "name_shapes_top": [],
+        "named": 0,
+        "temporary_or_debug_wording": []
+      },
+      "naming_quality": "N/A (empty)",
+      "purpose": "hypervisor / container clusters"
+    },
+    {
+      "count": 0,
+      "decision": "INTENTIONALLY_EMPTY",
+      "domain": "Cluster types",
+      "endpoint": "virtualization/cluster-types/",
+      "group": "Virtualisation",
+      "naming": {
+        "ambiguous_shared_descriptions": [],
+        "blank": 0,
+        "blank_is_operational_gap": false,
+        "case_classes": {},
+        "cloud_mentions": 0,
+        "deliberate_environment_labels": [],
+        "development_only_wording": [],
+        "employer_style_wording": [],
+        "field": "name",
+        "name_shape_count": 0,
+        "name_shapes_top": [],
+        "named": 0,
+        "temporary_or_debug_wording": []
+      },
+      "naming_quality": "N/A (empty)",
+      "purpose": "cluster technologies"
+    },
+    {
+      "count": 0,
+      "decision": "INTENTIONALLY_EMPTY",
+      "domain": "Cluster groups",
+      "endpoint": "virtualization/cluster-groups/",
+      "group": "Virtualisation",
+      "naming": {
+        "ambiguous_shared_descriptions": [],
+        "blank": 0,
+        "blank_is_operational_gap": false,
+        "case_classes": {},
+        "cloud_mentions": 0,
+        "deliberate_environment_labels": [],
+        "development_only_wording": [],
+        "employer_style_wording": [],
+        "field": "name",
+        "name_shape_count": 0,
+        "name_shapes_top": [],
+        "named": 0,
+        "temporary_or_debug_wording": []
+      },
+      "naming_quality": "N/A (empty)",
+      "purpose": "cluster grouping"
+    },
+    {
+      "count": 0,
+      "decision": "INTENTIONALLY_EMPTY",
+      "domain": "Virtual machines",
+      "endpoint": "virtualization/virtual-machines/",
+      "group": "Virtualisation",
+      "naming": {
+        "ambiguous_shared_descriptions": [],
+        "blank": 0,
+        "blank_is_operational_gap": false,
+        "case_classes": {},
+        "cloud_mentions": 0,
+        "deliberate_environment_labels": [],
+        "development_only_wording": [],
+        "employer_style_wording": [],
+        "field": "name",
+        "name_shape_count": 0,
+        "name_shapes_top": [],
+        "named": 0,
+        "temporary_or_debug_wording": []
+      },
+      "naming_quality": "N/A (empty)",
+      "purpose": "virtual workloads"
+    },
+    {
+      "count": 0,
+      "decision": "INTENTIONALLY_EMPTY",
+      "domain": "Virtual device contexts",
+      "endpoint": "dcim/virtual-device-contexts/",
+      "group": "Virtualisation",
+      "naming": {
+        "ambiguous_shared_descriptions": [],
+        "blank": 0,
+        "blank_is_operational_gap": false,
+        "case_classes": {},
+        "cloud_mentions": 0,
+        "deliberate_environment_labels": [],
+        "development_only_wording": [],
+        "employer_style_wording": [],
+        "field": "name",
+        "name_shape_count": 0,
+        "name_shapes_top": [],
+        "named": 0,
+        "temporary_or_debug_wording": []
+      },
+      "naming_quality": "N/A (empty)",
+      "purpose": "partitioned network devices"
+    },
+    {
+      "count": 2,
+      "decision": "IN_SCOPE",
+      "domain": "Circuits",
+      "endpoint": "circuits/circuits/",
+      "group": "Circuits",
+      "naming": {
+        "ambiguous_shared_descriptions": [],
+        "blank": 0,
+        "blank_is_operational_gap": false,
+        "case_classes": {},
+        "cloud_mentions": 0,
+        "deliberate_environment_labels": [],
+        "development_only_wording": [],
+        "employer_style_wording": [],
+        "field": "cid",
+        "name_shape_count": 0,
+        "name_shapes_top": [],
+        "named": 2,
+        "temporary_or_debug_wording": []
+      },
+      "naming_quality": "GOOD",
+      "purpose": "carrier / transport circuits (Stage 18F simulated DCI)"
+    },
+    {
+      "count": 1,
+      "decision": "IN_SCOPE",
+      "domain": "Circuit types",
+      "endpoint": "circuits/circuit-types/",
+      "group": "Circuits",
+      "naming": {
+        "ambiguous_shared_descriptions": [],
+        "blank": 0,
+        "blank_is_operational_gap": false,
+        "case_classes": {
+          "Mixed": 1
+        },
+        "cloud_mentions": 0,
+        "deliberate_environment_labels": [],
+        "development_only_wording": [],
+        "employer_style_wording": [],
+        "field": "name",
+        "name_shape_count": 1,
+        "name_shapes_top": [
+          [
+            "Aa Aa (a)",
+            1
+          ]
+        ],
+        "named": 1,
+        "temporary_or_debug_wording": []
+      },
+      "naming_quality": "GOOD",
+      "purpose": "circuit categories"
+    },
+    {
+      "count": 4,
+      "decision": "IN_SCOPE",
+      "domain": "Circuit terminations",
+      "endpoint": "circuits/circuit-terminations/",
+      "group": "Circuits",
+      "naming": {
+        "ambiguous_shared_descriptions": [],
+        "blank": 0,
+        "blank_is_operational_gap": false,
+        "case_classes": {},
+        "cloud_mentions": 0,
+        "deliberate_environment_labels": [],
+        "development_only_wording": [],
+        "employer_style_wording": [],
+        "field": "term_side",
+        "name_shape_count": 0,
+        "name_shapes_top": [],
+        "named": 4,
+        "temporary_or_debug_wording": []
+      },
+      "naming_quality": "GOOD",
+      "purpose": "circuit A / Z ends"
+    },
+    {
+      "count": 1,
+      "decision": "IN_SCOPE",
+      "domain": "Providers",
+      "endpoint": "circuits/providers/",
+      "group": "Circuits",
+      "naming": {
+        "ambiguous_shared_descriptions": [],
+        "blank": 0,
+        "blank_is_operational_gap": false,
+        "case_classes": {
+          "UPPER": 1
+        },
+        "cloud_mentions": 0,
+        "deliberate_environment_labels": [],
+        "development_only_wording": [],
+        "employer_style_wording": [],
+        "field": "name",
+        "name_shape_count": 1,
+        "name_shapes_top": [
+          [
+            "A-A-A",
+            1
+          ]
+        ],
+        "named": 1,
+        "temporary_or_debug_wording": []
+      },
+      "naming_quality": "GOOD",
+      "purpose": "carrier / transport providers"
+    },
+    {
+      "count": 0,
+      "decision": "INTENTIONALLY_EMPTY",
+      "domain": "Provider accounts",
+      "endpoint": "circuits/provider-accounts/",
+      "group": "Circuits",
+      "naming": {
+        "ambiguous_shared_descriptions": [],
+        "blank": 0,
+        "blank_is_operational_gap": false,
+        "case_classes": {},
+        "cloud_mentions": 0,
+        "deliberate_environment_labels": [],
+        "development_only_wording": [],
+        "employer_style_wording": [],
+        "field": "name",
+        "name_shape_count": 0,
+        "name_shapes_top": [],
+        "named": 0,
+        "temporary_or_debug_wording": []
+      },
+      "naming_quality": "N/A (empty)",
+      "purpose": "carrier billing accounts (never an AWS account)"
+    },
+    {
+      "count": 0,
+      "decision": "INTENTIONALLY_EMPTY",
+      "domain": "Provider networks",
+      "endpoint": "circuits/provider-networks/",
+      "group": "Circuits",
+      "naming": {
+        "ambiguous_shared_descriptions": [],
+        "blank": 0,
+        "blank_is_operational_gap": false,
+        "case_classes": {},
+        "cloud_mentions": 0,
+        "deliberate_environment_labels": [],
+        "development_only_wording": [],
+        "employer_style_wording": [],
+        "field": "name",
+        "name_shape_count": 0,
+        "name_shapes_top": [],
+        "named": 0,
+        "temporary_or_debug_wording": []
+      },
+      "naming_quality": "N/A (empty)",
+      "purpose": "carrier networks circuits terminate into"
+    }
+  ],
+  "generated_utc": "20261209T000312Z",
+  "mac_addresses": {
+    "code_references": [
+      "16-audit-netbox-full-coverage.py",
+      "52-professional-sot-audit.py"
+    ],
+    "code_references_are_audit_coverage_only": true,
+    "interfaces_with_primary_mac": 0,
+    "mac_addresses": 0
+  },
+  "mode": "netbox-realism-audit",
+  "modules": {
+    "fabric_device_types": [
+      "Nexus 93180YC-FX3",
+      "Nexus 9364C"
+    ],
+    "fabric_types_module_bay_templates": 0,
+    "fabric_types_subdevice_role": [
+      "None"
+    ],
+    "inventory_item_roles": {
+      "Memory Module": 5,
+      "Optical Transceiver": 13,
+      "Storage Media": 5
+    },
+    "inventory_items": 23,
+    "module_bays": 0,
+    "module_types": 0,
+    "modules": 0,
+    "modules_zero_valid": true
+  },
+  "naming_recommendations": [
+    {
+      "count": 1,
+      "domain": "Rack groups",
+      "examples": [
+        "Row A01"
+      ],
+      "kind": "employer-style cloud wording in a private-DC description",
+      "match": "AWS-inspired",
+      "sample_text": "Primary rack row in Data Hall A containing network, compute, storage and infrastructure racks."
+    },
+    {
+      "count": 8,
+      "domain": "Rack groups",
+      "examples": [
+        "Row A03",
+        "Row A04",
+        "Row A05"
+      ],
+      "kind": "identical description on different catalogue objects",
+      "match": "Automated rack row in Data Hall A for the simulated DUB-SOUTH private data centre.",
+      "sample_text": "Automated rack row in Data Hall A for the simulated DUB-SOUTH private data centre."
+    },
+    {
+      "count": 8,
+      "domain": "Rack groups",
+      "examples": [
+        "Row B03",
+        "Row B04",
+        "Row B05"
+      ],
+      "kind": "identical description on different catalogue objects",
+      "match": "Automated rack row in Data Hall B for the simulated DUB-SOUTH private data centre.",
+      "sample_text": "Automated rack row in Data Hall B for the simulated DUB-SOUTH private data centre."
+    },
+    {
+      "count": 197,
+      "domain": "Racks",
+      "examples": [
+        "DUB-A01-R03",
+        "DUB-A01-R04",
+        "DUB-A01-R05"
+      ],
+      "kind": "employer-style cloud wording in a private-DC description",
+      "match": "AWS-inspired",
+      "sample_text": "Compute rack created automatically for the simulated DUB-SOUTH AWS-inspired private cloud."
+    },
+    {
+      "count": 1,
+      "domain": "Device types",
+      "examples": [
+        "Nexus 9364C"
+      ],
+      "kind": "employer-style cloud wording in a private-DC description",
+      "match": "AWS-inspired",
+      "sample_text": "Network device type used by the simulated AWS-inspired private data centre fabric."
+    }
+  ],
+  "platforms": {
+    "brk_b01_fabric_devices": 16,
+    "brk_b01_fabric_manufacturer_model_platform": [
+      [
+        "Cisco",
+        "Nexus 93180YC-FX3",
+        "Cisco NX-OS",
+        14
+      ],
+      [
+        "Cisco",
+        "Nexus 9364C",
+        "Cisco NX-OS",
+        2
+      ]
+    ],
+    "cisco_nx_os_only_valid": true,
+    "devices_by_platform": {
+      "(none)": 45,
+      "Cisco NX-OS": 16
+    },
+    "devices_without_platform_by_manufacturer": {
+      "Cisco": 2,
+      "Dell Technologies": 5,
+      "Simulated Infrastructure": 38
+    },
+    "devices_without_platform_by_role": {
+      "Console Server": 2,
+      "Core Switch": 2,
+      "DCI Router": 4,
+      "Hypervisor": 4,
+      "Management Switch": 2,
+      "Optical Transport": 8,
+      "PDU": 18,
+      "Patch Panel": 2,
+      "Storage": 3
+    },
+    "manufacturers": [
+      "Cisco",
+      "Dell Technologies",
+      "Simulated Infrastructure"
+    ],
+    "platforms": [
+      {
+        "devices": 16,
+        "manufacturer": "Cisco",
+        "name": "Cisco NX-OS",
+        "slug": "cisco-nx-os"
+      }
+    ]
+  },
+  "policy": "read-only; no NetBox object created, renamed or deleted; recommendations only",
+  "providers": {
+    "aws_represented_as_provider_object": [],
+    "circuits": [
+      {
+        "cid": "SIM-DCI-PRIMARY",
+        "provider": "SIM-CARRIER-A",
+        "provider_account": null,
+        "status": "active",
+        "termination_types": [
+          "dcim.site"
+        ],
+        "terminations": [
+          "A",
+          "Z"
+        ],
+        "type": "Dark Fibre (simulated)"
+      },
+      {
+        "cid": "SIM-DCI-SECONDARY",
+        "provider": "SIM-CARRIER-A",
+        "provider_account": null,
+        "status": "active",
+        "termination_types": [
+          "dcim.site"
+        ],
+        "terminations": [
+          "A",
+          "Z"
+        ],
+        "type": "Dark Fibre (simulated)"
+      }
+    ],
+    "circuits_consistent": true,
+    "provider_accounts": 0,
+    "provider_networks": 0,
+    "providers": [
+      {
+        "description": "SIMULATED fictitious carrier - no real carrier or customer data",
+        "name": "SIM-CARRIER-A"
+      }
+    ]
+  },
+  "rack_reservations": {
+    "brk_b01_rack_utilisation": [
+      {
+        "rack": "DUB-B01-R01",
+        "u_height": 42,
+        "u_used": 4.0,
+        "utilisation_pct": 9.5
+      },
+      {
+        "rack": "DUB-B01-R02",
+        "u_height": 42,
+        "u_used": 4.0,
+        "utilisation_pct": 9.5
+      },
+      {
+        "rack": "DUB-B01-R03",
+        "u_height": 42,
+        "u_used": 3.0,
+        "utilisation_pct": 7.1
+      },
+      {
+        "rack": "DUB-B01-R04",
+        "u_height": 42,
+        "u_used": 4.0,
+        "utilisation_pct": 9.5
+      },
+      {
+        "rack": "DUB-B01-R05",
+        "u_height": 42,
+        "u_used": 2.0,
+        "utilisation_pct": 4.8
+      },
+      {
+        "rack": "DUB-B01-R06",
+        "u_height": 42,
+        "u_used": 2.0,
+        "utilisation_pct": 4.8
+      },
+      {
+        "rack": "DUB-B01-R07",
+        "u_height": 42,
+        "u_used": 2.0,
+        "utilisation_pct": 4.8
+      },
+      {
+        "rack": "DUB-B01-R08",
+        "u_height": 42,
+        "u_used": 2.0,
+        "utilisation_pct": 4.8
+      },
+      {
+        "rack": "DUB-B01-R09",
+        "u_height": 42,
+        "u_used": 2.0,
+        "utilisation_pct": 4.8
+      }
+    ],
+    "rack_reservations": 0,
+    "racks_total": 200
+  },
+  "read_only_proof": {
+    "guard_self_test": "22/22 blocked",
+    "netbox_changelog_after": 6469,
+    "netbox_changelog_before": 6469,
+    "netbox_methods": {
+      "GET": 57
+    },
+    "netbox_write_requests": 0
+  },
+  "result": "PASS",
+  "stage": "18J-B0",
+  "virtualisation": {
+    "Cluster groups": 0,
+    "Cluster types": 0,
+    "Clusters": 0,
+    "Virtual device contexts": 0,
+    "Virtual machines": 0
+  },
+  "wireless": {
+    "Wireless LAN groups": 0,
+    "Wireless LANs": 0,
+    "Wireless links": 0,
+    "wireless_interfaces": 0
+  }
+}

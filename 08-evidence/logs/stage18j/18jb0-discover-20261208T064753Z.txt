@@ -1,0 +1,16 @@
+Stage 18J-B0 discover | 20261208T064753Z | PASS
+  AWS_DEFAULT              {"internet_gateway": 1, "route_table": 1, "subnet": 3, "vpc": 1}
+  OUT_OF_SCOPE_EXISTING    {"customer_gateway": 1, "internet_gateway": 1, "route_table": 3, "subnet": 2, "vpc": 1, "vpn_connection": 1, "vpn_gateway": 1}
+  PROJECT_OWNED            {"ipam": 1, "ipam_pool": 2, "ipam_scope": 2}
+  PROJECT_OWNED ipam        aws_vpc_ipam.hybrid            name=None description='Hybrid IPAM research - child reserved in private DC NetBox'
+  PROJECT_OWNED ipam_pool   aws_vpc_ipam_pool.regional     name='ipam-regional-eu-west-1' description='Regional pool for eu-west-1'
+  PROJECT_OWNED ipam_pool   aws_vpc_ipam_pool.top_level    name='ipam-top-hybrid-cloud' description='Top-level pool = validated AWS child of the NetBox hybrid reservation'
+  PROJECT_OWNED ipam_scope  public                         name=None description=None
+  PROJECT_OWNED ipam_scope  private                        name=None description=None
+  out-of-scope VPC/subnet CIDRs: ['10.10.1.0/24', '10.10.2.0/24', '10.10.0.0/16']
+  AWS default VPC/subnet CIDRs: ['172.31.0.0/20', '172.31.16.0/20', '172.31.32.0/20', '172.31.0.0/16']
+  [PASS] guard_self_test_all_blocked
+  [PASS] read_only
+  [PASS] project_owned_is_terraform_managed_ipam_only
+  [PASS] no_unexpected_project_objects
+  [PASS] default_vpc_classified_aws_default

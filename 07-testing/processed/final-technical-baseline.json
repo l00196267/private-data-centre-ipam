@@ -92,7 +92,7 @@
   ],
   "freeze_document": "03-architecture/FINAL-IMPLEMENTATION-FREEZE.md",
   "generated_by": "05-automation/80-stage18j-final-implementation-validation.py",
-  "generated_utc": "20261208T054137Z",
+  "generated_utc": "20261209T002547Z",
   "hybrid": {
     "aws_ipam_tier": "advanced",
     "aws_lifecycle_decision": "KEEP_TEMPORARILY_FOR_FINAL_EVIDENCE_CAPTURE",
@@ -156,7 +156,12 @@
     "07-testing/raw/stage18i/18i-live-reconciliation-20261207T073451Z.json": "d9cc886e8d34eba2a394768d2d8a7bf0277e9e582ee2c2cdb9ead6227c639939",
     "07-testing/raw/stage18i/18i-postreconcile-plan-analysis-20261207T073629Z.json": "dca20c4232fce73b5e517c057559dcc914dee1fc461276384af42072c4078b50",
     "07-testing/raw/stage18i/18i-readonly-proof-20261207T073451Z.json": "63b29a4002a92d11b7473bb13b8da1fc57f1e1cc95c4b10f357b3a9a0ec24a76",
-    "07-testing/raw/stage18i/18i-state-protection-20261207T070014Z.json": "125051c39e5f5ca585ddea022572e0757eb97cf6330dab9785c5b413bff6a5d3"
+    "07-testing/raw/stage18i/18i-state-protection-20261207T070014Z.json": "125051c39e5f5ca585ddea022572e0757eb97cf6330dab9785c5b413bff6a5d3",
+    "07-testing/raw/stage18j/18jb0-apply-20261208T065207Z.json": "ab3afb8123de6daba604c0d3d020779006543473b2bcfc5e9f91ee7736360ee8",
+    "07-testing/raw/stage18j/18jb0-discover-20261208T064753Z.json": "5a7bf328e6690af4c64d9e2f38f27ccb51237fa8110e48a9ce4635f4c878ae70",
+    "07-testing/raw/stage18j/18jb0-netbox-realism-audit-20261209T000312Z.json": "c5db8d30ad8480e1151e48c7bff22c07ca1373d6ab988808e7cfa9a5e96021a0",
+    "07-testing/raw/stage18j/18jb0-plan-check-20261208T064947Z.json": "10c5c0ca6aae2d71c6b679ee15b8a6fcb31b01f79e367daab835dc11d4c3a7e6",
+    "07-testing/raw/stage18j/18jb0-verify-20261208T235335Z.json": "98bc4b9ff7ebe990a2e013b2f6d4b2dcb01e72ff36edeb247c9a9f72c1215ea5"
   },
   "netbox_counts": {
     "cable_count": 140,
@@ -176,9 +181,9 @@
   "redaction": "no account ID, ARN, AWS resource ID, credential, token, local username or absolute path",
   "schema": "final-technical-baseline/v1",
   "snapshot_fingerprints_sha256": {
-    "aws_observed_sha256": "8b60b94c2c4c327f915b07f9d4c5c7d89dd60465d8568e16b5c14e2f1980b97d",
+    "aws_observed_sha256": "17a7b25788c8f4388a72444aac897810e29dd572fc485206d70670310fadc770",
     "netbox_intent_sha256": "20bc05d1f52ee4b113b94cc94c889ed2d573a8bfbc076f3ea97a2ab84d7e3a62",
-    "terraform_managed_state_sha256": "f84b971fc7064b564d67e52f3b884f3e7d42de7039fc267d78185b36e98addcb"
+    "terraform_managed_state_sha256": "4caebe2323844184c0bda45a6825a8efa235f24034b023f7c273422c18d2b41b"
   },
   "stage_status": {
     "18D": "RESULT: PASS  (35/35)",

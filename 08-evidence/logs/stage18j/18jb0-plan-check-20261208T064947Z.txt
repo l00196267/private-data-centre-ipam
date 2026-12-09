@@ -1,0 +1,33 @@
+Stage 18J-B0 plan-check | 20261208T064947Z | PASS
+  terraform: Plan: 0 to add, 3 to change, 0 to destroy.
+  counts: {'add': 0, 'change': 3, 'destroy': 0, 'replace': 0, 'no-op': 2, 'other': 0}
+  [PASS] aws_vpc_ipam.hybrid                  ['update'] changed=['description', 'tags', 'tags_all']
+         Name None -> 'pdc-ipam-euw1'
+         description 'Hybrid IPAM research - child reserved in private DC NetBox' -> 'Private data-centre hybrid IPAM research environment governed by NetBox.'
+  [PASS] aws_vpc_ipam_pool.regional           ['update'] changed=['description', 'tags', 'tags_all']
+         Name 'ipam-regional-eu-west-1' -> 'pdc-ipam-euw1-private'
+         description 'Regional pool for eu-west-1' -> 'Regional private address pool for eu-west-1 governed by NetBox intent.'
+  [PASS] aws_vpc_ipam_pool.top_level          ['update'] changed=['description', 'tags', 'tags_all']
+         Name 'ipam-top-hybrid-cloud' -> 'pdc-ipam-top-private'
+         description 'Top-level pool = validated AWS child of the NetBox hybrid reservation' -> 'Top-level private hybrid address pool governed by NetBox intent.'
+  [PASS] aws_vpc_ipam_pool_cidr.regional      ['no-op'] changed=[]
+  [PASS] aws_vpc_ipam_pool_cidr.top_level     ['no-op'] changed=[]
+  drift aws_vpc_ipam.hybrid: {'tags': 'BENIGN_PROVIDER_NORMALISATION'} acceptable=True
+  drift aws_vpc_ipam_pool.regional: {'allocation_resource_tags': 'BENIGN_PROVIDER_NORMALISATION'} acceptable=True
+  drift aws_vpc_ipam_pool.top_level: {'allocation_resource_tags': 'BENIGN_PROVIDER_NORMALISATION'} acceptable=True
+  pre-change live reconciliation: METADATA_DRIFT [('METADATA_DRIFT', 'resource_name')]
+  [PASS] adds_0
+  [PASS] destroys_0
+  [PASS] replaces_0
+  [PASS] other_actions_0
+  [PASS] in_place_updates_exactly_ipam_and_two_pools
+  [PASS] pool_cidrs_not_changed_or_replaced
+  [PASS] resource_set_exact
+  [PASS] only_description_and_tags_change
+  [PASS] drift_only_known_empty_map_normalisation
+  [PASS] outputs_unchanged
+  [PASS] terraform_plan_exit_2_changes_present
+  [PASS] pre_change_drift_is_resource_name_only
+  [PASS] state_unchanged_by_plan
+  [PASS] netbox_read_only
+  plan sha256: 59bf15b4d5a3ef2b41bc05c3e10766a2dcae44284cdd3777cb53c6dc14e3dbf0

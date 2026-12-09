@@ -1,0 +1,244 @@
+{
+  "applied_plan_sha256": "59bf15b4d5a3ef2b41bc05c3e10766a2dcae44284cdd3777cb53c6dc14e3dbf0",
+  "apply_summary": [
+    "aws_vpc_ipam.hybrid: Modifying... [id=<redacted>]",
+    "aws_vpc_ipam.hybrid: Modifications complete after 5s [id=<redacted>]",
+    "aws_vpc_ipam_pool.top_level: Modifying... [id=<redacted>]",
+    "aws_vpc_ipam_pool.top_level: Modifications complete after 6s [id=<redacted>]",
+    "aws_vpc_ipam_pool.regional: Modifying... [id=<redacted>]",
+    "aws_vpc_ipam_pool.regional: Modifications complete after 12s [id=<redacted>]",
+    "Apply complete! Resources: 0 added, 3 changed, 0 destroyed."
+  ],
+  "authorisation": "authorised metadata-only presentation correction / no architecture change / no new infrastructure",
+  "aws_counts": {
+    "after": {
+      "ipams": 1,
+      "pool_allocations": 1,
+      "pool_cidrs": 2,
+      "pools": 2,
+      "project_ipams": 1,
+      "project_vpcs": 0,
+      "resource_cidrs": 7,
+      "scopes": 2,
+      "vpcs": 2
+    },
+    "before": {
+      "ipams": 1,
+      "pool_allocations": 1,
+      "pool_cidrs": 2,
+      "pools": 2,
+      "project_ipams": 1,
+      "project_vpcs": 0,
+      "resource_cidrs": 7,
+      "scopes": 2,
+      "vpcs": 2
+    },
+    "stage18i": {
+      "ipams": 1,
+      "pool_allocations": 1,
+      "pool_cidrs": 2,
+      "pools": 2,
+      "project_ipams": 1,
+      "project_vpcs": 0,
+      "resource_cidrs": 7,
+      "scopes": 2,
+      "vpcs": 2
+    }
+  },
+  "checks": {
+    "apply_from_saved_reviewed_plan": true,
+    "apply_summary_0_added_3_changed_0_destroyed": true,
+    "authorised_names_and_descriptions_live": true,
+    "aws_default_unchanged": true,
+    "aws_project_counts_unchanged": true,
+    "aws_stable_during_post_checks": true,
+    "live_reconciliation_match": true,
+    "netbox_0_writes_changelog_unchanged": true,
+    "no_aws_write_outside_terraform": true,
+    "only_name_changed_in_aws_and_terraform_records": true,
+    "out_of_scope_existing_unchanged": true,
+    "ownership_classes_unchanged": true,
+    "post_apply_plan_0_add_0_change_0_destroy": true,
+    "private_state_backup_before_apply": true,
+    "private_state_backup_matches_post_apply_state": true,
+    "terraform_backup_file_and_plans_removed_from_repository": false
+  },
+  "fingerprints": {
+    "after": {
+      "aws_default_sha256": "6874d16b3f06353fb6a4fa8af03637c2ad142a5e5b9d921cca933f563dea989e",
+      "aws_observed_excluding_name_sha256": "20ca3e1b6518f6b2e06132493f689d897c1f69518441707b941b4c3912608ddf",
+      "out_of_scope_existing_sha256": "54330e4c2fcf8c9f5378195783e447f906ac937cb8de0837a3486f74a4ce369e",
+      "terraform_managed_excluding_name_sha256": "359d022bffbeed7f9b62c7326b458806fc884a2779759c8732046c0512e35bf5"
+    },
+    "before": {
+      "aws_default_sha256": "6874d16b3f06353fb6a4fa8af03637c2ad142a5e5b9d921cca933f563dea989e",
+      "aws_observed_excluding_name_sha256": "20ca3e1b6518f6b2e06132493f689d897c1f69518441707b941b4c3912608ddf",
+      "out_of_scope_existing_sha256": "54330e4c2fcf8c9f5378195783e447f906ac937cb8de0837a3486f74a4ce369e",
+      "terraform_managed_excluding_name_sha256": "359d022bffbeed7f9b62c7326b458806fc884a2779759c8732046c0512e35bf5"
+    },
+    "stage18i_fixture": {
+      "aws_observed_excluding_name_sha256": "20ca3e1b6518f6b2e06132493f689d897c1f69518441707b941b4c3912608ddf",
+      "terraform_managed_excluding_name_sha256": "359d022bffbeed7f9b62c7326b458806fc884a2779759c8732046c0512e35bf5"
+    }
+  },
+  "generated_utc": "20261208T065207Z",
+  "lifecycle_states": {
+    "after": {
+      "ipams": [
+        "modify-complete"
+      ],
+      "pools": [
+        "modify-complete",
+        "modify-complete"
+      ]
+    },
+    "before": {
+      "ipams": [
+        "create-complete"
+      ],
+      "pools": [
+        "create-complete",
+        "create-complete"
+      ]
+    }
+  },
+  "mode": "apply",
+  "names_after": {
+    "aws_vpc_ipam.hybrid": {
+      "Name": "pdc-ipam-euw1",
+      "description": "Private data-centre hybrid IPAM research environment governed by NetBox."
+    },
+    "aws_vpc_ipam_pool.regional": {
+      "Name": "pdc-ipam-euw1-private",
+      "description": "Regional private address pool for eu-west-1 governed by NetBox intent."
+    },
+    "aws_vpc_ipam_pool.top_level": {
+      "Name": "pdc-ipam-top-private",
+      "description": "Top-level private hybrid address pool governed by NetBox intent."
+    }
+  },
+  "ownership_counts": {
+    "AWS_DEFAULT": {
+      "internet_gateway": 1,
+      "route_table": 1,
+      "subnet": 3,
+      "vpc": 1
+    },
+    "OUT_OF_SCOPE_EXISTING": {
+      "customer_gateway": 1,
+      "internet_gateway": 1,
+      "route_table": 3,
+      "subnet": 2,
+      "vpc": 1,
+      "vpn_connection": 1,
+      "vpn_gateway": 1
+    },
+    "PROJECT_OWNED": {
+      "ipam": 1,
+      "ipam_pool": 2,
+      "ipam_scope": 2
+    }
+  },
+  "plan_check_evidence": "18jb0-plan-check-20261208T064947Z.json",
+  "post_apply_plan": {
+    "detailed_exitcode": 0,
+    "drift_material": [],
+    "evidence": "18jb0-postapply-plan-analysis-20261208T065551Z.json",
+    "plan_sha256": "051a2cb8a6c25625037282a67a4e60ec815fe986874563ba30221bf6d20687b3",
+    "summary": {
+      "adds": 0,
+      "changes": 0,
+      "data_reads": 0,
+      "destroys": 0,
+      "replaces": 0
+    }
+  },
+  "post_apply_reconciliation": {
+    "auto_remediation": false,
+    "classification": "MATCH",
+    "differences": []
+  },
+  "pre_apply_reconciliation": {
+    "auto_remediation": false,
+    "classification": "METADATA_DRIFT",
+    "differences": [
+      {
+        "aws": null,
+        "class": "METADATA_DRIFT",
+        "object": "ipam",
+        "policy": "pdc-ipam-euw1",
+        "reason": "resource_name"
+      },
+      {
+        "aws": "ipam-top-hybrid-cloud",
+        "class": "METADATA_DRIFT",
+        "object": "top_level_pool",
+        "policy": "pdc-ipam-top-private",
+        "reason": "resource_name"
+      },
+      {
+        "aws": "ipam-regional-eu-west-1",
+        "class": "METADATA_DRIFT",
+        "object": "regional_pool",
+        "policy": "pdc-ipam-euw1-private",
+        "reason": "resource_name"
+      }
+    ]
+  },
+  "read_only_proof_outside_terraform_apply": {
+    "aws_calls": {
+      "describe-customer-gateways": 2,
+      "describe-internet-gateways": 2,
+      "describe-ipam-pools": 5,
+      "describe-ipam-scopes": 5,
+      "describe-ipams": 5,
+      "describe-route-tables": 2,
+      "describe-subnets": 2,
+      "describe-transit-gateways": 2,
+      "describe-vpcs": 5,
+      "describe-vpn-connections": 2,
+      "describe-vpn-gateways": 2,
+      "get-ipam-pool-allocations": 6,
+      "get-ipam-pool-cidrs": 6,
+      "get-ipam-resource-cidrs": 3
+    },
+    "aws_write_calls_outside_terraform": 0,
+    "blocked_during_run": [],
+    "netbox_changelog_after": 6469,
+    "netbox_changelog_before": 6469,
+    "netbox_methods": {
+      "GET": 6
+    },
+    "netbox_write_requests": 0,
+    "terraform_guarded_calls": {
+      "show": 2,
+      "state list": 2
+    }
+  },
+  "result": "FAIL",
+  "stage": "18J-B0",
+  "state": {
+    "backup_location": "REDACTED_OUTSIDE_REPOSITORY",
+    "private_backup_after_sha256": "6b880a2edaf6e751c7f7ad2e8f62f988dd6ab833985c910a1e0342e194dead06",
+    "private_backup_before_sha256": "e54d08e505b9188a149f8d143771ea72a335a2804c781ffe7652994116d73697",
+    "sha256_after": "6b880a2edaf6e751c7f7ad2e8f62f988dd6ab833985c910a1e0342e194dead06",
+    "sha256_before": "e54d08e505b9188a149f8d143771ea72a335a2804c781ffe7652994116d73697",
+    "state_protection": {
+      "backup_location": "REDACTED_OUTSIDE_REPOSITORY",
+      "backup_method": "byte copy of the live state (terraform state pull re-serialises the JSON, so its bytes cannot be hash-compared with the file)",
+      "backup_outside_repository": true,
+      "backup_outside_synced_folder": true,
+      "backup_owner_only_acl": true,
+      "backup_sha256": "6b880a2edaf6e751c7f7ad2e8f62f988dd6ab833985c910a1e0342e194dead06",
+      "git_tracked_state_files": 0,
+      "hash_match": true,
+      "live_state_git_ignored": true,
+      "live_state_present": true,
+      "result": "PASS",
+      "state_backup_present": true,
+      "state_sha256": "6b880a2edaf6e751c7f7ad2e8f62f988dd6ab833985c910a1e0342e194dead06",
+      "terraform_state_git_tracked": false
+    },
+    "terraform_backup_file_was_preapply_copy": false
+  }
+}

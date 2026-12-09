@@ -93,7 +93,7 @@
     ],
     "freeze_document": "03-architecture/FINAL-IMPLEMENTATION-FREEZE.md",
     "generated_by": "05-automation/80-stage18j-final-implementation-validation.py",
-    "generated_utc": "20261208T054137Z",
+    "generated_utc": "20261209T002547Z",
     "hybrid": {
       "aws_ipam_tier": "advanced",
       "aws_lifecycle_decision": "KEEP_TEMPORARILY_FOR_FINAL_EVIDENCE_CAPTURE",
@@ -157,7 +157,12 @@
       "07-testing/raw/stage18i/18i-live-reconciliation-20261207T073451Z.json": "d9cc886e8d34eba2a394768d2d8a7bf0277e9e582ee2c2cdb9ead6227c639939",
       "07-testing/raw/stage18i/18i-postreconcile-plan-analysis-20261207T073629Z.json": "dca20c4232fce73b5e517c057559dcc914dee1fc461276384af42072c4078b50",
       "07-testing/raw/stage18i/18i-readonly-proof-20261207T073451Z.json": "63b29a4002a92d11b7473bb13b8da1fc57f1e1cc95c4b10f357b3a9a0ec24a76",
-      "07-testing/raw/stage18i/18i-state-protection-20261207T070014Z.json": "125051c39e5f5ca585ddea022572e0757eb97cf6330dab9785c5b413bff6a5d3"
+      "07-testing/raw/stage18i/18i-state-protection-20261207T070014Z.json": "125051c39e5f5ca585ddea022572e0757eb97cf6330dab9785c5b413bff6a5d3",
+      "07-testing/raw/stage18j/18jb0-apply-20261208T065207Z.json": "ab3afb8123de6daba604c0d3d020779006543473b2bcfc5e9f91ee7736360ee8",
+      "07-testing/raw/stage18j/18jb0-discover-20261208T064753Z.json": "5a7bf328e6690af4c64d9e2f38f27ccb51237fa8110e48a9ce4635f4c878ae70",
+      "07-testing/raw/stage18j/18jb0-netbox-realism-audit-20261209T000312Z.json": "c5db8d30ad8480e1151e48c7bff22c07ca1373d6ab988808e7cfa9a5e96021a0",
+      "07-testing/raw/stage18j/18jb0-plan-check-20261208T064947Z.json": "10c5c0ca6aae2d71c6b679ee15b8a6fcb31b01f79e367daab835dc11d4c3a7e6",
+      "07-testing/raw/stage18j/18jb0-verify-20261208T235335Z.json": "98bc4b9ff7ebe990a2e013b2f6d4b2dcb01e72ff36edeb247c9a9f72c1215ea5"
     },
     "netbox_counts": {
       "cable_count": 140,
@@ -177,9 +182,9 @@
     "redaction": "no account ID, ARN, AWS resource ID, credential, token, local username or absolute path",
     "schema": "final-technical-baseline/v1",
     "snapshot_fingerprints_sha256": {
-      "aws_observed_sha256": "8b60b94c2c4c327f915b07f9d4c5c7d89dd60465d8568e16b5c14e2f1980b97d",
+      "aws_observed_sha256": "17a7b25788c8f4388a72444aac897810e29dd572fc485206d70670310fadc770",
       "netbox_intent_sha256": "20bc05d1f52ee4b113b94cc94c889ed2d573a8bfbc076f3ea97a2ab84d7e3a62",
-      "terraform_managed_state_sha256": "f84b971fc7064b564d67e52f3b884f3e7d42de7039fc267d78185b36e98addcb"
+      "terraform_managed_state_sha256": "4caebe2323844184c0bda45a6825a8efa235f24034b023f7c273422c18d2b41b"
     },
     "stage_status": {
       "18D": "RESULT: PASS  (35/35)",
@@ -262,6 +267,7 @@
     "final_evidence_manifest_hashes_match": true,
     "final_technical_baseline_safe_and_complete": true,
     "freeze_declared_end_of_implementation_18i": true,
+    "freeze_records_18jb0_authorised_metadata_exception": true,
     "git_commit_attribution_clean_since_rule": true,
     "git_history_historical_findings_owner_decision_recorded": true,
     "historical_provenance_records_consistent": true,
@@ -299,6 +305,7 @@
     "stage_18h_b_evidence_pass_37": true,
     "stage_18i_evidence_pass_49": true,
     "stage_18i_final_evidence_pass_49": true,
+    "stage_18jb0_authorised_metadata_correction_evidence_pass": true,
     "submission_audit_checklist_complete": true,
     "submission_package_manifest_complete": true,
     "superseded_and_private_files_out_of_working_tree": true,
@@ -313,7 +320,7 @@
     "terraform_state_unchanged_by_validation": true,
     "working_tree_free_of_disposable_and_private_files": true
   },
-  "checks_passed": "61/61",
+  "checks_passed": "63/63",
   "details": {
     "audit": {
       "bfc": "PARTIAL",
@@ -347,19 +354,26 @@
     "baseline_forbidden_content": [],
     "code_changes_since_freeze": [
       "05-automation/73-stage18h-plan-analysis.py",
+      "05-automation/78-stage18i-hybrid-reconcile.py",
       "05-automation/80-stage18j-final-implementation-validation.py",
+      "05-automation/81-stage18jb0-aws-naming-polish.py",
+      "05-automation/82-stage18jb0-netbox-realism-audit.py",
       "05-automation/ipam_experiment_common.py",
+      "05-automation/stage18i_reconcile.py",
+      "05-automation/test_stage18i.py",
       "terraform/aws-vpc-ipam/README.md",
-      "terraform/aws-vpc-ipam/TEARDOWN-CHECKLIST.md"
+      "terraform/aws-vpc-ipam/TEARDOWN-CHECKLIST.md",
+      "terraform/aws-vpc-ipam/main.tf",
+      "terraform/aws-vpc-ipam/tests/root_contract.tftest.hcl"
     ],
     "disposable_files_in_working_tree": [],
     "evidence_manifest": {
       "mismatch": [],
-      "rows": 25,
+      "rows": 30,
       "untracked": []
     },
     "external_audits": {
-      "attribution": "18j-attribution-audit-20261208T053857Z.json",
+      "attribution": "18j-attribution-audit-20261209T002119Z.json",
       "attribution_counts": {
         "commit_message_hits": 20,
         "commit_trailer_hits": 5,
@@ -370,7 +384,7 @@
         "submission_artifact_hits": 0,
         "tracked_current_tree_hits": 0
       },
-      "privacy": "18j-privacy-audit-20261208T053857Z.json",
+      "privacy": "18j-privacy-audit-20261209T002119Z.json",
       "privacy_counts": {
         "aws_account_identifier_hits": 0,
         "aws_resource_identifier_hits": 0,
@@ -410,7 +424,7 @@
       "rows": 12
     },
     "git_commit_attribution": {
-      "commits_scanned": 44,
+      "commits_scanned": 48,
       "commits_with_findings": 5,
       "findings_since_rule": [],
       "historical_findings_before_rule": [
@@ -426,7 +440,7 @@
       "aws_identifiers": [],
       "backup_location_leaks": [],
       "confidentiality": [],
-      "files_scanned": 1115,
+      "files_scanned": 1151,
       "netbox_token_value_hits": 0,
       "private_paths_current": [],
       "private_paths_historical_raw_files": [
@@ -489,9 +503,9 @@
       "classification": "MATCH",
       "differences": 0,
       "fingerprints": {
-        "aws_observed_sha256": "8b60b94c2c4c327f915b07f9d4c5c7d89dd60465d8568e16b5c14e2f1980b97d",
+        "aws_observed_sha256": "17a7b25788c8f4388a72444aac897810e29dd572fc485206d70670310fadc770",
         "netbox_intent_sha256": "20bc05d1f52ee4b113b94cc94c889ed2d573a8bfbc076f3ea97a2ab84d7e3a62",
-        "terraform_managed_state_sha256": "f84b971fc7064b564d67e52f3b884f3e7d42de7039fc267d78185b36e98addcb"
+        "terraform_managed_state_sha256": "4caebe2323844184c0bda45a6825a8efa235f24034b023f7c273422c18d2b41b"
       },
       "matrix": [
         {
@@ -610,8 +624,8 @@
           "scopes": 2,
           "vpcs": 2
         },
-        "aws_observed_sha256_after": "8b60b94c2c4c327f915b07f9d4c5c7d89dd60465d8568e16b5c14e2f1980b97d",
-        "aws_observed_sha256_before": "8b60b94c2c4c327f915b07f9d4c5c7d89dd60465d8568e16b5c14e2f1980b97d",
+        "aws_observed_sha256_after": "17a7b25788c8f4388a72444aac897810e29dd572fc485206d70670310fadc770",
+        "aws_observed_sha256_before": "17a7b25788c8f4388a72444aac897810e29dd572fc485206d70670310fadc770",
         "aws_write_calls": 0,
         "blocked_during_run": [],
         "guard_self_test_all_blocked": true,
@@ -627,8 +641,8 @@
           "show": 1,
           "state list": 1
         },
-        "terraform_state_sha256_after": "e54d08e505b9188a149f8d143771ea72a335a2804c781ffe7652994116d73697",
-        "terraform_state_sha256_before": "e54d08e505b9188a149f8d143771ea72a335a2804c781ffe7652994116d73697"
+        "terraform_state_sha256_after": "6b880a2edaf6e751c7f7ad2e8f62f988dd6ab833985c910a1e0342e194dead06",
+        "terraform_state_sha256_before": "6b880a2edaf6e751c7f7ad2e8f62f988dd6ab833985c910a1e0342e194dead06"
       }
     },
     "live_three_way": {
@@ -666,7 +680,7 @@
       "test_stage18d_semantics.py": "ALL 18D SEMANTICS TESTS PASS",
       "test_stage18g.py": "ALL STAGE 18G TESTS PASS",
       "test_stage18h.py": "ALL STAGE 18H TESTS PASS",
-      "test_stage18i.py": "ALL STAGE 18I TESTS PASS (30)"
+      "test_stage18i.py": "ALL STAGE 18I TESTS PASS (38)"
     },
     "owner_decisions": {
       "HISTORICAL_GIT_HISTORY_DECISION": "KEEP_HISTORY_UNCHANGED_DOCUMENTED",
@@ -741,7 +755,7 @@
       "netbox_changelog_now": 6469,
       "netbox_deletes": 291,
       "state_sha256_freeze": "e54d08e505b9188a149f8d143771ea72a335a2804c781ffe7652994116d73697",
-      "state_sha256_now": "e54d08e505b9188a149f8d143771ea72a335a2804c781ffe7652994116d73697",
+      "state_sha256_now": "6b880a2edaf6e751c7f7ad2e8f62f988dd6ab833985c910a1e0342e194dead06",
       "terraform_state_list": [
         "aws_vpc_ipam.hybrid",
         "aws_vpc_ipam_pool.regional",
@@ -750,6 +764,48 @@
         "aws_vpc_ipam_pool_cidr.top_level",
         "data.aws_region.current"
       ]
+    },
+    "stage_18jb0": {
+      "applied_plan_sha256": "59bf15b4d5a3ef2b41bc05c3e10766a2dcae44284cdd3777cb53c6dc14e3dbf0",
+      "apply_failed_checks": [
+        "terraform_backup_file_and_plans_removed_from_repository"
+      ],
+      "cooling_model_inconsistent": false,
+      "evidence": {
+        "apply": "07-testing/raw/stage18j/18jb0-apply-20261208T065207Z.json",
+        "audit": "07-testing/raw/stage18j/18jb0-netbox-realism-audit-20261209T000312Z.json",
+        "plan_check": "07-testing/raw/stage18j/18jb0-plan-check-20261208T064947Z.json",
+        "verify": "07-testing/raw/stage18j/18jb0-verify-20261208T235335Z.json"
+      },
+      "live_names": {
+        "ipam": "pdc-ipam-euw1",
+        "regional_pool": "pdc-ipam-euw1-private",
+        "top_level_pool": "pdc-ipam-top-private"
+      },
+      "main_tf_metadata_only": {
+        "non_metadata_lines": [],
+        "ok": true
+      },
+      "netbox_audit": "PASS",
+      "normalised_fingerprints_18i_fixture": {
+        "aws_observed_excluding_name_sha256": "20ca3e1b6518f6b2e06132493f689d897c1f69518441707b941b4c3912608ddf",
+        "terraform_managed_excluding_name_sha256": "359d022bffbeed7f9b62c7326b458806fc884a2779759c8732046c0512e35bf5"
+      },
+      "normalised_fingerprints_live": {
+        "aws_observed_excluding_name_sha256": "20ca3e1b6518f6b2e06132493f689d897c1f69518441707b941b4c3912608ddf",
+        "terraform_managed_excluding_name_sha256": "359d022bffbeed7f9b62c7326b458806fc884a2779759c8732046c0512e35bf5"
+      },
+      "plan_counts": {
+        "add": 0,
+        "change": 3,
+        "destroy": 0,
+        "no-op": 2,
+        "other": 0,
+        "replace": 0
+      },
+      "plan_sha256": "59bf15b4d5a3ef2b41bc05c3e10766a2dcae44284cdd3777cb53c6dc14e3dbf0",
+      "state_sha256_after_apply": "6b880a2edaf6e751c7f7ad2e8f62f988dd6ab833985c910a1e0342e194dead06",
+      "verify": "PASS"
     },
     "stage_results": {
       "18D": "PASS 35/35 (accepted at 76d0e2b)",
@@ -766,14 +822,14 @@
       "backup_outside_repository": true,
       "backup_outside_synced_folder": true,
       "backup_owner_only_acl": true,
-      "backup_sha256": "e54d08e505b9188a149f8d143771ea72a335a2804c781ffe7652994116d73697",
+      "backup_sha256": "6b880a2edaf6e751c7f7ad2e8f62f988dd6ab833985c910a1e0342e194dead06",
       "git_tracked_state_files": 0,
       "hash_match": true,
       "live_state_git_ignored": true,
       "live_state_present": true,
       "result": "PASS",
       "state_backup_present": true,
-      "state_sha256": "e54d08e505b9188a149f8d143771ea72a335a2804c781ffe7652994116d73697",
+      "state_sha256": "6b880a2edaf6e751c7f7ad2e8f62f988dd6ab833985c910a1e0342e194dead06",
       "terraform_state_git_tracked": false
     },
     "submission_manifest": {
@@ -835,13 +891,9 @@
     },
     "terraform_plan": {
       "detailed_exitcode": 0,
-      "drift_benign": [
-        "aws_vpc_ipam.hybrid",
-        "aws_vpc_ipam_pool.regional",
-        "aws_vpc_ipam_pool.top_level"
-      ],
+      "drift_benign": [],
       "drift_material": [],
-      "evidence": "18j-final-plan-analysis-20261208T054416Z.json",
+      "evidence": "18j-final-plan-analysis-20261209T003136Z.json",
       "no_changes_text": true,
       "summary": {
         "adds": 0,
@@ -851,10 +903,10 @@
         "replaces": 0
       },
       "validation_plan_removed": true,
-      "validation_plan_sha256": "d4a55dea897db1e9198989710ebbc492af83ec99152c94ddefb5cc259468b851"
+      "validation_plan_sha256": "04b3dbaa226ecf59da00e5814fa22490b1edf7178e56cae188a953046133beab"
     }
   },
   "result": "PASS",
   "stage": "18J-A",
-  "timestamp_utc": "20261208T054137Z"
+  "timestamp_utc": "20261209T002547Z"
 }

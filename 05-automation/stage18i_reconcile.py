@@ -16,7 +16,8 @@ Project classifications (exactly six; `reason` carries the internal sub-reason):
     OVERLAP                  project AWS space overlaps NetBox space not delegated to it, another governed allocation, or
                              an AWS resource that wraps governed space.
     METADATA_DRIFT           identity and CIDR topology are right, governed metadata differs (region, tier, tags,
-                             netmask policy, pool relationship, lifecycle, Terraform management record).
+                             netmask policy, pool relationship, lifecycle, Terraform management record, resource
+                             naming policy).
     UNAUTHORIZED_ALLOCATION  something consumed governed address space without NetBox + Terraform approval.
 
 MISSING_IN_NETBOX vs UNAUTHORIZED_ALLOCATION: the first is about governed STRUCTURE / address space that NetBox never
@@ -352,16 +353,27 @@ def classify(snap):
             d(METADATA_DRIFT, "project_tags", object=role,
               missing=sorted(set(want) - set(got)), unexpected=sorted(set(got) - set(want)),
               changed=sorted(k for k in set(want) & set(got) if want[k] != got[k]))
+
+    # Stage 18J-B0: the resource Name tag is modelled apart from the generic governance tags (which `_tags` compares
+    # without Name). A Name is checked only against the naming policy the snapshot declares (policy.expected_names);
+    # a snapshot without a naming policy (the Stage 18I fixture) is unaffected. AWS identities stay sha256 fingerprints
+    # and are never part of the naming policy.
+    def name_check(obj, role):
+        want = (pol.get("expected_names") or {}).get(role)
+        if want is not None and (obj.get("tags") or {}).get("Name") != want:
+            d(METADATA_DRIFT, "resource_name", object=role, aws=(obj.get("tags") or {}).get("Name"), policy=want)
     if ipam:
         if ipam.get("tier") != pol["tier"]:
             d(METADATA_DRIFT, "tier", aws=ipam.get("tier"), policy=pol["tier"])
         if ipam.get("home_region") != region or sorted(ipam.get("operating_regions") or []) != [region]:
             d(METADATA_DRIFT, "ipam_region", aws=[ipam.get("home_region"), ipam.get("operating_regions")], intent=region)
         tags_check(ipam, "ipam")
+        name_check(ipam, "ipam")
     if top:
         if top.get("locale"):
             d(METADATA_DRIFT, "top_pool_locale", aws=top.get("locale"))
         tags_check(top, "top_level_pool")
+        name_check(top, "top_level_pool")
     if reg:
         if reg.get("locale") != region:
             d(METADATA_DRIFT, "regional_pool_region", aws=reg.get("locale"), intent=region)
@@ -371,6 +383,7 @@ def classify(snap):
             d(METADATA_DRIFT, "allocation_netmask_policy", aws=reg.get("allocation_default_netmask"),
               policy=pol["vpc_allocation_netmask"])
         tags_check(reg, "regional_pool")
+        name_check(reg, "regional_pool")
     for extra in [p for p in pools if p is not top and p is not reg and not any(
             t and t.get("id_fp") == p["id_fp"] for t in (t_top, t_reg))]:
         d(METADATA_DRIFT, "aws_structure_not_in_terraform_state", object="ipam_pool", aws=extra.get("provisioned_cidrs"))

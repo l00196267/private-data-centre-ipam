@@ -1,0 +1,227 @@
+{
+  "aws_counts": {
+    "ipams": 1,
+    "pool_allocations": 1,
+    "pool_cidrs": 2,
+    "pools": 2,
+    "project_ipams": 1,
+    "project_vpcs": 0,
+    "resource_cidrs": 7,
+    "scopes": 2,
+    "vpcs": 2
+  },
+  "checks": {
+    "default_vpc_classified_aws_default": true,
+    "guard_self_test_all_blocked": true,
+    "no_unexpected_project_objects": true,
+    "project_owned_is_terraform_managed_ipam_only": true,
+    "read_only": true
+  },
+  "fingerprints": {
+    "aws_default_sha256": "6874d16b3f06353fb6a4fa8af03637c2ad142a5e5b9d921cca933f563dea989e",
+    "out_of_scope_existing_sha256": "54330e4c2fcf8c9f5378195783e447f906ac937cb8de0837a3486f74a4ce369e"
+  },
+  "generated_utc": "20261208T064753Z",
+  "guard_self_test": "22/22 blocked",
+  "inventory": {
+    "aws_default": [
+      {
+        "class": "AWS_DEFAULT",
+        "type": "internet_gateway"
+      },
+      {
+        "class": "AWS_DEFAULT",
+        "has_name_tag": false,
+        "main": true,
+        "routes": 2,
+        "type": "route_table"
+      },
+      {
+        "cidr": "172.31.0.0/20",
+        "class": "AWS_DEFAULT",
+        "has_name_tag": false,
+        "type": "subnet"
+      },
+      {
+        "cidr": "172.31.16.0/20",
+        "class": "AWS_DEFAULT",
+        "has_name_tag": false,
+        "type": "subnet"
+      },
+      {
+        "cidr": "172.31.32.0/20",
+        "class": "AWS_DEFAULT",
+        "has_name_tag": false,
+        "type": "subnet"
+      },
+      {
+        "cidr": "172.31.0.0/16",
+        "class": "AWS_DEFAULT",
+        "has_name_tag": false,
+        "project_tagged": false,
+        "type": "vpc"
+      }
+    ],
+    "counts": {
+      "AWS_DEFAULT": {
+        "internet_gateway": 1,
+        "route_table": 1,
+        "subnet": 3,
+        "vpc": 1
+      },
+      "OUT_OF_SCOPE_EXISTING": {
+        "customer_gateway": 1,
+        "internet_gateway": 1,
+        "route_table": 3,
+        "subnet": 2,
+        "vpc": 1,
+        "vpn_connection": 1,
+        "vpn_gateway": 1
+      },
+      "PROJECT_OWNED": {
+        "ipam": 1,
+        "ipam_pool": 2,
+        "ipam_scope": 2
+      }
+    },
+    "out_of_scope_existing": [
+      {
+        "class": "OUT_OF_SCOPE_EXISTING",
+        "type": "customer_gateway"
+      },
+      {
+        "class": "OUT_OF_SCOPE_EXISTING",
+        "type": "internet_gateway"
+      },
+      {
+        "class": "OUT_OF_SCOPE_EXISTING",
+        "has_name_tag": true,
+        "main": false,
+        "routes": 3,
+        "type": "route_table"
+      },
+      {
+        "class": "OUT_OF_SCOPE_EXISTING",
+        "has_name_tag": false,
+        "main": true,
+        "routes": 1,
+        "type": "route_table"
+      },
+      {
+        "class": "OUT_OF_SCOPE_EXISTING",
+        "has_name_tag": true,
+        "main": false,
+        "routes": 2,
+        "type": "route_table"
+      },
+      {
+        "cidr": "10.10.1.0/24",
+        "class": "OUT_OF_SCOPE_EXISTING",
+        "has_name_tag": true,
+        "type": "subnet"
+      },
+      {
+        "cidr": "10.10.2.0/24",
+        "class": "OUT_OF_SCOPE_EXISTING",
+        "has_name_tag": true,
+        "type": "subnet"
+      },
+      {
+        "cidr": "10.10.0.0/16",
+        "class": "OUT_OF_SCOPE_EXISTING",
+        "has_name_tag": true,
+        "project_tagged": false,
+        "type": "vpc"
+      },
+      {
+        "class": "OUT_OF_SCOPE_EXISTING",
+        "type": "vpn_connection"
+      },
+      {
+        "class": "OUT_OF_SCOPE_EXISTING",
+        "type": "vpn_gateway"
+      }
+    ],
+    "project_owned": [
+      {
+        "address": "aws_vpc_ipam.hybrid",
+        "class": "PROJECT_OWNED",
+        "description": "Hybrid IPAM research - child reserved in private DC NetBox",
+        "fp": "8af78015f150",
+        "home_region": "eu-west-1",
+        "name": null,
+        "tier": "advanced",
+        "type": "ipam"
+      },
+      {
+        "address": "aws_vpc_ipam_pool.regional",
+        "class": "PROJECT_OWNED",
+        "description": "Regional pool for eu-west-1",
+        "fp": "495e955caecd",
+        "locale": "eu-west-1",
+        "name": "ipam-regional-eu-west-1",
+        "type": "ipam_pool"
+      },
+      {
+        "address": "aws_vpc_ipam_pool.top_level",
+        "class": "PROJECT_OWNED",
+        "description": "Top-level pool = validated AWS child of the NetBox hybrid reservation",
+        "fp": "3847e37fb079",
+        "locale": null,
+        "name": "ipam-top-hybrid-cloud",
+        "type": "ipam_pool"
+      },
+      {
+        "class": "PROJECT_OWNED",
+        "fp": "2f797580d437",
+        "is_default": true,
+        "note": "created by AWS with the project IPAM; not renamed",
+        "scope_type": "public",
+        "type": "ipam_scope"
+      },
+      {
+        "class": "PROJECT_OWNED",
+        "fp": "442354be8837",
+        "is_default": true,
+        "note": "created by AWS with the project IPAM; not renamed",
+        "scope_type": "private",
+        "type": "ipam_scope"
+      }
+    ],
+    "unexpected": []
+  },
+  "mode": "discover",
+  "read_only_proof": {
+    "aws_calls": {
+      "describe-customer-gateways": 1,
+      "describe-internet-gateways": 1,
+      "describe-ipam-pools": 2,
+      "describe-ipam-scopes": 2,
+      "describe-ipams": 2,
+      "describe-route-tables": 1,
+      "describe-subnets": 1,
+      "describe-transit-gateways": 1,
+      "describe-vpcs": 2,
+      "describe-vpn-connections": 1,
+      "describe-vpn-gateways": 1,
+      "get-ipam-pool-allocations": 2,
+      "get-ipam-pool-cidrs": 2,
+      "get-ipam-resource-cidrs": 1
+    },
+    "aws_write_calls_outside_terraform": 0,
+    "blocked_during_run": [],
+    "netbox_changelog_after": 6469,
+    "netbox_changelog_before": 6469,
+    "netbox_methods": {
+      "GET": 2
+    },
+    "netbox_write_requests": 0,
+    "terraform_guarded_calls": {
+      "show": 1,
+      "state list": 1
+    }
+  },
+  "redaction": "no account ID, ARN, resource ID, out-of-scope name or VPN / gateway configuration recorded",
+  "result": "PASS",
+  "stage": "18J-B0"
+}
